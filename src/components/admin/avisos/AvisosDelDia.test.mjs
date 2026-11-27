@@ -36,7 +36,7 @@ const ACCIONES = { onDescartar: NADA, onRedactar: NADA };
 
 const abrir = ({ n = 45, fecha = null, onFecha = NADA } = {}) =>
   pintar(
-    createElement(AvisosDelDia, { dia: dia(n), fecha, hoy: "2026-11-24", onFecha, miId: 7, acciones: ACCIONES }),
+    createElement(AvisosDelDia, { dia: dia(n), fecha, hoy: "2026-11-24", onFecha, acciones: ACCIONES }),
     { ruta: "/admin/avisos" },
   );
 

@@ -59,8 +59,6 @@ export const leerAvisos = (data) => ({
     calor: numero(a.calor),
     medios: numero(a.medios),
     estado: a.estado || "pendiente",
-    tomadoPorId: a.tomado_por_id ?? null,
-    tomadoPor: a.tomado_por || null,
     motivo: a.motivo_descarte || null,
     piezaId: a.post_id ?? null,
     creado: a.creado_en || null,
@@ -168,15 +166,11 @@ export const leerCandidatos = (data) => ({
 });
 
 /**
- * Cómo está un aviso, para su etiqueta. `tono`: `ok` (avanzó), `mio` (lo tiene quien
- * mira), `apagado` (ya no hay nada que hacer) o nada (pendiente, o lo tiene otra persona).
+ * Cómo está un aviso, para su etiqueta. `tono`: `ok` (avanzó), `apagado` (ya no hay nada
+ * que hacer) o nada (pendiente).
  */
-export const estadoDeAviso = (aviso, miId) => {
+export const estadoDeAviso = (aviso) => {
   switch (aviso.estado) {
-    case "tomado":
-      return miId != null && aviso.tomadoPorId === miId
-        ? { texto: "Lo tomó usted", tono: "mio" }
-        : { texto: `Lo tomó ${aviso.tomadoPor || "otra persona"}`, tono: null };
     case "redactado":
       return { texto: "Con borrador", tono: "ok" };
     case "publicado":
@@ -271,7 +265,7 @@ export const vistaInicial = ({ avisos }) => (avisos.length ? "hoy" : "ahora");
 
 /* —— la lista del día: el filtro por estado y las páginas, en el navegador —— */
 
-/** Qué avisos enseña cada opción de «Estado» (`miId`: quien mira, para «Tomados por mí»). */
+/** Qué avisos enseña cada opción de «Estado». */
 export const ESTADOS_DE_AVISO = {
   todos: { texto: "Todos", pasa: () => true },
   pendientes: { texto: "Pendientes", pasa: (a) => a.estado === "pendiente" },
@@ -288,9 +282,9 @@ export const AVISOS_POR_PAGINA = 20;
  * Los avisos que se ven: los que pasan el estado elegido y, si son más de 30, la página
  * `pagina` de 20 (que se ajusta si ya no existe). Devuelve `{ filas, pagina, paginas, total }`.
  */
-export const avisosALaVista = (avisos, { estado = "todos", miId = null, pagina = 1 } = {}) => {
+export const avisosALaVista = (avisos, { estado = "todos", pagina = 1 } = {}) => {
   const pasa = (ESTADOS_DE_AVISO[estado] ?? ESTADOS_DE_AVISO.todos).pasa;
-  const filtrados = lista(avisos).filter((a) => pasa(a, miId));
+  const filtrados = lista(avisos).filter(pasa);
   if (filtrados.length <= AVISOS_SIN_PAGINAR) return { filas: filtrados, pagina: 1, paginas: 1, total: filtrados.length };
   return { ...trozoDeLista(filtrados, pagina, AVISOS_POR_PAGINA), total: filtrados.length };
 };

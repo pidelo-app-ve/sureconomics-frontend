@@ -157,10 +157,10 @@ const Comprobacion = ({ revision }) => {
 
 Comprobacion.propTypes = { revision: PropTypes.object };
 
-/** Un aviso de hoy: cómo está y lo que puede hacer con él quien lo mira. */
-export const Aviso = ({ aviso, miId, motivos, ocupado, redactando, anclaje, onDescartar, onRedactar }) => {
+/** Un aviso de hoy: cómo está y lo que se puede hacer con él (lo mismo para todos). */
+export const Aviso = ({ aviso, motivos, ocupado, redactando, anclaje, onDescartar, onRedactar }) => {
   const [descartando, setDescartando] = useState(false);
-  const estado = estadoDeAviso(aviso, miId);
+  const estado = estadoDeAviso(aviso);
   const acciones = accionesDe(aviso);
   return (
     <li className={`se-admin-table-wrap se-avisos__tarjeta${estado.tono === "apagado" ? " is-apagado" : ""}`} {...anclaje}>
@@ -220,7 +220,6 @@ export const Aviso = ({ aviso, miId, motivos, ocupado, redactando, anclaje, onDe
 
 Aviso.propTypes = {
   aviso: PropTypes.object.isRequired,
-  miId: PropTypes.number,
   motivos: PropTypes.arrayOf(PropTypes.string).isRequired,
   ocupado: PropTypes.bool,
   /** Si es este el aviso que se está redactando ahora. */

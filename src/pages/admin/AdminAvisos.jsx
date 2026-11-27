@@ -19,7 +19,6 @@ import {
   traerAvisos,
   traerCandidatos,
 } from "../../services/adminAvisosService";
-import { getAdminMe } from "../../services/adminMeService";
 import "./adminAvisos.css";
 
 /**
@@ -57,7 +56,6 @@ export const AdminAvisos = () => {
   // El día de «De hoy» (`null`: hoy). Cada carga lleva su turno, y tras una acción se pide el día de entonces.
   const [fecha, setFecha] = useState(null);
   const turno = useRef(0);
-  const [miId, setMiId] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   // El aviso que se está redactando: su tarjeta lo dice mientras dura (unos 15 segundos).
   const [redactandoId, setRedactandoId] = useState(null);
@@ -66,17 +64,6 @@ export const AdminAvisos = () => {
 
   useEffect(() => {
     applyPageMeta({ title: "Admin — Avisos de noticias", description: "Las noticias que la redacción debería mirar hoy." });
-  }, []);
-
-  // Quién mira, para saber cuáles avisos son suyos (si falla, solo no se ofrece «Soltar»).
-  useEffect(() => {
-    let vivo = true;
-    getAdminMe()
-      .then((yo) => vivo && setMiId(yo?.id ?? null))
-      .catch(() => {});
-    return () => {
-      vivo = false;
-    };
   }, []);
 
   const cargar = useCallback(async () => {
@@ -230,7 +217,7 @@ export const AdminAvisos = () => {
       <div>
         {vista === "hoy" ? (
           <AvisosDelDia key={fecha ?? "hoy"} dia={dia} fecha={fecha} hoy={hoyEnCaracas()} cargando={state.pedida !== fecha}
-            fallo={state.fallo} onFecha={setFecha} miId={miId} ocupado={ocupado} redactandoId={redactandoId}
+            fallo={state.fallo} onFecha={setFecha} ocupado={ocupado} redactandoId={redactandoId}
             acciones={{ onDescartar: descartar, onRedactar: redactar }} />
         ) : (
           <>

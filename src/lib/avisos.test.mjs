@@ -18,13 +18,12 @@ console.log("lo que manda el servidor");
 const dia = leerAvisos({
   activos: true, silencio: false, hoy: 2, motivos: ["ya_la_dimos", "poca_cosa"],
   avisos: [
-    { id: 1, titulo: "Sube el dólar", pais: "VE", calor: 41.5, medios: 3, estado: "redactado", tomado_por_id: 7,
-      tomado_por: "María", post_id: 5, fuentes: [{ medio: "EFE", titulo: "El dólar sube", url: "https://efe.com/x" }] },
+    { id: 1, titulo: "Sube el dólar", pais: "VE", calor: 41.5, medios: 3, estado: "redactado", post_id: 5,
+      fuentes: [{ medio: "EFE", titulo: "El dólar sube", url: "https://efe.com/x" }] },
     { id: 2, titulo: "Baja el crudo", estado: "pendiente" },
   ],
 });
 check("lee el estado del día", dia.activos && dia.hoy === 2, dia);
-check("lee quién lo tomó", dia.avisos[0].tomadoPorId === 7 && dia.avisos[0].tomadoPor === "María");
 check("lee las fuentes", dia.avisos[0].fuentes[0].medio === "EFE");
 check("un aviso sin fuentes trae la lista vacía", dia.avisos[1].fuentes.length === 0);
 const vacio = leerAvisos(undefined);
@@ -37,14 +36,14 @@ check("lee un candidato", ahora.candidatos[0].id === 9 && ahora.candidatos[0].ve
 
 console.log("cómo está cada aviso");
 const [redactado, pendiente] = dia.avisos;
-check("con borrador", estadoDeAviso(redactado, 7).texto === "Con borrador" && estadoDeAviso(redactado, 7).tono === "ok");
-check("pendiente", estadoDeAviso(pendiente, 7).texto === "Pendiente");
+check("con borrador", estadoDeAviso(redactado).texto === "Con borrador" && estadoDeAviso(redactado).tono === "ok");
+check("pendiente", estadoDeAviso(pendiente).texto === "Pendiente");
 check("vencido: nadie lo redactó",
-  estadoDeAviso({ estado: "vencido" }, 7).texto === "Venció sin que nadie lo redactara", estadoDeAviso({ estado: "vencido" }, 7));
+  estadoDeAviso({ estado: "vencido" }).texto === "Venció sin que nadie lo redactara", estadoDeAviso({ estado: "vencido" }));
 check("descartado dice el motivo",
-  estadoDeAviso({ estado: "descartado", motivo: "ya_la_dimos" }, 7).texto === "Descartado: ya la dimos");
+  estadoDeAviso({ estado: "descartado", motivo: "ya_la_dimos" }).texto === "Descartado: ya la dimos");
 check("un motivo que no conocemos sale tal cual",
-  estadoDeAviso({ estado: "descartado", motivo: "otro" }, 7).texto === "Descartado: otro");
+  estadoDeAviso({ estado: "descartado", motivo: "otro" }).texto === "Descartado: otro");
 
 console.log("el país por su nombre");
 check("VE es Venezuela", nombreDePais("VE") === "Venezuela", nombreDePais("VE"));
@@ -54,18 +53,15 @@ check("lo que no es de un solo país", nombreDePais("GLOBAL") === "Internacional
 check("un código que no es de un país no rompe", typeof nombreDePais("regional") === "string");
 
 console.log("qué se puede hacer");
-check("pendiente: redactar, escribirla o descartar", accionesDe(pendiente, 7).join() === "redactar,escribir,descartar",
-  accionesDe(pendiente, 7));
-check("nadie aparta: lo mismo para todos, sin «lo hago yo» ni «soltar»",
-  [7, 3, null].every((yo) => accionesDe(pendiente, yo).join() === "redactar,escribir,descartar"));
-check("un aviso «tomado» que quedara de antes: nada",
-  accionesDe({ estado: "tomado", tomadoPorId: 7 }, 7).length === 0);
-check("mientras se redacta: nada", accionesDe({ estado: "pendiente", redactando: true }, 7).length === 0);
+check("pendiente: redactar, escribirla o descartar, sin «lo hago yo» ni «soltar»",
+  accionesDe(pendiente).join() === "redactar,escribir,descartar", accionesDe(pendiente));
+check("un aviso «tomado» que quedara de antes: nada", accionesDe({ estado: "tomado" }).length === 0);
+check("mientras se redacta: nada", accionesDe({ estado: "pendiente", redactando: true }).length === 0);
 check("lee si se está redactando", leerAvisos({ avisos: [{ id: 1, redactando: true }] }).avisos[0].redactando === true && dia.avisos[0].redactando === false);
-check("con borrador: abrirlo", accionesDe({ estado: "redactado", piezaId: 5 }, 7).join() === "abrir");
-check("publicado con pieza: abrirla", accionesDe({ estado: "publicado", piezaId: 5 }, 3).join() === "abrir");
-check("uno publicado sin pieza: nada", accionesDe({ estado: "publicado" }, 7).length === 0);
-check("uno vencido: nada", accionesDe({ estado: "vencido" }, 7).length === 0);
+check("con borrador: abrirlo", accionesDe({ estado: "redactado", piezaId: 5 }).join() === "abrir");
+check("publicado con pieza: abrirla", accionesDe({ estado: "publicado", piezaId: 5 }).join() === "abrir");
+check("uno publicado sin pieza: nada", accionesDe({ estado: "publicado" }).length === 0);
+check("uno vencido: nada", accionesDe({ estado: "vencido" }).length === 0);
 check("cuenta los pendientes", pendientes(dia.avisos) === 1);
 
 console.log("lo comprobado al redactar");

@@ -16,8 +16,6 @@ import {
   descartarAviso,
   encenderAvisos,
   redactarAviso,
-  soltarAviso,
-  tomarAviso,
   traerAvisos,
   traerCandidatos,
 } from "../../services/adminAvisosService";
@@ -33,8 +31,9 @@ import "./adminAvisos.css";
  *
  * - **Mirar antes de encender**: «Lo que se avisaría ahora» enseña las noticias que el
  *   sistema tiene en la mira, sin crear nada. Es como se afina qué merece un aviso.
- * - **Llevar los de hoy**: cada aviso se redacta, se toma («lo hago yo»), se suelta o se
- *   descarta con un motivo. Es lo mismo que hará el bot de Telegram de la redacción.
+ * - **Llevar los de hoy**: cada aviso se redacta (con la IA), se escribe a mano o se
+ *   descarta con un motivo. Nadie lo aparta antes. Es lo mismo que en el bot de Telegram
+ *   de la redacción.
  *
  * **«Redactar»** convierte el aviso en una pieza en borrador: el servidor lee el artículo
  * de cada medio y la IA escribe una noticia completa. Después comprueba lo escrito
@@ -126,11 +125,6 @@ export const AdminAvisos = () => {
     }
   };
 
-  const tomar = (aviso) =>
-    hacer(() => tomarAviso(aviso.id), "Es suyo. Si en dos horas no avanza, vuelve a quedar libre.", "No se pudo tomar.");
-
-  const soltar = (aviso) => hacer(() => soltarAviso(aviso.id), "Suelto: lo puede tomar otra persona.", "No se pudo soltar.");
-
   const descartar = (aviso, motivo) =>
     hacer(() => descartarAviso(aviso.id, motivo), `Descartado: ${nombreDeMotivo(motivo).toLowerCase()}.`, "No se pudo descartar.");
 
@@ -188,7 +182,7 @@ export const AdminAvisos = () => {
         explica={
           <>
             Las noticias que la redacción debería mirar hoy: las importantes, y primero las de Venezuela. Cada una espera a que
-            alguien diga «lo hago yo» o «esto no».
+            alguien la redacte o diga «esto no».
           </>
         }
         guia={recorridoAvisos}
@@ -213,7 +207,9 @@ export const AdminAvisos = () => {
           <p className="se-avisos__linea">{lineaDelDia(dia)}</p>
           {esperando ? (
             <p className="se-admin-meta-hint">
-              {esperando === 1 ? "1 espera a que alguien lo tome." : `${esperando} esperan a que alguien los tome.`}
+              {esperando === 1
+                ? "1 espera a que alguien lo redacte o lo descarte."
+                : `${esperando} esperan a que alguien los redacte o los descarte.`}
             </p>
           ) : null}
         </div>
@@ -235,7 +231,7 @@ export const AdminAvisos = () => {
         {vista === "hoy" ? (
           <AvisosDelDia key={fecha ?? "hoy"} dia={dia} fecha={fecha} hoy={hoyEnCaracas()} cargando={state.pedida !== fecha}
             fallo={state.fallo} onFecha={setFecha} miId={miId} ocupado={ocupado} redactandoId={redactandoId}
-            acciones={{ onTomar: tomar, onSoltar: soltar, onDescartar: descartar, onRedactar: redactar }} />
+            acciones={{ onDescartar: descartar, onRedactar: redactar }} />
         ) : (
           <>
             <p className="se-admin-meta-hint se-avisos__nota">

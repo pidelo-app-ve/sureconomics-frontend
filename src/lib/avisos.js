@@ -4,8 +4,9 @@
  * poder probarla sola (`npm run test:avisos`).
  *
  * Un aviso es un hecho que la redacción debería mirar (ver `services/avisos_service.py`
- * en el backend). Pasa por estos estados: `pendiente` → `tomado` → `redactado` →
- * `publicado`; o se queda en `descartado` (con su motivo) o en `vencido`.
+ * en el backend). Pasa por estos estados: `pendiente` → `redactado` → `publicado`; o se
+ * queda en `descartado` (con su motivo) o en `vencido`. Nadie lo aparta antes: desde el
+ * 27-nov-2026 ya no existe «lo hago yo» (`tomado`).
  */
 import { trozoDeLista } from "./listasDelPanel.js";
 
@@ -183,25 +184,22 @@ export const estadoDeAviso = (aviso, miId) => {
     case "descartado":
       return { texto: `Descartado: ${nombreDeMotivo(aviso.motivo).toLowerCase()}`, tono: "apagado" };
     case "vencido":
-      return { texto: "Venció sin que nadie lo tomara", tono: "apagado" };
+      return { texto: "Venció sin que nadie lo redactara", tono: "apagado" };
     default:
       return { texto: "Pendiente", tono: null };
   }
 };
 
 /**
- * Qué puede hacer con un aviso quien lo mira, como en el servidor. Uno pendiente se
- * redacta (que también lo aparta), se toma o se descarta; el que uno tomó se redacta, se
- * escribe a mano, se suelta o se descarta; el que ya tiene pieza, se abre; con el de otra
- * persona, con uno que ya terminó o con uno que se está redactando, nada.
+ * Qué se puede hacer con un aviso, como en el servidor y en el bot. Uno pendiente se
+ * redacta (con la IA), se escribe a mano o se descarta; el que ya tiene pieza, se abre;
+ * con uno que ya terminó o con uno que se está redactando, nada. Es lo mismo para todos:
+ * nadie aparta un aviso.
  */
-export const accionesDe = (aviso, miId) => {
+export const accionesDe = (aviso) => {
   // Mientras se redacta no se ofrece nada: el servidor rechazaría una segunda petición.
   if (aviso.redactando) return [];
-  if (aviso.estado === "pendiente") return ["redactar", "tomar", "descartar"];
-  if (aviso.estado === "tomado" && miId != null && aviso.tomadoPorId === miId) {
-    return ["redactar", "escribir", "soltar", "descartar"];
-  }
+  if (aviso.estado === "pendiente") return ["redactar", "escribir", "descartar"];
   if ((aviso.estado === "redactado" || aviso.estado === "publicado") && aviso.piezaId != null) return ["abrir"];
   return [];
 };
@@ -277,7 +275,6 @@ export const vistaInicial = ({ avisos }) => (avisos.length ? "hoy" : "ahora");
 export const ESTADOS_DE_AVISO = {
   todos: { texto: "Todos", pasa: () => true },
   pendientes: { texto: "Pendientes", pasa: (a) => a.estado === "pendiente" },
-  mios: { texto: "Tomados por mí", pasa: (a, miId) => a.estado === "tomado" && miId != null && a.tomadoPorId === miId },
   redactados: { texto: "Redactados (con borrador)", pasa: (a) => a.estado === "redactado" },
   publicados: { texto: "Publicados", pasa: (a) => a.estado === "publicado" },
   descartados: { texto: "Descartados", pasa: (a) => a.estado === "descartado" },

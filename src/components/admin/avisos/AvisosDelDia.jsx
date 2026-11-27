@@ -112,6 +112,6 @@ AvisosDelDia.propTypes = {
   miId: PropTypes.number,
   ocupado: PropTypes.bool,
   redactandoId: PropTypes.number,
-  /** `onTomar`, `onSoltar`, `onDescartar` y `onRedactar`, para cada tarjeta. */
+  /** `onDescartar` y `onRedactar`, para cada tarjeta. */
   acciones: PropTypes.objectOf(PropTypes.func).isRequired,
 };

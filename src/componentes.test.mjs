@@ -100,7 +100,7 @@ const TOPES = {
   "src/features/cuenta/pages/CuentaRegistro.jsx#CuentaRegistro": 219,
   "src/pages/admin/AdminTopicsList.jsx#AdminTopicsList": 216,
   "src/features/cuenta/pages/CuentaEntrar.jsx#CuentaEntrar": 214,
-  "src/pages/admin/AdminAvisos.jsx#AdminAvisos": 213,
+  "src/pages/admin/AdminAvisos.jsx#AdminAvisos": 210,
   "src/pages/admin/AdminAnalista.jsx#AdminAnalista": 212,
   "src/components/recorrido/RecorridoVista.jsx#RecorridoVista": 211,
   "src/features/monedas/components/GraficaDeMoneda.jsx#GraficaDeMoneda": 211,

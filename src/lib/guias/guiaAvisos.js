@@ -10,8 +10,9 @@ export const PASOS_AVISOS = [
     titulo: "Qué hay en esta página",
     texto:
       "Las noticias que la redacción debería mirar hoy. El sistema lee lo que publican los medios, " +
-      "junta las notas que cuentan lo mismo y aparta las importantes, sin tope, y " +
-      "primero las de Venezuela. Cada aviso espera a que alguien del equipo diga «lo hago yo» o «esto no».",
+      "junta las notas que cuentan lo mismo y elige las importantes, sin tope, y " +
+      "primero las de Venezuela. Cada aviso espera a que alguien del equipo lo redacte o diga «esto no». " +
+      "Nadie lo aparta antes: el que se redacta, se redacta y sale.",
   },
   {
     clave: "interruptor",
@@ -33,7 +34,7 @@ export const PASOS_AVISOS = [
     clave: "bot",
     titulo: "El bot de Telegram",
     texto:
-      "Los mismos avisos, en el chat del jefe editorial, con sus botones: Redactar, Lo hago yo, Ver fuentes " +
+      "Los mismos avisos, en el chat del jefe editorial, con sus botones: Redactar, Escribirla yo, Ver fuentes " +
       "y No interesa. La noticia redactada le llega entera al chat y desde ahí la termina y la publica.",
     puntos: [
       "Vincularse: abrir el bot, escribir /start y pulsar «Compartir mi número». Tiene que ser el mismo celular de «Mi perfil».",
@@ -73,7 +74,7 @@ export const PASOS_AVISOS = [
     texto: "Solo en «De hoy». Sirven para repasar lo que salió otro día o encontrar un aviso sin bajar por toda la lista.",
     puntos: [
       "Día: los avisos de ese día. No pasa de hoy; «Volver a hoy» deja la lista como estaba. La cuenta de arriba sigue siendo la de hoy.",
-      "Estado: todos, solo los pendientes, los que tomó usted, los que ya tienen borrador, los publicados o los descartados.",
+      "Estado: todos, solo los pendientes, los que ya tienen borrador, los publicados o los descartados.",
       "Páginas: si un día tiene más de 30 avisos, van de 20 en 20, con «Anterior» y «Siguiente» arriba y abajo.",
     ],
   },
@@ -83,11 +84,10 @@ export const PASOS_AVISOS = [
     puntos: [
       "País, puntaje y medios: de dónde es, cuánto importa y cuántos medios distintos la cuentan.",
       "Fuentes: lo que publicó cada medio, con su enlace para leerlo.",
-      "Redactar: el sistema lee el artículo de cada medio y la IA escribe una noticia completa, en borrador. El aviso queda a su nombre. Puede tardar medio minuto.",
-      "Lo hago yo: el aviso queda a su nombre y nadie más lo toma. Si en dos horas no avanza, vuelve a quedar libre.",
-      "Escribirla yo: abre un borrador vacío con el título y las fuentes ya puestas.",
-      "Soltar: lo devuelve para que lo tome otra persona.",
+      "Redactar: el sistema lee el artículo de cada medio y la IA escribe una noticia completa, en borrador, a su nombre. Puede tardar medio minuto; mientras tanto nadie más puede redactarla ni descartarla.",
+      "Escribirla yo: abre un borrador vacío con el título y las fuentes ya puestas, para escribirla usted.",
       "Descartar: pide un motivo (ya la dimos, no es nuestro tema o poca cosa). Con esos motivos se afina qué merece un aviso.",
+      "Nadie aparta avisos: no hace falta avisar antes de redactar. Si otra persona ya la redactó, la tarjeta lo dice y ofrece abrir ese borrador.",
       "Saldría en la próxima pasada: en la vista de ahora, las que se convertirían en aviso dentro de unos minutos.",
     ],
   },

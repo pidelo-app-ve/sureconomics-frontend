@@ -4,9 +4,9 @@ import { unwrapEntity } from "./adminResponseUtils";
 
 /* —— Avisos de noticias ——
    Los hechos que la redacción debería mirar hoy (`services/avisos_service.py` en el
-   backend). Se crean solos al final de cada ciclo de titulares; aquí se ven, se toman y
-   se descartan. Lo que devuelve cada función ya viene leído (`lib/avisos.js`): la página
-   no adivina nombres. */
+   backend). Se crean solos al final de cada ciclo de titulares; aquí se ven, se redactan
+   y se descartan. Nadie los aparta antes. Lo que devuelve cada función ya viene leído
+   (`lib/avisos.js`): la página no adivina nombres. */
 
 /** Los avisos de hoy (o los de `fecha`, AAAA-MM-DD), con si están encendidos y cuántos van hoy. */
 export const traerAvisos = async (fecha = null) =>
@@ -20,18 +20,13 @@ export const traerCandidatos = async () =>
 export const encenderAvisos = async (activos) =>
   unwrapEntity(await adminRequest("/admin/avisos/ajustes", { method: "PUT", json: { activos } }));
 
-/** «Esto lo hago yo». Si ya lo tomó otra persona, el servidor responde 409 con su nombre. */
-export const tomarAviso = async (id) => adminRequest(`/admin/avisos/${id}/tomar`, { method: "POST" });
-
-/** Lo devuelve a pendiente, para otra persona. Solo quien lo tomó. */
-export const soltarAviso = async (id) => adminRequest(`/admin/avisos/${id}/soltar`, { method: "POST" });
-
-/** «Esto no», con su motivo: `ya_la_dimos`, `no_es_nuestro_tema` o `poca_cosa`. */
+/** «Esto no», con su motivo: `ya_la_dimos`, `no_es_nuestro_tema` o `poca_cosa`. Si el aviso
+ *  se está redactando o ya no está pendiente, el servidor responde 409 diciendo por qué. */
 export const descartarAviso = async (id, motivo) =>
   adminRequest(`/admin/avisos/${id}/descartar`, { method: "POST", json: { motivo } });
 
 /**
- * Convierte el aviso en una pieza en borrador y lo aparta para quien lo pide. Con `ia`,
+ * Convierte el aviso en una pieza en borrador, a nombre de quien lo pide. Con `ia`,
  * el servidor lee el artículo de cada medio, la IA escribe la noticia y se comprueban
  * sus cifras y sus citas (puede tardar medio minuto); sin ella, nace vacía con el título
  * y las fuentes puestas.

@@ -13,7 +13,7 @@ const { pintar, pantalla, fireEvent, within } = await import("../../../../script
 const { AvisosDelDia } = await import("./AvisosDelDia.jsx");
 const { leerAvisos } = await import("../../../lib/avisos.js");
 
-const ESTADOS = ["pendiente", "tomado", "redactado", "publicado", "descartado"];
+const ESTADOS = ["pendiente", "vencido", "redactado", "publicado", "descartado"];
 const dia = (n) =>
   leerAvisos({
     activos: true,
@@ -26,19 +26,17 @@ const dia = (n) =>
       calor: 50,
       medios: 2,
       estado: ESTADOS[i % 5],
-      tomado_por_id: i % 5 === 1 ? (i % 10 === 1 ? 7 : 8) : null,
-      tomado_por: "Alguien",
       post_id: i % 5 === 2 || i % 5 === 3 ? 100 + i : null,
       creado_en: "2026-11-24T14:00:00Z",
     })),
   });
 
 const NADA = () => {};
-const ACCIONES = { onTomar: NADA, onSoltar: NADA, onDescartar: NADA, onRedactar: NADA };
+const ACCIONES = { onDescartar: NADA, onRedactar: NADA };
 
 const abrir = ({ n = 45, fecha = null, onFecha = NADA } = {}) =>
   pintar(
-    createElement(AvisosDelDia, { dia: dia(n), fecha, hoy: "2026-11-24", onFecha, miId: 7, acciones: ACCIONES }),
+    createElement(AvisosDelDia, { dia: dia(n), fecha, hoy: "2026-11-24", onFecha, acciones: ACCIONES }),
     { ruta: "/admin/avisos" },
   );
 
@@ -61,10 +59,18 @@ test("con más de 30 avisos van de 20 en 20, y filtrar vuelve a la primera pági
   assert.equal(pantalla.queryByText(/^Página/), null);
 });
 
-test("«Tomados por mí» enseña solo los de quien mira, y «Descartados» los descartados", async () => {
+test("nadie aparta: un pendiente ofrece Redactar, Escribirla yo y Descartar, y no hay «Tomados por mí»", async () => {
+  abrir({ n: 1 });
+  const botones = pantalla.getAllByRole("button").map((b) => b.textContent);
+  assert.deepEqual(botones.filter((t) => ["Redactar", "Escribirla yo", "Descartar"].includes(t)), ["Redactar", "Escribirla yo", "Descartar"]);
+  assert.equal(pantalla.queryByRole("button", { name: "Lo hago yo" }), null);
+  assert.equal(pantalla.queryByRole("button", { name: "Soltar" }), null);
+  const opciones = Array.from(pantalla.getByLabelText("Estado").options).map((o) => o.textContent);
+  assert.deepEqual(opciones, ["Todos", "Pendientes", "Redactados (con borrador)", "Publicados", "Descartados"]);
+});
+
+test("«Descartados» enseña solo los descartados", async () => {
   abrir({ n: 12 });
-  fireEvent.change(pantalla.getByLabelText("Estado"), { target: { value: "mios" } });
-  assert.deepEqual(titulos(), ["Aviso 2", "Aviso 12"]);
   fireEvent.change(pantalla.getByLabelText("Estado"), { target: { value: "descartados" } });
   assert.deepEqual(titulos(), ["Aviso 5", "Aviso 10"]);
 });

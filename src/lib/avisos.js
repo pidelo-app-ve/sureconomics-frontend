@@ -4,8 +4,9 @@
  * poder probarla sola (`npm run test:avisos`).
  *
  * Un aviso es un hecho que la redacción debería mirar (ver `services/avisos_service.py`
- * en el backend). Pasa por estos estados: `pendiente` → `tomado` → `redactado` →
- * `publicado`; o se queda en `descartado` (con su motivo) o en `vencido`.
+ * en el backend). Pasa por estos estados: `pendiente` → `redactado` → `publicado`; o se
+ * queda en `descartado` (con su motivo) o en `vencido`. Nadie lo aparta antes: desde el
+ * 27-nov-2026 ya no existe «lo hago yo» (`tomado`).
  */
 import { trozoDeLista } from "./listasDelPanel.js";
 
@@ -58,8 +59,6 @@ export const leerAvisos = (data) => ({
     calor: numero(a.calor),
     medios: numero(a.medios),
     estado: a.estado || "pendiente",
-    tomadoPorId: a.tomado_por_id ?? null,
-    tomadoPor: a.tomado_por || null,
     motivo: a.motivo_descarte || null,
     piezaId: a.post_id ?? null,
     creado: a.creado_en || null,
@@ -167,15 +166,11 @@ export const leerCandidatos = (data) => ({
 });
 
 /**
- * Cómo está un aviso, para su etiqueta. `tono`: `ok` (avanzó), `mio` (lo tiene quien
- * mira), `apagado` (ya no hay nada que hacer) o nada (pendiente, o lo tiene otra persona).
+ * Cómo está un aviso, para su etiqueta. `tono`: `ok` (avanzó), `apagado` (ya no hay nada
+ * que hacer) o nada (pendiente).
  */
-export const estadoDeAviso = (aviso, miId) => {
+export const estadoDeAviso = (aviso) => {
   switch (aviso.estado) {
-    case "tomado":
-      return miId != null && aviso.tomadoPorId === miId
-        ? { texto: "Lo tomó usted", tono: "mio" }
-        : { texto: `Lo tomó ${aviso.tomadoPor || "otra persona"}`, tono: null };
     case "redactado":
       return { texto: "Con borrador", tono: "ok" };
     case "publicado":
@@ -183,25 +178,22 @@ export const estadoDeAviso = (aviso, miId) => {
     case "descartado":
       return { texto: `Descartado: ${nombreDeMotivo(aviso.motivo).toLowerCase()}`, tono: "apagado" };
     case "vencido":
-      return { texto: "Venció sin que nadie lo tomara", tono: "apagado" };
+      return { texto: "Venció sin que nadie lo redactara", tono: "apagado" };
     default:
       return { texto: "Pendiente", tono: null };
   }
 };
 
 /**
- * Qué puede hacer con un aviso quien lo mira, como en el servidor. Uno pendiente se
- * redacta (que también lo aparta), se toma o se descarta; el que uno tomó se redacta, se
- * escribe a mano, se suelta o se descarta; el que ya tiene pieza, se abre; con el de otra
- * persona, con uno que ya terminó o con uno que se está redactando, nada.
+ * Qué se puede hacer con un aviso, como en el servidor y en el bot. Uno pendiente se
+ * redacta (con la IA), se escribe a mano o se descarta; el que ya tiene pieza, se abre;
+ * con uno que ya terminó o con uno que se está redactando, nada. Es lo mismo para todos:
+ * nadie aparta un aviso.
  */
-export const accionesDe = (aviso, miId) => {
+export const accionesDe = (aviso) => {
   // Mientras se redacta no se ofrece nada: el servidor rechazaría una segunda petición.
   if (aviso.redactando) return [];
-  if (aviso.estado === "pendiente") return ["redactar", "tomar", "descartar"];
-  if (aviso.estado === "tomado" && miId != null && aviso.tomadoPorId === miId) {
-    return ["redactar", "escribir", "soltar", "descartar"];
-  }
+  if (aviso.estado === "pendiente") return ["redactar", "escribir", "descartar"];
   if ((aviso.estado === "redactado" || aviso.estado === "publicado") && aviso.piezaId != null) return ["abrir"];
   return [];
 };
@@ -273,11 +265,10 @@ export const vistaInicial = ({ avisos }) => (avisos.length ? "hoy" : "ahora");
 
 /* —— la lista del día: el filtro por estado y las páginas, en el navegador —— */
 
-/** Qué avisos enseña cada opción de «Estado» (`miId`: quien mira, para «Tomados por mí»). */
+/** Qué avisos enseña cada opción de «Estado». */
 export const ESTADOS_DE_AVISO = {
   todos: { texto: "Todos", pasa: () => true },
   pendientes: { texto: "Pendientes", pasa: (a) => a.estado === "pendiente" },
-  mios: { texto: "Tomados por mí", pasa: (a, miId) => a.estado === "tomado" && miId != null && a.tomadoPorId === miId },
   redactados: { texto: "Redactados (con borrador)", pasa: (a) => a.estado === "redactado" },
   publicados: { texto: "Publicados", pasa: (a) => a.estado === "publicado" },
   descartados: { texto: "Descartados", pasa: (a) => a.estado === "descartado" },
@@ -291,9 +282,9 @@ export const AVISOS_POR_PAGINA = 20;
  * Los avisos que se ven: los que pasan el estado elegido y, si son más de 30, la página
  * `pagina` de 20 (que se ajusta si ya no existe). Devuelve `{ filas, pagina, paginas, total }`.
  */
-export const avisosALaVista = (avisos, { estado = "todos", miId = null, pagina = 1 } = {}) => {
+export const avisosALaVista = (avisos, { estado = "todos", pagina = 1 } = {}) => {
   const pasa = (ESTADOS_DE_AVISO[estado] ?? ESTADOS_DE_AVISO.todos).pasa;
-  const filtrados = lista(avisos).filter((a) => pasa(a, miId));
+  const filtrados = lista(avisos).filter(pasa);
   if (filtrados.length <= AVISOS_SIN_PAGINAR) return { filas: filtrados, pagina: 1, paginas: 1, total: filtrados.length };
   return { ...trozoDeLista(filtrados, pagina, AVISOS_POR_PAGINA), total: filtrados.length };
 };

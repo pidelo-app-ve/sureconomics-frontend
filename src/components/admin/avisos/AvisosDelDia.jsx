@@ -17,11 +17,11 @@ const { ancla } = recorridoAvisos;
  * página. Quien la monta le pone `key={fecha}`: al cambiar de día, el estado y la página
  * vuelven a empezar. La recarga de cada minuto no los toca.
  */
-export const AvisosDelDia = ({ dia, fecha, hoy, cargando, fallo, onFecha, miId, ocupado, redactandoId, acciones }) => {
+export const AvisosDelDia = ({ dia, fecha, hoy, cargando, fallo, onFecha, ocupado, redactandoId, acciones }) => {
   const [estado, setEstado] = useState("todos");
   const [pagina, setPagina] = useState(1);
   const arriba = useRef(null);
-  const vista = avisosALaVista(dia.avisos, { estado, miId, pagina });
+  const vista = avisosALaVista(dia.avisos, { estado, pagina });
   const esHoy = !fecha;
 
   const irAPagina = (p) => {
@@ -86,7 +86,7 @@ export const AvisosDelDia = ({ dia, fecha, hoy, cargando, fallo, onFecha, miId, 
           {vista.paginas > 1 ? <PaginasDeLaLista pagina={vista.pagina} paginas={vista.paginas} total={vista.total} onPagina={irAPagina} /> : null}
           <ul className="se-avisos__lista">
             {vista.filas.map((a, k) => (
-              <Aviso key={a.id} aviso={a} miId={miId} motivos={dia.motivos} ocupado={ocupado}
+              <Aviso key={a.id} aviso={a} motivos={dia.motivos} ocupado={ocupado}
                 redactando={redactandoId === a.id || a.redactando} anclaje={k === 0 ? ancla("lista") : undefined} {...acciones} />
             ))}
           </ul>
@@ -109,9 +109,8 @@ AvisosDelDia.propTypes = {
   /** Y la petición de ese día falló (la recarga de cada minuto lo vuelve a intentar). */
   fallo: PropTypes.bool,
   onFecha: PropTypes.func.isRequired,
-  miId: PropTypes.number,
   ocupado: PropTypes.bool,
   redactandoId: PropTypes.number,
-  /** `onTomar`, `onSoltar`, `onDescartar` y `onRedactar`, para cada tarjeta. */
+  /** `onDescartar` y `onRedactar`, para cada tarjeta. */
   acciones: PropTypes.objectOf(PropTypes.func).isRequired,
 };

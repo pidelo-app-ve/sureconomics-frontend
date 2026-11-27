@@ -4,7 +4,9 @@
 import {
   accionesDe, comprobacion, detalleDeLoComprobado, estadoDeAviso, leerAvisos, leerCandidatos, leerRevision, lineaDelDia, nombreDePais,
   estadoDePersona, leerBot, lineaDelBot, lineaDeQuienRecibe, pendientes, vistaInicial, avisosALaVista, diaCorto,
+  ESTADOS_DE_AVISO,
 } from "./avisos.js";
+import { PASOS_AVISOS } from "./guias/guiaAvisos.js";
 
 let fallos = 0;
 const check = (nombre, ok, detalle) => {
@@ -16,13 +18,12 @@ console.log("lo que manda el servidor");
 const dia = leerAvisos({
   activos: true, silencio: false, hoy: 2, motivos: ["ya_la_dimos", "poca_cosa"],
   avisos: [
-    { id: 1, titulo: "Sube el dólar", pais: "VE", calor: 41.5, medios: 3, estado: "tomado", tomado_por_id: 7,
-      tomado_por: "María", fuentes: [{ medio: "EFE", titulo: "El dólar sube", url: "https://efe.com/x" }] },
+    { id: 1, titulo: "Sube el dólar", pais: "VE", calor: 41.5, medios: 3, estado: "redactado", post_id: 5,
+      fuentes: [{ medio: "EFE", titulo: "El dólar sube", url: "https://efe.com/x" }] },
     { id: 2, titulo: "Baja el crudo", estado: "pendiente" },
   ],
 });
 check("lee el estado del día", dia.activos && dia.hoy === 2, dia);
-check("lee quién lo tomó", dia.avisos[0].tomadoPorId === 7 && dia.avisos[0].tomadoPor === "María");
 check("lee las fuentes", dia.avisos[0].fuentes[0].medio === "EFE");
 check("un aviso sin fuentes trae la lista vacía", dia.avisos[1].fuentes.length === 0);
 const vacio = leerAvisos(undefined);
@@ -34,15 +35,15 @@ check("sabe cuál se va a traducir", !ahora.candidatos[0].seTraduce && ahora.can
 check("lee un candidato", ahora.candidatos[0].id === 9 && ahora.candidatos[0].venezuela && ahora.candidatos[0].enEstaPasada, ahora);
 
 console.log("cómo está cada aviso");
-const [tomado, pendiente] = dia.avisos;
-check("el que tomé yo", estadoDeAviso(tomado, 7).texto === "Lo tomó usted" && estadoDeAviso(tomado, 7).tono === "mio");
-check("el que tomó otra persona lleva su nombre", estadoDeAviso(tomado, 3).texto === "Lo tomó María");
-check("sin saber quién soy no es mío", estadoDeAviso(tomado, null).tono === null);
-check("pendiente", estadoDeAviso(pendiente, 7).texto === "Pendiente");
+const [redactado, pendiente] = dia.avisos;
+check("con borrador", estadoDeAviso(redactado).texto === "Con borrador" && estadoDeAviso(redactado).tono === "ok");
+check("pendiente", estadoDeAviso(pendiente).texto === "Pendiente");
+check("vencido: nadie lo redactó",
+  estadoDeAviso({ estado: "vencido" }).texto === "Venció sin que nadie lo redactara", estadoDeAviso({ estado: "vencido" }));
 check("descartado dice el motivo",
-  estadoDeAviso({ estado: "descartado", motivo: "ya_la_dimos" }, 7).texto === "Descartado: ya la dimos");
+  estadoDeAviso({ estado: "descartado", motivo: "ya_la_dimos" }).texto === "Descartado: ya la dimos");
 check("un motivo que no conocemos sale tal cual",
-  estadoDeAviso({ estado: "descartado", motivo: "otro" }, 7).texto === "Descartado: otro");
+  estadoDeAviso({ estado: "descartado", motivo: "otro" }).texto === "Descartado: otro");
 
 console.log("el país por su nombre");
 check("VE es Venezuela", nombreDePais("VE") === "Venezuela", nombreDePais("VE"));
@@ -52,21 +53,19 @@ check("lo que no es de un solo país", nombreDePais("GLOBAL") === "Internacional
 check("un código que no es de un país no rompe", typeof nombreDePais("regional") === "string");
 
 console.log("qué se puede hacer");
-check("pendiente: redactar, tomar o descartar", accionesDe(pendiente, 7).join() === "redactar,tomar,descartar");
-check("el mío: redactar, escribirla, soltar o descartar",
-  accionesDe(tomado, 7).join() === "redactar,escribir,soltar,descartar");
-check("mientras se redacta: nada, aunque sea mío",
-  accionesDe({ ...tomado, redactando: true }, 7).length === 0 && accionesDe({ estado: "pendiente", redactando: true }, 7).length === 0);
+check("pendiente: redactar, escribirla o descartar, sin «lo hago yo» ni «soltar»",
+  accionesDe(pendiente).join() === "redactar,escribir,descartar", accionesDe(pendiente));
+check("un aviso «tomado» que quedara de antes: nada", accionesDe({ estado: "tomado" }).length === 0);
+check("mientras se redacta: nada", accionesDe({ estado: "pendiente", redactando: true }).length === 0);
 check("lee si se está redactando", leerAvisos({ avisos: [{ id: 1, redactando: true }] }).avisos[0].redactando === true && dia.avisos[0].redactando === false);
-check("con borrador: abrirlo", accionesDe({ estado: "redactado", piezaId: 5 }, 7).join() === "abrir");
-check("publicado con pieza: abrirla", accionesDe({ estado: "publicado", piezaId: 5 }, 3).join() === "abrir");
-check("el de otra persona: nada", accionesDe(tomado, 3).length === 0);
-check("uno publicado sin pieza: nada", accionesDe({ estado: "publicado" }, 7).length === 0);
-check("uno vencido: nada", accionesDe({ estado: "vencido" }, 7).length === 0);
+check("con borrador: abrirlo", accionesDe({ estado: "redactado", piezaId: 5 }).join() === "abrir");
+check("publicado con pieza: abrirla", accionesDe({ estado: "publicado", piezaId: 5 }).join() === "abrir");
+check("uno publicado sin pieza: nada", accionesDe({ estado: "publicado" }).length === 0);
+check("uno vencido: nada", accionesDe({ estado: "vencido" }).length === 0);
 check("cuenta los pendientes", pendientes(dia.avisos) === 1);
 
 console.log("lo comprobado al redactar");
-check("un aviso sin pieza no trae informe", dia.avisos[0].revision === null && leerRevision(undefined) === null);
+check("un aviso sin informe no lo trae", dia.avisos[0].revision === null && leerRevision(undefined) === null);
 const limpia = leerRevision({
   con_ia: true, fuentes: 3, palabras: 240, cifras: [{ texto: "11,25 %", medios: ["EFE"] }],
   leidos: [{ medio: "EFE", palabras: 400 }, { medio: "Reuters", palabras: 350 }],
@@ -140,8 +139,7 @@ console.log("la lista del día: estado y páginas");
 check("lee la fecha del día que trae", leerAvisos({ fecha: "2026-11-22" }).fecha === "2026-11-22" && vacio.fecha === null);
 const muchos = Array.from({ length: 45 }, (_, i) => ({
   id: i + 1,
-  estado: ["pendiente", "tomado", "redactado", "publicado", "descartado"][i % 5],
-  tomadoPorId: i % 10 === 1 ? 7 : 8,
+  estado: ["pendiente", "vencido", "redactado", "publicado", "descartado"][i % 5],
 }));
 let v = avisosALaVista(muchos);
 check("más de 30: de 20 en 20", v.filas.length === 20 && v.paginas === 3 && v.total === 45, v);
@@ -151,11 +149,21 @@ v = avisosALaVista(muchos, { pagina: 99 });
 check("una página que ya no existe da la última", v.pagina === 3, v);
 v = avisosALaVista(muchos, { estado: "pendientes", pagina: 2 });
 check("30 o menos: todos a la vista, en una página", v.filas.length === 9 && v.paginas === 1 && v.pagina === 1, v);
-v = avisosALaVista(muchos, { estado: "mios", miId: 7 });
-check("tomados por mí: solo los míos", v.total === 5 && v.filas.every((x) => x.tomadoPorId === 7), v);
-check("tomados por mí sin saber quién soy: ninguno", avisosALaVista(muchos, { estado: "mios" }).total === 0);
+check("ya no hay «Tomados por mí» entre los estados",
+  Object.keys(ESTADOS_DE_AVISO).join() === "todos,pendientes,redactados,publicados,descartados", Object.keys(ESTADOS_DE_AVISO));
 check("un estado raro enseña todos", avisosALaVista(muchos, { estado: "raro" }).total === 45);
 check("el día corto", /22/.test(diaCorto("2026-11-22")) && diaCorto("") === "", diaCorto("2026-11-22"));
+
+console.log("la guía de la página");
+const guia = JSON.stringify(PASOS_AVISOS);
+const viejo = ["Lo hago yo", "Soltar", "lo tomó", "los que tomó usted", "Si en dos horas no avanza", "lo tome"]
+  .filter((frase) => guia.includes(frase));
+check("ya no habla de apartar ni de soltar", viejo.length === 0, viejo);
+const paso = (clave) => JSON.stringify(PASOS_AVISOS.find((p) => p.clave === clave));
+check("el bot: Redactar, Escribirla yo, Ver fuentes y No interesa",
+  paso("bot").includes("Redactar, Escribirla yo, Ver fuentes y No interesa"));
+check("cada noticia: Redactar, Escribirla yo y Descartar",
+  ["Redactar:", "Escribirla yo:", "Descartar:"].every((b) => paso("lista").includes(b)));
 
 console.log(fallos ? `\n${fallos} fallo(s)` : "\ntodo bien");
 process.exit(fallos ? 1 : 0);

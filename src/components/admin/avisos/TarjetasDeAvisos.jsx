@@ -157,11 +157,11 @@ const Comprobacion = ({ revision }) => {
 
 Comprobacion.propTypes = { revision: PropTypes.object };
 
-/** Un aviso de hoy: cómo está y lo que puede hacer con él quien lo mira. */
-export const Aviso = ({ aviso, miId, motivos, ocupado, redactando, anclaje, onTomar, onSoltar, onDescartar, onRedactar }) => {
+/** Un aviso de hoy: cómo está y lo que se puede hacer con él (lo mismo para todos). */
+export const Aviso = ({ aviso, motivos, ocupado, redactando, anclaje, onDescartar, onRedactar }) => {
   const [descartando, setDescartando] = useState(false);
-  const estado = estadoDeAviso(aviso, miId);
-  const acciones = accionesDe(aviso, miId);
+  const estado = estadoDeAviso(aviso);
+  const acciones = accionesDe(aviso);
   return (
     <li className={`se-admin-table-wrap se-avisos__tarjeta${estado.tono === "apagado" ? " is-apagado" : ""}`} {...anclaje}>
       <p className="se-avisos__marcas">
@@ -204,19 +204,9 @@ export const Aviso = ({ aviso, miId, motivos, ocupado, redactando, anclaje, onTo
               Redactar
             </button>
           ) : null}
-          {acciones.includes("tomar") ? (
-            <button type="button" className="se-btn se-btn--secondary" disabled={ocupado} onClick={() => onTomar(aviso)}>
-              Lo hago yo
-            </button>
-          ) : null}
           {acciones.includes("escribir") ? (
             <button type="button" className="se-btn se-btn--secondary" disabled={ocupado} onClick={() => onRedactar(aviso, false)}>
               Escribirla yo
-            </button>
-          ) : null}
-          {acciones.includes("soltar") ? (
-            <button type="button" className="se-btn se-btn--secondary" disabled={ocupado} onClick={() => onSoltar(aviso)}>
-              Soltar
             </button>
           ) : null}
           <button type="button" className="se-btn se-btn--secondary" disabled={ocupado} onClick={() => setDescartando(true)}>
@@ -230,15 +220,12 @@ export const Aviso = ({ aviso, miId, motivos, ocupado, redactando, anclaje, onTo
 
 Aviso.propTypes = {
   aviso: PropTypes.object.isRequired,
-  miId: PropTypes.number,
   motivos: PropTypes.arrayOf(PropTypes.string).isRequired,
   ocupado: PropTypes.bool,
   /** Si es este el aviso que se está redactando ahora. */
   redactando: PropTypes.bool,
   /** El anclaje de la guía: lo lleva la primera tarjeta de la lista. */
   anclaje: PropTypes.object,
-  onTomar: PropTypes.func.isRequired,
-  onSoltar: PropTypes.func.isRequired,
   onDescartar: PropTypes.func.isRequired,
   /** `(aviso, conIa)`: con la IA, o un borrador vacío con el título y las fuentes. */
   onRedactar: PropTypes.func.isRequired,

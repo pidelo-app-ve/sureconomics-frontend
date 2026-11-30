@@ -7,7 +7,7 @@ import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { BRAND } from "../../config/sitio";
 import { rutaDeFormato, rutaDePieza } from "../../lib/pieza";
 import { SITIO } from "../../lib/seo";
-import { getCategoriasClave, getPalabraDelDia, buscarPiezaConPalabra } from "../../services/claveService";
+import { getCategoriasClave, getPalabraDelDia, buscarPiezaConPalabra } from "./api";
 import { getMarketTicker } from "../../services/marketTickerService";
 import { datoDelDolar } from "../datoDelDolar";
 import { IconoWhatsApp, REDES_DEL_JUEGO, enlaceWhatsApp } from "../compartir";

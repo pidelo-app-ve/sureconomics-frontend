@@ -9,7 +9,7 @@ import { getAdminPost } from "../../services/adminPostsService";
 import { getAdminUser } from "../../services/adminUsersService";
 import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
 import { applyPageMeta } from "../../lib/seo";
-import { adminPick } from "../../lib/adminPick";
+import { adminPick } from "../../lib/admin/adminPick";
 import { useAdminConfirm } from "../../ui/admin/useAdminConfirm";
 import { useAuth } from "../../context/AuthContext";
 import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";

@@ -1,9 +1,9 @@
 /**
- * La guía de «La Clave» (`pages/admin/AdminJuegoPalabras.jsx`). Anclajes:
+ * La guía de «La Clave» (`features/juegos/admin/AdminJuegoPalabras.jsx`). Anclajes:
  * `[data-tour-laclave="…"]`. Textos para la redacción: qué es cada cosa y para qué sirve.
  *
  * La palabra del día sale de un índice sobre las activas de la categoría (ver
- * `juego_palabras_service.py`): por eso añadir, retirar o borrar puede cambiar la de hoy.
+ * `app/domains/juegos/queries.py` en el backend): por eso añadir, retirar o borrar puede cambiar la de hoy.
  */
 import { crearRecorrido } from "../recorridoVista.js";
 

@@ -2,7 +2,8 @@ import PropTypes from "prop-types";
 import { useEffect, useId, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 
-import { Media, PieceBody, PieceByline } from "../piece";
+import { Media, PieceBody } from "../../features/pieza";
+import { PieceByline } from "../../ui/PieceByline";
 import { piezaFromApi } from "../../lib/pieza";
 
 /**

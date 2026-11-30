@@ -23,10 +23,8 @@ const sinUso = async () => {
 };
 
 sustituir({
-  "src/components/home/PrimeraPlana.jsx": {
-    elegirApertura: () => ({ principal: null, secundarias: [] }),
-    precargarApertura: () => {},
-  },
+  "src/lib/apertura.js": { elegirApertura: () => ({ principal: null, secundarias: [] }) },
+  "src/lib/precargarApertura.js": { precargarApertura: () => {} },
   "src/services/publicContentService.js": {
     ...Object.fromEntries(
       ["getFormats", "getFotosDelEquipo", "getRedes", "getCanal", "getTopics", "getPlaces", "getMasLeidas",

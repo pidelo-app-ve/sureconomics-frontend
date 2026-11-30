@@ -336,7 +336,7 @@ for (const [nombre, opciones] of [
 
 // —— 3b. La apertura a la vista (A-0, 25-nov-2026) ——
 //
-// Que sea la misma que pinta React lo vigila `src/pages/Home.test.mjs`, que pinta la página
+// Que sea la misma que pinta React lo vigila `src/features/portada/Home.test.mjs`, que pinta la página
 // de verdad (aquí no se puede: esto corre en Node sin JSX).
 console.log("la apertura, a la vista antes de React");
 {
@@ -697,22 +697,24 @@ check("los datos, por el quiosco y con la clave de la portada", DATOS_URL === "h
 
 // Que la página use la misma regla y la misma precarga (no una copia).
 {
-  const plana = readFileSync(new URL("../src/components/home/PrimeraPlana.jsx", import.meta.url), "utf8");
-  check("PrimeraPlana usa lib/apertura",
-    plana.includes('from "../../lib/apertura"') && plana.includes("precargaDeLaApertura(") && !/const elegirApertura\s*=/.test(plana));
+  const plana = readFileSync(new URL("../src/features/portada/components/PrimeraPlana.jsx", import.meta.url), "utf8");
+  const precarga = readFileSync(new URL("../src/lib/precargarApertura.js", import.meta.url), "utf8");
+  check("PrimeraPlana y su precarga usan lib/apertura",
+    plana.includes('from "../../../lib/apertura"') && precarga.includes('from "./apertura"') &&
+      precarga.includes("precargaDeLaApertura(") && !/const elegirApertura\s*=/.test(plana + precarga));
   const tarjeta = readFileSync(new URL("../src/components/home/CardMedia.jsx", import.meta.url), "utf8");
   check("CardMedia usa los anchos de fotoDePieza", /export const ANCHOS = ANCHOS_DE_TARJETA;/.test(tarjeta));
 }
 
 // Los topes son los de la página, no una copia.
 {
-  // Desde el 19-nov-2026 los usa `lib/bloquesDePortada.js`, que es donde `Home` decide
-  // qué pieza va en cada sitio; ni uno ni otro los copia.
-  const home = readFileSync(new URL("../src/pages/Home.jsx", import.meta.url), "utf8");
-  const bloques = readFileSync(new URL("../src/lib/bloquesDePortada.js", import.meta.url), "utf8");
-  check("Home toma PREVIEW, AL_PUNTO y ANALISIS_EN_PLANA de lib/apertura (por lib/bloquesDePortada)",
-    /import \{ AL_PUNTO, ANALISIS_EN_PLANA, PREVIEW, elegirApertura \} from "\.\/apertura";/.test(bloques) &&
-      /from "\.\.\/lib\/bloquesDePortada";/.test(home) &&
+  // Desde el 19-nov-2026 los usa `features/portada/utils.js` (antes `lib/bloquesDePortada.js`),
+  // que es donde `Home` decide qué pieza va en cada sitio; ni uno ni otro los copia.
+  const home = readFileSync(new URL("../src/features/portada/Home.jsx", import.meta.url), "utf8");
+  const bloques = readFileSync(new URL("../src/features/portada/utils.js", import.meta.url), "utf8");
+  check("Home toma PREVIEW, AL_PUNTO y ANALISIS_EN_PLANA de lib/apertura (por features/portada/utils)",
+    /import \{ AL_PUNTO, ANALISIS_EN_PLANA, PREVIEW, elegirApertura \} from "\.\.\/\.\.\/lib\/apertura";/.test(bloques) &&
+      /from "\.\/utils";/.test(home) &&
       !/const (PREVIEW|AL_PUNTO|ANALISIS_EN_PLANA)\s*=/.test(home + bloques));
   check("PREVIEW y AL_PUNTO, los de la portada", PREVIEW.noticia === 11 && AL_PUNTO.cuantas === 4);
   const pieza = readFileSync(new URL("../src/lib/pieza.js", import.meta.url), "utf8");

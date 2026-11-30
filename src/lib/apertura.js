@@ -1,8 +1,9 @@
 /**
  * Cuál pieza abre la portada y qué foto suya hay que pedir primero.
  *
- * Vivía en `components/home/PrimeraPlana.jsx`. Salió aquí (auditoría 17-nov-2026, tanda 3)
- * porque ahora lo usan dos sitios que tienen que decir exactamente lo mismo:
+ * Vivía en la primera plana (hoy `features/portada/components/PrimeraPlana.jsx`). Salió
+ * aquí (auditoría 17-nov-2026, tanda 3) porque ahora lo usan dos sitios que tienen que
+ * decir exactamente lo mismo:
  *  - la portada en el navegador (`PrimeraPlana`, `Home`, `usePieces`);
  *  - `api/portada.js`, que sirve el HTML de `/` y `/en` y pone en su `<head>` la precarga
  *    de esa foto, para que el teléfono la empiece a bajar antes que el JavaScript.
@@ -38,8 +39,9 @@ export const SIZES_PRINCIPAL =
   "(max-width: 1439px) calc(47vw - 40px), (max-width: 1919px) 628px, 704px";
 
 /* —— Lo que pinta la portada al cargar ——
-   Desde `pages/Home.jsx` (18-nov-2026): la portada servida (`api/portada.js`) mete en su
-   HTML las mismas piezas que la página enseña sin filtros, con estos topes. */
+   Desde la portada (`features/portada/Home.jsx`, 18-nov-2026): la portada servida
+   (`api/portada.js`) mete en su HTML las mismas piezas que la página enseña sin filtros,
+   con estos topes. */
 
 /** Cuántos análisis con firma lleva la columna de opinión de la primera plana. */
 export const ANALISIS_EN_PLANA = 2;

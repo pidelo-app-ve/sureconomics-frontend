@@ -57,14 +57,14 @@ const TOPES = {
   "src/features/publicidad/admin/components/AsistenteDeAnuncio.jsx#AsistenteDeAnuncio": 598,
   "src/pages/admin/AdminPostEditor.jsx#AdminPostEditor": 561,
   "src/features/analitica/admin/AdminAnalitica.jsx#AdminAnalitica": 464,
-  "src/pages/admin/AdminJuegoPalabras.jsx#AdminJuegoPalabras": 458,
+  "src/features/juegos/admin/AdminJuegoPalabras.jsx#AdminJuegoPalabras": 458,
   "src/features/titulares/admin/AdminTitulares.jsx#AdminTitulares": 418,
   "src/components/Navbar.jsx#Navbar": 426,
-  "src/pages/Home.jsx#Home": 385,
+  "src/features/portada/Home.jsx#Home": 385,
   "src/components/admin/AssetField.jsx#AssetField": 382,
   "src/components/home/ContentExplorer.jsx#ContentExplorer": 358,
   "src/pages/admin/AdminEducacion.jsx#TarjetaDeModulo": 359,
-  "src/pages/Pieza.jsx#Pieza": 357,
+  "src/features/pieza/Pieza.jsx#Pieza": 357,
   "src/pages/admin/AdminCommentsList.jsx#AdminCommentsList": 351,
   "src/components/admin/RecorteDeAvatar.jsx#RecorteDeAvatar": 343,
   "src/pages/admin/AdminLvbp.jsx#AdminLvbp": 341,
@@ -100,7 +100,7 @@ const TOPES = {
   "src/features/cuenta/pages/CuentaRegistro.jsx#CuentaRegistro": 219,
   "src/pages/admin/AdminTopicsList.jsx#AdminTopicsList": 216,
   "src/features/cuenta/pages/CuentaEntrar.jsx#CuentaEntrar": 214,
-  "src/pages/admin/AdminAnalista.jsx#AdminAnalista": 212,
+  "src/features/juegos/admin/AdminAnalista.jsx#AdminAnalista": 212,
   "src/components/recorrido/RecorridoVista.jsx#RecorridoVista": 211,
   "src/features/monedas/components/GraficaDeMoneda.jsx#GraficaDeMoneda": 211,
   "src/pages/admin/AdminLayout.jsx#AdminShell": 211,
@@ -211,7 +211,7 @@ export const faltas = (medidas, topes = TOPES, topeNuevo = TOPE_NUEVO) => {
 test("hay componentes que medir (que lo de abajo no pase en vacío)", () => {
   const medidas = medir();
   assert.ok(Object.keys(medidas).length > 300, `solo ${Object.keys(medidas).length} componentes`);
-  assert.ok(medidas["src/pages/Home.jsx#Home"] > 100);
+  assert.ok(medidas["src/features/portada/Home.jsx#Home"] > 100);
 });
 
 test("ningún componente pasa de su tope, y los topes están al día", () => {

@@ -21,7 +21,8 @@
  * - **Solo lo que la página pinta al cargar**, de la página 1 del listado: la apertura y sus
  *   secundarias, la editorial del día y los análisis de la columna de opinión, y la entrada
  *   de cada sección con los topes de la página (`PREVIEW`, `AL_PUNTO` y
- *   `ANALISIS_EN_PLANA`, compartidos con `pages/Home.jsx` en `src/lib/apertura.js`).
+ *   `ANALISIS_EN_PLANA`, compartidos con `src/features/portada/Home.jsx` en
+ *   `src/lib/apertura.js`).
  *   Ni una más: lo que el robot ve es lo que ve el lector.
  * - La apertura se elige con el mismo código que la página (`elegirApertura`) y su foto se
  *   precarga con el mismo `srcset` y `sizes` que pinta `CardMedia`: el navegador la pide al
@@ -273,7 +274,8 @@ const intercaladas = (x, y) => {
 
 /**
  * Qué piezas enseña la portada al cargar, sin filtros, y en qué orden: lo mismo que arma
- * `pages/Home.jsx` (la primera plana y la entrada de cada sección), con sus mismos topes.
+ * `src/features/portada/Home.jsx` (la primera plana y la entrada de cada sección), con sus
+ * mismos topes.
  * Devuelve piezas de `paraLaApertura` (con `id`); quien llama busca la fila por él.
  */
 export const loQuePintaLaPortada = (piezas, ahora = Date.now()) => {

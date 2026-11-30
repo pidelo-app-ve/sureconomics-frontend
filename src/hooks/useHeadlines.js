@@ -1,6 +1,6 @@
 /**
  * **Fachada.** Los titulares en caliente viven ahora en `features/titulares` (ADR-001,
- * nov-2026). Queda por una sola razón: `components/home/LugarYFecha.jsx` usa
+ * nov-2026). Queda por una sola razón: `features/portada/components/LugarYFecha.jsx` usa
  * `haceCuanto` («Hace 4 min») y no puede tomarlo de la puerta (`features/titulares`)
  * sin cambiar el CSS de la portada. La puerta trae también la tarjeta «Última hora» con
  * su hoja de estilos; LugarYFecha se carga antes que ella en la primera plana, así que

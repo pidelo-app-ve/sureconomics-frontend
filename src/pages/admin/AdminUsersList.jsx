@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { listAdminUsers } from "../../services/adminUsersService";
 import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
 import { applyPageMeta } from "../../lib/seo";
-import { adminPick } from "../../lib/adminPick";
+import { adminPick } from "../../lib/admin/adminPick";
 import { puedeEnviarPropuestas } from "../../lib/adminUserDetailDisplay";
 import { paginaQueExiste } from "../../lib/listasDelPanel";
 import { useAuth } from "../../context/AuthContext";

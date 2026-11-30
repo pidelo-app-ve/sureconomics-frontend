@@ -1,11 +1,11 @@
 ---
 version: 1
 slug: "src-pages-home-jsx"
-primary_target: "src/pages/Home.jsx"
+primary_target: "src/features/portada/Home.jsx"
 related_targets: []
 ---
 
-# Portada (src/pages/Home.jsx)
+# Portada (src/features/portada/Home.jsx)
 
 Modo: Leer. Lectores: inversionistas y ejecutivos que escanean cifras, y público general que lee análisis, por igual; mayoría en teléfono. Dirección fijada por el encargo de Ramón (24-oct-2026): prensa financiera editorial (FT, Bloomberg, WSJ, DF SUD). Sin ronda de conceptos: dirección fijada por el encargo. Construcción por código (no hay generador de imágenes).
 

@@ -4,7 +4,7 @@
  *     const datos = sustituir({
  *       "src/hooks/usePieces.js": { usePieces: () => ({ status: "loading", items: [] }) },
  *     });
- *     const { Home } = await import("../src/pages/Home.jsx"); // ya con el doble
+ *     const { Home } = await import("../src/features/portada/Home.jsx"); // ya con el doble
  *     datos["src/hooks/usePieces.js"].usePieces = () => ({ status: "error", ... });
  *
  * - Las rutas van desde la raíz del repositorio; cada una, a un objeto con lo que

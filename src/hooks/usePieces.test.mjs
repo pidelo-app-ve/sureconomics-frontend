@@ -19,12 +19,9 @@ const sinUso = async () => {
 };
 
 sustituir({
-  // La portada elige su apertura con esto; aquí no importa y su módulo trae el visor de
-  // vídeos, que mira `document` al cargarse.
-  "src/components/home/PrimeraPlana.jsx": {
-    elegirApertura: () => ({ principal: null, secundarias: [] }),
-    precargarApertura: () => {},
-  },
+  // La portada elige su apertura y pide su foto con esto; aquí no importa.
+  "src/lib/apertura.js": { elegirApertura: () => ({ principal: null, secundarias: [] }) },
+  "src/lib/precargarApertura.js": { precargarApertura: () => {} },
   "src/services/publicContentService.js": {
     ...Object.fromEntries(
       ["getFormats", "getFotosDelEquipo", "getRedes", "getCanal", "getTopics", "getPlaces", "getMasLeidas",

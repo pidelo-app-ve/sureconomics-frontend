@@ -12,16 +12,24 @@ un tope que solo baja.
 - **Vieja, que se va vaciando:** `src/components`, `src/pages`, `src/lib`, `src/hooks`,
   `src/services` y `src/styles`, ordenadas por tipo de archivo. Cuando se toca un tema a
   fondo, se muda a `src/features/` (como se hizo con monedas, titulares, analítica,
-  publicidad, el boletín y la cuenta del lector), y lo que queda en la zona vieja entra por su puerta.
+  publicidad, el boletín, la cuenta del lector y los juegos), y lo que queda en la zona vieja entra por su puerta.
 - **Compartida, por debajo de todo:** `src/api/` (el cliente HTTP) y `src/config/` (los
   datos fijos del sitio). No importan nada del sitio ni del panel: son los demás los que
   las usan.
 - **Componentes compartidos: `src/ui/`.** Lo que usan tres temas o más, sin lógica de
-  ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), y el título de una
-  pieza (`ui/TituloDePieza.jsx`). Lo que solo usa el panel va en `ui/admin/` (la
-  confirmación, `useAdminConfirm.jsx`, y las páginas de una lista,
-  `PaginasDeLaLista.jsx`), que es una carpeta del panel como las demás: el sitio no la
-  puede importar. `ui/` no importa ninguna feature ni ninguna página.
+  ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), el título de una
+  pieza (`ui/TituloDePieza.jsx`), su firma (`ui/PieceByline.jsx`: pieza, primera plana y
+  vista previa del panel) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
+  «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la confirmación,
+  `useAdminConfirm.jsx`, y las páginas de una lista, `PaginasDeLaLista.jsx`), que es una
+  carpeta del panel como las demás: el sitio no la puede importar. `ui/` no importa
+  ninguna feature ni ninguna página.
+- **Lógica del panel (sin JSX): `src/lib/admin/`.** Lo que comparten varios temas del
+  panel o una página suya y no es un componente: el lector de campos con varios nombres
+  (`adminPick.js`: comentarios, envíos y lectores) y la ficha del autor de un envío
+  (`adminSubmissionAuthor.js`). Por llamarse `admin/` es carpeta del panel para la prueba
+  de arquitectura: nada del sitio la puede importar. Lo de antes sigue en `lib/` suelto
+  (`listasDelPanel.js`, `menuDelPanel.js`…) hasta que se toque.
 
 ## Tema → carpetas
 
@@ -32,14 +40,16 @@ un tope que solo baja.
 | Audiencia y cookies (aviso, `/cookies`, panel «Audiencia») | `src/features/analitica` |
 | Publicidad (huecos, barra, patrocinios, panel) | `src/features/publicidad` |
 | Boletín «Entorno en Viñetas» (alta, invitación, baja, `/entorno`, panel de números y suscriptores) | `src/features/boletin` |
-| Portada | `pages/Home.jsx`, `components/home`; su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js` |
-| Pieza (artículo, video, informe) | `pages/Pieza.jsx`, `components/piece`, `lib/pieza.js` |
+| Portada | `src/features/portada` (la página, la primera plana y lo que solo usa ella); qué pieza abre y qué foto se precarga, `lib/apertura.js` (lo comparte con su HTML), y la precarga en la cabecera, `lib/precargarApertura.js`; su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js`; la caché de la primera página, `hooks/usePieces.js` |
+| Tarjetas y rejillas de cada formato, el buscador y la cinta de mercado | `components/home` (los usan la portada, los listados y la cabecera) |
+| Pieza (artículo, video, informe) | `src/features/pieza` (la página, `/articulo/<slug>`, el cuerpo, los comentarios y lo que solo usa ella); la firma, `ui/PieceByline.jsx` (también en la portada y la vista previa del panel); cómo llega una pieza de la API, `lib/pieza.js`; su HTML para buscadores y redes, `api/pieza.js` |
 | Listados y búsqueda | `pages/Articulos.jsx`, `Audiovisual.jsx`, `Explorar.jsx` |
 | Cuenta del lector (entrar, registro, recuperar, `/cuenta/…`, la sesión del lector en React) | `src/features/cuenta` (su hoja sigue en `styles/cuenta.css`; el cliente y el almacén de la sesión, en `lib/userApi.js` y `lib/userAuthStorage.js`) |
 | Resumen diario | `pages/Resumen.jsx`, `services/resumenService.js`, `components/admin/resumen` |
-| Juegos (Vuela guacamaya, La Clave) | `src/juegos` |
+| Juegos: lo de alrededor (las páginas `/juegos`, `/pausa`, `/clave` y `/el-analista`, el banner de la portada y la invitación del final de pieza, el panel de La Clave y el ranking de El Analista) | `src/features/juegos` (sus guías del panel siguen en `lib/guias/guiaLaClave.js` y `guiaAnalista.js`) |
+| Juegos: cada juego en sí (Vuela guacamaya, La Clave con lo que pide al servidor, y El Analista traído) | `src/juegos` |
 | El panel (`/admin`) | `pages/admin`, `components/admin` (y el `admin/` de cada feature) |
-| Lo común de las listas del panel (buscador con espera, páginas, turno) | `lib/listasDelPanel.js`, `hooks/useBuscadorConEspera.js`, `hooks/useListaDelServidor.js`, `ui/admin/PaginasDeLaLista.jsx` |
+| Lo común de las listas del panel (buscador con espera, páginas, turno; leer un campo con varios nombres) | `lib/listasDelPanel.js`, `lib/admin/adminPick.js`, `hooks/useBuscadorConEspera.js`, `hooks/useListaDelServidor.js`, `ui/admin/PaginasDeLaLista.jsx` |
 | Guías («Guía» de cada página) | `lib/guias`, `lib/recorridoVista.js`, `components/recorrido`; los pasos de las guías de monedas, titulares, audiencia, publicidad, el boletín y la cuenta (sus nueve, en un solo archivo) viven en `features/*/guia.js` |
 | Llamadas al servidor (lo común) | `src/api/`: el núcleo (`nucleo.js`), la sesión (`sesion.js`), el quiosco y los archivos del propio sitio (`archivoDelSitio.js`). Se entra por los envoltorios de siempre: `lib/api.js` (panel), `lib/userApi.js` (lector), `services/apiClient.js` (lo público) |
 | Datos fijos del sitio (marca, menú, aliadas, contacto, redes, consultoría) | `src/config/sitio.js`; el equipo de «Quiénes somos», aparte, en `src/config/equipo.js` (no viaja en el paquete de cada lector) |
@@ -75,7 +85,7 @@ un tope que solo baja.
 - **CSS:** cada hoja al lado del componente o la página que la usa (`fichaDeMoneda.css`
   junto a `FichaDeMoneda.jsx`), y lo común en `src/styles/` y `src/index.css`. Ojo: el
   orden en que entran las hojas en el CSS construido depende del orden de las
-  importaciones; al mover un archivo, se comprueba que el `dist/` no cambia.
+  importaciones; al mover un archivo, se comprueba que los `.css` del `dist/` salen iguales.
 - **CSS de una página que se carga aparte:** lo que solo pinta una página o un componente
   perezoso (`import()`) va en la hoja de ese componente, no en `styles/blog.css`: la hoja
   de entrada bloquea el primer pintado de todas las páginas. Ojo: esa hoja llega después
@@ -93,11 +103,19 @@ Junto a lo que prueban (`X.test.mjs`), y todas corren con `npm test`. El banco e
 cambia, con happy-dom y Testing Library). Sin red: las respuestas del servidor son copias
 grabadas del backend, en `src/pruebas/respuestas/<zona>/`, cada una con su `_origen`.
 
+Tres pruebas vigilan el código entero, no un archivo: `src/arquitectura.test.mjs` (las
+puertas, el panel, la red, la forma de los dominios y que no haya ciclos de
+importaciones), `src/componentes.test.mjs` (el tamaño de los componentes) y
+`src/rendimiento.test.mjs` (lo que se hizo por el LCP y el INP: la portada y la pieza van
+con el sitio, sin `lazy`; lo que se pide con `import()` no llega también por otro lado y
+la lista de `PEREZOSOS` sigue perezosa; el filtro del buscador va en `startTransition`).
+
 ## Fachadas que quedan
 
 Dos archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
-de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`); lo nuevo entra
-por la puerta del feature.
+de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`), y ellas solo
+pueden reexportar las tripas de la suya (`reexporta`); lo nuevo entra por la puerta del
+feature.
 
 - `src/lib/analitica.js` (la medición): la usan la vista previa, la api del boletín y
   la barra de la publicidad. Se cargan antes que el aviso de cookies; por la puerta, Vite
@@ -110,12 +128,24 @@ comprimido: al mudar el boletín y la cuenta (nov-2026) la entrada bajó 334 B s
 comprimir y subió 343 B en gzip y 13 B en brotli, porque Vite reordenó módulos dentro
 (y lista en sus cargas previas el trozo nuevo con las guías de la cuenta).
 Criterio: la entrada se mide en gzip, que es lo que baja el lector. Lo que sí obliga es
-el CSS: su orden cambia lo que se ve, y el `dist/` tiene que salir igual.
+el CSS: su orden cambia lo que se ve, y los `.css` del `dist/` tienen que salir iguales;
+el JS de entrada puede reordenarse si no sube en gzip (Vercel sirve brotli, que puede
+moverse unos bytes en sentido contrario: es ruido).
 
 ## Qué no se toca
 
 - `src/juegos/el-analista/el-analista.jsx`: el juego está en pausa y su código se trae
-  tal cual de su repositorio (`npm run traer-analista`, ver `docs/EL-ANALISTA.md`).
+  tal cual de su repositorio (`npm run traer-analista`, ver `docs/EL-ANALISTA.md`). Esa
+  carpeta solo guarda lo que escribe el comando (el juego y `origen.json`); lo nuestro de
+  alrededor (la página, el puente y su hoja) está en `src/features/juegos`.
+- Los juegos en sí se quedan en `src/juegos`, fuera de `src/features`: un juego es un
+  bucle con su estado en un solo componente (La Clave, unas 480 líneas; la guacamaya
+  tiene un archivo de 1.110), y las reglas de los features (componentes de 200 líneas,
+  archivos de 1.000) lo obligarían a partirse por tamaño, no por lo que hace. Por eso
+  `componentes.test.mjs` deja fuera `src/juegos`. Lo que pide La Clave al servidor va con
+  ella (`juegos/clave/api.js`): si viviera en el feature, el juego solo podría tomarlo por
+  la puerta, que viaja en el paquete principal (el banner de la portada), y con ella iría
+  a cada lector.
 
 ## Cómo se añade un feature
 
@@ -136,3 +166,6 @@ el CSS: su orden cambia lo que se ve, y el `dist/` tiene que salir igual.
 5. Entre features, solo por las puertas. Un componente que ya usan tres temas va a
    `src/ui/` (o a `src/ui/admin/` si es solo del panel); `ui/` no importa features ni
    páginas: son ellas las que lo usan.
+6. Sin ciclos: si A importa B, B no puede importar A, ni dando un rodeo (la prueba de
+   arquitectura los busca en todo `src/` y no admite ninguno). Lo que necesitan los dos
+   va a un tercer archivo.

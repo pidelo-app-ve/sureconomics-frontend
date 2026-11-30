@@ -75,7 +75,7 @@ const Miniatura = ({ pieza, variante }) => {
       {conFoto ? (
         <img
           className="se-alpunto__img"
-          src={imagenAncho(pieza.imagenUrl, ANCHO_BASE[variante])}
+          src={imagenAncho(pieza.imagenUrl, ANCHO_BASE[variante], pieza.imagenAnchoOriginal)}
           style={estiloDeFoto(pieza)}
           srcSet={imagenSrcSet(pieza.imagenUrl, ANCHOS, pieza.imagenAnchoOriginal) ?? undefined}
           sizes={SIZES[variante]}

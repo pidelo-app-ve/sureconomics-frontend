@@ -629,6 +629,8 @@ const CON_FOTO = { ...CON_CUERPO, image_asset: { url: EN_R2, width: 1733, height
     img.includes(`srcset="${igual.srcSet}"`) && igual.srcSet.includes("recurso-33285c7f7d61-1400.png 1400w")
       && img.includes(`sizes="${igual.sizes}"`));
   check("foto previa: con su proporción", img.includes('width="1733" height="907"'));
+  check("foto previa: en src la talla de 1400, no la original (los rastreadores bajan el src)",
+    img.includes('src="/media/image/2026/11/recurso-33285c7f7d61-1400.png"') && !img.includes(`src="${EN_R2}"`), img);
   check("foto previa: se pide ya y primero", img.includes('loading="eager"') && img.includes('fetchpriority="high"'));
   check("foto previa: con su encuadre", img.includes('style="object-position:60% 10%"'));
   check("foto previa: el titular de texto alternativo", img.includes('alt="Concertación &quot;tripartita&quot; &amp; el salario real en Uruguay"'));

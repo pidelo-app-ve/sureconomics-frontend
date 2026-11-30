@@ -501,7 +501,7 @@ export const aperturaEnHtml = (fila, { idioma = "es", ahora = Date.now(), ultima
   const foco = posicionDeFoco(fila.imagen_foco);
   // `CardMedia` con lo que le pasa `PrimeraPlana`: `ancho={1200}`, `SIZES_PRINCIPAL` y `prioridad`.
   const img =
-    `<img class="se-artcard__img" src="${escapar(imagenAncho(pieza.imagenUrl, 1200))}"` +
+    `<img class="se-artcard__img" src="${escapar(imagenAncho(pieza.imagenUrl, 1200, pieza.imagenAnchoOriginal))}"` +
     (foco ? ` style="object-position:${escapar(foco)}"` : "") +
     (srcset ? ` srcset="${escapar(srcset)}"` : "") +
     ` sizes="${escapar(SIZES_PRINCIPAL)}" alt="" loading="eager" fetchpriority="high" decoding="async" />`;

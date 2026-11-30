@@ -170,7 +170,7 @@ export const PrimeraPlana = ({ principal, secundarias, fijada = false, editorial
         img.sizes = SIZES_PRINCIPAL;
         img.srcset = srcset;
       }
-      img.src = imagenAncho(siguiente.imagenUrl, 1200);
+      img.src = imagenAncho(siguiente.imagenUrl, 1200, siguiente.imagenAnchoOriginal);
     });
     return () => {
       vigente = false;

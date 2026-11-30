@@ -44,7 +44,7 @@
 // Los mismos módulos que usa la página, para que la foto del HTML previo sea la que
 // pinta React. Con extensión y sin importaciones propias: Node los carga sin Vite.
 import { enlaceWeb } from "../src/lib/enlaces.js";
-import { fotoDePortada, posicionDeFoco } from "../src/lib/fotoDePieza.js";
+import { cuerpoConTallas, fotoDePortada, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -317,7 +317,8 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     entradilla ? `<p class="se-piece__lead se-piece__lead--head">${escapar(entradilla)}</p>` : "",
     `</div>${img ? `<div class="se-piece__head-media">${img}</div>` : ""}</header>`,
     `<p class="se-piece__meta">${en ? "By" : "Por"} ${escapar(firma)}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
-    `<div class="se-piece__body">${cuerpoSeguro(pieza.content)}</div>`,
+    // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
+    `<div class="se-piece__body">${cuerpoConTallas(cuerpoSeguro(pieza.content))}</div>`,
     `</article></div></section></main>`,
   ];
   void imagen;

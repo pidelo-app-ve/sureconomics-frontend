@@ -8,7 +8,8 @@ import { fetchPieceDocument } from "../api";
 import { descargarArchivoDeUsuario } from "../../../lib/userApi";
 import { piezaShape } from "../../../components/home/piezaShape";
 import { estiloDeFoto } from "../../../lib/pieza";
-import { fotoDePortada } from "../../../lib/fotoDePieza";
+import { cuerpoConTallas, fotoDePortada } from "../../../lib/fotoDePieza";
+import { useFotoConRespaldo } from "../../../hooks/useFotoConRespaldo";
 import { enlaceWeb, esDeDominio } from "../../../lib/enlaces";
 import { esShort, idDeYoutube } from "../../../lib/youtube";
 
@@ -28,7 +29,9 @@ import { esShort, idDeYoutube } from "../../../lib/youtube";
  */
 const Cuerpo = ({ html }) => {
   if (!html) return null;
-  return <div className="se-piece__body" dangerouslySetInnerHTML={{ __html: html }} />;
+  // Las fotos del cuerpo piden una talla en `src`, no la original (`cuerpoConTallas`), igual
+  // que en el HTML que sirve `api/pieza.js`.
+  return <div className="se-piece__body" dangerouslySetInnerHTML={{ __html: cuerpoConTallas(html) }} />;
 };
 
 Cuerpo.propTypes = { html: PropTypes.string };
@@ -358,6 +361,41 @@ const DownloadGate = ({ pieza }) => {
 DownloadGate.propTypes = { pieza: piezaShape().isRequired };
 
 /**
+ * La foto de cabecera. `src`, `srcSet`, `sizes`, `width` y `height`: los mismos que pone
+ * `api/pieza.js` en el HTML previo, para que el navegador reutilice la foto que ya bajó y
+ * reserve su hueco antes de que llegue (ver `fotoDePortada`). Si su talla no carga, la
+ * original (`useFotoConRespaldo`): el `src` ya es una talla, no la original.
+ */
+const FotoDeCabecera = ({ pieza }) => {
+  const { width, height, ...tallas } = fotoDePortada(
+    pieza.imagenUrl,
+    pieza.imagenAnchoOriginal,
+    pieza.imagenAltoOriginal
+  );
+  const foto = useFotoConRespaldo({ ...tallas, original: pieza.imagenUrl });
+  return (
+    <img
+      className="se-piece__img"
+      {...foto}
+      width={width}
+      height={height}
+      style={estiloDeFoto(pieza)}
+      alt={pieza.titulo}
+      // La foto de arriba es lo primero que se ve de la pieza: pedirla la primera, no
+      // dejarla para después como a las de más abajo. Con `lazy` el navegador la
+      // retrasaba, y el artículo tardaba en "aparecer" aunque el texto ya estuviera.
+      loading="eager"
+      // En minúsculas a propósito: React 18.2 no conoce `fetchPriority` y avisaría
+      // por consola; así pasa tal cual al HTML, que es lo que lee el navegador.
+      // eslint-disable-next-line react/no-unknown-property
+      fetchpriority="high"
+    />
+  );
+};
+
+FotoDeCabecera.propTypes = { pieza: piezaShape().isRequired };
+
+/**
  * The image a piece carries.
  *
  * ``conMarcador`` decides what happens when there is none. Artículos have always
@@ -370,23 +408,7 @@ export const Media = ({ pieza, conMarcador = false }) => {
   if (pieza.imagenUrl) {
     return (
       <figure className="se-piece__media">
-        <img
-          className="se-piece__img"
-          // `src`, `srcSet`, `sizes`, `width` y `height`: los mismos que pone `api/pieza.js`
-          // en el HTML previo, para que el navegador reutilice la foto que ya bajó y
-          // reserve su hueco antes de que llegue (ver `fotoDePortada`).
-          {...fotoDePortada(pieza.imagenUrl, pieza.imagenAnchoOriginal, pieza.imagenAltoOriginal)}
-          style={estiloDeFoto(pieza)}
-          alt={pieza.titulo}
-          // La foto de arriba es lo primero que se ve de la pieza: pedirla la primera, no
-          // dejarla para después como a las de más abajo. Con `lazy` el navegador la
-          // retrasaba, y el artículo tardaba en "aparecer" aunque el texto ya estuviera.
-          loading="eager"
-          // En minúsculas a propósito: React 18.2 no conoce `fetchPriority` y avisaría
-          // por consola; así pasa tal cual al HTML, que es lo que lee el navegador.
-          // eslint-disable-next-line react/no-unknown-property
-          fetchpriority="high"
-        />
+        <FotoDeCabecera pieza={pieza} />
         {/* Printed only when there is one: the newsroom asked for somewhere to
             record who holds the rights, and an empty credit line under every
             photograph would be worse than none. */}

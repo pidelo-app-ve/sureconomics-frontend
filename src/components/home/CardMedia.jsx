@@ -77,6 +77,9 @@ export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena })
   // no las tiene: si la elegida no carga, se vuelve a las de siempre, no al relleno.
   const [sinPequenas, setSinPequenas] = useState(false);
   const conPequenas = Boolean(pequena) && !sinPequenas;
+  // Si tampoco cargan las de siempre (a la foto le faltan tallas), la original, sola, antes
+  // que el relleno: el `src` ya no es la original sino una talla (`imagenAncho`).
+  const [soloOriginal, setSoloOriginal] = useState(false);
 
   // El sello va aquí y no en cada rejilla porque cinco de las seis pintan su imagen
   // a través de este componente. La que falta es la de entrevistas, que tiene su
@@ -90,15 +93,19 @@ export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena })
       <>
         <img
           className="se-artcard__img"
-          src={imagenAncho(pieza.imagenUrl, ancho)}
+          // Una talla y no la original: el navegador elige del `srcset`, pero un rastreador
+          // o quien no lo entiende baja el `src` tal cual (ver `imagenAncho`).
+          src={soloOriginal ? pieza.imagenUrl : imagenAncho(pieza.imagenUrl, ancho, pieza.imagenAnchoOriginal)}
           style={estiloDeFoto(pieza)}
           // El ancho original decide qué tallas existen en nuestro bucket. Para
           // Cloudinary se ignora: allí los anchos los calcula el servidor.
           srcSet={
-            imagenSrcSet(pieza.imagenUrl, ANCHOS, pieza.imagenAnchoOriginal, {
-              pequenas: conPequenas,
-              original: conPequenas,
-            }) ?? undefined
+            soloOriginal
+              ? undefined
+              : (imagenSrcSet(pieza.imagenUrl, ANCHOS, pieza.imagenAnchoOriginal, {
+                  pequenas: conPequenas,
+                  original: conPequenas,
+                }) ?? undefined)
           }
           sizes={sizes}
           alt=""
@@ -116,6 +123,8 @@ export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena })
           onError={() => {
             if (prioridad) fotoPrincipalLista();
             if (conPequenas) setSinPequenas(true);
+            else if (!soloOriginal && imagenAncho(pieza.imagenUrl, ancho, pieza.imagenAnchoOriginal) !== pieza.imagenUrl)
+              setSoloOriginal(true);
             else setFallo(true);
           }}
         />

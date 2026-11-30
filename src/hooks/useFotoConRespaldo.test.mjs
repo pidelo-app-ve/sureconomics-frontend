@@ -31,6 +31,16 @@ test("si la talla falla: solo la original, y sin otro onError (no hay bucle)", a
   await g.desmontar();
 });
 
+test("con src en una talla: si las tallas fallan, la original (`original`), no la misma talla", async () => {
+  const conTalla = { ...FOTO, src: "/media/image/2026/11/banco-640.jpg", original: "/media/image/2026/11/banco.jpg" };
+  const g = await montarGancho((p) => useFotoConRespaldo(p), conTalla);
+  assert.equal(g.valor.src, conTalla.src);
+  assert.equal("original" in g.valor, false); // no se cuela en la <img>
+  await act(async () => g.valor.onError());
+  assert.deepEqual(g.valor, { src: conTalla.original });
+  await g.desmontar();
+});
+
 test("otra foto en la misma <img>: vuelve a probar sus tallas", async () => {
   const g = await montarGancho((p) => useFotoConRespaldo(p), FOTO);
   await act(async () => g.valor.onError());

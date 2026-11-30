@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { adminErrorMessage } from "../../../lib/adminErrorMessage";
-import { imagenAncho } from "../../../lib/pieza";
+import { miniatura } from "../../../lib/fotoDePieza";
 import { MAX_IMAGE_BYTES, listAdminMedia } from "../../../services/adminMediaService";
 import { ModalDelPanel } from "../ModalDelPanel";
 import { SelectorDeBiblioteca, comoSeLlama } from "../SelectorDeBiblioteca";
@@ -334,7 +334,7 @@ export const DialogoDeImagen = ({ abierto, inicial, subir, onAceptar, onCerrar }
                       onClick={() => elegirDeBiblioteca(fila)}
                       title={comoSeLlama(fila)}
                     >
-                      <img src={imagenAncho(fila.url, 320)} alt={comoSeLlama(fila)} loading="lazy" />
+                      <img {...miniatura(fila.url, fila.width, 320)} alt={comoSeLlama(fila)} loading="lazy" />
                     </button>
                   </li>
                 ))}

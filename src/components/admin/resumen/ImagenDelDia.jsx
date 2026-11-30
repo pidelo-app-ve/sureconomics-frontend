@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { AssetField } from "../AssetField";
 import { ACCEPTED_IMAGE_MIME, uploadAdminMediaImage } from "../../../services/adminMediaService";
 import { comoAdjunto } from "./datosDelResumen";
+import { miniatura } from "../../../lib/fotoDePieza";
 
 /**
  * La foto que acompaña al mensaje (opcional): sale primero en WhatsApp y en Telegram,
@@ -41,7 +42,7 @@ export const ImagenDelDia = ({ resumen, imagenId, elegida, bloqueado, onCambio }
                   <li key={f.id}>
                     <button type="button" className={`se-res-adm-fotos__foto${imagenId === f.id ? " is-elegida" : ""}`}
                       aria-pressed={imagenId === f.id} title={f.titulo} onClick={() => onCambio(f.id, comoAdjunto(f))}>
-                      <img src={f.url} alt="" loading="lazy" />
+                      <img {...miniatura(f.url, f.ancho)} alt="" loading="lazy" />
                       <span>{f.titulo}</span>
                     </button>
                   </li>

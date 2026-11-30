@@ -11,6 +11,7 @@ import {
   fotoPequena,
   imagenAncho,
   imagenSrcSet,
+  miniatura,
   tallasHastaLaOriginal,
   tallasPequenas,
 } from "./fotoDePieza.js";
@@ -115,6 +116,15 @@ const AJENA = '<img src="/media/image/2026/11/g-abc.jpg" srcset="/media/image/20
 check("sin srcset, de fuera o con un srcset que no es suyo: tal cual",
   cuerpoConTallas(SIN_SRCSET) === SIN_SRCSET && cuerpoConTallas(DE_FUERA) === DE_FUERA && cuerpoConTallas(AJENA) === AJENA);
 check("sin HTML, nada", cuerpoConTallas(null) === "" && cuerpoConTallas("<p>hola</p>") === "<p>hola</p>");
+
+console.log("miniatura (el panel)");
+const m = miniatura(GRANDE, 7457);
+check("una talla, con plan B", m.src === "/media/image/2026/11/t22b6-98039ed74c3d-640.jpg" && typeof m.onError === "function");
+const img = { dataset: {}, src: m.src };
+m.onError({ currentTarget: img });
+m.onError({ currentTarget: img });
+check("si falla, la original una sola vez", img.src === GRANDE && img.dataset.original === "1");
+check("sin talla que dar, la original sin plan B", miniatura(FOTO, 500).src === FOTO && !miniatura(FOTO, 500).onError);
 
 if (fallos) {
   console.log(`\n${fallos} fallo(s)`);

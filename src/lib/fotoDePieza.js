@@ -133,6 +133,25 @@ export const cuerpoConTallas = (html) =>
   });
 
 /**
+ * Para una miniatura del panel: `src` con una talla (`imagenAncho`) y, si esa talla no
+ * carga (una foto a la que le faltan), la original una sola vez. Se cambia en el propio
+ * elemento para no tener que llevar estado en cada lista.
+ */
+export const miniatura = (url, anchoOriginal, ancho = 640) => {
+  const src = imagenAncho(url || "", ancho, anchoOriginal);
+  if (!url || src === url) return { src: url || "" };
+  return {
+    src,
+    onError: (evento) => {
+      const img = evento.currentTarget;
+      if (img.dataset.original) return;
+      img.dataset.original = "1";
+      img.src = url;
+    },
+  };
+};
+
+/**
  * Con `pequenas`, también las tallas pequeñas (si es un JPEG; ver `ANCHOS_PEQUENOS`), y
  * con `original`, la original al final con su ancho: en una foto de menos de 640 las
  * pequeñas son las únicas tallas, y sin ella un teléfono que necesite más se quedaría con

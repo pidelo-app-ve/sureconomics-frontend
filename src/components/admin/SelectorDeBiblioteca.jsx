@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { adminErrorMessage } from "../../lib/adminErrorMessage";
 import { listAdminMedia } from "../../services/adminMediaService";
+import { miniatura } from "../../lib/fotoDePieza";
 
 /**
  * Elegir un archivo que ya está subido, en vez de volver a subirlo.
@@ -122,7 +123,8 @@ export const SelectorDeBiblioteca = ({
                     llene un cuadrado la deja irreconocible, que es justo lo contrario
                     de lo que se viene a hacer aqui. */}
                 <span className="se-biblio__lienzo">
-                  <img src={fila.url || ""} alt="" loading="lazy" />
+                  {/* Una talla, no la original de varios megas (`miniatura`). */}
+                  <img {...miniatura(fila.url, fila.width)} alt="" loading="lazy" />
                 </span>
                 <span className="se-biblio__nombre">{comoSeLlama(fila)}</span>
                 {medidasDe(fila) ? (

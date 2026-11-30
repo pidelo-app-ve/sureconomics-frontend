@@ -133,10 +133,16 @@ check("un srcset que no se puede leer no cambia nada", cuerpoConTallas(PELIGROSA
 console.log("miniatura (el panel)");
 const m = miniatura(GRANDE, 7457);
 check("una talla, con plan B", m.src === "/media/image/2026/11/t22b6-98039ed74c3d-640.jpg" && typeof m.onError === "function");
-const img = { dataset: {}, src: m.src };
+// Una <img> de mentira que cuenta cuántas veces se le cambia el `src`: si la original
+// también fallara, otro cambio sería otro intento, y así sin fin.
+let cambios = 0;
+let actual = m.src;
+const img = { dataset: {}, get src() { return actual; }, set src(v) { cambios += 1; actual = v; } };
 m.onError({ currentTarget: img });
 m.onError({ currentTarget: img });
-check("si falla, la original una sola vez", img.src === GRANDE && img.dataset.original === "1");
+m.onError({ currentTarget: img });
+check("si falla, la original una sola vez (un solo cambio de src en tres fallos)",
+  img.src === GRANDE && img.dataset.original === "1" && cambios === 1, { cambios, src: img.src });
 check("sin talla que dar, la original sin plan B", miniatura(FOTO, 500).src === FOTO && !miniatura(FOTO, 500).onError);
 
 if (fallos) {

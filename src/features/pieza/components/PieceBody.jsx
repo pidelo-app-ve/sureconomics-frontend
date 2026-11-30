@@ -366,19 +366,21 @@ DownloadGate.propTypes = { pieza: piezaShape().isRequired };
  * reserve su hueco antes de que llegue (ver `fotoDePortada`). Si su talla no carga, la
  * original (`useFotoConRespaldo`): el `src` ya es una talla, no la original.
  */
-const FotoDeCabecera = ({ pieza }) => {
+export const useFotoDeCabecera = (pieza) => {
   const { width, height, ...tallas } = fotoDePortada(
     pieza.imagenUrl,
     pieza.imagenAnchoOriginal,
     pieza.imagenAltoOriginal
   );
-  const foto = useFotoConRespaldo({ ...tallas, original: pieza.imagenUrl });
+  return { ...useFotoConRespaldo({ ...tallas, original: pieza.imagenUrl }), width, height };
+};
+
+const FotoDeCabecera = ({ pieza }) => {
+  const foto = useFotoDeCabecera(pieza);
   return (
     <img
       className="se-piece__img"
       {...foto}
-      width={width}
-      height={height}
       style={estiloDeFoto(pieza)}
       alt={pieza.titulo}
       // La foto de arriba es lo primero que se ve de la pieza: pedirla la primera, no

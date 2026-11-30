@@ -4,7 +4,7 @@ import { CommentList } from "./CommentList";
 import { useUserAuth } from "../../cuenta";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { useClaveIdempotente } from "../../../hooks/useClaveIdempotente";
-import { contentService } from "../apiDeComentarios";
+import { pedirComentarios } from "../api";
 import { postComment } from "../../../services/userMeService";
 
 /**
@@ -49,7 +49,7 @@ export const PieceComments = ({ pieza }) => {
 
   const cargar = useCallback(async () => {
     try {
-      const { items } = await contentService.getPostComments(pieza.slug, {
+      const { items } = await pedirComentarios(pieza.slug, {
         limit: POR_PAGINA,
       });
       return { status: "success", items: items ?? [] };

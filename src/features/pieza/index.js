@@ -18,9 +18,9 @@
  *   `utils.js`, con su prueba al lado.
  * - `PiezaRedirect.jsx`: `/articulo/<slug>`, las direcciones de antes del rediseño. La
  *   carga `routes.jsx` con `import()`; no sale por aquí.
- * - `api.js`: el archivo de un informe (`fetchPieceDocument`), que el servidor da solo a
- *   quien puede. `apiDeComentarios.js`: los comentarios de la pieza. Van aparte para que
- *   el paquete de entrada no cambie de orden (cada uno entra con quien lo usa).
+ * - `api.js`: lo que se le pide al servidor: el archivo de un informe
+ *   (`fetchPieceDocument`), que el servidor da solo a quien puede, y los comentarios de la
+ *   pieza (`pedirComentarios`).
  * - `components/`: el cuerpo (`PieceBody.jsx`, con la imagen de reserva,
  *   `PlaceholderImage.jsx`), los temas, los comentarios (la lista y el formulario, que se
  *   descarga al abrirlo), las relacionadas, «Siguiente lectura», «Guardar»

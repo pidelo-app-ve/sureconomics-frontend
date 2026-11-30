@@ -51,6 +51,6 @@ sirve: hace falta el cargador de `scripts/pruebas/`, que `npm test` registra sol
 ## Frontend content architecture
 
 - `src/services/apiClient.js`: small fetch wrapper (base URL via `VITE_API_URL`) + `ApiError`
-- `src/features/pieza/apiDeComentarios.js`: the comments of a piece (it was `src/services/contentService.js`)
+- `src/features/pieza/api.js`: a piece's report file and its comments (`pedirComentarios`, it was `src/services/contentService.js`)
 - `src/services/contentMappers.js`: normalizes backend responses to stable frontend shapes
 

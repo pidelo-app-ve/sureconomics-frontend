@@ -1,4 +1,11 @@
+/**
+ * Lo que la página de una pieza le pide al servidor: el archivo de un informe
+ * (`fetchPieceDocument`) y los comentarios publicados de la pieza (`pedirComentarios`).
+ * Enviar un comentario va con la sesión del lector, en `services/userMeService.js`.
+ */
 import { userOptionalAuthRequest } from "../../lib/userApi";
+import { createApiClient } from "../../services/apiClient";
+import { normalizePaginatedComments } from "../../services/contentMappers";
 
 /**
  * Ask for a report's file.
@@ -24,4 +31,32 @@ export const fetchPieceDocument = async (slug) => {
     bytes: typeof data.bytes === "number" ? data.bytes : null,
     filename: data.original_filename ? String(data.original_filename) : null,
   };
+};
+
+/** El cliente de la API pública; si no se puede crear al cargar, se crea al pedir. */
+const clientePorDefecto = (() => {
+  try {
+    return createApiClient();
+  } catch {
+    return null;
+  }
+})();
+
+/**
+ * Los comentarios publicados de una pieza, ya normalizados (`{ items, … }`). Antes era
+ * `contentService.getPostComments`, en `services/contentService.js`.
+ *
+ * @param {string} slug
+ * @param {{ page?: number, limit?: number }} [params]
+ * @param {{ client?: { request: Function } }} [opts]
+ */
+export const pedirComentarios = async (slug, params = {}, opts = {}) => {
+  const client = opts.client ?? clientePorDefecto ?? createApiClient();
+  const payload = await client.request(`/posts/${encodeURIComponent(slug)}/comments`, {
+    query: {
+      page: params.page,
+      limit: params.limit,
+    },
+  });
+  return normalizePaginatedComments(payload);
 };

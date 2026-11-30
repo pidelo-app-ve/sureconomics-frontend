@@ -698,8 +698,10 @@ check("los datos, por el quiosco y con la clave de la portada", DATOS_URL === "h
 // Que la página use la misma regla y la misma precarga (no una copia).
 {
   const plana = readFileSync(new URL("../src/features/portada/components/PrimeraPlana.jsx", import.meta.url), "utf8");
-  check("PrimeraPlana usa lib/apertura",
-    plana.includes('from "../../../lib/apertura"') && plana.includes("precargaDeLaApertura(") && !/const elegirApertura\s*=/.test(plana));
+  const precarga = readFileSync(new URL("../src/lib/precargarApertura.js", import.meta.url), "utf8");
+  check("PrimeraPlana y su precarga usan lib/apertura",
+    plana.includes('from "../../../lib/apertura"') && precarga.includes('from "./apertura"') &&
+      precarga.includes("precargaDeLaApertura(") && !/const elegirApertura\s*=/.test(plana + precarga));
   const tarjeta = readFileSync(new URL("../src/components/home/CardMedia.jsx", import.meta.url), "utf8");
   check("CardMedia usa los anchos de fotoDePieza", /export const ANCHOS = ANCHOS_DE_TARJETA;/.test(tarjeta));
 }

@@ -18,8 +18,9 @@ import { UltimaHoraColumna } from "../../titulares";
 import { NuestroCanal } from "../../../components/canal/NuestroCanal";
 import { AperturaShort } from "../../../components/canal/AperturaShort";
 import { esShort, idDeYoutube } from "../../../lib/youtube";
-import { alLlegarLaFoto, fotoPrincipalLista, trasLaFoto } from "../../../lib/trasLaFoto";
-import { SIZES_PRINCIPAL, elegirApertura, precargaDeLaApertura } from "../../../lib/apertura";
+import { fotoPrincipalLista, trasLaFoto } from "../../../lib/trasLaFoto";
+import { SIZES_PRINCIPAL } from "../../../lib/apertura";
+import { quitarPrecargas } from "../../../lib/precargarApertura";
 import { ESPACIOS, EspacioPublicitario } from "../../publicidad";
 import "./primeraPlana.css";
 
@@ -45,10 +46,9 @@ import "./primeraPlana.css";
  * últimas haya una con foto y ella no; una apertura con imagen se lee como apertura.
  */
 
-// Cuál manda y qué foto se precarga viven en `lib/apertura.js`: también los usa
-// `api/portada.js`, que sirve el HTML de la portada. `elegirApertura` se reexporta para la
-// puerta de la portada (`index.js`), de donde la toma `hooks/usePieces.js`.
-export { elegirApertura };
+// Cuál manda y qué foto se precarga viven en `lib/apertura.js` (también los usa
+// `api/portada.js`, que sirve el HTML de la portada); la precarga en la cabecera, en
+// `lib/precargarApertura.js` (la pide `hooks/usePieces.js` al llegar la primera página).
 
 /** Lo que tarda la foto saliente en irse: `se-plana-barre` en el CSS. */
 const SALIDA_MS = 900;
@@ -67,50 +67,6 @@ const seVeiaAntesDeMontar = () =>
 
 /** Si la apertura abre con un short en vertical (`AperturaShort`) y no con su foto. */
 const abreConShort = (pieza, rota) => !rota && esShort(pieza?.videoUrl);
-
-const precargadas = new Set();
-/** Los `<link rel=preload>` puestos en la cabecera, para quitarlos cuando ya no sirven. */
-const enlaces = new Set();
-
-/** Quita las precargas: al llegar la foto ya no hacen nada, y fuera de la portada, menos. */
-const quitarPrecargas = () => {
-  enlaces.forEach((enlace) => enlace.remove());
-  enlaces.clear();
-};
-
-/**
- * La foto de la apertura, pedida en cuanto se sabe cuál es: al llegar la primera página
- * (`usePieces`), y no cuando React llega a pintarla, después de armar la portada entera
- * (en un teléfono lento, un rato que no se ha medido). Con el mismo `srcset` y `sizes`
- * que pinta `CardMedia`, así que el navegador elige la misma talla y la `<img>` la
- * encuentra ya pedida.
- *
- * Sin `href` cuando hay `srcset`, a propósito: un navegador que no entiende
- * `imagesrcset` se salta la precarga entera, en vez de bajar la talla grande y luego otra
- * para la `<img>`. Ante la duda (un short, sin foto) no se precarga nada.
- *
- * El enlace se quita al llegar la foto (`alLlegarLaFoto`) o al salir de la portada
- * (`PrimeraPlana` al desmontarse).
- */
-export const precargarApertura = (piezas) => {
-  if (typeof document === "undefined") return;
-  const precarga = precargaDeLaApertura(elegirApertura(piezas).principal);
-  if (!precarga || precargadas.has(precarga.clave)) return;
-  precargadas.add(precarga.clave);
-  const enlace = document.createElement("link");
-  enlace.setAttribute("rel", "preload");
-  enlace.setAttribute("as", "image");
-  if (precarga.imagesrcset) {
-    enlace.setAttribute("imagesrcset", precarga.imagesrcset);
-    enlace.setAttribute("imagesizes", precarga.imagesizes);
-  } else {
-    enlace.setAttribute("href", precarga.href);
-  }
-  enlace.setAttribute("fetchpriority", "high");
-  document.head.appendChild(enlace);
-  enlaces.add(enlace);
-  alLlegarLaFoto(quitarPrecargas);
-};
 
 const Monedas = ({ monedas }) => {
   const { t } = useIdioma();

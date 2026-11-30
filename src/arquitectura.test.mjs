@@ -71,6 +71,14 @@
  *     errores, la sesión y el quiosco. Los que tienen un motivo están en
  *     `RED_FUERA_DEL_CLIENTE`, con cuántas llamadas cada uno; el número solo puede bajar.
  *
+ * Y una sobre el grafo:
+ *
+ * 11. Ningún ciclo de importaciones estáticas en `src/` (`import … from` y
+ *     `export … from`; un `import()` no cuenta, porque se resuelve después). Un ciclo
+ *     (A importa B, que importa A) funciona por suerte: depende de qué módulo se evalúe
+ *     primero, y un día una constante llega `undefined`. La lista de excepciones está
+ *     vacía y así se queda: un ciclo se rompe moviendo lo compartido a un tercer archivo.
+ *
  * Cada regla tiene su trampa en «la prueba ve las trampas» (y la de la red, en la suya):
  * un sitio de mentira en una carpeta temporal donde cada falta está puesta a propósito.
  *
@@ -369,6 +377,57 @@ export const carpetasEnEspanol = (raiz = RAIZ) => {
     .filter((r) => CARPETAS_EN_ESPANOL.includes(path.basename(r)) && statSync(path.join(dominios, r)).isDirectory())
     .map((r) => `src/features/${r.split(path.sep).join("/")}`);
   return [...viejas, ...dentro.sort()];
+};
+
+/**
+ * Los ciclos de importaciones estáticas de `src/` (regla 11), sin pruebas ni El Analista:
+ * cada uno, la lista ordenada de sus archivos. Con el algoritmo de Tarjan (las
+ * componentes fuertemente conexas del grafo): una de dos o más archivos, o uno que se
+ * importa a sí mismo, es un ciclo.
+ */
+export const ciclos = (raiz = RAIZ) => {
+  const SRC = path.join(raiz, "src");
+  if (!existsSync(SRC)) return [];
+  const relativa = (ruta) => path.relative(raiz, ruta).split(path.sep).join("/");
+  const archivos = readdirSync(SRC, { recursive: true })
+    .map((n) => path.join(SRC, n))
+    .filter((r) => /\.(jsx?|mjs)$/.test(r) && !/\.test\./.test(r) && !relativa(r).startsWith("src/juegos/el-analista/"));
+  const nodos = new Set(archivos);
+  const aristas = new Map(archivos.map((a) => [a, importaciones(readFileSync(a, "utf8"))
+    .filter((i) => i.especificador && !i.dinamico)
+    .map((i) => resolver(a, i.especificador))
+    .filter((d) => d && nodos.has(d))]));
+  let indice = 0;
+  const pila = [];
+  const enPila = new Set();
+  const datos = new Map();
+  const salida = [];
+  const visitar = (v) => {
+    datos.set(v, { indice, bajo: indice });
+    indice += 1;
+    pila.push(v);
+    enPila.add(v);
+    for (const w of aristas.get(v)) {
+      if (!datos.has(w)) {
+        visitar(w);
+        datos.get(v).bajo = Math.min(datos.get(v).bajo, datos.get(w).bajo);
+      } else if (enPila.has(w)) {
+        datos.get(v).bajo = Math.min(datos.get(v).bajo, datos.get(w).indice);
+      }
+    }
+    if (datos.get(v).bajo === datos.get(v).indice) {
+      const componente = [];
+      let w;
+      do {
+        w = pila.pop();
+        enPila.delete(w);
+        componente.push(w);
+      } while (w !== v);
+      if (componente.length > 1 || aristas.get(v).includes(v)) salida.push(componente.map(relativa).sort());
+    }
+  };
+  for (const a of archivos) if (!datos.has(a)) visitar(a);
+  return salida.sort((x, y) => x[0].localeCompare(y[0]));
 };
 
 /** Más líneas que esto, y un archivo de un dominio se parte (regla 9). */
@@ -676,6 +735,41 @@ test("la prueba de la red ve las trampas", () => {
     ]);
     // Sin la lista, también salta la que tenía permiso.
     assert.ok(faltasDeRed(raiz, {}).some((f) => f.startsWith("src/lib/con-permiso.js:")));
+  } finally {
+    rmSync(raiz, { recursive: true, force: true });
+  }
+});
+
+test("ningún ciclo de importaciones estáticas en src/ (regla 11; sin excepciones)", () => {
+  const lista = ciclos();
+  assert.deepEqual(lista, [], `\n${lista.map((c) => c.join(" ⇄ ")).join("\n")}`);
+});
+
+test("la prueba de los ciclos ve las trampas", () => {
+  const raiz = mkdtempSync(path.join(os.tmpdir(), "arquitectura-ciclos-"));
+  const sitio = {
+    "src/a.js": 'import { b } from "./b";', //                          ✗ a ⇄ b
+    "src/b.js": 'export { a } from "./a";', //                          (también por reexportación)
+    "src/c.js": 'import { c } from "./c.js";', //                       ✗ se importa a sí mismo
+    "src/d.js": 'import { e } from "./e";', //                          bien: d → e, sin vuelta
+    "src/e.js": "export const e = 1;",
+    "src/f.js": 'const g = () => import("./g");', //                    bien: un import() no cuenta
+    "src/g.js": 'import { f } from "./f";',
+    "src/features/x/index.js": 'export { Home } from "./Home";', //   ✗ el de la portada: puerta → página
+    "src/features/x/Home.jsx": 'import { usar } from "../../hooks/useX";',
+    "src/hooks/useX.js": 'import { p } from "../features/x";', //     → puerta
+    "src/h.test.mjs": 'import "./h.test.mjs";', //                     bien: las pruebas no cuentan
+  };
+  try {
+    for (const [ruta, texto] of Object.entries(sitio)) {
+      mkdirSync(path.dirname(path.join(raiz, ruta)), { recursive: true });
+      writeFileSync(path.join(raiz, ruta), texto);
+    }
+    assert.deepEqual(ciclos(raiz), [
+      ["src/a.js", "src/b.js"],
+      ["src/c.js"],
+      ["src/features/x/Home.jsx", "src/features/x/index.js", "src/hooks/useX.js"],
+    ]);
   } finally {
     rmSync(raiz, { recursive: true, force: true });
   }

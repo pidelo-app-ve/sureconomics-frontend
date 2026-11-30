@@ -85,7 +85,7 @@ un tope que solo baja.
 - **CSS:** cada hoja al lado del componente o la página que la usa (`fichaDeMoneda.css`
   junto a `FichaDeMoneda.jsx`), y lo común en `src/styles/` y `src/index.css`. Ojo: el
   orden en que entran las hojas en el CSS construido depende del orden de las
-  importaciones; al mover un archivo, se comprueba que el `dist/` no cambia.
+  importaciones; al mover un archivo, se comprueba que los `.css` del `dist/` salen iguales.
 - **CSS de una página que se carga aparte:** lo que solo pinta una página o un componente
   perezoso (`import()`) va en la hoja de ese componente, no en `styles/blog.css`: la hoja
   de entrada bloquea el primer pintado de todas las páginas. Ojo: esa hoja llega después
@@ -128,7 +128,9 @@ comprimido: al mudar el boletín y la cuenta (nov-2026) la entrada bajó 334 B s
 comprimir y subió 343 B en gzip y 13 B en brotli, porque Vite reordenó módulos dentro
 (y lista en sus cargas previas el trozo nuevo con las guías de la cuenta).
 Criterio: la entrada se mide en gzip, que es lo que baja el lector. Lo que sí obliga es
-el CSS: su orden cambia lo que se ve, y el `dist/` tiene que salir igual.
+el CSS: su orden cambia lo que se ve, y los `.css` del `dist/` tienen que salir iguales;
+el JS de entrada puede reordenarse si no sube en gzip (Vercel sirve brotli, que puede
+moverse unos bytes en sentido contrario: es ruido).
 
 ## Qué no se toca
 

@@ -160,7 +160,9 @@ export const faltasDeCarga = (raiz = RAIZ, perezososFijos = PEREZOSOS, sinLazy =
   return salida.sort();
 };
 
-/** La regla 3 sobre un archivo: las llamadas a `onChange` fuera de `startTransition`. */
+/** La regla 3 sobre un archivo: las llamadas a `onChange` fuera de `startTransition`.
+ * Mira el árbol del código, no la ejecución: `startTransition(() => setTimeout(() => onChange(s)))`
+ * la pasa aunque corre fuera de la transición. Eso lo vigila, a medias, la prueba de pantalla. */
 export const faltasDeTransicion = (archivo) => {
   const arbol = espree.parse(readFileSync(archivo, "utf8"), OPCIONES);
   const salida = [];

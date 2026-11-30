@@ -27,7 +27,7 @@
  * que Google usa para Noticias destacadas. No es contenido para el robot y otro para la
  * persona: es el mismo texto que React pinta al cargar, y React lo sustituye. Para que
  * ese relevo no parpadee, la pieza también viaja en `<script id="se-pieza">` (JSON) y la página
- * la usa en vez de volver a pedirla (ver `pages/Pieza.jsx`).
+ * la usa en vez de volver a pedirla (ver `src/features/pieza/Pieza.jsx`).
  *
  * Y una dirección que no corresponde a ninguna pieza responde 404 con `noindex`. Antes
  * respondía 200 con la portada: para un buscador, miles de páginas iguales.

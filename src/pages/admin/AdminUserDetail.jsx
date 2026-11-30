@@ -9,7 +9,7 @@ import {
 import { EmptyState, ErrorState, LoadingState } from "../../ui";
 import { useAuth } from "../../context/AuthContext";
 import { applyPageMeta } from "../../lib/seo";
-import { adminPick } from "../../lib/adminPick";
+import { adminPick } from "../../ui/admin/adminPick";
 import { formatSubmissionDate } from "../../lib/submissionDisplay";
 import {
   adminUserDisplayInitials,

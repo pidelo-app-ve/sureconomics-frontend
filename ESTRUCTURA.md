@@ -20,10 +20,10 @@ un tope que solo baja.
   ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), el título de una
   pieza (`ui/TituloDePieza.jsx`), su firma (`ui/PieceByline.jsx`: pieza, primera plana y
   vista previa del panel) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
-  «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la
-  confirmación, `useAdminConfirm.jsx`, y las páginas de una lista,
-  `PaginasDeLaLista.jsx`), que es una carpeta del panel como las demás: el sitio no la
-  puede importar. `ui/` no importa ninguna feature ni ninguna página.
+  «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la confirmación,
+  `useAdminConfirm.jsx`; las páginas de una lista, `PaginasDeLaLista.jsx`, y el lector de
+  campos con varios nombres, `adminPick.js`), que es una carpeta del panel como las
+  demás: el sitio no la puede importar. `ui/` no importa ninguna feature ni ninguna página.
 
 ## Tema → carpetas
 

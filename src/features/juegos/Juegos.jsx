@@ -1,8 +1,8 @@
-import { BRAND } from "../config/sitio";
-import { useIdioma } from "../i18n/ProveedorIdioma";
-import { useMetaPagina } from "../i18n/useMetaPagina";
-import { TarjetaClave, TarjetaPausa } from "../components/home/TarjetaPausa";
-import { resumen } from "../juegos/guacamaya/registro";
+import { BRAND } from "../../config/sitio";
+import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useMetaPagina } from "../../i18n/useMetaPagina";
+import { TarjetaClave, TarjetaPausa } from "./TarjetaPausa";
+import { resumen } from "../../juegos/guacamaya/registro";
 import "./pausa.css";
 
 /**

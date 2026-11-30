@@ -57,9 +57,9 @@ export const rutasPublicas = (lang) => [
     // idioma de la página, y el juego no se descarga. La página, el servicio y el panel
     // del ranking siguen en su sitio. Para volver a encenderlo, cambiar esta línea por
     // la de abajo (a pantalla completa y fuera de `Layout`: el juego abre pantallas fijas
-    // que taparían la cabecera; ver `pages/ElAnalista.jsx`), y darle su tarjeta en
-    // `pages/Juegos.jsx` y su línea en `api/sitemap.js`:
-    // { path: "el-analista", lazy: pagina(() => import("./pages/ElAnalista"), "ElAnalistaPagina"), errorElement: <RouteError /> },
+    // que taparían la cabecera; ver `features/juegos/ElAnalista.jsx`), y darle su tarjeta en
+    // `features/juegos/Juegos.jsx` y su línea en `api/sitemap.js`:
+    // { path: "el-analista", lazy: pagina(() => import("./features/juegos/ElAnalista"), "ElAnalistaPagina"), errorElement: <RouteError /> },
     { path: "el-analista", element: <Redirigir to="/juegos" replace /> },
     {
         element: <Layout />,
@@ -109,10 +109,10 @@ export const rutasPublicas = (lang) => [
             { path: "cookies", lazy: pagina(() => import("./features/analitica/Cookies"), "Cookies", { zonas: ["paginas"], lang }) },
             // Todos los juegos del sitio, una tarjeta por juego. A ella lleva el botón
             // «Juegos» de la cabecera.
-            { path: "juegos", lazy: pagina(() => import("./pages/Juegos"), "Juegos", { zonas: ["juegos"], lang }) },
+            { path: "juegos", lazy: pagina(() => import("./features/juegos/Juegos"), "Juegos", { zonas: ["juegos"], lang }) },
             // El juego se descarga al abrir la página, no con el resto del sitio.
-            { path: "pausa", lazy: pagina(() => import("./pages/Pausa"), "Pausa", { zonas: ["juegos"], lang }) },
-            { path: "clave", lazy: pagina(() => import("./pages/Clave"), "ClavePage", { zonas: ["juegos"], lang }) },
+            { path: "pausa", lazy: pagina(() => import("./features/juegos/Pausa"), "Pausa", { zonas: ["juegos"], lang }) },
+            { path: "clave", lazy: pagina(() => import("./features/juegos/Clave"), "ClavePage", { zonas: ["juegos"], lang }) },
             // El béisbol venezolano: juegos, marcadores y tabla. Carga perezosa, como los juegos.
             { path: "lvbp", lazy: pagina(() => import("./pages/Lvbp"), "Lvbp", { zonas: ["lvbp"], lang }) },
             // Las monedas de la región: cuánto vale un dólar en cada una, según su banco central.
@@ -206,9 +206,9 @@ export const router = createBrowserRouter([
                     { path: "publicidad", lazy: pagina(() => import("./features/publicidad/admin/AdminPublicidad"), "AdminPublicidad") },
                     { path: "analitica", lazy: pagina(() => import("./features/analitica/admin/AdminAnalitica"), "AdminAnalitica") },
                     { path: "comments", lazy: pagina(() => import("./pages/admin/AdminCommentsList"), "AdminCommentsList") },
-                    { path: "analista", lazy: pagina(() => import("./pages/admin/AdminAnalista"), "AdminAnalista") },
+                    { path: "analista", lazy: pagina(() => import("./features/juegos/admin/AdminAnalista"), "AdminAnalista") },
                     // El catálogo de La Clave: las palabras de las que sale la del día.
-                    { path: "juegos/palabras", lazy: pagina(() => import("./pages/admin/AdminJuegoPalabras"), "AdminJuegoPalabras") },
+                    { path: "juegos/palabras", lazy: pagina(() => import("./features/juegos/admin/AdminJuegoPalabras"), "AdminJuegoPalabras") },
                     // Los juegos de la LVBP: cargar a mano lo que la API no da, corregir, sincronizar.
                     { path: "lvbp", lazy: pagina(() => import("./pages/admin/AdminLvbp"), "AdminLvbp") },
                     // Traducir al inglés, en lote, las piezas publicadas que no lo tienen.

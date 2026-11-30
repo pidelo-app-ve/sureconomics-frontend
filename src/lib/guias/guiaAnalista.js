@@ -1,5 +1,5 @@
 /**
- * La guía de «Ranking de El Analista» (`pages/admin/AdminAnalista.jsx`). Anclajes:
+ * La guía de «Ranking de El Analista» (`features/juegos/admin/AdminAnalista.jsx`). Anclajes:
  * `[data-tour-analista="…"]`. Textos para la redacción: qué es cada cosa y para qué sirve.
  *
  * El juego está en pausa (`/el-analista` lleva a `/juegos`, ver `routes.jsx`) y la página

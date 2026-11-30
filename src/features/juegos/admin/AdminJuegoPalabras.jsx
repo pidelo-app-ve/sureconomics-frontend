@@ -1,21 +1,21 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ModalDelPanel } from "../../components/admin/ModalDelPanel";
-import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
-import { useAdminToast } from "../../context/AdminToastContext";
-import { useAuth } from "../../context/AuthContext";
-import { adminErrorMessage } from "../../lib/adminErrorMessage";
-import { applyPageMeta } from "../../lib/seo";
+import { ModalDelPanel } from "../../../components/admin/ModalDelPanel";
+import { EmptyState, ErrorState, LoadingState, Pagination } from "../../../ui";
+import { useAdminToast } from "../../../context/AdminToastContext";
+import { useAuth } from "../../../context/AuthContext";
+import { adminErrorMessage } from "../../../lib/adminErrorMessage";
+import { applyPageMeta } from "../../../lib/seo";
 import {
     createAdminPalabra,
     createAdminPalabrasEnLote,
     deleteAdminPalabra,
     listAdminPalabras,
     patchAdminPalabra,
-} from "../../services/adminClaveService";
-import { useAdminConfirm } from "../../ui/admin/useAdminConfirm";
-import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
-import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
-import { recorridoLaClave } from "../../lib/guias/guiaLaClave";
+} from "./api";
+import { useAdminConfirm } from "../../../ui/admin/useAdminConfirm";
+import { CabeceraDePagina } from "../../../components/admin/CabeceraDePagina";
+import { RecorridoVista } from "../../../components/recorrido/RecorridoVista";
+import { recorridoLaClave } from "../../../lib/guias/guiaLaClave";
 
 /**
  * El catálogo de «La Clave»: las palabras de las que sale la del día, por categoría.

@@ -13,4 +13,4 @@ export { PrimeraPlana } from "./PrimeraPlana";
 export { PausaPortada } from "./PausaPortada";
 export { NoticiasDensas } from "./NoticiasDensas";
 export { MasLeido, MINIMO_MAS_LEIDAS } from "./MasLeido";
-export { TarjetaPausa, InvitacionPausa } from "./TarjetaPausa";
+export { TarjetaPausa, InvitacionPausa } from "../../features/juegos";

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { MarcadorLvbp } from "../lvbp/MarcadorLvbp";
-import { BannerDeJuegos } from "./TarjetaPausa";
+import { BannerDeJuegos } from "../../features/juegos";
 
 /**
  * El béisbol y los juegos en la portada: un módulo discreto que no rompa la seriedad

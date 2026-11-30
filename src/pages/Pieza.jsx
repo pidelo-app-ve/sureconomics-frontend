@@ -35,7 +35,7 @@ import { getPieceFila, getRelatedFilas } from "../services/publicContentService"
 import { piezaFromApi, piezasFromApi } from "../lib/pieza";
 import { useTaxonomy } from "../hooks/useTaxonomy";
 import { useDelayedFlag } from "../hooks/useDelayedFlag";
-import { InvitacionPausa } from "../components/home/TarjetaPausa";
+import { InvitacionPausa } from "../features/juegos";
 import { ClaveDeLaPieza } from "../components/piece/ClaveDeLaPieza";
 import {
   ESPACIOS,

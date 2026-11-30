@@ -29,11 +29,10 @@ CORS, y comparte con el resto la sesión del lector, las cookies y la analítica
 | `src/juegos/el-analista/el-analista.jsx` | El juego, **traído, no se edita**. Un solo componente React (`export default function ElAnalista`), unas 40 000 líneas. |
 | `src/juegos/el-analista/origen.json` | De qué commit de su repo vino. |
 | `scripts/traer-el-analista.mjs` | El comando que lo trae: `npm run traer-analista`. |
-| `src/juegos/el-analista/puente.js` | Los tres enganches que el juego lee de `window`, y la carrera pendiente. |
-| `src/pages/ElAnalista.jsx` | La página `/el-analista`: barra, aviso de cuenta y montaje del juego. |
-| `src/pages/admin/AdminAnalista.jsx` | Panel → Editorial → **Ranking de El Analista**: ocultar o volver a mostrar carreras. |
-| Backend `app/routes/analista.py`, `app/services/analista_service.py` | El ranking y la partida. |
-| Backend `app/routes/admin/analista.py` | La moderación. |
+| `src/features/juegos/puenteDelAnalista.js` | Los tres enganches que el juego lee de `window`, y la carrera pendiente. |
+| `src/features/juegos/ElAnalista.jsx` | La página `/el-analista`: barra, aviso de cuenta y montaje del juego (su hoja, `elAnalista.css`; lo que pide al servidor, `api.js`). |
+| `src/features/juegos/admin/AdminAnalista.jsx` | Panel → Editorial → **Ranking de El Analista**: ocultar o volver a mostrar carreras (`admin/apiDelAnalista.js`). |
+| Backend `app/domains/juegos/` (`routes.py`, `services.py`, `queries.py`) | El ranking, la partida y la moderación. |
 
 El juego queda fuera del linter (`eslint.config.js`) a propósito: «arreglarlo» aquí haría chocar la
 próxima vez que se traiga.
@@ -130,7 +129,7 @@ Lo que nuestro envoltorio necesita de su código, y que no deben cambiar sin avi
 
    Hace falta un cuarto enganche para hablar con nuestra API desde el juego, con la sesión;
    por ejemplo `window.__nube = { leer, guardar, borrar }`, que pondríamos nosotros en
-   `puente.js`. Se acuerda con ellos antes.
+   `puenteDelAnalista.js`. Se acuerda con ellos antes.
 4. Hay claves duplicadas dentro de objetos de su código (`clave:true` dos veces, en las
    escenas 9010, 9012…). No rompe nada, pero el compilador avisa.
 

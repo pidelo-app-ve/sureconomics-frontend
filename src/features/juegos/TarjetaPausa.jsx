@@ -1,10 +1,10 @@
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
-import { Enlace } from "../Enlace";
+import { Enlace } from "../../components/Enlace";
 import { formatearNumero } from "../../i18n/motor";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
 import "./tarjetaPausa.css";
-import { Recorte, Recortes } from "../comun/Recorte";
+import { Recorte, Recortes } from "../../components/comun/Recorte";
 
 /**
  * «Un minuto de pausa»: las tarjetas y los banners que llevan a los juegos del sitio

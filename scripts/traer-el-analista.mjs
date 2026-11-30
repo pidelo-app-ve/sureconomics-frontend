@@ -8,8 +8,13 @@
  * El juego lo hace el equipo de Alessandro en `juega-el-analista/el-analista`. Aquí no
  * se edita: se trae su `src/el-analista.jsx` tal cual, con un aviso encima, y se anota
  * de qué commit vino en `origen.json`. Lo que haya que adaptar va en nuestro envoltorio
- * (`src/pages/ElAnalista.jsx`); si se tocara el archivo traído, la próxima vez que se trajera
- * se perdería el cambio o chocaría.
+ * (`src/features/juegos/ElAnalista.jsx`, con su puente `puenteDelAnalista.js`); si se tocara
+ * el archivo traído, la próxima vez que se trajera se perdería el cambio o chocaría.
+ *
+ * Esta carpeta, `src/juegos/el-analista/`, solo guarda lo que escribe este comando
+ * (`el-analista.jsx` y `origen.json`): lo nuestro alrededor del juego vive en
+ * `src/features/juegos/` desde el 30-nov-2026. Un juego traído antes de esa fecha dice
+ * en su aviso la ruta de antes (`src/pages/ElAnalista.jsx`); se corrige sola al traerlo otra vez.
  *
  * Antes de escribir nada comprueba el contrato: que el archivo siga exportando el
  * componente y siga leyendo los tres enganches del registro. Si no, para y lo dice:
@@ -85,7 +90,7 @@ try {
    Traído de ${ref} @ ${commit.slice(0, 7)} (${fecha}) con «npm run traer-analista».
 
    Cualquier cambio aquí se pierde la próxima vez que se traiga. Lo que haya que
-   adaptar va en src/pages/ElAnalista.jsx; lo que haya que cambiar del juego se pide
+   adaptar va en src/features/juegos/ElAnalista.jsx; lo que haya que cambiar del juego se pide
    en su repo.
    ═══════════════════════════════════════════════════════════════════════ */
 `;

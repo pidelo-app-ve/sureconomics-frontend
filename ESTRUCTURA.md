@@ -12,7 +12,7 @@ un tope que solo baja.
 - **Vieja, que se va vaciando:** `src/components`, `src/pages`, `src/lib`, `src/hooks`,
   `src/services` y `src/styles`, ordenadas por tipo de archivo. Cuando se toca un tema a
   fondo, se muda a `src/features/` (como se hizo con monedas, titulares, analítica,
-  publicidad, el boletín y la cuenta del lector), y lo que queda en la zona vieja entra por su puerta.
+  publicidad, el boletín, la cuenta del lector y los juegos), y lo que queda en la zona vieja entra por su puerta.
 - **Compartida, por debajo de todo:** `src/api/` (el cliente HTTP) y `src/config/` (los
   datos fijos del sitio). No importan nada del sitio ni del panel: son los demás los que
   las usan.
@@ -37,7 +37,8 @@ un tope que solo baja.
 | Listados y búsqueda | `pages/Articulos.jsx`, `Audiovisual.jsx`, `Explorar.jsx` |
 | Cuenta del lector (entrar, registro, recuperar, `/cuenta/…`, la sesión del lector en React) | `src/features/cuenta` (su hoja sigue en `styles/cuenta.css`; el cliente y el almacén de la sesión, en `lib/userApi.js` y `lib/userAuthStorage.js`) |
 | Resumen diario | `pages/Resumen.jsx`, `services/resumenService.js`, `components/admin/resumen` |
-| Juegos (Vuela guacamaya, La Clave) | `src/juegos` |
+| Juegos: lo de alrededor (las páginas `/juegos`, `/pausa`, `/clave` y `/el-analista`, el banner de la portada y la invitación del final de pieza, el panel de La Clave y el ranking de El Analista) | `src/features/juegos` (sus guías del panel siguen en `lib/guias/guiaLaClave.js` y `guiaAnalista.js`) |
+| Juegos: cada juego en sí (Vuela guacamaya, La Clave con lo que pide al servidor, y El Analista traído) | `src/juegos` |
 | El panel (`/admin`) | `pages/admin`, `components/admin` (y el `admin/` de cada feature) |
 | Lo común de las listas del panel (buscador con espera, páginas, turno) | `lib/listasDelPanel.js`, `hooks/useBuscadorConEspera.js`, `hooks/useListaDelServidor.js`, `ui/admin/PaginasDeLaLista.jsx` |
 | Guías («Guía» de cada página) | `lib/guias`, `lib/recorridoVista.js`, `components/recorrido`; los pasos de las guías de monedas, titulares, audiencia, publicidad, el boletín y la cuenta (sus nueve, en un solo archivo) viven en `features/*/guia.js` |
@@ -115,7 +116,17 @@ el CSS: su orden cambia lo que se ve, y el `dist/` tiene que salir igual.
 ## Qué no se toca
 
 - `src/juegos/el-analista/el-analista.jsx`: el juego está en pausa y su código se trae
-  tal cual de su repositorio (`npm run traer-analista`, ver `docs/EL-ANALISTA.md`).
+  tal cual de su repositorio (`npm run traer-analista`, ver `docs/EL-ANALISTA.md`). Esa
+  carpeta solo guarda lo que escribe el comando (el juego y `origen.json`); lo nuestro de
+  alrededor (la página, el puente y su hoja) está en `src/features/juegos`.
+- Los juegos en sí se quedan en `src/juegos`, fuera de `src/features`: un juego es un
+  bucle con su estado en un solo componente (La Clave, unas 480 líneas; la guacamaya
+  tiene un archivo de 1.110), y las reglas de los features (componentes de 200 líneas,
+  archivos de 1.000) lo obligarían a partirse por tamaño, no por lo que hace. Por eso
+  `componentes.test.mjs` deja fuera `src/juegos`. Lo que pide La Clave al servidor va con
+  ella (`juegos/clave/api.js`): si viviera en el feature, el juego solo podría tomarlo por
+  la puerta, que viaja en el paquete principal (el banner de la portada), y con ella iría
+  a cada lector.
 
 ## Cómo se añade un feature
 

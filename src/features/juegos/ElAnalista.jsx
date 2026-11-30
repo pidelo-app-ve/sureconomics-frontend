@@ -1,30 +1,30 @@
 import PropTypes from "prop-types";
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
-import { Enlace, useNavegar } from "../components/Enlace";
-import { useUserAuth } from "../features/cuenta";
-import { AvisoDeCookies } from "../features/analitica";
-import { BRAND } from "../config/sitio";
-import { useIdioma } from "../i18n/ProveedorIdioma";
-import { useMetaPagina } from "../i18n/useMetaPagina";
-import { nuevaClave } from "../lib/idempotencia";
-import { conVolver } from "../lib/volver";
-import { anotarCarrera, obtenerRegistro } from "../services/analistaService";
+import { Enlace, useNavegar } from "../../components/Enlace";
+import { useUserAuth } from "../cuenta";
+import { AvisoDeCookies } from "../analitica";
+import { BRAND } from "../../config/sitio";
+import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useMetaPagina } from "../../i18n/useMetaPagina";
+import { nuevaClave } from "../../lib/idempotencia";
+import { conVolver } from "../../lib/volver";
+import { anotarCarrera, obtenerRegistro } from "./api";
 import {
   actualizarRegistro,
   borrarPendiente,
   guardarPendiente,
   instalarPuente,
   leerPendiente,
-} from "../juegos/el-analista/puente";
-import origen from "../juegos/el-analista/origen.json";
-import "../juegos/el-analista/el-analista-pagina.css";
+} from "./puenteDelAnalista";
+import origen from "../../juegos/el-analista/origen.json";
+import "./elAnalista.css";
 
 /**
  * `/el-analista`: el juego de carrera e inversión, dentro del sitio.
  *
  * El juego lo hace otro equipo y se trae tal cual (`npm run traer-analista`); esta página
  * es lo único nuestro: una barra para volver al sitio, el puente con la cuenta del lector
- * (`puente.js`) y el aviso de que **sumar al ranking exige cuenta con el correo
+ * (`puenteDelAnalista.js`) y el aviso de que **sumar al ranking exige cuenta con el correo
  * confirmado**. Sin cuenta se juega igual.
  *
  * Va a pantalla completa, fuera del `Layout`: el juego abre pantallas `position: fixed`
@@ -37,7 +37,7 @@ import "../juegos/el-analista/el-analista-pagina.css";
  * juego en sí sigue en español, que es como lo entrega su equipo.
  */
 
-const ElAnalistaJuego = lazy(() => import("../juegos/el-analista/el-analista.jsx"));
+const ElAnalistaJuego = lazy(() => import("../../juegos/el-analista/el-analista.jsx"));
 
 const RUTA = "/el-analista";
 const VERSION = origen.commit.slice(0, 7);

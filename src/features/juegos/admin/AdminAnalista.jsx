@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
-import { useAuth } from "../../context/AuthContext";
-import { applyPageMeta } from "../../lib/seo";
-import { listAdminCarreras, moderarCarrera } from "../../services/analistaService";
-import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
-import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
-import { recorridoAnalista } from "../../lib/guias/guiaAnalista";
+import { EmptyState, ErrorState, LoadingState, Pagination } from "../../../ui";
+import { useAuth } from "../../../context/AuthContext";
+import { applyPageMeta } from "../../../lib/seo";
+import { listAdminCarreras, moderarCarrera } from "./apiDelAnalista";
+import { CabeceraDePagina } from "../../../components/admin/CabeceraDePagina";
+import { RecorridoVista } from "../../../components/recorrido/RecorridoVista";
+import { recorridoAnalista } from "../../../lib/guias/guiaAnalista";
 
 /**
  * El ranking de El Analista, para moderarlo.

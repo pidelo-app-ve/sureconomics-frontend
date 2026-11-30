@@ -1,4 +1,4 @@
-import { userPublicRequest } from "../lib/userApi";
+import { userPublicRequest } from "../../lib/userApi";
 
 /**
  * «La Clave», lo público: las categorías con palabras y la palabra del día. Sin sesión.

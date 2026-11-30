@@ -99,7 +99,7 @@ grabadas del backend, en `src/pruebas/respuestas/<zona>/`, cada una con su `_ori
 
 ## Fachadas que quedan
 
-Tres archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
+Dos archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
 de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`); lo nuevo entra
 por la puerta del feature.
 
@@ -108,11 +108,6 @@ por la puerta del feature.
   reordenaría el paquete principal (mismo código, otro orden).
 - `src/hooks/useHeadlines.js` (`haceCuanto`): la usa la fecha de cada pieza en la
   portada. Por la puerta de titulares, su hoja de estilos entraría antes en el CSS.
-- `src/components/home/index.js` (las tarjetas, las rejillas y la cinta): reexporta
-  además la primera plana, la pausa y las noticias densas de `features/portada`.
-  `pages/Layout.jsx` trae la cinta por este índice antes que la portada, y con él entran
-  la primera plana y sus hojas (y las de monedas y titulares) en su sitio del CSS de
-  entrada; sin esas líneas entrarían más tarde y el `dist/` cambiaría.
 
 Ese reorden del JS es inocuo (mismo código, otro orden), pero mueve el tamaño
 comprimido: al mudar el boletín y la cuenta (nov-2026) la entrada bajó 334 B sin

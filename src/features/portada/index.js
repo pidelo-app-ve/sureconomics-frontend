@@ -24,9 +24,6 @@
  * Lo que **no** está aquí, a propósito:
  * - Las tarjetas y rejillas de cada formato, el buscador (`ContentExplorer`) y la cinta de
  *   mercado siguen en `components/home`: los usan también los listados y la cabecera.
- *   Ese índice reexporta además la primera plana, la pausa y las noticias densas: es una
- *   fachada (ver `FACHADAS` en `src/arquitectura.test.mjs`), porque `pages/Layout.jsx`
- *   trae la cinta por él y así entran sus hojas en su sitio del CSS de entrada.
  * - `lib/apertura.js`: qué pieza abre la portada y qué foto se precarga. Lo comparten la
  *   página y `api/portada.js` (el HTML de `/`), que corre en Node sin Vite.
  * - La caché de la primera página (un minuto, en el módulo) vive en `hooks/usePieces.js`.

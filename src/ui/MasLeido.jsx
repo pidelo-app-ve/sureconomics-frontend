@@ -42,5 +42,3 @@ export const MasLeido = ({ piezas }) => {
 };
 
 MasLeido.propTypes = { piezas: PropTypes.arrayOf(PropTypes.object).isRequired };
-
-export default MasLeido;

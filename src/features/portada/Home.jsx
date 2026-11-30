@@ -47,12 +47,12 @@ import { cargarUnaVez } from "../../lib/cargarUnaVez";
  * lupa otra vez, o «atras») la seleccion se limpia, porque un filtro puesto con el
  * explorador escondido seria una portada recortada sin que se vea por que.
  *
- * El hero -- logotipo grande, claim, descripcion y los dos botones -- se queda en
- * `components/blog/Hero.jsx` sin renderizarse, a peticion expresa: "dejalo por ahi,
- * sin verse por ahora". Quien lo devuelva necesita traducirle la forma: espera un
- * `featuredPost` con las claves del mock (title, excerpt, imageUrl, category) y no
- * las de la API (titulo, resumen, imagenUrl); esa traduccion vivia aqui y esta en
- * el historial.
+ * El hero -- logotipo grande, claim, descripcion y los dos botones -- estuvo en
+ * `components/blog/Hero.jsx` sin renderizarse ("dejalo por ahi, sin verse por ahora")
+ * hasta que se borro como codigo muerto (bbec108); esta en el historial. Quien lo
+ * devuelva necesita traducirle la forma: espera un `featuredPost` con las claves del
+ * mock (title, excerpt, imageUrl, category) y no las de la API (titulo, resumen,
+ * imagenUrl).
  *
  * El filtro abarca los cinco formatos, asi que una seleccion convierte los bloques
  * de abajo en resultados agrupados -- Noticias primero, luego Articulos, Editorial,

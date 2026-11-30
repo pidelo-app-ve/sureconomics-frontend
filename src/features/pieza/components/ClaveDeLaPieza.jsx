@@ -60,5 +60,3 @@ ClaveDeLaPieza.propTypes = {
     juegoPista: PropTypes.string,
   }).isRequired,
 };
-
-export default ClaveDeLaPieza;

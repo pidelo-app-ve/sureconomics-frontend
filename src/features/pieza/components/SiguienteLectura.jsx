@@ -71,5 +71,3 @@ export const SiguienteLectura = ({ pieza }) => {
 };
 
 SiguienteLectura.propTypes = { pieza: piezaShape() };
-
-export default SiguienteLectura;

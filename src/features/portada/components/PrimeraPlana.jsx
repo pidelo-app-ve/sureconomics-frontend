@@ -19,7 +19,7 @@ import { NuestroCanal } from "../../../components/canal/NuestroCanal";
 import { AperturaShort } from "../../../components/canal/AperturaShort";
 import { esShort, idDeYoutube } from "../../../lib/youtube";
 import { alLlegarLaFoto, fotoPrincipalLista, trasLaFoto } from "../../../lib/trasLaFoto";
-import { EN_LA_COLUMNA, SIZES_PRINCIPAL, elegirApertura, precargaDeLaApertura } from "../../../lib/apertura";
+import { SIZES_PRINCIPAL, elegirApertura, precargaDeLaApertura } from "../../../lib/apertura";
 import { ESPACIOS, EspacioPublicitario } from "../../publicidad";
 import "./primeraPlana.css";
 
@@ -46,9 +46,9 @@ import "./primeraPlana.css";
  */
 
 // Cuál manda y qué foto se precarga viven en `lib/apertura.js`: también los usa
-// `api/portada.js`, que sirve el HTML de la portada. Se reexportan para quien los
-// importaba de aquí.
-export { EN_LA_COLUMNA, elegirApertura };
+// `api/portada.js`, que sirve el HTML de la portada. `elegirApertura` se reexporta para la
+// puerta de la portada (`index.js`), de donde la toma `hooks/usePieces.js`.
+export { elegirApertura };
 
 /** Lo que tarda la foto saliente en irse: `se-plana-barre` en el CSS. */
 const SALIDA_MS = 900;
@@ -73,7 +73,7 @@ const precargadas = new Set();
 const enlaces = new Set();
 
 /** Quita las precargas: al llegar la foto ya no hacen nada, y fuera de la portada, menos. */
-export const quitarPrecargas = () => {
+const quitarPrecargas = () => {
   enlaces.forEach((enlace) => enlace.remove());
   enlaces.clear();
 };
@@ -367,5 +367,3 @@ PrimeraPlana.propTypes = {
   analisis: listaDePiezas({ autor: PropTypes.string }),
   recientes: listaDePiezas({ temaSlug: PropTypes.string }),
 };
-
-export default PrimeraPlana;

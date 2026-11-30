@@ -163,5 +163,3 @@ export const ContactoComercial = () => {
     </section>
   );
 };
-
-export default ContactoComercial;

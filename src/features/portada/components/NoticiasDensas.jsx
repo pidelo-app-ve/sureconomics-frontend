@@ -117,5 +117,3 @@ NoticiasDensas.propTypes = {
   /** Lo que va en el carril de la derecha («Lo más leído»); sin él, la lista ocupa todo. */
   carril: PropTypes.node,
 };
-
-export default NoticiasDensas;

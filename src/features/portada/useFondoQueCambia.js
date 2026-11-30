@@ -16,7 +16,7 @@ import { useEffect } from "react";
  * @param {{ current: HTMLElement | null }} ref  el contenedor cuyas hijas son las secciones
  * @param {unknown} clave  cambia cuando cambian las secciones (al cargar, al filtrar)
  */
-export const TONOS_DEL_PAPEL = ["#f9f8f6", "#f3f5f0", "#faf6ee"];
+const TONOS_DEL_PAPEL = ["#f9f8f6", "#f3f5f0", "#faf6ee"];
 
 /** La clase de `<html>` con la que cada superficie funde su papel (ver `blog.css`). */
 const POR_SECCIONES = "se-papel-por-secciones";

@@ -111,5 +111,3 @@ BotonDeMarcador.propTypes = {
   postId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
   className: PropTypes.string,
 };
-
-export default BotonDeMarcador;

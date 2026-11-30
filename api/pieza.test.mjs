@@ -16,6 +16,7 @@ import handler, {
   descripcionDelResumen,
   enSuIngles,
   esNuestroShell,
+  fotoEnteraParaGoogle,
   imagenParaCompartir,
   inyectar,
   tituloParaBuscadores,
@@ -638,6 +639,16 @@ const CON_FOTO = { ...CON_CUERPO, image_asset: { url: EN_R2, width: 1733, height
   check("foto previa: en la cabecera, antes de la firma, como en la página",
     /<header class="se-piece__head se-piece__head--media"><div class="se-piece__head-text"><h1 [\s\S]*<\/div><div class="se-piece__head-media"><img /.test(raiz)
       && raiz.indexOf("se-piece__img") < raiz.indexOf("se-piece__meta"));
+  const imagenes = JSON.parse((h.match(/"image":(\[[^\]]*\])/) || [])[1] || "[]");
+  check("ficha de Google: la de compartir y, además, la foto entera en su talla de 1400",
+    imagenes.length === 2 &&
+      imagenes[0] === "https://www.sureconomics.com/media/image/2026/11/recurso-33285c7f7d61-og-60-10.jpg" &&
+      imagenes[1] === "https://www.sureconomics.com/media/image/2026/11/recurso-33285c7f7d61-1400.png", imagenes);
+  const entera = (url, width) => fotoEnteraParaGoogle({ image_asset: { url, width } });
+  check("ficha de Google: sin talla de 1400 (de 1.400 o menos, sin medidas, de fuera, GIF o SVG), solo la de compartir",
+    entera("/media/image/a-abc.jpg", 1400) === null && entera("/media/image/a-abc.jpg", undefined) === null &&
+      entera("https://otro.example/a.jpg", 3000) === null && entera("/media/image/a.gif", 3000) === null &&
+      entera("/media/image/a.svg", 3000) === null && fotoEnteraParaGoogle({}) === null);
   check("foto previa: la de compartir no cambia",
     h.includes('property="og:image" content="https://www.sureconomics.com/media/image/2026/11/recurso-33285c7f7d61-og-60-10.jpg"'));
 }

@@ -11,9 +11,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
-import { traducir } from "../i18n/motor.js";
+import { traducir } from "../../i18n/motor.js";
 
-const { pintar, pantalla, fireEvent, asentar, servidor, grabada } = await import("../../scripts/pruebas/dom.mjs");
+const { pintar, pantalla, fireEvent, asentar, servidor, grabada } = await import("../../../scripts/pruebas/dom.mjs");
 const { Pieza } = await import("./Pieza.jsx");
 
 const pieza = grabada("piezas/pieza.json");

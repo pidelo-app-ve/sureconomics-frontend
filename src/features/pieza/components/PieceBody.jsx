@@ -1,16 +1,16 @@
 import { useState } from "react";
 import PropTypes from "prop-types";
-import { Enlace } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { PlaceholderImage } from "../blog";
-import { useUserAuth } from "../../features/cuenta";
-import { fetchPieceDocument } from "../../services/documentService";
-import { descargarArchivoDeUsuario } from "../../lib/userApi";
-import { piezaShape } from "../home/piezaShape";
-import { estiloDeFoto } from "../../lib/pieza";
-import { fotoDePortada } from "../../lib/fotoDePieza";
-import { enlaceWeb, esDeDominio } from "../../lib/enlaces";
-import { esShort, idDeYoutube } from "../../lib/youtube";
+import { Enlace } from "../../../components/Enlace";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { PlaceholderImage } from "./PlaceholderImage";
+import { useUserAuth } from "../../cuenta";
+import { fetchPieceDocument } from "../api";
+import { descargarArchivoDeUsuario } from "../../../lib/userApi";
+import { piezaShape } from "../../../components/home/piezaShape";
+import { estiloDeFoto } from "../../../lib/pieza";
+import { fotoDePortada } from "../../../lib/fotoDePieza";
+import { enlaceWeb, esDeDominio } from "../../../lib/enlaces";
+import { esShort, idDeYoutube } from "../../../lib/youtube";
 
 /**
  * Body copy, as the writer formatted it.

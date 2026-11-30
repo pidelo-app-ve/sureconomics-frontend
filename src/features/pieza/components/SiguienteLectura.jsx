@@ -1,11 +1,11 @@
-import { Enlace } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { estiloDeFoto, rutaDePieza } from "../../lib/pieza";
-import { tallasHastaLaOriginal } from "../../lib/fotoDePieza";
-import { useFotoConRespaldo } from "../../hooks/useFotoConRespaldo";
-import { piezaShape } from "../home/piezaShape";
-import { TituloDePieza } from "../../ui/TituloDePieza";
-import { Recorte, Recortes } from "../comun/Recorte";
+import { Enlace } from "../../../components/Enlace";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { estiloDeFoto, rutaDePieza } from "../../../lib/pieza";
+import { tallasHastaLaOriginal } from "../../../lib/fotoDePieza";
+import { useFotoConRespaldo } from "../../../hooks/useFotoConRespaldo";
+import { piezaShape } from "../../../components/home/piezaShape";
+import { TituloDePieza } from "../../../ui/TituloDePieza";
+import { Recorte, Recortes } from "../../../components/comun/Recorte";
 
 /**
  * El `sizes` de la foto: 220 px de columna desde 700 de ancho y, por debajo, el de la

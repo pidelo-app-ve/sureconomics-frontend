@@ -1,5 +1,5 @@
-import { createApiClient } from "./apiClient";
-import { normalizePaginatedComments } from "./contentMappers";
+import { createApiClient } from "../../services/apiClient";
+import { normalizePaginatedComments } from "../../services/contentMappers";
 
 const defaultClient = (() => {
   try {

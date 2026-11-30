@@ -1,9 +1,9 @@
 import PropTypes from "prop-types";
 import { useEffect, useState } from "react";
-import { BRAND } from "../../brand/publicBrandLogos";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { formatearFecha } from "../../i18n/motor";
-import { fotoPequena, tallasPequenas } from "../../lib/fotoDePieza";
+import { BRAND } from "../brand/publicBrandLogos";
+import { useIdioma } from "../i18n/ProveedorIdioma";
+import { formatearFecha } from "../i18n/motor";
+import { fotoPequena, tallasPequenas } from "../lib/fotoDePieza";
 
 /**
  * La firma de una pieza, como la define el brandbook.

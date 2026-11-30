@@ -64,7 +64,7 @@ const TOPES = {
   "src/components/admin/AssetField.jsx#AssetField": 382,
   "src/components/home/ContentExplorer.jsx#ContentExplorer": 358,
   "src/pages/admin/AdminEducacion.jsx#TarjetaDeModulo": 359,
-  "src/pages/Pieza.jsx#Pieza": 357,
+  "src/features/pieza/Pieza.jsx#Pieza": 357,
   "src/pages/admin/AdminCommentsList.jsx#AdminCommentsList": 351,
   "src/components/admin/RecorteDeAvatar.jsx#RecorteDeAvatar": 343,
   "src/pages/admin/AdminLvbp.jsx#AdminLvbp": 341,

@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
 
 /** Las variantes con rótulo propio en el diccionario (`portada.relleno.*`). */
 const VARIANTES = ["chart", "building", "growth"];

@@ -1,4 +1,4 @@
-import { userOptionalAuthRequest } from "../lib/userApi";
+import { userOptionalAuthRequest } from "../../lib/userApi";
 
 /**
  * Ask for a report's file.

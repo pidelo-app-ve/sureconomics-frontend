@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
-import { Enlace } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { Enlace } from "../../../components/Enlace";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
 
 /**
  * La caja para escribir un comentario, y lo que se pinta cuando todavía no se puede.

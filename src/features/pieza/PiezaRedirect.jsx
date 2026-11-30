@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Enlace, Redirigir } from "../components/Enlace";
-import { ErrorState, LoadingState } from "../ui";
-import { rutaDePieza } from "../lib/pieza";
-import { useDelayedFlag } from "../hooks/useDelayedFlag";
-import { useIdioma } from "../i18n/ProveedorIdioma";
-import { getPiece } from "../services/publicContentService";
+import { Enlace, Redirigir } from "../../components/Enlace";
+import { ErrorState, LoadingState } from "../../ui";
+import { rutaDePieza } from "../../lib/pieza";
+import { useDelayedFlag } from "../../hooks/useDelayedFlag";
+import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { getPiece } from "../../services/publicContentService";
 
 /**
  * Old article addresses, sent to where the piece lives now.

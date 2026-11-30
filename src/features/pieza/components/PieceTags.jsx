@@ -1,9 +1,9 @@
 import PropTypes from "prop-types";
-import { Enlace } from "../Enlace";
-import { conAncestros } from "../../lib/contentFilter";
-import { useTaxonomy } from "../../hooks/useTaxonomy";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { BotonDeSeguirTema } from "../content/BotonDeSeguirTema";
+import { Enlace } from "../../../components/Enlace";
+import { conAncestros } from "../../../lib/contentFilter";
+import { useTaxonomy } from "../../../hooks/useTaxonomy";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { BotonDeSeguirTema } from "../../../components/content/BotonDeSeguirTema";
 
 /**
  * The piece's own topic and place tags, as links into the explorer.

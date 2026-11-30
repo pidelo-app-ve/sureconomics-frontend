@@ -4,7 +4,7 @@ import "./i18n/diccionarios";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Layout } from "./pages/Layout";
 import { Home } from "./features/portada";
-import { Pieza } from "./pages/Pieza";
+import { Pieza } from "./features/pieza";
 import { RouteError } from "./pages/RouteError";
 import { RequireAdmin } from "./components/admin/RequireAdmin";
 import { ProveedorIdioma } from "./i18n/ProveedorIdioma";
@@ -94,7 +94,7 @@ export const rutasPublicas = (lang) => [
             // categories no longer exist, and the nearest thing a reader wanted is
             // the cross-format explorer. En su idioma (`Redirigir`): `/en/categoria/x`
             // iba a `/explorar` en español.
-            { path: "articulo/:slug", lazy: pagina(() => import("./pages/PiezaRedirect"), "PiezaRedirect", { lang }) },
+            { path: "articulo/:slug", lazy: pagina(() => import("./features/pieza/PiezaRedirect"), "PiezaRedirect", { lang }) },
             { path: "categoria/:slug", element: <Redirigir to="/explorar" replace /> },
             // One detail page for all six formats; the format sits in the path so
             // the URL reads as what it is.

@@ -1,10 +1,10 @@
 import PropTypes from "prop-types";
-import { Enlace } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { ErrorState, LoadingState } from "../../ui";
+import { Enlace } from "../../../components/Enlace";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { ErrorState, LoadingState } from "../../../ui";
 
 /**
- * Lo que enseña la página de una pieza (`pages/Pieza.jsx`) cuando no tiene pieza que
+ * Lo que enseña la página de una pieza (`Pieza.jsx`) cuando no tiene pieza que
  * enseñar: mientras llega, si no existe y si no se pudo traer. Aparte de la página para
  * poder pintarlos en una prueba: la página solo llega a ellos después de pedir la pieza.
  */

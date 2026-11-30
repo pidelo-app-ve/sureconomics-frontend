@@ -1,9 +1,9 @@
 import PropTypes from "prop-types";
 import { useState } from "react";
-import { useNavegar } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { useUserAuth } from "../../features/cuenta";
-import { useMarcadores } from "../../context/MarcadoresContext";
+import { useNavegar } from "../../../components/Enlace";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { useUserAuth } from "../../cuenta";
+import { useMarcadores } from "../../../context/MarcadoresContext";
 
 /**
  * Guardar una pieza para después.

@@ -265,7 +265,7 @@ export const piezaFromApi = (row) => {
     // de la tarjeta y de la apertura. Solo la del video: un audio no lleva ▶.
     duracionSegundos: row.video_asset?.duration_seconds ?? null,
     // Present means "there is a report to offer"; the URL is handed out by
-    // `documentService`, and quién puede pedirla lo decide el servidor.
+    // `features/pieza/api.js`, and quién puede pedirla lo decide el servidor.
     tieneDocumento: Boolean(row.document_asset),
     paginas: row.document_asset?.pages ?? null,
     // Si la redacción abrió este informe a todo el que entre. Se normaliza a booleano

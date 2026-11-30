@@ -10,7 +10,7 @@ import { LugarYFecha } from "./LugarYFecha";
 import { ANCHOS, CardMedia } from "../../../components/home/CardMedia";
 import { CintaMundial } from "../../../components/home/MarketTicker";
 import { AperturaMoneda, TablaDeMonedas, useMonedas } from "../../monedas";
-import { Retrato } from "../../../components/piece/PieceByline";
+import { Retrato } from "../../../ui/PieceByline";
 import { listaDePiezas, piezaShape } from "../../../components/home/piezaShape";
 import { TituloDePieza } from "../../../ui/TituloDePieza";
 import { IconoPausa } from "../../../components/comun/IconoPausa";

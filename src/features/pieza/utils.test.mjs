@@ -1,18 +1,18 @@
 /**
- * Lo que decide la página de una pieza sin pintar nada (`paginaDePieza.js`), y las
+ * Lo que decide la página de una pieza sin pintar nada (`utils.js`), y las
  * señales para Google que acaban en el `<head>` (`useMetaPagina` → `applyPageMeta`).
  * `npm test`.
  */
 import { test, describe, afterEach } from "node:test";
 import assert from "node:assert/strict";
-import "../i18n/diccionarios.js";
-import { traducir } from "../i18n/motor.js";
-import { piezaFromApi } from "./pieza.js";
-import { applyPageMeta } from "./seo.js";
-import { senalesDeLaPagina } from "../i18n/useMetaPagina.js";
-import { consultaCanonica, esPaginaDeFiltro } from "./canonica.js";
-import { sinPrefijo } from "../i18n/motor.js";
-import { documentoDePrueba } from "../../scripts/pruebas/cabeza.mjs";
+import "../../i18n/diccionarios.js";
+import { traducir } from "../../i18n/motor.js";
+import { piezaFromApi } from "../../lib/pieza.js";
+import { applyPageMeta } from "../../lib/seo.js";
+import { senalesDeLaPagina } from "../../i18n/useMetaPagina.js";
+import { consultaCanonica, esPaginaDeFiltro } from "../../lib/canonica.js";
+import { sinPrefijo } from "../../i18n/motor.js";
+import { documentoDePrueba } from "../../../scripts/pruebas/cabeza.mjs";
 import {
   SE_LEEN,
   estadoDeLaRespuesta,
@@ -20,7 +20,7 @@ import {
   metaDeLaPieza,
   minutosDeLectura,
   tomarPiezaDelHtml,
-} from "./paginaDePieza.js";
+} from "./utils.js";
 
 const t = (clave, vars) => traducir("es", clave, vars);
 const palabras = (n) => Array.from({ length: n }, (_, i) => `p${i}`).join(" ");

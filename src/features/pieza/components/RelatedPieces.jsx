@@ -1,9 +1,9 @@
-import { Enlace } from "../Enlace";
-import { geoPrincipal } from "../../lib/contentFilter";
-import { rutaDePieza } from "../../lib/pieza";
-import { listaDePiezas } from "../home/piezaShape";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { TituloDePieza } from "../../ui/TituloDePieza";
+import { Enlace } from "../../../components/Enlace";
+import { geoPrincipal } from "../../../lib/contentFilter";
+import { rutaDePieza } from "../../../lib/pieza";
+import { listaDePiezas } from "../../../components/home/piezaShape";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { TituloDePieza } from "../../../ui/TituloDePieza";
 
 /**
  * "También te puede interesar": pieces sharing a topic or a place.

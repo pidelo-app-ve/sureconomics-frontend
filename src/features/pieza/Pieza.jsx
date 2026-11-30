@@ -1,27 +1,26 @@
 import { useEffect, useMemo, useState } from "react";
 import PropTypes from "prop-types";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { Enlace, Redirigir } from "../components/Enlace";
-import { sinPrefijo } from "../i18n/motor";
-import { useIdioma } from "../i18n/ProveedorIdioma";
-import { useMetaPagina } from "../i18n/useMetaPagina";
-import { ShareButtons } from "../components/content/ShareButtons";
-import { AnadirEnGoogle } from "../components/comun/AnadirEnGoogle";
-import { FichaDeMoneda, TablaDeMonedas, useMonedas } from "../features/monedas";
-import { BotonDeMarcador } from "../components/content/BotonDeMarcador";
-import {
-  Media,
-  PieceBody,
-  PieceByline,
-  PieceComments,
-  PieceTags,
-  RelatedPieces,
-  SiguienteLectura,
-} from "../components/piece";
-import { MasLeido, MINIMO_MAS_LEIDAS } from "../ui/MasLeido";
-import { UltimaHoraColumna } from "../features/titulares";
-import { useMasLeidas } from "../hooks/useMasLeidas";
-import { enlaceParaCompartir, rutaDeFormato, rutaDePieza } from "../lib/pieza";
+import { Enlace, Redirigir } from "../../components/Enlace";
+import { sinPrefijo } from "../../i18n/motor";
+import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useMetaPagina } from "../../i18n/useMetaPagina";
+import { ShareButtons } from "../../components/content/ShareButtons";
+import { AnadirEnGoogle } from "../../components/comun/AnadirEnGoogle";
+import { FichaDeMoneda, TablaDeMonedas, useMonedas } from "../monedas";
+import { BotonDeMarcador } from "./components/BotonDeMarcador";
+// En el orden del índice de antes (`components/piece/index.js`): así no cambia el orden
+// del paquete de entrada.
+import { Media, PieceBody } from "./components/PieceBody";
+import { PieceByline } from "../../ui/PieceByline";
+import { PieceTags } from "./components/PieceTags";
+import { PieceComments } from "./components/PieceComments";
+import { RelatedPieces } from "./components/RelatedPieces";
+import { SiguienteLectura } from "./components/SiguienteLectura";
+import { MasLeido, MINIMO_MAS_LEIDAS } from "../../ui/MasLeido";
+import { UltimaHoraColumna } from "../titulares";
+import { useMasLeidas } from "../../hooks/useMasLeidas";
+import { enlaceParaCompartir, rutaDeFormato, rutaDePieza } from "../../lib/pieza";
 import {
   SE_LEEN,
   estadoDeLaRespuesta,
@@ -29,20 +28,20 @@ import {
   metaDeLaPieza,
   minutosDeLectura,
   tomarPiezaDelHtml,
-} from "../lib/paginaDePieza";
-import { PiezaCargando, PiezaConError, PiezaNoEncontrada } from "../components/piece/EstadosDeLaPieza";
-import { getPieceFila, getRelatedFilas } from "../services/publicContentService";
-import { piezaFromApi, piezasFromApi } from "../lib/pieza";
-import { useTaxonomy } from "../hooks/useTaxonomy";
-import { useDelayedFlag } from "../hooks/useDelayedFlag";
-import { InvitacionPausa } from "../features/juegos";
-import { ClaveDeLaPieza } from "../components/piece/ClaveDeLaPieza";
+} from "./utils";
+import { PiezaCargando, PiezaConError, PiezaNoEncontrada } from "./components/EstadosDeLaPieza";
+import { getPieceFila, getRelatedFilas } from "../../services/publicContentService";
+import { piezaFromApi, piezasFromApi } from "../../lib/pieza";
+import { useTaxonomy } from "../../hooks/useTaxonomy";
+import { useDelayedFlag } from "../../hooks/useDelayedFlag";
+import { InvitacionPausa } from "../juegos";
+import { ClaveDeLaPieza } from "./components/ClaveDeLaPieza";
 import {
   ESPACIOS,
   ESPACIOS_DE_SITIO,
   EspacioPublicitario,
   useEspacios,
-} from "../features/publicidad";
+} from "../publicidad";
 
 /**
  * Detail page for a piece of any format.
@@ -52,8 +51,8 @@ import {
  * and five near-identical pages would drift apart on the first change.
  *
  * Lo que decide sin pintar (el estado tras pedir la pieza, los minutos, el título y
- * las señales para Google) vive en `lib/paginaDePieza.js`; lo que enseña sin pieza
- * (cargando, no existe, error), en `components/piece/EstadosDeLaPieza.jsx`.
+ * las señales para Google) vive en `utils.js`; lo que enseña sin pieza
+ * (cargando, no existe, error), en `components/EstadosDeLaPieza.jsx`.
  */
 
 /**

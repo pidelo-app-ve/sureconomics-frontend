@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
-import { formatearFecha } from "../../i18n/motor";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { formatearFecha } from "../../../i18n/motor";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
 
 export const CommentList = ({ comments, textoVacio }) => {
   const { t } = useIdioma();

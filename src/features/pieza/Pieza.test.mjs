@@ -5,16 +5,16 @@
  * La pieza llega como en producción: dentro del HTML (`<script id="se-pieza">`, lo pone
  * `api/pieza.js`). Sin ella la página empieza cargando y la pide a la API en un efecto,
  * que aquí no corre: lo que pasa después (404, error) se prueba por partes, con
- * `estadoDeLaRespuesta`/`estadoDelFallo` (`lib/paginaDePieza.test.mjs`) y pintando los
- * estados (`components/piece/EstadosDeLaPieza.jsx`) aquí abajo.
+ * `estadoDeLaRespuesta`/`estadoDelFallo` (`utils.test.mjs`) y pintando los
+ * estados (`components/EstadosDeLaPieza.jsx`) aquí abajo.
  */
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
-import { pintarEn, textoDe } from "../../scripts/pruebas/pintar.mjs";
-import { cargarIdioma, traducir } from "../i18n/motor.js";
+import { pintarEn, textoDe } from "../../../scripts/pruebas/pintar.mjs";
+import { cargarIdioma, traducir } from "../../i18n/motor.js";
 import { Pieza } from "./Pieza.jsx";
-import { PiezaCargando, PiezaConError, PiezaNoEncontrada } from "../components/piece/EstadosDeLaPieza.jsx";
+import { PiezaCargando, PiezaConError, PiezaNoEncontrada } from "./components/EstadosDeLaPieza.jsx";
 
 const PATRONES = ["noticias/:slug", "articulos/:slug", "editorial/:slug", "entrevistas/:slug", "informes/:slug", "podcast/:slug"];
 

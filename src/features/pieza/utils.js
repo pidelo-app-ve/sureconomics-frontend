@@ -1,11 +1,11 @@
 /**
- * Lo que decide la página de una pieza (`pages/Pieza.jsx`) sin pintar nada: de dónde
+ * Lo que decide la página de una pieza (`Pieza.jsx`) sin pintar nada: de dónde
  * sale la pieza, en qué estado queda tras pedirla, cuántos minutos se tarda en leerla y
  * qué título y qué señales para Google lleva. Sin React, para poder probarlo
- * (`paginaDePieza.test.mjs`).
+ * (`utils.test.mjs`). Antes, `lib/paginaDePieza.js`.
  */
-import { BRAND } from "../config/sitio";
-import { temaPrincipal } from "./contentFilter";
+import { BRAND } from "../../config/sitio";
+import { temaPrincipal } from "../../lib/contentFilter";
 
 /** Formatos que se leen: los demás se ven o se escuchan, y sus minutos son otros. */
 export const SE_LEEN = new Set(["noticia", "articulo", "editorial", "informe"]);

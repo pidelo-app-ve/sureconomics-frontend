@@ -18,7 +18,8 @@ un tope que solo baja.
   las usan.
 - **Componentes compartidos: `src/ui/`.** Lo que usan tres temas o más, sin lógica de
   ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), el título de una
-  pieza (`ui/TituloDePieza.jsx`) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
+  pieza (`ui/TituloDePieza.jsx`), su firma (`ui/PieceByline.jsx`: pieza, primera plana y
+  vista previa del panel) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
   «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la
   confirmación, `useAdminConfirm.jsx`, y las páginas de una lista,
   `PaginasDeLaLista.jsx`), que es una carpeta del panel como las demás: el sitio no la
@@ -35,7 +36,7 @@ un tope que solo baja.
 | Boletín «Entorno en Viñetas» (alta, invitación, baja, `/entorno`, panel de números y suscriptores) | `src/features/boletin` |
 | Portada | `src/features/portada` (la página, la primera plana y lo que solo usa ella); qué pieza abre y qué foto se precarga, `lib/apertura.js` (lo comparte con su HTML); su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js`; la caché de la primera página, `hooks/usePieces.js` |
 | Tarjetas y rejillas de cada formato, el buscador y la cinta de mercado | `components/home` (los usan la portada, los listados y la cabecera) |
-| Pieza (artículo, video, informe) | `pages/Pieza.jsx`, `components/piece`, `lib/pieza.js` |
+| Pieza (artículo, video, informe) | `src/features/pieza` (la página, `/articulo/<slug>`, el cuerpo, los comentarios y lo que solo usa ella); la firma, `ui/PieceByline.jsx` (también en la portada y la vista previa del panel); cómo llega una pieza de la API, `lib/pieza.js`; su HTML para buscadores y redes, `api/pieza.js` |
 | Listados y búsqueda | `pages/Articulos.jsx`, `Audiovisual.jsx`, `Explorar.jsx` |
 | Cuenta del lector (entrar, registro, recuperar, `/cuenta/…`, la sesión del lector en React) | `src/features/cuenta` (su hoja sigue en `styles/cuenta.css`; el cliente y el almacén de la sesión, en `lib/userApi.js` y `lib/userAuthStorage.js`) |
 | Resumen diario | `pages/Resumen.jsx`, `services/resumenService.js`, `components/admin/resumen` |

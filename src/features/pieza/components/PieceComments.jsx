@@ -1,11 +1,11 @@
 import PropTypes from "prop-types";
 import { Suspense, lazy, useCallback, useEffect, useState } from "react";
-import { CommentList } from "../comments/CommentList";
-import { useUserAuth } from "../../features/cuenta";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { useClaveIdempotente } from "../../hooks/useClaveIdempotente";
-import { contentService } from "../../services/contentService";
-import { postComment } from "../../services/userMeService";
+import { CommentList } from "./CommentList";
+import { useUserAuth } from "../../cuenta";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { useClaveIdempotente } from "../../../hooks/useClaveIdempotente";
+import { contentService } from "../apiDeComentarios";
+import { postComment } from "../../../services/userMeService";
 
 /**
  * Los comentarios de una pieza: los aprobados, y la caja para dejar otro.
@@ -32,7 +32,7 @@ const POR_PAGINA = 50;
 // La caja de comentar baja aparte, a la vez que los comentarios: va al final de la pieza.
 // Si no llega, se calla, como la lista.
 const CommentComposer = lazy(() =>
-  import("../comments/CommentComposer")
+  import("./CommentComposer")
     .then((m) => ({ default: m.CommentComposer }))
     .catch(() => ({ default: () => null }))
 );

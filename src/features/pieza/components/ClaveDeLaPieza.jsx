@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { Suspense, lazy, useState } from "react";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { rutaDePieza } from "../../lib/pieza";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { rutaDePieza } from "../../../lib/pieza";
 import "./claveDeLaPieza.css";
 
 /**
@@ -12,7 +12,7 @@ import "./claveDeLaPieza.css";
  * pieza. Quien lee y se va no paga nada; quien se queda, juega ahí mismo, sin cambiar
  * de página.
  */
-const Clave = lazy(() => import("../../juegos/clave/Clave").then((m) => ({ default: m.Clave })));
+const Clave = lazy(() => import("../../../juegos/clave/Clave").then((m) => ({ default: m.Clave })));
 
 export const ClaveDeLaPieza = ({ pieza }) => {
   const { t } = useIdioma();

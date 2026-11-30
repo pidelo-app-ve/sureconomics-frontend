@@ -109,27 +109,36 @@ const tallaParaSrc = (url, ancho, anchoOriginal) => {
   return tallaEnR2(url, caben.length ? caben[caben.length - 1] : utiles[0]);
 };
 
+/** Una dirección de nuestro bucket sin nada raro: letras, cifras, `_`, `-`, `.` y `/`. */
+const DIRECCION_LIMPIA = /^\/media\/[\w/.-]+$/;
+
 /**
  * El cuerpo de una pieza con cada foto de nuestro bucket pidiendo una talla en `src`, no la
  * original. Las fotos del cuerpo se guardan con su `srcset` (`atributosDeAsset`), así que la
  * talla se toma de ahí, la mayor hasta 1.400 px: es una que existe seguro. Una foto sin
  * `srcset`, de fuera, o un HTML sin fotos, salen tal cual. Lo usan la página (`Cuerpo`) y el
  * HTML que sirve `api/pieza.js`, con el mismo resultado.
+ *
+ * Solo se tocan direcciones limpias (`DIRECCION_LIMPIA`), y el cambio va con una función y
+ * no con un texto de reemplazo: en un texto, `$'`, `` $` `` o `$&` dentro de la dirección
+ * copiaban trozos de la etiqueta, y un cuerpo que pasa el saneador del backend acababa con
+ * un `onerror` de verdad (revisión del 30-nov-2026).
  */
 export const cuerpoConTallas = (html) =>
   String(html ?? "").replace(/<img\b[^>]*>/gi, (etiqueta) => {
     const src = /\ssrc\s*=\s*"([^"]*)"/i.exec(etiqueta);
     const srcset = /\ssrcset\s*=\s*"([^"]*)"/i.exec(etiqueta);
-    if (!src || !srcset || !esDeNuestroBucket(src[1]) || sinTallas(src[1])) return etiqueta;
+    if (!src || !srcset || !DIRECCION_LIMPIA.test(src[1]) || sinTallas(src[1])) return etiqueta;
     let mejor = null;
     for (const candidata of srcset[1].split(",")) {
       const [direccion, descriptor] = candidata.trim().split(/\s+/);
       const ancho = /^(\d+)w$/.exec(descriptor ?? "");
       if (!ancho) continue;
       const n = Number(ancho[1]);
-      if (n <= 1400 && direccion === tallaEnR2(src[1], n) && (!mejor || n > mejor[1])) mejor = [direccion, n];
+      const suya = direccion === tallaEnR2(src[1], n) && DIRECCION_LIMPIA.test(direccion);
+      if (n <= 1400 && suya && (!mejor || n > mejor[1])) mejor = [direccion, n];
     }
-    return mejor ? etiqueta.replace(src[0], ` src="${mejor[0]}"`) : etiqueta;
+    return mejor ? etiqueta.replace(src[0], () => ` src="${mejor[0]}"`) : etiqueta;
   });
 
 /**

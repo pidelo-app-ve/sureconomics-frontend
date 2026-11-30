@@ -116,6 +116,19 @@ const AJENA = '<img src="/media/image/2026/11/g-abc.jpg" srcset="/media/image/20
 check("sin srcset, de fuera o con un srcset que no es suyo: tal cual",
   cuerpoConTallas(SIN_SRCSET) === SIN_SRCSET && cuerpoConTallas(DE_FUERA) === DE_FUERA && cuerpoConTallas(AJENA) === AJENA);
 check("sin HTML, nada", cuerpoConTallas(null) === "" && cuerpoConTallas("<p>hola</p>") === "<p>hola</p>");
+// Los patrones de `String.replace` ($' $` $&) dentro de una dirección: el saneador del
+// backend los deja pasar, y con un reemplazo de texto metían un `onerror` de verdad (revisión
+// del 30-nov-2026). Ahora solo se toca una dirección limpia (`/media/` y nombre sencillo).
+for (const patron of ["$'", "$`", "$&", "$$", "$1"]) {
+  const malicioso =
+    `<figure><img src="/media/a${patron}.jpg" srcset="/media/a${patron}-640.jpg 640w, ` +
+    'x/onerror=document.title=String.fromCharCode(80,87,78)// 1w" alt="x"></figure>';
+  const salida = cuerpoConTallas(malicioso);
+  check(`una dirección con ${patron} se deja tal cual, sin onerror nuevo`,
+    salida === malicioso && !/<img[^>]*\sonerror=/i.test(salida.replace(/srcset="[^"]*"/, "")), salida);
+}
+const PELIGROSA = '<img src="/media/a.jpg" srcset="/media/a-640.jpg" onerror="x" 640w">';
+check("un srcset que no se puede leer no cambia nada", cuerpoConTallas(PELIGROSA) === PELIGROSA, cuerpoConTallas(PELIGROSA));
 
 console.log("miniatura (el panel)");
 const m = miniatura(GRANDE, 7457);

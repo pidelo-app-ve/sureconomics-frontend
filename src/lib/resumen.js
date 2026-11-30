@@ -4,7 +4,7 @@
  *
  * Solo importaciones con extensión: `node src/lib/resumen.test.mjs` lo carga sin Vite.
  */
-import { tallasHastaLaOriginal } from "./fotoDePieza.js";
+import { imagenAncho, tallasHastaLaOriginal } from "./fotoDePieza.js";
 
 /** La dirección del backend es absoluta; dentro del sitio se navega con la ruta. */
 export const rutaInterna = (url) => {
@@ -70,5 +70,8 @@ export const fotoDelResumen = (imagen) => {
   const src = imagen?.url;
   const ancho = Number.isInteger(imagen?.ancho) && imagen.ancho > 0 ? imagen.ancho : null;
   const srcSet = src && ancho ? tallasHastaLaOriginal(src, ancho) : null;
-  return srcSet ? { src, srcSet, sizes: sizesDelResumen(ancho) } : { src };
+  // En `src`, la mayor talla (`imagenAncho`); la original, de plan B (`useFotoConRespaldo`).
+  return srcSet
+    ? { src: imagenAncho(src, 1400, ancho), original: src, srcSet, sizes: sizesDelResumen(ancho) }
+    : { src };
 };

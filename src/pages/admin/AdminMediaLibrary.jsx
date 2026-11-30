@@ -21,6 +21,7 @@ import { useBuscadorConEspera } from "../../hooks/useBuscadorConEspera";
 import { useAdminToast } from "../../context/AdminToastContext";
 import { useAuth } from "../../context/AuthContext";
 import { enlaceWeb } from "../../lib/enlaces";
+import { miniatura } from "../../lib/fotoDePieza";
 import { paginaQueExiste } from "../../lib/listasDelPanel";
 import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
 import { recorridoArchivos } from "../../lib/guias/guiaArchivos";
@@ -319,7 +320,7 @@ export const AdminMediaLibrary = () => {
                                             {row.kind === "image" && row.url ? (
                                                 <img
                                                     className="se-media-mini"
-                                                    src={row.url}
+                                                    {...miniatura(row.url, row.width)}
                                                     alt=""
                                                     width="40"
                                                     height="40"

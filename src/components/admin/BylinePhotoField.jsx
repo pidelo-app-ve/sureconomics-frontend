@@ -7,6 +7,7 @@ import {
   uploadAdminMediaImage,
 } from "../../services/adminMediaService";
 import { adminErrorMessage } from "../../lib/adminErrorMessage";
+import { miniatura } from "../../lib/fotoDePieza";
 
 /**
  * El retrato de quien firma, elegido de la biblioteca.
@@ -249,7 +250,7 @@ export const BylinePhotoField = ({ id, value, asset, byline, onChange }) => {
                     }
                     onClick={() => elegir(fila)}
                   >
-                    <img src={fila.url || ""} alt="" width="48" height="48" loading="lazy" />
+                    <img {...miniatura(fila.url, fila.width)} alt="" width="48" height="48" loading="lazy" />
                     <span className="se-retrato__opcion-nombre">{comoSeLlama(fila)}</span>
                   </button>
                 </li>

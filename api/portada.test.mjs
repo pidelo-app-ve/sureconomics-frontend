@@ -361,8 +361,8 @@ console.log("la apertura, a la vista antes de React");
   const srcset = imagenSrcSet("/media/image/2026/11/foto-1.jpg", ANCHOS_DE_TARJETA, 1536);
   check("la foto, quieta: sin el barrido de entrada, entera desde el primer pintado (el LCP)",
     anticipo.includes('<div class="se-plana__foto"><a class="se-plana__media se-plana__media--quieta" href="/noticias/pieza-1" tabindex="-1"><img '));
-  check("la foto de la apertura: la que se precarga, con prioridad",
-    anticipo.includes(`<img class="se-artcard__img" src="/media/image/2026/11/foto-1.jpg" srcset="${srcset}" sizes="${SIZES_PRINCIPAL}" alt="" loading="eager" fetchpriority="high" decoding="async" />`) &&
+  check("la foto de la apertura: la que se precarga, con prioridad, y en src la talla de 1100 y no la original",
+    anticipo.includes(`<img class="se-artcard__img" src="/media/image/2026/11/foto-1-1100.jpg" srcset="${srcset}" sizes="${SIZES_PRINCIPAL}" alt="" loading="eager" fetchpriority="high" decoding="async" />`) &&
       h.includes(`imagesrcset="${srcset}" imagesizes="${SIZES_PRINCIPAL}"`));
   check("titular y entradilla de la que manda, enlazados a la pieza y fuera del tabulador",
     anticipo.includes('<h3 class="se-plana__titulo"><a href="/noticias/pieza-1" tabindex="-1">Titular número 1</a></h3><p class="se-plana__resumen">Entradilla de la pieza 1.</p>'));
@@ -398,7 +398,7 @@ console.log("la apertura, a la vista antes de React");
   check("titulares de más de un día: las noticias, como la página", !viejos.includes("De anteayer") && viejos.includes('se-plana__uh-titulo" href="/noticias/pieza-5"'));
 
   const encuadrada = armarPortada(SHELL, { filas: [fila(1, { imagen_foco: "30,70" })], ahora: HORA });
-  check("con el encuadre de la redacción", encuadrada.includes('<img class="se-artcard__img" src="/media/image/2026/11/foto-1.jpg" style="object-position:30% 70%" srcset='));
+  check("con el encuadre de la redacción", encuadrada.includes('<img class="se-artcard__img" src="/media/image/2026/11/foto-1-1100.jpg" style="object-position:30% 70%" srcset='));
   const informe = armarPortada(SHELL, {
     filas: [fila(1, { format: "informe", en_portada: true, destacada_hasta: new Date(HORA + 3600_000).toISOString() })],
     ahora: HORA,

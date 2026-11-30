@@ -39,8 +39,8 @@ console.log("fotoDelResumen");
 {
   const BANCO = { url: "/media/image/2026/11/banco-de-venezuela-27e65ae58ec6.jpg", ancho: 900, alto: 506 };
   const foto = fotoDelResumen(BANCO);
-  check("una de 900: la original de src y las tallas en srcset",
-    foto.src === BANCO.url &&
+  check("una de 900: la talla de 640 en src (no la original), la original de plan B y las tallas en srcset",
+    foto.src === "/media/image/2026/11/banco-de-venezuela-27e65ae58ec6-640.jpg" && foto.original === BANCO.url &&
       foto.srcSet === "/media/image/2026/11/banco-de-venezuela-27e65ae58ec6-640.jpg 640w, /media/image/2026/11/banco-de-venezuela-27e65ae58ec6.jpg 900w" &&
       foto.sizes === sizesDelResumen(900),
     foto);
@@ -51,6 +51,7 @@ console.log("fotoDelResumen");
 
   const png = fotoDelResumen({ url: "/media/image/2026/11/p.png", ancho: 1536, alto: 1024 });
   check("el PNG de 1.536: nunca la original (la de 1400 basta)", !png.srcSet.includes("p.png 1536w"), png);
+  check("y en src, la de 1400", png.src === "/media/image/2026/11/p-1400.png", png);
   check("el PNG en un teléfono de 390 a 3x: la de 1100 (pide 1026)",
     tallaElegida(png.srcSet, png.sizes, 390, 3).w === 1100);
 

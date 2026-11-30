@@ -70,13 +70,45 @@ const MarcaDeVideo = ({ pieza }) =>
 
 MarcaDeVideo.propTypes = { pieza: PropTypes.object.isRequired };
 
+/**
+ * Qué pide la foto de una tarjeta, y su cadena de planes B (cada `alFallar` baja un paso):
+ *
+ * 1. con `pequena` (se ve a menos de 320 px, la miniatura de una noticia), también las
+ *    tallas pequeñas y la original; una foto de antes de esas tallas no las tiene, así que
+ *    si la elegida no carga se vuelve a
+ * 2. las tallas de siempre, con una talla en `src` (`imagenAncho`: un rastreador o quien no
+ *    entiende `srcset` baja el `src` tal cual); si tampoco cargan (a la foto le faltan),
+ * 3. la original, sola, sin `srcset`; y si tampoco,
+ * 4. `fallo`: la tarjeta pinta el relleno de color.
+ *
+ * Un paso que no cambiaría nada se salta (sin pequeñas, o una foto cuya talla es ella misma).
+ */
+export const useFotoDeTarjeta = ({ url, ancho, anchoOriginal, pequena }) => {
+  const [paso, setPaso] = useState(pequena ? 1 : 2);
+  const talla = imagenAncho(url, ancho, anchoOriginal);
+  const fallo = paso >= 4;
+  const soloOriginal = paso === 3;
+  const conPequenas = paso === 1;
+  const alFallar = () => setPaso((p) => (p === 2 && talla === url ? 4 : p + 1));
+  return {
+    fallo,
+    src: soloOriginal ? url : talla,
+    // El ancho original decide qué tallas existen en nuestro bucket. Para Cloudinary se
+    // ignora: allí los anchos los calcula el servidor.
+    srcSet: soloOriginal
+      ? undefined
+      : (imagenSrcSet(url, ANCHOS, anchoOriginal, { pequenas: conPequenas, original: conPequenas }) ?? undefined),
+    alFallar,
+  };
+};
+
 export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena }) => {
-  const [fallo, setFallo] = useState(false);
-  // `pequena`: la tarjeta se ve a menos de 320 px (la miniatura de una noticia), así que
-  // se ofrecen también las tallas pequeñas y la original. Una foto de antes de esas tallas
-  // no las tiene: si la elegida no carga, se vuelve a las de siempre, no al relleno.
-  const [sinPequenas, setSinPequenas] = useState(false);
-  const conPequenas = Boolean(pequena) && !sinPequenas;
+  const foto = useFotoDeTarjeta({
+    url: pieza.imagenUrl,
+    ancho,
+    anchoOriginal: pieza.imagenAnchoOriginal,
+    pequena: Boolean(pequena),
+  });
 
   // El sello va aquí y no en cada rejilla porque cinco de las seis pintan su imagen
   // a través de este componente. La que falta es la de entrevistas, que tiene su
@@ -85,21 +117,15 @@ export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena })
   // Sale como hermano de la imagen, no envuelto con ella: el contenedor de la
   // tarjeta ya es la caja 16/9 que recorta, y meter un envoltorio de por medio
   // habría movido la maqueta de las cinco rejillas.
-  if (pieza.imagenUrl && !fallo) {
+  if (pieza.imagenUrl && !foto.fallo) {
     return (
       <>
         <img
           className="se-artcard__img"
-          src={imagenAncho(pieza.imagenUrl, ancho)}
+          // Una talla y no la original, y sus planes B (ver `useFotoDeTarjeta`).
+          src={foto.src}
           style={estiloDeFoto(pieza)}
-          // El ancho original decide qué tallas existen en nuestro bucket. Para
-          // Cloudinary se ignora: allí los anchos los calcula el servidor.
-          srcSet={
-            imagenSrcSet(pieza.imagenUrl, ANCHOS, pieza.imagenAnchoOriginal, {
-              pequenas: conPequenas,
-              original: conPequenas,
-            }) ?? undefined
-          }
+          srcSet={foto.srcSet}
           sizes={sizes}
           alt=""
           // Con `prioridad`, ya y antes que lo demás: es la foto que abre la portada, lo
@@ -115,8 +141,7 @@ export const CardMedia = ({ pieza, ancho, etiqueta, sizes, prioridad, pequena })
           onLoad={prioridad ? fotoPrincipalLista : undefined}
           onError={() => {
             if (prioridad) fotoPrincipalLista();
-            if (conPequenas) setSinPequenas(true);
-            else setFallo(true);
+            foto.alFallar();
           }}
         />
         <SelloEducativo pieza={pieza} />

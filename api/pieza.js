@@ -44,7 +44,7 @@
 // Los mismos módulos que usa la página, para que la foto del HTML previo sea la que
 // pinta React. Con extensión y sin importaciones propias: Node los carga sin Vite.
 import { enlaceWeb } from "../src/lib/enlaces.js";
-import { fotoDePortada, posicionDeFoco } from "../src/lib/fotoDePieza.js";
+import { cuerpoConTallas, fotoDePortada, imagenAncho, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -239,6 +239,20 @@ export const cuerpoSeguro = (html) =>
  * Google no hace nada distinto con los subtipos de opinión o análisis, y uno mal
  * elegido es peor que el genérico.
  */
+/**
+ * Para la ficha de Google, además de la de compartir (1200x630, recortada): la foto entera,
+ * en su talla de 1.400 px, si la tiene (una original de más de 1.400 de nuestro bucket).
+ * Google pide imágenes de al menos 1.200 de ancho y en varias proporciones; la recortada
+ * puede dejar fuera lo importante de la foto.
+ */
+export const fotoEnteraParaGoogle = (pieza) => {
+  const ruta = pieza?.image_asset?.url;
+  const ancho = pieza?.image_asset?.width;
+  if (!ruta || !ruta.startsWith("/media/") || !Number.isInteger(ancho) || ancho <= 1400) return null;
+  const talla = imagenAncho(ruta, 1400, ancho);
+  return talla !== ruta && /-1400\.[a-z]+$/i.test(talla) ? `${SITIO}${talla}` : null;
+};
+
 export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   // En la pieza de un lector (`firma_de_colaborador`), `byline` es el nombre que se copió
   // de su cuenta al aceptarla: una persona, se llame como se llame.
@@ -252,7 +266,7 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
     url,
     headline: String(pieza.title).slice(0, 110),
     description: descripcionDe(pieza) || undefined,
-    image: imagen?.url ? [imagen.url] : undefined,
+    image: imagen?.url ? [imagen.url, fotoEnteraParaGoogle(pieza)].filter(Boolean) : undefined,
     datePublished: pieza.published_at || undefined,
     dateModified: pieza.updated_at || pieza.published_at || undefined,
     inLanguage: idioma,
@@ -317,7 +331,8 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     entradilla ? `<p class="se-piece__lead se-piece__lead--head">${escapar(entradilla)}</p>` : "",
     `</div>${img ? `<div class="se-piece__head-media">${img}</div>` : ""}</header>`,
     `<p class="se-piece__meta">${en ? "By" : "Por"} ${escapar(firma)}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
-    `<div class="se-piece__body">${cuerpoSeguro(pieza.content)}</div>`,
+    // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
+    `<div class="se-piece__body">${cuerpoConTallas(cuerpoSeguro(pieza.content))}</div>`,
     `</article></div></section></main>`,
   ];
   void imagen;

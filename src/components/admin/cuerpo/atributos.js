@@ -8,8 +8,9 @@ const ANCHOS_DEL_CUERPO = [640, 1100, 1400];
  * Lo que guarda la foto en el cuerpo a partir de un archivo de la biblioteca (el que
  * devuelve la subida o el que se elige ya subido).
  *
- * - **`src`**: la talla de 1400 si el archivo vive en Cloudinary (que la genera al vuelo);
- *   la original si vive en nuestro bucket, que no redimensiona al vuelo.
+ * - **`src`**: la talla de 1400: la de Cloudinary (que la genera al vuelo) o, en nuestro
+ *   bucket, la mayor de las que el servidor generó al subir (`imagenAncho`); la original
+ *   solo si no tiene tallas (sin ancho conocido, SVG, GIF o de 640 px o menos).
  * - **`srcset`**: las tallas que existen de verdad, para que el teléfono no descargue la
  *   foto entera. Nula si no hay ninguna que ofrecer.
  * - **`width`/`height`**: las medidas de la original, para que el navegador reserve el
@@ -20,7 +21,7 @@ export const atributosDeAsset = (fila) => {
   if (!url) return null;
   const srcset = imagenSrcSet(url, ANCHOS_DEL_CUERPO, fila.width ?? null);
   return {
-    src: imagenAncho(url, 1400),
+    src: imagenAncho(url, 1400, fila.width ?? null),
     srcset: srcset || null,
     sizes: srcset ? SIZES_DEL_CUERPO : null,
     width: fila.width ? String(fila.width) : null,

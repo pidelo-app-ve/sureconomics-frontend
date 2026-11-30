@@ -24,11 +24,17 @@
  * `f_auto` entrega WebP o AVIF a quien los acepte, `q_auto` ajusta la compresión, y
  * `c_fill` recorta al encuadre en vez de deformar.
  *
- * Solo toca direcciones de Cloudinary y solo cuando no traen ya una transformación
- * — `featured_image_url` es un campo libre y puede apuntar a cualquier sitio, que
- * se devuelve intacto.
+ * En Cloudinary, solo cuando no traen ya una transformación — `featured_image_url` es un
+ * campo libre y puede apuntar a cualquier sitio, que se devuelve intacto.
+ *
+ * En nuestro bucket (30-nov-2026), una de las tallas que el servidor generó al subir, si
+ * se sabe el ancho de la original (`anchoOriginal`; ver `tallaParaSrc`). Es lo que va en el
+ * `src` de cada `<img>`: el navegador elige del `srcset` y no lo baja, pero los
+ * rastreadores, los lectores de vistas previas y quien no entiende `srcset` piden el `src`
+ * tal cual, y era la original: 4 MB por una foto de 7.457 px que en la tarjeta se ve a 400.
  */
-export const imagenAncho = (url, ancho) => {
+export const imagenAncho = (url, ancho, anchoOriginal = null) => {
+  if (esDeNuestroBucket(url)) return tallaParaSrc(url, ancho, anchoOriginal);
   if (!url || !url.includes("res.cloudinary.com")) return url;
   const marca = "/image/upload/";
   const corte = url.indexOf(marca);
@@ -83,6 +89,77 @@ const tallaEnR2 = (ruta, ancho) => {
   return `${ruta.slice(0, barra + 1)}${nombre.slice(0, punto)}-${ancho}${nombre.slice(punto)}`;
 };
 
+/** Un SVG o un GIF no tienen tallas: el servidor los guarda tal cual (ver `imagenSrcSet`). */
+const sinTallas = (url) => /\.(svg|gif)(\?|$)/i.test(url);
+
+/**
+ * La talla de nuestro bucket que va en `src`: la mayor de las de siempre (`ANCHOS_EN_R2`)
+ * que no pase de `ancho`, o la menor si `ancho` es más chico que todas. Solo las que
+ * existen: menores que la original, como en `imagenSrcSet`.
+ *
+ * La original, como antes, solo cuando no hay talla que dar: sin ancho conocido (una pieza
+ * vieja, sin ficha: no se sabe qué tallas tiene y una que no existe es un 404), un SVG o un
+ * GIF, o una foto de 640 px o menos (no tiene tallas grandes, y pesa poco).
+ */
+const tallaParaSrc = (url, ancho, anchoOriginal) => {
+  if (!Number.isInteger(anchoOriginal) || anchoOriginal <= 0 || sinTallas(url)) return url;
+  const utiles = ANCHOS_EN_R2.filter((a) => a < anchoOriginal);
+  if (!utiles.length) return url;
+  const caben = utiles.filter((a) => a <= ancho);
+  return tallaEnR2(url, caben.length ? caben[caben.length - 1] : utiles[0]);
+};
+
+/** Una dirección de nuestro bucket sin nada raro: letras, cifras, `_`, `-`, `.` y `/`. */
+const DIRECCION_LIMPIA = /^\/media\/[\w/.-]+$/;
+
+/**
+ * El cuerpo de una pieza con cada foto de nuestro bucket pidiendo una talla en `src`, no la
+ * original. Las fotos del cuerpo se guardan con su `srcset` (`atributosDeAsset`), así que la
+ * talla se toma de ahí, la mayor hasta 1.400 px: es una que existe seguro. Una foto sin
+ * `srcset`, de fuera, o un HTML sin fotos, salen tal cual. Lo usan la página (`Cuerpo`) y el
+ * HTML que sirve `api/pieza.js`, con el mismo resultado.
+ *
+ * Solo se tocan direcciones limpias (`DIRECCION_LIMPIA`), y el cambio va con una función y
+ * no con un texto de reemplazo: en un texto, `$'`, `` $` `` o `$&` dentro de la dirección
+ * copiaban trozos de la etiqueta, y un cuerpo que pasa el saneador del backend acababa con
+ * un `onerror` de verdad (revisión del 30-nov-2026).
+ */
+export const cuerpoConTallas = (html) =>
+  String(html ?? "").replace(/<img\b[^>]*>/gi, (etiqueta) => {
+    const src = /\ssrc\s*=\s*"([^"]*)"/i.exec(etiqueta);
+    const srcset = /\ssrcset\s*=\s*"([^"]*)"/i.exec(etiqueta);
+    if (!src || !srcset || !DIRECCION_LIMPIA.test(src[1]) || sinTallas(src[1])) return etiqueta;
+    let mejor = null;
+    for (const candidata of srcset[1].split(",")) {
+      const [direccion, descriptor] = candidata.trim().split(/\s+/);
+      const ancho = /^(\d+)w$/.exec(descriptor ?? "");
+      if (!ancho) continue;
+      const n = Number(ancho[1]);
+      const suya = direccion === tallaEnR2(src[1], n) && DIRECCION_LIMPIA.test(direccion);
+      if (n <= 1400 && suya && (!mejor || n > mejor[1])) mejor = [direccion, n];
+    }
+    return mejor ? etiqueta.replace(src[0], () => ` src="${mejor[0]}"`) : etiqueta;
+  });
+
+/**
+ * Para una miniatura del panel: `src` con una talla (`imagenAncho`) y, si esa talla no
+ * carga (una foto a la que le faltan), la original una sola vez. Se cambia en el propio
+ * elemento para no tener que llevar estado en cada lista.
+ */
+export const miniatura = (url, anchoOriginal, ancho = 640) => {
+  const src = imagenAncho(url || "", ancho, anchoOriginal);
+  if (!url || src === url) return { src: url || "" };
+  return {
+    src,
+    onError: (evento) => {
+      const img = evento.currentTarget;
+      if (img.dataset.original) return;
+      img.dataset.original = "1";
+      img.src = url;
+    },
+  };
+};
+
 /**
  * Con `pequenas`, también las tallas pequeñas (si es un JPEG; ver `ANCHOS_PEQUENOS`), y
  * con `original`, la original al final con su ancho: en una foto de menos de 640 las
@@ -102,7 +179,7 @@ export const imagenSrcSet = (url, anchos, anchoOriginal = null, { pequenas = fal
     // porque el navegador lo dibuja al tamaño que haga falta. Pedir `-640.svg` era un 404.
     // Un GIF animado tampoco (reescalarlo lo aplanaría a un fotograma), y desde aquí no se
     // sabe si lo es: un GIF se sirve entero.
-    if (/\.(svg|gif)(\?|$)/i.test(url)) return null;
+    if (sinTallas(url)) return null;
     const lista = pequenas && esJpeg(url) ? [...ANCHOS_PEQUENOS, ...ANCHOS_EN_R2] : ANCHOS_EN_R2;
     const utiles = anchoOriginal
       ? lista.filter((a) => a < anchoOriginal)
@@ -226,7 +303,8 @@ export const SIZES_DE_CABECERA =
 export const fotoDePortada = (url, ancho = null, alto = null) => {
   const medida = Number.isInteger(ancho) && Number.isInteger(alto) && ancho > 0 && alto > 0;
   return {
-    src: imagenAncho(url, 1400),
+    // La talla de 1.400 (o la mayor que tenga), no la original: ver `imagenAncho`.
+    src: imagenAncho(url, 1400, ancho),
     srcSet: imagenSrcSet(url, ANCHOS_DE_PORTADA, ancho) ?? undefined,
     sizes: SIZES_DE_CABECERA,
     width: medida ? ancho : undefined,

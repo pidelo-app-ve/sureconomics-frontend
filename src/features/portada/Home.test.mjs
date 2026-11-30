@@ -150,6 +150,15 @@ describe("con datos", () => {
     assert.ok(!contiene(html, es("portada.inicio.noSePudoCargar")));
   });
 
+  test("ninguna foto pide la original en src: los rastreadores bajan el src, no el srcset", async () => {
+    // Como la de 7.457 px y 4 MB de la portada del 30-nov-2026: en src, una talla.
+    conPiezas(filas().map((f) => ({ ...f, image_asset: { url: `/media/image/2026/11/foto-${f.id}-abc.jpg`, width: 7457, height: 4974 } })));
+    const html = await abrir();
+    const srcs = [...html.matchAll(/<img\b[^>]*\ssrc="([^"]*)"/g)].map((m) => m[1]).filter((s) => s.startsWith("/media/"));
+    assert.ok(srcs.length >= 5, `solo ${srcs.length} fotos`);
+    assert.deepEqual(srcs.filter((s) => !/-(640|1100|1400)\.jpg$/.test(s)), []);
+  });
+
   test("cada pieza sale una sola vez (la editorial de arriba no se repite abajo)", async () => {
     conPiezas(filas());
     const html = await abrir();

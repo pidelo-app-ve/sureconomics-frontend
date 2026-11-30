@@ -1,7 +1,7 @@
 import { Enlace } from "../../../components/Enlace";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { estiloDeFoto, rutaDePieza } from "../../../lib/pieza";
-import { tallasHastaLaOriginal } from "../../../lib/fotoDePieza";
+import { imagenAncho, tallasHastaLaOriginal } from "../../../lib/fotoDePieza";
 import { useFotoConRespaldo } from "../../../hooks/useFotoConRespaldo";
 import { piezaShape } from "../../../components/home/piezaShape";
 import { TituloDePieza } from "../../../ui/TituloDePieza";
@@ -15,12 +15,14 @@ import { Recorte, Recortes } from "../../../components/comun/Recorte";
  */
 const SIZES_DE_LA_FOTO = "(min-width: 700px) 300px, calc(133vw - 64px)";
 
-/** La foto, con las tallas del servidor en vez de la original entera (`tallasHastaLaOriginal`),
- *  y la original de plan B si la talla no carga (`useFotoConRespaldo`). */
+/** La foto, con las tallas del servidor en vez de la original entera (`tallasHastaLaOriginal`
+ *  y, en `src`, la mayor talla: `imagenAncho`), y la original de plan B si la talla no carga
+ *  (`useFotoConRespaldo`). */
 const FotoSiguiente = ({ pieza }) => {
   const tallas = tallasHastaLaOriginal(pieza.imagenUrl, pieza.imagenAnchoOriginal);
   const foto = useFotoConRespaldo({
-    src: pieza.imagenUrl,
+    src: imagenAncho(pieza.imagenUrl, 1400, pieza.imagenAnchoOriginal),
+    original: pieza.imagenUrl,
     srcSet: tallas ?? undefined,
     sizes: tallas ? SIZES_DE_LA_FOTO : undefined,
   });

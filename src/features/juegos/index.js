@@ -21,4 +21,4 @@
  * La Clave (con lo que pide al servidor, `juegos/clave/api.js`) y El Analista, que se
  * trae tal cual de su repositorio (`npm run traer-analista`). Ver `ESTRUCTURA.md`.
  */
-export { BannerDeJuegos, InvitacionPausa, TarjetaPausa } from "./TarjetaPausa";
+export { BannerDeJuegos, InvitacionPausa } from "./TarjetaPausa";

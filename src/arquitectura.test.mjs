@@ -44,7 +44,9 @@
  *      tiene varias): son datos sin JSX, y las guías de `lib/guias/` los leen desde una
  *      prueba que corre en node, que no entiende el JSX que trae `index.js`;
  *    - las fachadas de la mudanza (`FACHADAS`, con quién las quita). Cada fachada dice
- *      también quién la importa, y nadie más puede: el código nuevo entra por la puerta.
+ *      también quién la importa, y nadie más puede: el código nuevo entra por la puerta;
+ *      y qué tripas reexporta (`reexporta`), y no puede importar otras. Si no, una
+ *      fachada sería un agujero por el que cualquier cosa llega a cualquier dominio.
  * 5. Los pasos de las guías de un dominio (`guia.js`) son datos: no importan nada. Nada
  *    de componentes ni JSX (los lee node).
  * 6. Un `import()` con una ruta calculada (una plantilla, una variable) no se puede
@@ -96,13 +98,15 @@ import * as espree from "espree";
 const RAIZ = fileURLToPath(new URL("../", import.meta.url));
 
 /**
- * Las fachadas de la mudanza: pueden importar las tripas de un dominio. Ruta → quién la
- * quita (`quita`) y los únicos archivos que la pueden importar (`importadores`).
+ * Las fachadas de la mudanza: pueden importar las tripas de un dominio, pero solo las de su
+ * lista. Ruta → quién la quita (`quita`), los únicos archivos que la pueden importar
+ * (`importadores`) y las únicas tripas que reexporta (`reexporta`).
  */
 const FACHADAS = {
   "src/hooks/useHeadlines.js": {
     quita: "titulares, cuando haceCuanto se mude a un sitio compartido (LugarYFecha, por la puerta, cambiaría el orden del CSS)",
     importadores: ["src/features/portada/components/LugarYFecha.jsx"],
+    reexporta: ["src/features/titulares/useHeadlines.js"],
   },
   "src/lib/analitica.js": {
     quita: "analitica, cuando la barra de la publicidad, useVistaPrevia y la api del boletín importen de " +
@@ -112,6 +116,7 @@ const FACHADAS = {
       "src/hooks/useVistaPrevia.js",
       "src/features/boletin/api.js",
     ],
+    reexporta: ["src/features/analitica/medicion.js"],
   },
 };
 
@@ -290,8 +295,11 @@ export const faltas = (raiz = RAIZ, fachadas = FACHADAS, fugas = FUGAS_CONOCIDAS
       } else if (enPanel(destino) && !enPanel(ruta) && !lazyDelPanel(ruta, destino, dinamico) &&
         !(`${rel} → ${relativa(destino)}` in fugas)) {
         salida.push(`${donde}; lo del panel solo se importa desde una carpeta del panel (una admin/, también la de un dominio)`);
-      } else if (!otro || otro === suyo || esLaPuerta(destino, otro) || rel in fachadas) {
+      } else if (!otro || otro === suyo || esLaPuerta(destino, otro) ||
+        fachadas[rel]?.reexporta?.includes(relativa(destino))) {
         continue;
+      } else if (rel in fachadas) {
+        salida.push(`${donde}; una fachada solo reexporta las tripas de su lista (reexporta, en FACHADAS)`);
       } else if (suyo) {
         salida.push(`${donde}; de otro dominio, solo sus puertas (features/${otro}/index.js o admin/index.js)`);
       } else if (dinamico && ruta === RUTAS && esPagina(destino)) {
@@ -493,6 +501,18 @@ test("cada importador de una fachada la sigue importando (uno que ya no, se quit
   assert.deepEqual(sobran, []);
 });
 
+test("cada fachada sigue reexportando lo de su lista (lo que ya no, se quita de reexporta)", () => {
+  const sobran = [];
+  for (const [fachada, { reexporta }] of Object.entries(FACHADAS)) {
+    const ruta = path.join(RAIZ, fachada);
+    const destinos = importaciones(readFileSync(ruta, "utf8"))
+      .filter((i) => i.especificador)
+      .map((i) => resolver(ruta, i.especificador));
+    for (const tripa of reexporta) if (!destinos.includes(path.join(RAIZ, tripa))) sobran.push(`${fachada} → ${tripa}`);
+  }
+  assert.deepEqual(sobran, []);
+});
+
 test("cada fuga conocida del panel sigue ahí (una arreglada se quita de FUGAS_CONOCIDAS)", () => {
   const vistas = new Set(faltas(RAIZ, FACHADAS, {}).map((f) => f.split(";")[0].replace(/:\d+: importa /, " → ")));
   assert.deepEqual(Object.keys(FUGAS_CONOCIDAS).filter((f) => !vistas.has(f)), []);
@@ -643,7 +663,8 @@ test("la prueba ve las trampas", () => {
       'import { PASOS } from "../../features/b/guia.js";', //         bien: datos de una guía
     ],
     "src/lib/fachada.js": [
-      'export { Y } from "../features/b/components/Y";', // bien: es una fachada
+      'export { Y } from "../features/b/components/Y";', // bien: es una fachada, y Y está en su lista
+      'export { u } from "../features/b/utils";', //    ✗ 4: una tripa que no está en su lista
     ],
     "src/pages/Otra.jsx": [
       'import { Y } from "../lib/fachada";', //         ✗ 4: no está en la lista de la fachada
@@ -654,7 +675,7 @@ test("la prueba ve las trampas", () => {
       mkdirSync(path.dirname(path.join(raiz, ruta)), { recursive: true });
       writeFileSync(path.join(raiz, ruta), lineas.join("\n"));
     }
-    const claves = faltas(raiz, { "src/lib/fachada.js": { quita: "prueba", importadores: ["src/pages/Home.jsx"] } }, {}).map((f) => f.split(";")[0].replace(": importa ", " "));
+    const claves = faltas(raiz, { "src/lib/fachada.js": { quita: "prueba", importadores: ["src/pages/Home.jsx"], reexporta: ["src/features/b/components/Y.jsx"] } }, {}).map((f) => f.split(";")[0].replace(": importa ", " "));
     assert.deepEqual(claves.sort(), [
       "src/api/nucleo.js:3 src/lib/x.js",
       "src/api/nucleo.js:4 src/features/b/index.js",
@@ -667,6 +688,7 @@ test("la prueba ve las trampas", () => {
       "src/features/a/index.js:2 src/features/a/admin/Panel.jsx",
       "src/features/b/guia.js:1 src/features/b/Tarjeta.jsx",
       "src/features/b/guia.js:2 src/features/b/datos.json",
+      "src/lib/fachada.js:2 src/features/b/utils.js",
       "src/pages/Home.jsx:2 src/features/b/admin/index.js",
       "src/pages/Home.jsx:3 src/features/b/components/Y.jsx",
       "src/pages/Home.jsx:4 src/components/admin/X.jsx",

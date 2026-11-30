@@ -97,11 +97,19 @@ Junto a lo que prueban (`X.test.mjs`), y todas corren con `npm test`. El banco e
 cambia, con happy-dom y Testing Library). Sin red: las respuestas del servidor son copias
 grabadas del backend, en `src/pruebas/respuestas/<zona>/`, cada una con su `_origen`.
 
+Tres pruebas vigilan el código entero, no un archivo: `src/arquitectura.test.mjs` (las
+puertas, el panel, la red, la forma de los dominios y que no haya ciclos de
+importaciones), `src/componentes.test.mjs` (el tamaño de los componentes) y
+`src/rendimiento.test.mjs` (lo que se hizo por el LCP y el INP: la portada y la pieza van
+con el sitio, sin `lazy`; lo que se pide con `import()` no llega también por otro lado y
+la lista de `PEREZOSOS` sigue perezosa; el filtro del buscador va en `startTransition`).
+
 ## Fachadas que quedan
 
 Dos archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
-de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`); lo nuevo entra
-por la puerta del feature.
+de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`), y ellas solo
+pueden reexportar las tripas de la suya (`reexporta`); lo nuevo entra por la puerta del
+feature.
 
 - `src/lib/analitica.js` (la medición): la usan la vista previa, la api del boletín y
   la barra de la publicidad. Se cargan antes que el aviso de cookies; por la puerta, Vite

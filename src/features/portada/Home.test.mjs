@@ -5,18 +5,18 @@
  * Las piezas y los temas llegan a la portada por dos hooks que piden en un `useEffect`
  * (`usePieces`, `useTaxonomy`), que aquí no corre: se cambian por dobles que dicen en qué
  * estado está cada uno. Lo demás es de verdad. Qué pieza va en cada sitio se prueba
- * aparte, en `lib/bloquesDePortada.test.mjs`.
+ * aparte, en `utils.test.mjs`.
  */
 import { test, describe, before } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
-import { sustituir } from "../../scripts/pruebas/dobles.mjs";
-import { pintarEn, textoDe } from "../../scripts/pruebas/pintar.mjs";
-import { cargarIdioma, traducir } from "../i18n/motor.js";
-import { piezasFromApi } from "../lib/pieza.js";
-import { aperturaEnHtml, loQuePintaLaPortada, recientesDeLaPortada } from "../../api/portada.js";
-import { paraLaApertura } from "../lib/apertura.js";
-import { primeraPlanaDe } from "../lib/bloquesDePortada.js";
+import { sustituir } from "../../../scripts/pruebas/dobles.mjs";
+import { pintarEn, textoDe } from "../../../scripts/pruebas/pintar.mjs";
+import { cargarIdioma, traducir } from "../../i18n/motor.js";
+import { piezasFromApi } from "../../lib/pieza.js";
+import { aperturaEnHtml, loQuePintaLaPortada, recientesDeLaPortada } from "../../../api/portada.js";
+import { paraLaApertura } from "../../lib/apertura.js";
+import { primeraPlanaDe } from "./utils.js";
 
 const PIEZAS = "src/hooks/usePieces.js";
 const TEMAS = "src/hooks/useTaxonomy.js";

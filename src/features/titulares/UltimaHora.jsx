@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { useLocation } from "react-router-dom";
 import { Enlace } from "../../components/Enlace";
-import { MasLeido, MINIMO_MAS_LEIDAS } from "../../components/home/MasLeido";
+import { MasLeido, MINIMO_MAS_LEIDAS } from "../../ui/MasLeido";
 import { TablaDeMonedas, useMonedas } from "../monedas";
 import { useMasLeidas } from "../../hooks/useMasLeidas";
 import { lineaDelPunto, rutaInterna } from "../../lib/resumen";

@@ -17,8 +17,9 @@ un tope que solo baja.
   datos fijos del sitio). No importan nada del sitio ni del panel: son los demás los que
   las usan.
 - **Componentes compartidos: `src/ui/`.** Lo que usan tres temas o más, sin lógica de
-  ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), y el título de una
-  pieza (`ui/TituloDePieza.jsx`). Lo que solo usa el panel va en `ui/admin/` (la
+  ninguno: cargando, error, vacío y la paginación (por `ui/index.js`), el título de una
+  pieza (`ui/TituloDePieza.jsx`) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
+  «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la
   confirmación, `useAdminConfirm.jsx`, y las páginas de una lista,
   `PaginasDeLaLista.jsx`), que es una carpeta del panel como las demás: el sitio no la
   puede importar. `ui/` no importa ninguna feature ni ninguna página.
@@ -32,7 +33,8 @@ un tope que solo baja.
 | Audiencia y cookies (aviso, `/cookies`, panel «Audiencia») | `src/features/analitica` |
 | Publicidad (huecos, barra, patrocinios, panel) | `src/features/publicidad` |
 | Boletín «Entorno en Viñetas» (alta, invitación, baja, `/entorno`, panel de números y suscriptores) | `src/features/boletin` |
-| Portada | `pages/Home.jsx`, `components/home`; su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js` |
+| Portada | `src/features/portada` (la página, la primera plana y lo que solo usa ella); qué pieza abre y qué foto se precarga, `lib/apertura.js` (lo comparte con su HTML); su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js`; la caché de la primera página, `hooks/usePieces.js` |
+| Tarjetas y rejillas de cada formato, el buscador y la cinta de mercado | `components/home` (los usan la portada, los listados y la cabecera) |
 | Pieza (artículo, video, informe) | `pages/Pieza.jsx`, `components/piece`, `lib/pieza.js` |
 | Listados y búsqueda | `pages/Articulos.jsx`, `Audiovisual.jsx`, `Explorar.jsx` |
 | Cuenta del lector (entrar, registro, recuperar, `/cuenta/…`, la sesión del lector en React) | `src/features/cuenta` (su hoja sigue en `styles/cuenta.css`; el cliente y el almacén de la sesión, en `lib/userApi.js` y `lib/userAuthStorage.js`) |
@@ -96,7 +98,7 @@ grabadas del backend, en `src/pruebas/respuestas/<zona>/`, cada una con su `_ori
 
 ## Fachadas que quedan
 
-Dos archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
+Tres archivos de la zona vieja reexportan algo de un feature para quien aún lo importa
 de allí. La prueba solo deja importarlas a los de su lista (`FACHADAS`); lo nuevo entra
 por la puerta del feature.
 
@@ -105,6 +107,11 @@ por la puerta del feature.
   reordenaría el paquete principal (mismo código, otro orden).
 - `src/hooks/useHeadlines.js` (`haceCuanto`): la usa la fecha de cada pieza en la
   portada. Por la puerta de titulares, su hoja de estilos entraría antes en el CSS.
+- `src/components/home/index.js` (las tarjetas, las rejillas y la cinta): reexporta
+  además la primera plana, la pausa y las noticias densas de `features/portada`.
+  `pages/Layout.jsx` trae la cinta por este índice antes que la portada, y con él entran
+  la primera plana y sus hojas (y las de monedas y titulares) en su sitio del CSS de
+  entrada; sin esas líneas entrarían más tarde y el `dist/` cambiaría.
 
 Ese reorden del JS es inocuo (mismo código, otro orden), pero mueve el tamaño
 comprimido: al mudar el boletín y la cuenta (nov-2026) la entrada bajó 334 B sin

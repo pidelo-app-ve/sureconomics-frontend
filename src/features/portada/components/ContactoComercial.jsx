@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { CONTACT } from "../../config/sitio";
-import { useClaveIdempotente } from "../../hooks/useClaveIdempotente";
-import { NO_PARECE_PERSONA, useVerificacionHumana } from "../../hooks/useVerificacionHumana";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { errorDeContacto } from "../../lib/formularioDeContacto";
-import { contactService } from "../../services/contactService";
-import { CampoDeFormulario } from "../comun/CampoDeFormulario";
-import { Enlace } from "../Enlace";
+import { CONTACT } from "../../../config/sitio";
+import { useClaveIdempotente } from "../../../hooks/useClaveIdempotente";
+import { NO_PARECE_PERSONA, useVerificacionHumana } from "../../../hooks/useVerificacionHumana";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { errorDeContacto } from "../../../lib/formularioDeContacto";
+import { contactService } from "../../../services/contactService";
+import { CampoDeFormulario } from "../../../components/comun/CampoDeFormulario";
+import { Enlace } from "../../../components/Enlace";
 import "./contactoComercial.css";
 
 /**

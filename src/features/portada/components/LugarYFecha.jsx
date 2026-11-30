@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
-import { geoPrincipal } from "../../lib/contentFilter";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { haceCuanto } from "../../hooks/useHeadlines";
+import { geoPrincipal } from "../../../lib/contentFilter";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { haceCuanto } from "../../../hooks/useHeadlines";
 
 const UN_DIA_MS = 24 * 60 * 60 * 1000;
 

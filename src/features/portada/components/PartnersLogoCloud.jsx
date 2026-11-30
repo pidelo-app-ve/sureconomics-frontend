@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { useRef } from "react";
-import { useRevealOnScroll } from "../../hooks/useRevealOnScroll";
+import { useRevealOnScroll } from "../../../hooks/useRevealOnScroll";
 
 /**
  * Las unidades del grupo, desfilando.

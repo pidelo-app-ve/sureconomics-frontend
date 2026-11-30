@@ -60,7 +60,7 @@ const TOPES = {
   "src/features/juegos/admin/AdminJuegoPalabras.jsx#AdminJuegoPalabras": 458,
   "src/features/titulares/admin/AdminTitulares.jsx#AdminTitulares": 418,
   "src/components/Navbar.jsx#Navbar": 426,
-  "src/pages/Home.jsx#Home": 385,
+  "src/features/portada/Home.jsx#Home": 385,
   "src/components/admin/AssetField.jsx#AssetField": 382,
   "src/components/home/ContentExplorer.jsx#ContentExplorer": 358,
   "src/pages/admin/AdminEducacion.jsx#TarjetaDeModulo": 359,
@@ -211,7 +211,7 @@ export const faltas = (medidas, topes = TOPES, topeNuevo = TOPE_NUEVO) => {
 test("hay componentes que medir (que lo de abajo no pase en vacío)", () => {
   const medidas = medir();
   assert.ok(Object.keys(medidas).length > 300, `solo ${Object.keys(medidas).length} componentes`);
-  assert.ok(medidas["src/pages/Home.jsx#Home"] > 100);
+  assert.ok(medidas["src/features/portada/Home.jsx#Home"] > 100);
 });
 
 test("ningún componente pasa de su tope, y los topes están al día", () => {

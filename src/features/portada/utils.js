@@ -1,16 +1,16 @@
 /**
- * Qué pieza va en cada sitio de la portada (`pages/Home.jsx`), sin pintar nada: la
+ * Qué pieza va en cada sitio de la portada (`Home.jsx`), sin pintar nada: la
  * primera plana (la que manda, los análisis y la editorial del día) y los bloques de
  * debajo, sección por sección, con lo que trae cada «Cargar más». Sin React, para poder
- * probarlo (`bloquesDePortada.test.mjs`).
+ * probarlo (`utils.test.mjs`). Antes, `lib/bloquesDePortada.js`.
  *
  * Cuántas piezas enseña cada sección al cargar (`PREVIEW`, `AL_PUNTO`,
  * `ANALISIS_EN_PLANA`) vive en `lib/apertura.js`, porque `api/portada.js` mete en el HTML
  * exactamente esas, y no otra cuenta copiada.
  */
-import { AL_PUNTO, ANALISIS_EN_PLANA, PREVIEW, elegirApertura } from "./apertura";
-import { FORMATO_META } from "./pieza";
-import { enTandas } from "./tandas";
+import { AL_PUNTO, ANALISIS_EN_PLANA, PREVIEW, elegirApertura } from "../../lib/apertura";
+import { FORMATO_META } from "../../lib/pieza";
+import { enTandas } from "../../lib/tandas";
 
 /**
  * Cuántas trae cada «Cargar más», por sección: una fila más de la rejilla de cada una

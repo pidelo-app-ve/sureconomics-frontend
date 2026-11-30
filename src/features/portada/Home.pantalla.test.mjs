@@ -10,9 +10,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
-import { traducir } from "../i18n/motor.js";
+import { traducir } from "../../i18n/motor.js";
 
-const { pintar, pantalla, servidor, grabada } = await import("../../scripts/pruebas/dom.mjs");
+const { pintar, pantalla, servidor, grabada } = await import("../../../scripts/pruebas/dom.mjs");
 const { Home } = await import("./Home.jsx");
 
 test("con la lista que manda la API, la primera plana abre con la noticia más reciente", async () => {

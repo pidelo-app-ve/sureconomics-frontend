@@ -1,5 +1,5 @@
 /**
- * Qué pieza va en cada sitio de la portada (`bloquesDePortada.js`). `npm test`.
+ * Qué pieza va en cada sitio de la portada (`utils.js`). `npm test`.
  *
  * Lo que se vigila: que ninguna pieza salga dos veces en la portada (arriba y otra vez
  * en su sección), que cada sección enseñe lo que dice `PREVIEW` y crezca lo que dice
@@ -8,8 +8,8 @@
  */
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
-import { AL_PUNTO, ANALISIS_EN_PLANA, EN_LA_COLUMNA, PREVIEW } from "./apertura.js";
-import { PASO, anunciosDeTanda, bloquesDePortada, primeraPlanaDe } from "./bloquesDePortada.js";
+import { AL_PUNTO, ANALISIS_EN_PLANA, EN_LA_COLUMNA, PREVIEW } from "../../lib/apertura.js";
+import { PASO, anunciosDeTanda, bloquesDePortada, primeraPlanaDe } from "./utils.js";
 
 /** Piezas ya convertidas (`piezaFromApi`), solo con lo que se mira aquí. La 1 es la más reciente. */
 let reloj = Date.parse("2026-11-18T12:00:00Z");

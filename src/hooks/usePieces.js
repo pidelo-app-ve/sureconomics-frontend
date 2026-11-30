@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useIdioma } from "../i18n/ProveedorIdioma";
-import { elegirApertura, precargarApertura } from "../components/home/PrimeraPlana";
+import { elegirApertura, precargarApertura } from "../features/portada";
 import { textoDeBusqueda } from "../lib/contentFilter";
 import { FORMATO_META, piezasFromApi } from "../lib/pieza";
 import { trasLaFoto } from "../lib/trasLaFoto";

@@ -18,7 +18,7 @@ import {
   RelatedPieces,
   SiguienteLectura,
 } from "../components/piece";
-import { MasLeido, MINIMO_MAS_LEIDAS } from "../components/home/MasLeido";
+import { MasLeido, MINIMO_MAS_LEIDAS } from "../ui/MasLeido";
 import { UltimaHoraColumna } from "../features/titulares";
 import { useMasLeidas } from "../hooks/useMasLeidas";
 import { enlaceParaCompartir, rutaDeFormato, rutaDePieza } from "../lib/pieza";

@@ -5,7 +5,8 @@
  *
  * Aquí sale lo de siempre de una lista o una página: cargando, error, vacío y la
  * paginación (`import { LoadingState } from "../ui"`). `TituloDePieza.jsx` (el título de
- * una pieza, con su enlace) se importa por su archivo, como antes.
+ * una pieza, con su enlace) y `MasLeido.jsx` («Lo más leído», de la portada, la pieza y
+ * «Última hora») se importan por su archivo.
  *
  * Lo que solo usa el panel va en `ui/admin/` (la confirmación, `useAdminConfirm.jsx` con
  * `AdminConfirmDialog.jsx`, y las páginas de una lista, `PaginasDeLaLista.jsx`): es una

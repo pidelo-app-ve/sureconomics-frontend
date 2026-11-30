@@ -19,7 +19,7 @@
  *   React ni red, con su prueba al lado).
  * - `titulares.css`: la hoja de la sección y de la nota al pie de la tarjeta. El resto
  *   de la tarjeta (`se-plana__uh-…`) se pinta con la hoja de la portada,
- *   `components/home/primeraPlana.css`.
+ *   `features/portada/components/primeraPlana.css`.
  * - `admin/`: el panel «Titulares en caliente» (`/admin/titulares`): su página
  *   (`admin/AdminTitulares.jsx`), sus componentes (`admin/components/`), sus llamadas
  *   al servidor (`admin/api.js`) y los nombres del juez (`admin/utils.js`). Hoy no

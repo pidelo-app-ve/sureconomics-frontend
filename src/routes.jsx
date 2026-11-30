@@ -3,7 +3,7 @@
 import "./i18n/diccionarios";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Layout } from "./pages/Layout";
-import { Home } from "./pages/Home";
+import { Home } from "./features/portada";
 import { Pieza } from "./pages/Pieza";
 import { RouteError } from "./pages/RouteError";
 import { RequireAdmin } from "./components/admin/RequireAdmin";

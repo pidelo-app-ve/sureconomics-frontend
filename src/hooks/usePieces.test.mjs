@@ -21,7 +21,7 @@ const sinUso = async () => {
 sustituir({
   // La portada elige su apertura con esto; aquí no importa y su módulo trae el visor de
   // vídeos, que mira `document` al cargarse.
-  "src/components/home/PrimeraPlana.jsx": {
+  "src/features/portada/index.js": {
     elegirApertura: () => ({ principal: null, secundarias: [] }),
     precargarApertura: () => {},
   },

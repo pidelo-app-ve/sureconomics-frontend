@@ -1,8 +1,8 @@
-import { Enlace } from "../Enlace";
-import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { rutaDePieza } from "../../lib/pieza";
+import { Enlace } from "../components/Enlace";
+import { useIdioma } from "../i18n/ProveedorIdioma";
+import { rutaDePieza } from "../lib/pieza";
 import PropTypes from "prop-types";
-import { TituloDePieza } from "../../ui/TituloDePieza";
+import { TituloDePieza } from "./TituloDePieza";
 
 /**
  * «Lo más leído»: las piezas con más lectores distintos en los últimos siete días,

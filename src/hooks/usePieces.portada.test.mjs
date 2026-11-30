@@ -23,7 +23,7 @@ const sinUso = async () => {
 };
 
 sustituir({
-  "src/components/home/PrimeraPlana.jsx": {
+  "src/features/portada/index.js": {
     elegirApertura: () => ({ principal: null, secundarias: [] }),
     precargarApertura: () => {},
   },

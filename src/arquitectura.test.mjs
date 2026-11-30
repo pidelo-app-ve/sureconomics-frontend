@@ -94,7 +94,17 @@ const RAIZ = fileURLToPath(new URL("../", import.meta.url));
 const FACHADAS = {
   "src/hooks/useHeadlines.js": {
     quita: "titulares, cuando haceCuanto se mude a un sitio compartido (LugarYFecha, por la puerta, cambiaría el orden del CSS)",
-    importadores: ["src/components/home/LugarYFecha.jsx"],
+    importadores: ["src/features/portada/components/LugarYFecha.jsx"],
+  },
+  "src/components/home/index.js": {
+    quita: "portada, cuando pages/Layout.jsx traiga la cinta (MarketTicker) por su archivo: hoy, por este índice, " +
+      "entran la primera plana y sus hojas (y las de monedas y titulares) en su sitio del CSS de entrada",
+    importadores: [
+      "src/pages/Layout.jsx",
+      "src/pages/Articulos.jsx",
+      "src/pages/Explorar.jsx",
+      "src/features/portada/Home.jsx",
+    ],
   },
   "src/lib/analitica.js": {
     quita: "analitica, cuando la barra de la publicidad, useVistaPrevia y la api del boletín importen de " +

@@ -1,31 +1,33 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
-import { useNavegar } from "../components/Enlace";
-import { NewsletterBlock } from "../features/boletin";
-import { BRAND, PARTNERS } from "../config/sitio";
-import { PartnersLogoCloud } from "../components/institutional/PartnersLogoCloud";
-import { useIdioma } from "../i18n/ProveedorIdioma";
-import { useMetaPagina } from "../i18n/useMetaPagina";
-import { EmptyState, ErrorState, LoadingState } from "../ui";
-import { PrimeraPlana } from "../components/home/PrimeraPlana";
-import { PASO, anunciosDeTanda as anunciosDeTandaDe, bloquesDePortada, primeraPlanaDe } from "../lib/bloquesDePortada";
-import { PausaPortada } from "../components/home/PausaPortada";
-import { ContactoComercial } from "../components/home/ContactoComercial";
-import { EnLaCalle } from "../components/canal/EnLaCalle";
-import { AudiovisualGrid } from "../components/home/AudiovisualGrid";
-import { ArticleCardGrid, EditorialList, FormatSection, InterviewGrid, MasLeido, MINIMO_MAS_LEIDAS, NoticiasDensas, PodcastGrid, ReportGrid } from "../components/home";
-import { nombreDeFormato, nombreTraducido, rutaDeFormato } from "../lib/pieza";
-import { useContentFilter } from "../hooks/useContentFilter";
-import { useFondoQueCambia } from "../hooks/useFondoQueCambia";
-import { CargarMas } from "../components/comun/CargarMas";
-import { useMasLeidas } from "../hooks/useMasLeidas";
-import { usePieces } from "../hooks/usePieces";
-import { pedirCotizaciones } from "../features/monedas";
-import { precargarTitulares } from "../features/titulares";
-import { useTaxonomy } from "../hooks/useTaxonomy";
-import { trasLaFoto } from "../lib/trasLaFoto";
-import { AnuncioEntreTandas, ESPACIOS, ESPACIOS_DE_SITIO, FilaDeAnuncio, useEspacios } from "../features/publicidad";
-import { cargarUnaVez } from "../lib/cargarUnaVez";
+import { useNavegar } from "../../components/Enlace";
+import { NewsletterBlock } from "../boletin";
+import { BRAND, PARTNERS } from "../../config/sitio";
+import { PartnersLogoCloud } from "./components/PartnersLogoCloud";
+import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { useMetaPagina } from "../../i18n/useMetaPagina";
+import { EmptyState, ErrorState, LoadingState } from "../../ui";
+import { PrimeraPlana } from "./components/PrimeraPlana";
+import { PASO, anunciosDeTanda as anunciosDeTandaDe, bloquesDePortada, primeraPlanaDe } from "./utils";
+import { PausaPortada } from "./components/PausaPortada";
+import { ContactoComercial } from "./components/ContactoComercial";
+import { EnLaCalle } from "../../components/canal/EnLaCalle";
+import { AudiovisualGrid } from "../../components/home/AudiovisualGrid";
+import { ArticleCardGrid, EditorialList, FormatSection, InterviewGrid, PodcastGrid, ReportGrid } from "../../components/home";
+import { NoticiasDensas } from "./components/NoticiasDensas";
+import { MasLeido, MINIMO_MAS_LEIDAS } from "../../ui/MasLeido";
+import { nombreDeFormato, nombreTraducido, rutaDeFormato } from "../../lib/pieza";
+import { useContentFilter } from "../../hooks/useContentFilter";
+import { useFondoQueCambia } from "./useFondoQueCambia";
+import { CargarMas } from "../../components/comun/CargarMas";
+import { useMasLeidas } from "../../hooks/useMasLeidas";
+import { usePieces } from "../../hooks/usePieces";
+import { pedirCotizaciones } from "../monedas";
+import { precargarTitulares } from "../titulares";
+import { useTaxonomy } from "../../hooks/useTaxonomy";
+import { trasLaFoto } from "../../lib/trasLaFoto";
+import { AnuncioEntreTandas, ESPACIOS, ESPACIOS_DE_SITIO, FilaDeAnuncio, useEspacios } from "../publicidad";
+import { cargarUnaVez } from "../../lib/cargarUnaVez";
 
 /**
  * Homepage.
@@ -58,7 +60,7 @@ import { cargarUnaVez } from "../lib/cargarUnaVez";
  * muestra su punado mas reciente.
  *
  * Qué pieza va en cada sitio (la primera plana, los bloques y sus tandas) se decide en
- * `lib/bloquesDePortada.js`, sin React.
+ * `utils.js`, sin React.
  */
 
 /**
@@ -70,7 +72,7 @@ import { cargarUnaVez } from "../lib/cargarUnaVez";
 // Una sola carga compartida: el buscador trae su hoja, y una segunda llamada al
 // `import()` mientras la hoja sigue bajando lo pintaría sin estilos (ver `cargarUnaVez`).
 const cargarBuscador = cargarUnaVez(() =>
-  import("../components/home/ContentExplorer").then((m) => m.ContentExplorer)
+  import("../../components/home/ContentExplorer").then((m) => m.ContentExplorer)
 );
 
 /** Si no llega (sin red, o una versión nueva del sitio), el cajón lo dice en vez de no abrirse. */
@@ -83,7 +85,7 @@ const SinBuscador = () => {
 const CIERRE_CAJON_MS = 200;
 
 // Cuántas piezas enseña cada sección al cargar y cuántas trae cada «Cargar más»: ver
-// `lib/bloquesDePortada.js`.
+// `utils.js`.
 
 /* Las rejillas de tarjetas de la portada (Artículos y, desde nov-2026, Editorial)
    llevan dentro su tarjeta nativa. Los demas formatos no: editorial era una lista, y entrevista, informe y podcast tienen

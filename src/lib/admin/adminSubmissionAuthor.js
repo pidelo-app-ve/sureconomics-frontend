@@ -1,6 +1,6 @@
-import { adminPick } from "../../ui/admin/adminPick";
-import { formatSubmissionDate } from "../../lib/submissionDisplay";
-import { stripApiDataLayers } from "../../lib/unwrapApiData";
+import { adminPick } from "./adminPick";
+import { formatSubmissionDate } from "../submissionDisplay";
+import { stripApiDataLayers } from "../unwrapApiData";
 
 /**
  * API may return `{ success, data: { ...fields } }` or the inner object only.

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { listAdminSubmissions } from "../../services/adminSubmissionsService";
 import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
 import { applyPageMeta } from "../../lib/seo";
-import { adminPick } from "../../ui/admin/adminPick";
+import { adminPick } from "../../lib/admin/adminPick";
 import {
   formatSubmissionDate,
   submissionStatusCssModifier,

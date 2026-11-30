@@ -4,12 +4,12 @@ import {
   buildSubmissionAuthorBoard,
   resolveSubmissionAuthorUserIdFromNormalized,
   unwrapEnvelope,
-} from "../../components/admin/adminSubmissionAuthor";
+} from "../../lib/admin/adminSubmissionAuthor";
 import { applyAdminSubmissionWorkflow, getAdminSubmission } from "../../services/adminSubmissionsService";
 import { getAdminUser } from "../../services/adminUsersService";
 import { EmptyState, ErrorState, LoadingState, Pagination } from "../../ui";
 import { applyPageMeta } from "../../lib/seo";
-import { adminPick } from "../../ui/admin/adminPick";
+import { adminPick } from "../../lib/admin/adminPick";
 import {
   formatSubmissionDate,
   submissionStatusCssModifier,

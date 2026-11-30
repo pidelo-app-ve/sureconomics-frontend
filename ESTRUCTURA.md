@@ -21,9 +21,15 @@ un tope que solo baja.
   pieza (`ui/TituloDePieza.jsx`), su firma (`ui/PieceByline.jsx`: pieza, primera plana y
   vista previa del panel) y «Lo más leído» (`ui/MasLeido.jsx`: portada, pieza y
   «Última hora»). Lo que solo usa el panel va en `ui/admin/` (la confirmación,
-  `useAdminConfirm.jsx`; las páginas de una lista, `PaginasDeLaLista.jsx`, y el lector de
-  campos con varios nombres, `adminPick.js`), que es una carpeta del panel como las
-  demás: el sitio no la puede importar. `ui/` no importa ninguna feature ni ninguna página.
+  `useAdminConfirm.jsx`, y las páginas de una lista, `PaginasDeLaLista.jsx`), que es una
+  carpeta del panel como las demás: el sitio no la puede importar. `ui/` no importa
+  ninguna feature ni ninguna página.
+- **Lógica del panel (sin JSX): `src/lib/admin/`.** Lo que comparten varios temas del
+  panel o una página suya y no es un componente: el lector de campos con varios nombres
+  (`adminPick.js`: comentarios, envíos y lectores) y la ficha del autor de un envío
+  (`adminSubmissionAuthor.js`). Por llamarse `admin/` es carpeta del panel para la prueba
+  de arquitectura: nada del sitio la puede importar. Lo de antes sigue en `lib/` suelto
+  (`listasDelPanel.js`, `menuDelPanel.js`…) hasta que se toque.
 
 ## Tema → carpetas
 
@@ -43,7 +49,7 @@ un tope que solo baja.
 | Juegos: lo de alrededor (las páginas `/juegos`, `/pausa`, `/clave` y `/el-analista`, el banner de la portada y la invitación del final de pieza, el panel de La Clave y el ranking de El Analista) | `src/features/juegos` (sus guías del panel siguen en `lib/guias/guiaLaClave.js` y `guiaAnalista.js`) |
 | Juegos: cada juego en sí (Vuela guacamaya, La Clave con lo que pide al servidor, y El Analista traído) | `src/juegos` |
 | El panel (`/admin`) | `pages/admin`, `components/admin` (y el `admin/` de cada feature) |
-| Lo común de las listas del panel (buscador con espera, páginas, turno) | `lib/listasDelPanel.js`, `hooks/useBuscadorConEspera.js`, `hooks/useListaDelServidor.js`, `ui/admin/PaginasDeLaLista.jsx` |
+| Lo común de las listas del panel (buscador con espera, páginas, turno; leer un campo con varios nombres) | `lib/listasDelPanel.js`, `lib/admin/adminPick.js`, `hooks/useBuscadorConEspera.js`, `hooks/useListaDelServidor.js`, `ui/admin/PaginasDeLaLista.jsx` |
 | Guías («Guía» de cada página) | `lib/guias`, `lib/recorridoVista.js`, `components/recorrido`; los pasos de las guías de monedas, titulares, audiencia, publicidad, el boletín y la cuenta (sus nueve, en un solo archivo) viven en `features/*/guia.js` |
 | Llamadas al servidor (lo común) | `src/api/`: el núcleo (`nucleo.js`), la sesión (`sesion.js`), el quiosco y los archivos del propio sitio (`archivoDelSitio.js`). Se entra por los envoltorios de siempre: `lib/api.js` (panel), `lib/userApi.js` (lector), `services/apiClient.js` (lo público) |
 | Datos fijos del sitio (marca, menú, aliadas, contacto, redes, consultoría) | `src/config/sitio.js`; el equipo de «Quiénes somos», aparte, en `src/config/equipo.js` (no viaja en el paquete de cada lector) |

@@ -1,6 +1,6 @@
 /**
  * El primer campo con valor de una fila del panel, probando varios nombres; si no hay
- * ninguno, el de reserva. En `ui/admin/`: lo usan tres temas del panel y nada del sitio.
+ * ninguno, el de reserva. En `lib/admin/`: lo usan tres temas del panel y nada del sitio.
  *
  * @param {unknown} row
  * @param {string[]} keys

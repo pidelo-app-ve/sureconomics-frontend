@@ -1,5 +1,13 @@
 import { useEffect } from "react";
 
+/** Los tres tonos del papel, por turno: el de siempre, uno verdoso y otro más cálido. */
+const TONOS_DEL_PAPEL = ["#f9f8f6", "#f3f5f0", "#faf6ee"];
+
+/** La clase de `<html>` con la que cada superficie funde su papel (ver `blog.css`). */
+const POR_SECCIONES = "se-papel-por-secciones";
+/** Lo que dura el fundido, el de `blog.css`. */
+const FUNDIDO_MS = 1200;
+
 /**
  * El papel de la página cambia de tono, casi sin notarse, según la sección que cruza
  * el centro de la pantalla: el papel de siempre, uno con un pelo de verde y otro un
@@ -16,13 +24,6 @@ import { useEffect } from "react";
  * @param {{ current: HTMLElement | null }} ref  el contenedor cuyas hijas son las secciones
  * @param {unknown} clave  cambia cuando cambian las secciones (al cargar, al filtrar)
  */
-const TONOS_DEL_PAPEL = ["#f9f8f6", "#f3f5f0", "#faf6ee"];
-
-/** La clase de `<html>` con la que cada superficie funde su papel (ver `blog.css`). */
-const POR_SECCIONES = "se-papel-por-secciones";
-/** Lo que dura el fundido, el de `blog.css`. */
-const FUNDIDO_MS = 1200;
-
 export const useFondoQueCambia = (ref, clave) => {
   useEffect(() => {
     const raiz = document.documentElement;

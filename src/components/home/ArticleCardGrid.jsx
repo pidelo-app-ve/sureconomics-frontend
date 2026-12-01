@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Enlace } from "../Enlace";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { CardMedia } from "./CardMedia";
+import { MediaDeTarjeta } from "../../features/video";
 import { geoPrincipal, temaPrincipal } from "../../lib/contentFilter";
 import { rutaDePieza } from "../../lib/pieza";
 import { conAnuncio } from "./conAnuncio";
@@ -26,9 +27,9 @@ export const ArticleCardGrid = ({ items, espacioDeAnuncio, columnas = 3, princip
     {conAnuncio(
       items.map((a) => (
         <article key={a.id} className="se-artcard">
-          <Enlace to={rutaDePieza(a)} className="se-artcard__media" aria-label={a.titulo}>
+          <MediaDeTarjeta pieza={a} className="se-artcard__media" enlace={{ "aria-label": a.titulo }}>
             <CardMedia pieza={a} />
-          </Enlace>
+          </MediaDeTarjeta>
           <div className="se-artcard__body">
             <span className="se-meta se-meta--category">{temaPrincipal(a)}</span>
             <h3 className="se-artcard__title">

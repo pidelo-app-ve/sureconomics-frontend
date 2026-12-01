@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Enlace } from "../Enlace";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { CardMedia } from "./CardMedia";
+import { MediaDeTarjeta } from "../../features/video";
 import { geoPrincipal, temaPrincipal } from "../../lib/contentFilter";
 import { rutaDePieza } from "../../lib/pieza";
 import { listaDePiezas } from "./piezaShape";
@@ -27,9 +28,9 @@ export const EditorialList = ({ items, espacioDeAnuncio }) => {
   <div className="se-artgrid">
     {conAnuncio(items.map((e) => (
       <article key={e.id} className="se-artcard se-artcard--editorial">
-        <Enlace to={rutaDePieza(e)} className="se-artcard__media" aria-label={e.titulo}>
+        <MediaDeTarjeta pieza={e} className="se-artcard__media" enlace={{ "aria-label": e.titulo }}>
           <CardMedia pieza={e} />
-        </Enlace>
+        </MediaDeTarjeta>
         <div className="se-artcard__body">
           <span className="se-meta se-meta--category">
             {t("portada.editorial.gorro", { tema: temaPrincipal(e) ?? geoPrincipal(e) })}

@@ -45,6 +45,7 @@
 // pinta React. Con extensión y sin importaciones propias: Node los carga sin Vite.
 import { enlaceWeb } from "../src/lib/enlaces.js";
 import { cuerpoConTallas, fotoDePortada, imagenAncho, posicionDeFoco } from "../src/lib/fotoDePieza.js";
+import { idDeYoutube } from "../src/lib/youtube.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -253,6 +254,39 @@ export const fotoEnteraParaGoogle = (pieza) => {
   return talla !== ruta && /-1400\.[a-z]+$/i.test(talla) ? `${SITIO}${talla}` : null;
 };
 
+/**
+ * El video de la pieza para Google (schema.org `VideoObject`), si es de YouTube: el de
+ * portada de una noticia o el de una entrevista. Va dentro de la ficha de la noticia
+ * (`video`), con lo que Google pide (nombre, miniatura y fecha) y el reproductor de YouTube
+ * en `embedUrl`, que no se carga: es un dato. La miniatura es la de compartir, la nuestra.
+ * Sin miniatura o con otro video (el de nuestro Stream), nada: mejor sin ficha que a medias.
+ */
+export const videoParaGoogle = (pieza, imagen) => {
+  const enlace = enlaceWeb(pieza?.video_asset?.url);
+  const id = idDeYoutube(enlace);
+  if (!id || !imagen?.url) return undefined;
+  return {
+    "@type": "VideoObject",
+    name: String(pieza.title).slice(0, 110),
+    description: descripcionDe(pieza) || String(pieza.title),
+    thumbnailUrl: [imagen.url],
+    // La de la pieza: Google la acepta, y la del video en YouTube no se guarda (el panel
+    // enseña `label` como el nombre del archivo).
+    uploadDate: pieza.published_at || undefined,
+    embedUrl: `https://www.youtube.com/embed/${id}`,
+    url: enlace,
+    duration: duracionIso(pieza.video_asset?.duration_seconds),
+  };
+};
+
+/** La duración en ISO 8601, como la pide Google: 3725 s → «PT1H2M5S», 188 → «PT3M8S», 45 → «PT45S». */
+export const duracionIso = (valor) => {
+  const total = Math.round(Number(valor));
+  if (!Number.isFinite(total) || total <= 0) return undefined;
+  const [h, m, s] = [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60];
+  return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}${s ? `${s}S` : ""}`;
+};
+
 export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   // En la pieza de un lector (`firma_de_colaborador`), `byline` es el nombre que se copió
   // de su cuenta al aceptarla: una persona, se llame como se llame.
@@ -281,6 +315,7 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
       url: SITIO,
       logo: { "@type": "ImageObject", url: LOGO },
     },
+    video: videoParaGoogle(pieza, imagen),
   };
   return ficha;
 };

@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Enlace } from "../../../components/Enlace";
 import { geoPrincipal, temaPrincipal } from "../../../lib/contentFilter";
 import { CardMedia } from "../../../components/home/CardMedia";
+import { MediaDeTarjeta } from "../../video";
 import { rutaDePieza } from "../../../lib/pieza";
 import { EspacioPublicitario, useHayAnuncio } from "../../publicidad";
 import { listaDePiezas } from "../../../components/home/piezaShape";
@@ -58,9 +59,9 @@ export const NoticiasDensas = ({ items, espacioDeAnuncio, carril = null, sinAper
         {/* La que manda: foto grande al lado del titular y la entradilla. */}
         {lead ? (
         <article className="se-noticias__lead">
-          <Enlace to={rutaDePieza(lead)} className="se-noticias__foto" aria-hidden="true" tabIndex={-1}>
+          <MediaDeTarjeta pieza={lead} className="se-noticias__foto" enlace={{ "aria-hidden": "true", tabIndex: -1 }}>
             <CardMedia pieza={lead} ancho={1100} etiqueta={temaPrincipal(lead)} sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 899px) 92vw, 34vw" />
-          </Enlace>
+          </MediaDeTarjeta>
           <div className="se-noticias__lead-texto">
             <Meta pieza={lead} />
             <h3 className="se-noticias__titulo se-noticias__titulo--lead">

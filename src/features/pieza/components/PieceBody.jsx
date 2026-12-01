@@ -12,6 +12,7 @@ import { cuerpoConTallas, fotoDePortada } from "../../../lib/fotoDePieza";
 import { useFotoConRespaldo } from "../../../hooks/useFotoConRespaldo";
 import { enlaceWeb, esDeDominio } from "../../../lib/enlaces";
 import { esShort, idDeYoutube } from "../../../lib/youtube";
+import { VideoDeCabecera, tieneVideo } from "../../video";
 
 /**
  * Body copy, as the writer formatted it.
@@ -407,10 +408,14 @@ FotoDeCabecera.propTypes = { pieza: piezaShape().isRequired };
  * would be a worse change than the one being fixed.
  */
 export const Media = ({ pieza, conMarcador = false }) => {
-  if (pieza.imagenUrl) {
+  // Con video de portada, la foto lleva su ▶ (`VideoDeCabecera`); sin foto, el video va
+  // sobre el relleno de siempre.
+  if (pieza.imagenUrl || tieneVideo(pieza)) {
     return (
       <figure className="se-piece__media">
-        <FotoDeCabecera pieza={pieza} />
+        <VideoDeCabecera pieza={pieza}>
+          {pieza.imagenUrl ? <FotoDeCabecera pieza={pieza} /> : <PlaceholderImage variant={pieza.imagen} hero />}
+        </VideoDeCabecera>
         {/* Printed only when there is one: the newsroom asked for somewhere to
             record who holds the rights, and an empty credit line under every
             photograph would be worse than none. */}

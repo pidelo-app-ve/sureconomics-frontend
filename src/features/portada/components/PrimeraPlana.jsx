@@ -8,6 +8,7 @@ import { imagenAncho, imagenSrcSet, rutaDeFormato, rutaDePieza } from "../../../
 import { useRotacion } from "../../../hooks/useRotacion";
 import { LugarYFecha } from "./LugarYFecha";
 import { ANCHOS, CardMedia } from "../../../components/home/CardMedia";
+import { MediaDeTarjeta } from "../../video";
 import { CintaMundial } from "../../../components/home/MarketTicker";
 import { AperturaMoneda, TablaDeMonedas, useMonedas } from "../../monedas";
 import { Retrato } from "../../../ui/PieceByline";
@@ -226,16 +227,17 @@ export const PrimeraPlana = ({ principal, secundarias, fijada = false, editorial
                   <CardMedia pieza={saliente} ancho={1200} etiqueta={temaPrincipal(saliente)} sizes={SIZES_PRINCIPAL} />
                 </div>
               ) : null}
-              <Enlace
+              <MediaDeTarjeta
                 key={actual.id}
-                to={rutaDePieza(actual)}
+                pieza={actual}
                 className={`se-plana__media${cruzando ? " se-plana__media--entra" : yaSeVeia ? " se-plana__media--quieta" : ""}`}
-                aria-hidden="true"
-                tabIndex={-1}
+                enlace={{ "aria-hidden": "true", tabIndex: -1 }}
+                // Con su video sonando, la apertura deja de rotar (como al pulsar la pausa).
+                alReproducir={pausado ? undefined : alternarPausa}
               >
                 {/* La foto que abre la portada: la única que se pide con prioridad. */}
                 <CardMedia pieza={actual} ancho={1200} etiqueta={temaPrincipal(actual)} sizes={SIZES_PRINCIPAL} prioridad />
-              </Enlace>
+              </MediaDeTarjeta>
             </div>
             )}
             <div key={actual.id} className={`se-plana__texto${cruzando ? " se-plana__texto--entra" : ""}`}>

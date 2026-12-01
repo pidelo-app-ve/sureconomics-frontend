@@ -25,8 +25,13 @@ export const urlVistaPrevia = (id, { origen } = {}) =>
     ...(origen ? { enablejsapi: "1", origin: origen } : {}),
   })}`;
 
-/** El id de un video en cualquier enlace de YouTube: watch, youtu.be, embed, shorts o live. */
-const ID = /(?:youtube(?:-nocookie)?\.com\/(?:.*[?&]v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/;
+/**
+ * El id de un video en cualquier enlace de YouTube: watch, youtu.be, embed, shorts o live.
+ * Anclado al sitio: el enlace tiene que **ser** de YouTube (`https://otro.com/?a=youtube.com/watch?v=…`
+ * no lo es), y el id, los 11 caracteres enteros.
+ */
+const ID =
+  /^https?:\/\/(?:(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/)|(?:www\.)?youtube-nocookie\.com\/embed\/|youtu\.be\/)([\w-]{11})(?![\w-])/i;
 export const idDeYoutube = (url) => ID.exec(url || "")?.[1] ?? null;
 
 /** Si el enlace es de un short: vertical, y así se enseña. */

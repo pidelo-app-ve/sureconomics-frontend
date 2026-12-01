@@ -12,6 +12,7 @@ import { BotonDeMarcador } from "./components/BotonDeMarcador";
 // En el orden del índice de antes (`components/piece/index.js`): así no cambia el orden
 // del paquete de entrada.
 import { Media, PieceBody } from "./components/PieceBody";
+import { tieneVideo } from "../video";
 import { PieceByline } from "../../ui/PieceByline";
 import { PieceTags } from "./components/PieceTags";
 import { PieceComments } from "./components/PieceComments";
@@ -297,7 +298,7 @@ export const Pieza = () => {
   // La entrevista no lleva portada en la cabecera: su portada es el video. Y sin
   // fotografía tampoco: la cabecera de dos columnas dejaba la de la derecha vacía y el
   // titular encajonado en la mitad del ancho.
-  const conPortada = pieza.formatoApi !== "entrevista" && Boolean(pieza.imagenUrl);
+  const conPortada = pieza.formatoApi !== "entrevista" && (Boolean(pieza.imagenUrl) || tieneVideo(pieza));
   const minutos = SE_LEEN.has(pieza.formatoApi) ? minutosDeLectura(pieza.cuerpo) : null;
   const enlaceCompartir = enlaceParaCompartir(canonica, pieza.version);
   // La primera relacionada va en grande al final del texto; el lateral sigue con el resto.

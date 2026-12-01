@@ -14,6 +14,7 @@ import { enlaceWeb } from "../../../lib/enlaces";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
 import { IMAGE_HINT, nombreDeArchivo } from "./formulario";
 import { subirFotoDePieza } from "./subirFotoDePieza";
+import { CampoVideoDePortada, FORMATOS_CON_VIDEO, admiteVideoDePortada } from "../../../features/video/admin";
 
 const { ancla } = recorridoEditor;
 
@@ -121,6 +122,22 @@ export const GrupoArchivos = ({ esMovil, form, setForm, assets, setAsset, requir
                 accept={ACCEPTED_AUDIO_MIME}
                 required
             />
+            </CampoMovil>
+        ) : null}
+
+        {/* El video que va arriba en lugar de la foto, en los formatos con foto de portada. */}
+        {form.video_asset_id && form.format && !FORMATOS_CON_VIDEO.includes(form.format) ? (
+            <p className="se-asset__error" role="status">El video de portada se quita: este formato no lo lleva.</p>
+        ) : null}
+        {admiteVideoDePortada(form.format) && requiredMedia !== "video" ? (
+            <CampoMovil
+                movil={esMovil}
+                titulo="Video de portada"
+                resumen={form.video_asset_id ? nombreDeArchivo(assets.video) : "Sin video (opcional)"}
+                miniatura={(form.video_asset_id && assets.video?.poster_url) || undefined}
+                estado={form.video_asset_id ? "ok" : undefined}
+            >
+                <CampoVideoDePortada form={form} setForm={setForm} assets={assets} setAsset={setAsset} subirVideo={subirVideo} />
             </CampoMovil>
         ) : null}
 

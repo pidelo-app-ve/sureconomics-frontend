@@ -43,6 +43,7 @@ export const PEREZOSOS = [
   "src/components/canal/VisorDeShortsAbierto.jsx", //      el visor de shorts, al abrirlo
   "src/features/boletin/InvitacionAlBoletinAbierta.jsx", // la ventana del boletín, al abrirla
   "src/features/monedas/components/GraficaDeMoneda.jsx", // la gráfica de la apertura de monedas
+  "src/features/video/components/ReproductorDeVideo.jsx", // el video de portada, al pulsar ▶
 ];
 
 /** Las páginas que van con el sitio: puerta, nombre y cuántas rutas la montan como `element`. */

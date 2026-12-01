@@ -61,6 +61,14 @@ export const lugarQueFalta = ({ form, base, publicar = false }) => {
     return errata ? null : AVISO_SIN_LUGAR;
 };
 
+/**
+ * Lo mismo para una pieza tal como la manda el servidor (la fila del listado, con sus
+ * `places`), al publicarla sin abrir el editor: `AVISO_SIN_LUGAR` si no tiene lugar,
+ * `null` si lo tiene. Ver `PublicarDesdeLaLista.jsx`.
+ */
+export const lugarQueFaltaAlPublicar = (pieza) =>
+    (pieza?.places ?? pieza?.place_ids ?? []).length ? null : AVISO_SIN_LUGAR;
+
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */
 export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups }) => {
     /** Whether publishing would be refused for a missing file, said before trying. */

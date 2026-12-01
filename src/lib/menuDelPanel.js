@@ -24,6 +24,7 @@ export const MENU_DEL_PANEL = [
       { to: "/admin/posts/new", nombre: "Crear pieza", permiso: "crear", palabras: "nueva noticia artículo editorial entrevista informe podcast" },
       { to: "/admin/media", nombre: "Archivos", permiso: "todos", palabras: "imágenes fotos pdf audio biblioteca subir" },
       { to: "/admin/traducciones", nombre: "Traducciones", permiso: "todos", palabras: "inglés english traducir claude" },
+      { to: "/admin/estudio", nombre: "Estudio de Instagram", permiso: "editorial", palabras: "instagram post redes marketing plantilla titulares copy imagen ia" },
       { to: "/admin/comments", nombre: "Comentarios", permiso: "editorial", palabras: "moderar lectores" },
       { to: "/admin/submissions", nombre: "Propuestas de lectores", permiso: "editorial", palabras: "envíos colaborativos colaboradores ajustes abrir cerrar recibir" },
       { to: "/admin/equipo", nombre: "Fotos del equipo", permiso: "todos", palabras: "quiénes somos retratos" },

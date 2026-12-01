@@ -7,6 +7,7 @@
  */
 import { adminErrorMessage } from "../../../lib/adminErrorMessage";
 import { comparable, fechaDeCaracas, formToPayload, hastaDeCaracas, isoToDateTimeLocal, postToForm } from "./formulario";
+import { lugarQueFalta } from "./derivadosDeLaPieza";
 
 /**
  * Si lo que hay en el formulario es distinto de lo último que se cargó o guardó. Sin
@@ -180,12 +181,26 @@ const esOtraPieza = (d) => d.piezaAbierta.current !== d.numericPostId;
 const NADA = { status: "idle", message: "" };
 
 /**
+ * Sin lugar, la pieza no sale (`lugarQueFalta`): si es el caso, lo dice y devuelve
+ * `true`, y no se manda nada. Los botones ya están apagados; esto es para lo que llega
+ * por otro lado, como un atajo de teclado (Ctrl+S con la pieza en «Programada»). El
+ * servidor no lo comprueba en esta puerta, así que si se colara, la pieza saldría.
+ */
+const frenadaPorElLugar = (d, { publicar }) => {
+  const aviso = lugarQueFalta({ form: d.form, base: d.base, publicar });
+  if (!aviso) return false;
+  d.toastError(aviso, publicar || d.form.status === "published" ? "No se puede publicar" : "No se puede programar");
+  return true;
+};
+
+/**
  * «Guardar» (y, al crear, «Publicar»: `publicar` hace que la pieza nazca publicada).
  * Lo que usa llega en `d`: el formulario, los `set…` del editor, la API, `borrador`
  * (`useBorradorLocal`), `navigate`, los avisos y `enMarcha`.
  */
 export const guardarPieza = ({ publicar = false } = {}, d) =>
   conCandado(d, async () => {
+    if (frenadaPorElLugar(d, { publicar })) return;
     d.setSaveState({ status: "loading", message: "" });
     d.setActionState({ status: "idle", message: "", kind: "" });
     try {
@@ -250,6 +265,7 @@ export const guardarPieza = ({ publicar = false } = {}, d) =>
 export const ejecutarAccion = ({ kind, fn, successMessage, failureMessage, toastTitle, enviado }, d) => {
   if (d.isCreate) return Promise.resolve();
   return conCandado(d, async () => {
+    if (kind === "publish" && frenadaPorElLugar(d, { publicar: true })) return;
     d.setSaveState({ status: "idle", message: "" });
     d.setActionState({ status: "loading", message: "", kind });
     try {

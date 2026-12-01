@@ -25,7 +25,9 @@ import {
 } from "./guardado.js";
 import { BotonesDeLaPieza } from "./BotonesDeLaPieza.jsx";
 
-const form = (extra = {}) => ({ ...emptyForm(), format: "noticia", title: "Titular", ...extra });
+// Con lugar: sin él no se publica ni se programa (`lugarQueFalta`), y casi todo lo de
+// aquí es de piezas que salen. Las que no lo llevan lo dicen (`place_ids: []`).
+const form = (extra = {}) => ({ ...emptyForm(), format: "noticia", title: "Titular", place_ids: [10], ...extra });
 
 describe("si hay cambios sin guardar", () => {
   test("antes de cargar no hay nada que perder", () => {
@@ -399,7 +401,7 @@ const editor = ({ isCreate = false, inicial = form({ status: "published", slug: 
 };
 
 /** Lo que devuelve la API: la pieza guardada, con lo que pone el servidor. */
-const pieza = (extra = {}) => ({ id: 7, format: "noticia", title: "Titular", slug: "titular", status: "published", ...extra });
+const pieza = (extra = {}) => ({ id: 7, format: "noticia", title: "Titular", slug: "titular", status: "published", place_ids: [10], ...extra });
 const sinRed = () => new TypeError("Failed to fetch");
 
 describe("una acción a la vez (el candado)", () => {
@@ -979,5 +981,106 @@ describe("con una pregunta abierta (preguntando)", () => {
     await quitando;
     assert.equal(e.estado.preguntando, false);
     assert.equal(e.ocupado(), false);
+  });
+});
+
+describe("sin lugar no sale (`lugarQueFalta`)", () => {
+  const AVISO = "Falta el lugar: elige un país o una región.";
+  const avisoDe = (e) => e.avisos.find((a) => a.tono === "error");
+  // Lo que se manda sale en la misma vuelta del clic: se mira antes de esperar, para que
+  // una prueba que falla lo diga en vez de quedarse esperando una respuesta.
+
+  test("al crear, «Publicar» sin lugar no crea nada y lo dice; con lugar, sí", async () => {
+    const e = editor({ isCreate: true, inicial: form({ place_ids: [] }) });
+    const sinLugar = e.guardar({ publicar: true });
+    assert.deepEqual(e.nombres(), []);
+    await sinLugar;
+    assert.deepEqual(avisoDe(e), { tono: "error", m: AVISO, t: "No se puede publicar" });
+    assert.equal(e.enMarcha.current, false);
+    e.escribir({ place_ids: [10] });
+    const conLugar = e.guardar({ publicar: true });
+    assert.deepEqual(e.nombres(), ["crear"]);
+    e.api("crear").resolver({ id: 42 });
+    await conLugar;
+  });
+
+  test("«Publicar» de un borrador: sin lugar no; con una región, sí", async () => {
+    const e = editor({ inicial: form({ status: "draft", place_ids: [] }) });
+    const sinLugar = e.publicar();
+    assert.deepEqual(e.nombres(), []);
+    await sinLugar;
+    assert.equal(avisoDe(e).m, AVISO);
+    assert.equal(e.estado.actionState.status, "idle");
+    e.escribir({ place_ids: [3] });
+    const conRegion = e.publicar();
+    assert.deepEqual(e.nombres(), ["publicar"]);
+    e.api("publicar").resolver(pieza({ place_ids: [3] }));
+    await conRegion;
+  });
+
+  test("un borrador sin lugar se guarda; programarlo (o Ctrl+S con «Programada»), no", async () => {
+    const e = editor({ inicial: form({ status: "draft", place_ids: [] }) });
+    const guardando = e.guardar();
+    assert.deepEqual(e.nombres(), ["patch"]);
+    e.api("patch").resolver(pieza({ status: "draft", place_ids: [] }));
+    await guardando;
+    e.escribir({ status: "scheduled", published_at: "2026-12-24T09:00" });
+    const programando = e.guardar();
+    assert.deepEqual(e.nombres(), ["patch"]);
+    await programando;
+    assert.deepEqual(avisoDe(e), { tono: "error", m: AVISO, t: "No se puede programar" });
+  });
+
+  test("una publicada sin lugar desde antes: la errata se guarda; quitarle el último a una que lo tiene, no", async () => {
+    const vieja = editor({ inicial: form({ status: "published", slug: "titular", place_ids: [] }) });
+    vieja.escribir({ title: "Titular corregido" });
+    const errata = vieja.guardar();
+    assert.deepEqual(vieja.nombres(), ["patch"]);
+    vieja.api("patch").resolver(pieza({ title: "Titular corregido", place_ids: [] }));
+    await errata;
+
+    const e = editor();
+    e.escribir({ place_ids: [] });
+    const quitando = e.guardar();
+    assert.deepEqual(e.nombres(), []);
+    await quitando;
+    assert.deepEqual(avisoDe(e), { tono: "error", m: AVISO, t: "No se puede publicar" });
+  });
+
+  test("despublicar no pide lugar; volver a publicarla sin él, sí", async () => {
+    const e = editor({ inicial: form({ status: "published", slug: "titular", place_ids: [] }) });
+    const despublicando = e.despublicar();
+    assert.deepEqual(e.nombres(), ["despublicar"]);
+    e.api("despublicar").resolver(pieza({ status: "draft", place_ids: [] }));
+    await despublicando;
+    const publicando = e.publicar();
+    assert.deepEqual(e.nombres(), ["despublicar"]);
+    await publicando;
+    assert.equal(avisoDe(e).m, AVISO);
+  });
+
+  test("la barra: «Programar» y «Publicar ya» apagados con el porqué; sin bloqueos, como siempre", () => {
+    const { boton } = barra({
+      programada: true,
+      form: form({ status: "scheduled", place_ids: [] }),
+      bloqueos: { guardar: AVISO, publicar: AVISO },
+    });
+    for (const etiqueta of ["Programar", "Publicar ya"]) {
+      assert.equal(boton(etiqueta).desactivado, true, etiqueta);
+      assert.equal(boton(etiqueta).titulo, AVISO, etiqueta);
+    }
+    // Volver a borrador sí: no saca nada al sitio.
+    assert.equal(boton("Volver a borrador").desactivado, false);
+    const borrador = barra({ form: form({ status: "draft" }), bloqueos: { guardar: null, publicar: AVISO } });
+    assert.equal(borrador.boton("Publicar").desactivado, true);
+    assert.equal(borrador.boton("Guardar cambios").desactivado, false);
+    const sinBloqueos = barra({ form: form({ status: "published" }), bloqueos: { guardar: null, publicar: null } });
+    assert.deepEqual(sinBloqueos.botones.filter((b) => b.desactivado), []);
+  });
+
+  test("en el teléfono, el aviso se lee encima de los botones", () => {
+    const html = barra({ esMovil: true, faltas: ["lugar"], bloqueos: { guardar: null, publicar: AVISO } }).html;
+    assert.match(textoDe(html), /Falta: lugar/);
+    assert.match(textoDe(html), /Falta el lugar: elige un país o una región\./);
   });
 });

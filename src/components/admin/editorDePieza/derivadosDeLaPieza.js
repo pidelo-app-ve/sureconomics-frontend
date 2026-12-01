@@ -29,8 +29,35 @@ export const estadoDelIngles = (form) => {
     );
 };
 
+/** Lo que se le dice a quien intenta publicar o programar una pieza sin lugar. */
+export const AVISO_SIN_LUGAR = "Falta el lugar: elige un país o una región.";
+
+const EN_EL_SITIO = new Set(["published", "scheduled"]);
+const mismosLugares = (a, b) => JSON.stringify((a ?? []).map(String)) === JSON.stringify((b ?? []).map(String));
+
+/**
+ * Si guardar (o publicar, con `publicar`) dejaría la pieza en el sitio sin lugar:
+ * `AVISO_SIN_LUGAR` si sí, `null` si no. Cualquier lugar vale: un país, una región, un
+ * continente o «Mundo».
+ *
+ * Es la misma regla que el servidor aplica al tema (`_exigir_tema` en
+ * `piezas/reglas.py`), con su misma excepción, pero aquí y solo aquí: el servidor no la
+ * aplica al lugar en `/admin/posts` porque esa puerta es también la del bot de Saúl, que
+ * no puede cambiar. Se pide al publicar, al programar y al quitarle los lugares a una que
+ * ya está en el sitio; **no** al corregir una errata de una pieza vieja que se publicó
+ * sin lugar, que sigue pudiendo guardarse (el editor se lo señala en «Antes de publicar»).
+ * No hay formatos que se libren, como tampoco del tema.
+ */
+export const lugarQueFalta = ({ form, base, publicar = false }) => {
+    if ((form.place_ids ?? []).length) return null;
+    if (publicar) return AVISO_SIN_LUGAR;
+    if (!EN_EL_SITIO.has(form.status)) return null;
+    const yaEstabaEnElSitio = EN_EL_SITIO.has(base?.status);
+    return !yaEstabaEnElSitio || !mismosLugares(form.place_ids, base?.place_ids) ? AVISO_SIN_LUGAR : null;
+};
+
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */
-export const estadoDeLaPieza = ({ form, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups }) => {
+export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups }) => {
     /** Whether publishing would be refused for a missing file, said before trying. */
     const missingMedia =
         (requiredMedia === "video" && !form.video_asset_id) ||
@@ -68,12 +95,15 @@ export const estadoDeLaPieza = ({ form, requiredMedia, canPublish, programada, l
         .join(" · ");
     // Lo que impediría publicar, dicho en la barra fija de abajo antes de intentarlo.
     const sinTema = !(form.topic_ids ?? []).length;
+    // Y el lugar, igual que el tema (ver `lugarQueFalta`).
+    const sinLugar = !(form.place_ids ?? []).length;
     // El texto solo se pide donde la pieza ES el texto: una entrevista o un podcast son su video o su audio.
     const sinTexto = requiredMedia === "none" && !nPalabras;
     const faltas = [
         !form.title.trim() ? "título" : null,
         sinTexto ? "texto" : null,
         sinTema ? "tema" : null,
+        sinLugar ? "lugar" : null,
         missingMedia
             ? requiredMedia === "video"
                 ? "video"
@@ -106,9 +136,9 @@ export const estadoDeLaPieza = ({ form, requiredMedia, canPublish, programada, l
         sinTema
             ? { nivel: "falta", texto: "Tema", detalle: " Sin tema no se puede publicar." }
             : { nivel: "bien", texto: "Tema", detalle: ` ${temasElegidos.join(", ")}` },
-        lugaresElegidos.length
-            ? { nivel: "bien", texto: "Lugar", detalle: ` ${lugaresElegidos.join(", ")}` }
-            : { nivel: "conviene", texto: "Lugar" },
+        sinLugar
+            ? { nivel: "falta", texto: "Lugar", detalle: ` ${AVISO_SIN_LUGAR}` }
+            : { nivel: "bien", texto: "Lugar", detalle: ` ${lugaresElegidos.join(", ")}` },
         { nivel: tieneImagen ? "bien" : "conviene", texto: "Foto" },
         { nivel: nFuentes ? "bien" : "conviene", texto: "Fuente" },
     ].filter(Boolean);
@@ -125,5 +155,10 @@ export const estadoDeLaPieza = ({ form, requiredMedia, canPublish, programada, l
         resumenDeEstado,
         faltas,
         chequeo,
+        // Lo que apaga «Guardar»/«Programar» y «Publicar», con su porqué (`BotonesDeLaPieza`).
+        bloqueos: {
+            guardar: lugarQueFalta({ form, base }),
+            publicar: lugarQueFalta({ form, base, publicar: true }),
+        },
     };
 };

@@ -421,7 +421,8 @@ export const AdminPostEditor = () => {
         resumenDeEstado,
         faltas,
         chequeo,
-    } = estadoDeLaPieza({ form, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups });
+        bloqueos,
+    } = estadoDeLaPieza({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups });
 
     const publicarEsPrincipal = canPublish && form.status === "draft" && !faltas.length;
     const ocupado = estaOcupado({ saveState, actionState, eliminando, colaboradorOcupado, preguntando });
@@ -475,11 +476,9 @@ export const AdminPostEditor = () => {
                 </>
               }
               acciones={
-                <>
-                  <Link to="/admin/posts" className="se-link">
-                      Volver al listado
-                  </Link>
-                </>
+                <Link to="/admin/posts" className="se-link">
+                    Volver al listado
+                </Link>
               }
               guia={recorridoEditor}
             />
@@ -611,6 +610,7 @@ export const AdminPostEditor = () => {
                         esMovil={esMovil}
                         form={form}
                         faltas={faltas}
+                        bloqueos={bloqueos}
                         setVistaPrevia={setVistaPrevia}
                         publicarEsPrincipal={publicarEsPrincipal}
                         handleSave={handleSave}

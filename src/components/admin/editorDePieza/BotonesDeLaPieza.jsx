@@ -7,12 +7,15 @@ const { ancla } = recorridoEditor;
 /**
  * Vista previa, guardar, publicar, despublicar y eliminar: la barra de acciones.
  * `ocupado` (`estaOcupado` de `guardado.js`) apaga todos los de acción a la vez: con
- * uno en marcha no se lanza otro que se cruce con él.
+ * uno en marcha no se lanza otro que se cruce con él. `bloqueos` (de
+ * `estadoDeLaPieza`) apaga «Guardar»/«Programar» o «Publicar» con su porqué, cuando la
+ * pieza saldría sin lugar: el servidor no lo frena en esta puerta (ver `lugarQueFalta`).
  */
 export const BotonesDeLaPieza = ({
     esMovil,
     form,
     faltas,
+    bloqueos = {},
     setVistaPrevia,
     publicarEsPrincipal,
     handleSave,
@@ -35,6 +38,9 @@ export const BotonesDeLaPieza = ({
         {esMovil && faltas.length ? (
             <p className="se-admin-form-actions__faltas">Falta: {faltas.join(", ")}</p>
         ) : null}
+        {esMovil && (bloqueos.guardar || bloqueos.publicar) ? (
+            <p className="se-admin-form-actions__faltas">{bloqueos.guardar || bloqueos.publicar}</p>
+        ) : null}
         <button
             type="button"
             className="se-btn se-btn--secondary se-btn--previa"
@@ -49,7 +55,8 @@ export const BotonesDeLaPieza = ({
             type="button"
             className={publicarEsPrincipal ? "se-btn se-btn--secondary" : "se-btn"}
             onClick={handleSave}
-            disabled={ocupado}
+            disabled={ocupado || Boolean(bloqueos.guardar)}
+            title={bloqueos.guardar || undefined}
         >
             {saveState.status === "loading"
                 ? "Guardando…"
@@ -81,7 +88,8 @@ export const BotonesDeLaPieza = ({
                     type="button"
                     className={publicarEsPrincipal ? "se-btn" : "se-btn se-btn--secondary"}
                     onClick={handlePublish}
-                    disabled={ocupado}
+                    disabled={ocupado || Boolean(bloqueos.publicar)}
+                    title={bloqueos.publicar || undefined}
                 >
                     {actionState.status === "loading" &&
                     actionState.kind === "publish"
@@ -125,6 +133,8 @@ BotonesDeLaPieza.propTypes = {
     esMovil: PropTypes.bool,
     form: PropTypes.object.isRequired,
     faltas: PropTypes.arrayOf(PropTypes.string).isRequired,
+    /** Por qué no se puede guardar o publicar (un texto), o nada. */
+    bloqueos: PropTypes.shape({ guardar: PropTypes.string, publicar: PropTypes.string }),
     setVistaPrevia: PropTypes.func.isRequired,
     publicarEsPrincipal: PropTypes.bool,
     handleSave: PropTypes.func.isRequired,

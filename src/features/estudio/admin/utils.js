@@ -20,16 +20,17 @@ export const ROJO = "#E8392F";
 export const ELEMENTOS = ["logo", "etiqueta", "titular", "bajada", "recuadro"];
 export const NOMBRE_DE_ELEMENTO = { logo: "Logo", etiqueta: "Etiqueta", titular: "Titular", bajada: "Bajada", recuadro: "Recuadro" };
 export const RECUADRO = { x: 42, y: 778, radio: 58, borde: 2, alfa: 0.45 };
-export const LOGO = { alto: 78, anchoMax: 340, y: 96, texto: "SurE", peso: 700, tam: 70 };
-export const ETIQUETA = { peso: 600, tam: 25, alto: 42, radio: 8, relleno: 36 };
-export const TITULAR = { peso: 600, tam: 76, tamMin: 44, paso: 4, maxLineas: 4, interlineado: 1.05, ancho: 790 };
+/** Sin logo, «SurE» con su mitad en y = 135 (`textBaseline = "middle"`, como el original). */
+export const LOGO = { alto: 78, anchoMax: 340, y: 96, texto: "SurE", peso: 700, tam: 70, medio: 135 };
+/** La etiqueta, 21 px sobre el borde del recuadro; su texto, con la mitad a 22 px de arriba. */
+export const ETIQUETA = { peso: 600, tam: 25, alto: 42, radio: 8, relleno: 36, sube: 21, medio: 22 };
+/** La primera línea base del titular: arriba + 0,78 de la letra (como el original). */
+export const TITULAR = { peso: 600, tam: 76, tamMin: 44, paso: 4, maxLineas: 4, interlineado: 1.05, ancho: 790, base: 0.78 };
 export const TITULAR_ARRIBA = 92;
-export const BAJADA = { peso: 400, tam: 37, ancho: 640, maxLineas: 2, interlineado: 50, separacion: 34, alfa: 0.9 };
+/** La bajada: 34 px bajo el titular y su primera línea base 34 px más abajo. */
+export const BAJADA = { peso: 400, tam: 37, ancho: 640, maxLineas: 2, interlineado: 50, separacion: 34, base: 34, alfa: 0.9 };
 /** La línea del copy si la imagen es de la IA. El post no lleva rótulo (Ramón, dic-2026). */
 export const LINEA_IMAGEN_IA = "Imagen generada con IA.";
-/** Ver `rules.BASE`: la línea base cae a medio interlineado más el 80 % de la letra. */
-export const BASE = 0.8;
-export const BASE_ETIQUETA = 0.35;
 export const RANGOS = { tamTitular: [44, 110], anchoTitular: [400, 1000], anchoBajada: [300, 1000], desplazamiento: 1350 };
 export const ETIQUETAS = ["VENEZUELA", "MUNDO", "ECONOMÍA", "MERCADOS", "PETRÓLEO", "POLÍTICA", "LATINOAMÉRICA"];
 export const MODOS_DE_FOTO = ["recorte", "desenfoque"];
@@ -106,8 +107,6 @@ const recortar = (linea, ancho, medir) => {
   return "…";
 };
 
-const base = (arriba, interlineado, tam) => arriba + (interlineado - tam) / 2 + tam * BASE;
-
 /**
  * Dónde va cada cosa del post (`rules.maquetar`). `medir(texto, peso, tam)`: el ancho en
  * píxeles; `logo`: `[ancho, alto]` del logo subido o `null` (el texto «SurE»).
@@ -117,11 +116,13 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
   const avisos = [];
   const centro = ANCHO / 2;
 
+  // Como el original: el bloque (etiqueta, titular, bajada) cuelga del borde del recuadro.
+  const ry = RECUADRO.y + pos.recuadro.y;
   const recuadro = {
     x: RECUADRO.x + pos.recuadro.x,
-    y: RECUADRO.y + pos.recuadro.y,
+    y: ry,
     ancho: ANCHO - 2 * RECUADRO.x,
-    alto: ALTO - RECUADRO.y + 80,
+    alto: ALTO - ry + 80,
     radio: RECUADRO.radio,
   };
 
@@ -134,14 +135,14 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
   } else {
     const lw = medir(LOGO.texto, LOGO.peso, LOGO.tam);
     const y = LOGO.y + pos.logo.y;
-    cajaLogo = { x: (ANCHO - lw) / 2 + pos.logo.x, y, ancho: lw, alto: LOGO.alto, texto: LOGO.texto, base: base(y, LOGO.alto, LOGO.tam) };
+    cajaLogo = { x: (ANCHO - lw) / 2 + pos.logo.x, y, ancho: lw, alto: LOGO.alto, texto: LOGO.texto, centro: centro + pos.logo.x, medio: LOGO.medio + pos.logo.y };
   }
 
   let etiqueta = null;
   const textoEtiqueta = unaLinea(textos.etiqueta).toUpperCase();
   if (textoEtiqueta) {
     const ew = medir(textoEtiqueta, ETIQUETA.peso, ETIQUETA.tam) + ETIQUETA.relleno;
-    const ey = RECUADRO.y - ETIQUETA.alto / 2 + pos.etiqueta.y;
+    const ey = ry - ETIQUETA.sube + pos.etiqueta.y;
     etiqueta = {
       x: (ANCHO - ew) / 2 + pos.etiqueta.x,
       y: ey,
@@ -149,7 +150,7 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
       alto: ETIQUETA.alto,
       texto: textoEtiqueta,
       centro: centro + pos.etiqueta.x,
-      base: ey + ETIQUETA.alto / 2 + ETIQUETA.tam * BASE_ETIQUETA,
+      medio: ey + ETIQUETA.medio,
     };
   }
 
@@ -167,7 +168,7 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
   }
   if (!cabe) avisos.push("titular_no_cabe");
   const pasoT = tam * TITULAR.interlineado;
-  const ty = RECUADRO.y + TITULAR_ARRIBA + pos.titular.y;
+  const ty = ry + TITULAR_ARRIBA + pos.titular.y;
   const tx = centro + pos.titular.x;
   const titular = {
     x: tx - anchoT / 2,
@@ -176,7 +177,7 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
     alto: lineas.length * pasoT,
     tam,
     interlineado: pasoT,
-    lineas: lineas.map((texto, i) => ({ texto, centro: tx, base: base(ty + i * pasoT, pasoT, tam) })),
+    lineas: lineas.map((texto, i) => ({ texto, centro: tx, base: ty + tam * TITULAR.base + i * pasoT })),
   };
 
   const anchoB = plantilla.anchoBajada;
@@ -197,7 +198,7 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
     lineas: lineasB.map((texto, i) => ({
       texto,
       centro: bx,
-      base: base(by + i * BAJADA.interlineado, BAJADA.interlineado, BAJADA.tam),
+      base: by + BAJADA.base + i * BAJADA.interlineado,
     })),
   };
   if (lineasB.length && by + bajada.alto > ALTO - 16) avisos.push("bajada_fuera");
@@ -218,12 +219,13 @@ export const encuadreDeFoto = (iw, ih, modo, zoom = 1, posX = 50, posY = 50) => 
     const h = (w * ih) / iw;
     const sinZoom = (ANCHO * ih) / iw;
     return {
-      foto: { x: (ANCHO - w) / 2, y: 300 - (h - sinZoom) / 2 + (py - 50) * 6, ancho: w, alto: h },
+      foto: { x: ((ANCHO - w) * px) / 100, y: 300 - (h - sinZoom) / 2 + (py - 50) * 6, ancho: w, alto: h },
       fondo: { x: (ANCHO - fw) / 2, y: (ALTO - fh) / 2, ancho: fw, alto: fh },
     };
   }
-  const w = iw * cubre * z;
-  const h = ih * cubre * z;
+  // Como `cubrir(foto, zoom * 1.01, posX)` del original: un 1 % de más tapa el borde del desenfoque.
+  const w = iw * cubre * z * 1.01;
+  const h = ih * cubre * z * 1.01;
   return { foto: { x: ((ANCHO - w) * px) / 100, y: ((ALTO - h) * py) / 100, ancho: w, alto: h }, fondo: null };
 };
 

@@ -124,8 +124,10 @@ export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto,
     ctx.drawImage(logo, lg.x, lg.y, lg.ancho, lg.alto);
   } else {
     ctx.font = fuente(LOGO.peso, LOGO.tam);
-    ctx.textAlign = "left";
-    ctx.fillText(lg.texto, lg.x, lg.base);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(lg.texto, lg.centro, lg.medio);
+    ctx.textBaseline = "alphabetic";
   }
   const e = caja.etiqueta;
   if (e) {
@@ -135,7 +137,9 @@ export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto,
     ctx.fillStyle = "#fff";
     ctx.font = fuente(ETIQUETA.peso, ETIQUETA.tam);
     ctx.textAlign = "center";
-    ctx.fillText(e.texto, e.centro, e.base);
+    ctx.textBaseline = "middle";
+    ctx.fillText(e.texto, e.centro, e.medio);
+    ctx.textBaseline = "alphabetic";
   }
   ctx.textAlign = "center";
   ctx.font = fuente(TITULAR.peso, caja.titular.tam);

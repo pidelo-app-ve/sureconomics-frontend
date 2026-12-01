@@ -129,3 +129,15 @@ test("el archivo se llama por la pieza y su titular", () => {
   assert.equal(nombreDelArchivo(12, "Repsol pisa el acelerador: ¡más producción!"), "post-12-repsol-pisa-el-acelerador-mas-produccion.png");
   assert.equal(nombreDelArchivo(3, ""), "post-3.png");
 });
+
+test("mover el recuadro mueve todo el bloque, como en el HTML de Ramón", () => {
+  const textos = { etiqueta: "mundo", titular: "Repsol acelera en Venezuela", bajada: "Más producción" };
+  const base = maquetar(textos, sanearPlantilla({}), medir);
+  const movida = maquetar(textos, sanearPlantilla({ posiciones: { recuadro: { x: 0, y: -60 } } }), medir);
+  const cerca = (a, b, que) => assert.ok(Math.abs(a - b) < 1e-6, `${que}: ${a} != ${b}`);
+  for (const caja of ["etiqueta", "titular", "bajada", "recuadro"]) cerca(movida[caja].y, base[caja].y - 60, caja);
+  cerca(movida.titular.lineas[0].base, movida.titular.y + movida.titular.tam * 0.78, "titular");
+  cerca(movida.bajada.lineas[0].base, movida.bajada.y + 34, "bajada");
+  assert.equal(base.logo.medio, 135);
+  assert.equal(base.etiqueta.medio, base.etiqueta.y + 22);
+});

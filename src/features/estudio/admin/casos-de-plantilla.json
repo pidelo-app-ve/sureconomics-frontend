@@ -59,16 +59,17 @@
      "ancho": 173.6,
      "alto": 78,
      "texto": "SurE",
-     "base": 156.0
+     "centro": 540.0,
+     "medio": 135
     },
     "etiqueta": {
      "x": 452.25,
-     "y": 757.0,
+     "y": 757,
      "ancho": 175.5,
      "alto": 42,
      "texto": "VENEZUELA",
      "centro": 540.0,
-     "base": 786.75
+     "medio": 779
     },
     "titular": {
      "x": 145.0,
@@ -81,17 +82,17 @@
       {
        "texto": "Repsol pisa el",
        "centro": 540.0,
-       "base": 932.6999999999999
+       "base": 929.28
       },
       {
        "texto": "acelerador en",
        "centro": 540.0,
-       "base": 1012.4999999999999
+       "base": 1009.0799999999999
       },
       {
        "texto": "Venezuela",
        "centro": 540.0,
-       "base": 1092.3
+       "base": 1088.8799999999999
       }
      ]
     },
@@ -104,12 +105,12 @@
       {
        "texto": "Más ganancias y 50 % más",
        "centro": 540.0,
-       "base": 1179.5
+       "base": 1177.4
       },
       {
        "texto": "producción",
        "centro": 540.0,
-       "base": 1229.5
+       "base": 1227.4
       }
      ]
     },
@@ -176,12 +177,12 @@
     },
     "etiqueta": {
      "x": 460.0,
-     "y": 757.0,
+     "y": 757,
      "ancho": 160.0,
      "alto": 42,
      "texto": "PETRÓLEO",
      "centro": 540.0,
-     "base": 786.75
+     "medio": 779
     },
     "titular": {
      "x": 125.0,
@@ -194,22 +195,22 @@
       {
        "texto": "China pone el foco en",
        "centro": 520.0,
-       "base": 949.5
+       "base": 946.8
       },
       {
        "texto": "Venezuela: comercio,",
        "centro": 520.0,
-       "base": 1012.5
+       "base": 1009.8
       },
       {
        "texto": "tecnología y energía",
        "centro": 520.0,
-       "base": 1075.5
+       "base": 1072.8
       },
       {
        "texto": "sobre la mesa",
        "centro": 520.0,
-       "base": 1138.5
+       "base": 1135.8
       }
      ]
     },
@@ -222,12 +223,12 @@
       {
        "texto": "Los acuerdos firmados en Caracas",
        "centro": 540.0,
-       "base": 1234.1
+       "base": 1232.0
       },
       {
        "texto": "suman inversiones en refinerías…",
        "centro": 540.0,
-       "base": 1284.1
+       "base": 1282.0
       }
      ]
     },
@@ -284,7 +285,7 @@
      "x": 42,
      "y": 738,
      "ancho": 996,
-     "alto": 652,
+     "alto": 692,
      "radio": 58
     },
     "logo": {
@@ -297,7 +298,7 @@
     "etiqueta": null,
     "titular": {
      "x": 240.0,
-     "y": 870,
+     "y": 830,
      "ancho": 600,
      "alto": 724.5000000000001,
      "tam": 46,
@@ -306,83 +307,83 @@
       {
        "texto": "Bancaribe permitirá",
        "centro": 540.0,
-       "base": 907.9499999999999
+       "base": 865.88
       },
       {
        "texto": "abrir cuentas solo",
        "centro": 540.0,
-       "base": 956.2499999999999
+       "base": 914.18
       },
       {
        "texto": "con la cédula",
        "centro": 540.0,
-       "base": 1004.55
+       "base": 962.48
       },
       {
        "texto": "Bancaribe permitirá",
        "centro": 540.0,
-       "base": 1052.85
+       "base": 1010.78
       },
       {
        "texto": "abrir cuentas solo",
        "centro": 540.0,
-       "base": 1101.15
+       "base": 1059.08
       },
       {
        "texto": "con la cédula",
        "centro": 540.0,
-       "base": 1149.45
+       "base": 1107.38
       },
       {
        "texto": "Bancaribe permitirá",
        "centro": 540.0,
-       "base": 1197.75
+       "base": 1155.68
       },
       {
        "texto": "abrir cuentas solo",
        "centro": 540.0,
-       "base": 1246.05
+       "base": 1203.98
       },
       {
        "texto": "con la cédula",
        "centro": 540.0,
-       "base": 1294.3500000000001
+       "base": 1252.28
       },
       {
        "texto": "Bancaribe permitirá",
        "centro": 540.0,
-       "base": 1342.65
+       "base": 1300.58
       },
       {
        "texto": "abrir cuentas solo",
        "centro": 540.0,
-       "base": 1390.95
+       "base": 1348.88
       },
       {
        "texto": "con la cédula",
        "centro": 540.0,
-       "base": 1439.2500000000002
+       "base": 1397.18
       },
       {
        "texto": "Bancaribe permitirá",
        "centro": 540.0,
-       "base": 1487.55
+       "base": 1445.48
       },
       {
        "texto": "abrir cuentas solo",
        "centro": 540.0,
-       "base": 1535.8500000000001
+       "base": 1493.7800000000002
       },
       {
        "texto": "con la cédula",
        "centro": 540.0,
-       "base": 1584.15
+       "base": 1542.08
       }
      ]
     },
     "bajada": {
      "x": 290.0,
-     "y": 1628.5,
+     "y": 1588.5,
      "ancho": 500,
      "alto": 0,
      "lineas": []
@@ -447,16 +448,17 @@
      "ancho": 173.6,
      "alto": 78,
      "texto": "SurE",
-     "base": 156.0
+     "centro": 540.0,
+     "medio": 135
     },
     "etiqueta": {
      "x": 483.25,
-     "y": 757.0,
+     "y": 757,
      "ancho": 113.5,
      "alto": 42,
      "texto": "MUNDO",
      "centro": 540.0,
-     "base": 786.75
+     "medio": 779
     },
     "titular": {
      "x": 340.0,
@@ -469,7 +471,7 @@
       {
        "texto": "Supercalifragilisticoespialidosamente",
        "centro": 540.0,
-       "base": 906.3000000000001
+       "base": 904.32
       }
      ]
     },
@@ -482,7 +484,7 @@
       {
        "texto": "Una palabra",
        "centro": 540.0,
-       "base": 986.3000000000001
+       "base": 984.2
       }
      ]
     },
@@ -504,10 +506,10 @@
    ],
    "esperado": {
     "foto": {
-     "x": -756.0,
-     "y": -472.5,
-     "ancho": 3600.0,
-     "alto": 2025.0
+     "x": -766.8,
+     "y": -486.675,
+     "ancho": 3636.0,
+     "alto": 2045.25
     },
     "fondo": null
    }
@@ -547,10 +549,10 @@
    ],
    "esperado": {
     "foto": {
-     "x": 0.0,
-     "y": -285.0,
-     "ancho": 1080.0,
-     "alto": 1920.0
+     "x": -5.399999999999977,
+     "y": -294.6,
+     "ancho": 1090.8,
+     "alto": 1939.2
     },
     "fondo": null
    }

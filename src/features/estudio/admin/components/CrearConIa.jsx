@@ -1,18 +1,20 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
-import { generarImagen, proponerPedido } from "../api";
+import { generarImagen, proponerPedido, subirFoto } from "../api";
 import { textoDeImagenes } from "../utils";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
+import { FotoParaVertical } from "./FotoParaVertical";
 import { Segmentado } from "./Paso";
 import { VisorDeVersiones } from "./VisorDeVersiones";
 
-const MODOS = { nueva: "Imagen nueva", vertical: "Foto de la pieza en vertical" };
+const MODOS = { nueva: "Imagen nueva", vertical: "Pasar una foto a vertical" };
 
 /**
  * La pestaña «Crear con IA» del paso de la imagen (FLUX, en Cloudflare).
  * - «Imagen nueva»: la IA de texto lee la pieza y escribe el pedido («Ver o corregir el
  *   pedido»), y «Generar» hace la imagen.
- * - «Foto de la pieza en vertical»: rehace la foto de la pieza en vertical, sin texto.
+ * - «Pasar una foto a vertical»: rehace en vertical, sin texto, la foto de la pieza, una que
+ *   se sube o la que está en el post (`FotoParaVertical`).
  * La versión que se mira sale en grande (4:5); al tocarla se abre a pantalla completa. Debajo,
  * la tira de versiones y «¿Qué cambiarías?», que corrige el pedido como en un chat y hace otra
  * (partiendo de la anterior). Cada imagen cuenta para el tope del mes. La pestaña se queda
@@ -28,11 +30,16 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
   const [pedido1, setPedido1] = useState(false);
   const [vistaId, setVistaId] = useState(null);
   const [visor, setVisor] = useState(false);
+  const [fuente, setFuente] = useState(hayFotoDePieza ? "pieza" : "subir");
+  const [propia, setPropia] = useState(null);
+  const [delPost, setDelPost] = useState(null); // { url, id }: la del post, ya subida
 
   const pedido = pedidos[modo];
   const quedan = imagenes?.configurada && (imagenes.quedan ?? 0) > 0;
   const deEsteModo = versiones.filter((v) => v.modo === modo);
   const enUso = fotoActual?.origen === "ia" ? fotoActual.id : null;
+  const hayEnElPost = Boolean(enUso || (fotoActual?.origen === "archivo" && fotoActual.archivo));
+  const faltaFoto = modo === "vertical" && ((fuente === "subir" && !propia) || (fuente === "post" && !hayEnElPost));
   // La que se mira: la elegida en la tira o el visor; si no, la del post; si no, la última.
   const buscada = versiones.findIndex((v) => v.id === (vistaId ?? enUso));
   const iVista = buscada >= 0 ? buscada : versiones.length - 1;
@@ -66,8 +73,20 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
       .finally(() => setOcupado(null));
   }, [activo, modo, pedido1, piezaId]);
 
+  // El id de la foto que se pasa a vertical (null: la de la pieza). La del post se sube aquí
+  // si es la de «Subir otra»: la IA solo usa fotos del servidor.
+  const idDeLaFoto = async () => {
+    if (modo !== "vertical" || fuente === "pieza") return null;
+    if (fuente === "subir") return propia?.id ?? null;
+    if (enUso) return enUso;
+    if (delPost?.url === fotoActual?.url) return delPost.id;
+    const subida = await subirFoto(fotoActual.archivo);
+    setDelPost({ url: fotoActual.url, id: subida.id });
+    return subida.id;
+  };
+
   const generar = async (texto, partirDe = null) => {
-    const r = await conEspera("imagen", () => generarImagen(piezaId, { modo, pedido: texto, partirDe }));
+    const r = await conEspera("imagen", async () => generarImagen(piezaId, { modo, pedido: texto, partirDe, foto: await idDeLaFoto() }));
     if (r) {
       onImagenes(r.imagenes);
       onVersion({ id: r.imagen.id, url: r.imagen.url, pedido: r.pedido, modo });
@@ -95,10 +114,13 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
       <Segmentado
         etiqueta="Qué hacer con la IA"
         pequeno
-        opciones={Object.entries(MODOS).map(([clave, nombre]) => [clave, nombre, clave === "vertical" && !hayFotoDePieza])}
+        opciones={Object.entries(MODOS)}
         valor={modo}
         onCambiar={setModo}
       />
+      {modo === "vertical" ? (
+        <FotoParaVertical fuente={fuente} onFuente={setFuente} propia={propia} onPropia={setPropia} hayFotoDePieza={hayFotoDePieza} hayEnElPost={hayEnElPost} />
+      ) : null}
       <p className="se-estudio-nota-chica">{textoDeImagenes(imagenes)}</p>
       {vista ? (
         <div className="se-estudio-grande">
@@ -148,7 +170,7 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
         </label>
         {aviso ? <p className="se-estudio-aviso">{aviso}</p> : null}
         <div className="se-estudio-botones">
-          <button type="button" className="se-btn se-btn--primary se-btn--small" disabled={!quedan || Boolean(ocupado) || !pedido.trim()} onClick={() => generar(pedido)}>
+          <button type="button" className="se-btn se-btn--primary se-btn--small" disabled={!quedan || Boolean(ocupado) || !pedido.trim() || faltaFoto} onClick={() => generar(pedido)}>
             {ocupado === "imagen" ? "Generando…" : modo === "nueva" ? "Generar" : "Pasar a vertical"}
           </button>
           <button type="button" className="se-btn se-btn--secondary se-btn--small" disabled={!pedido.trim()} onClick={() => onCopiar(pedido, "Pedido copiado: péguelo en ChatGPT.")}>
@@ -171,7 +193,7 @@ CrearConIa.propTypes = {
   piezaId: PropTypes.number.isRequired,
   pedidosIniciales: PropTypes.shape({ nueva: PropTypes.string, vertical: PropTypes.string }),
   imagenes: PropTypes.object,
-  fotoActual: PropTypes.shape({ id: PropTypes.number, origen: PropTypes.string }),
+  fotoActual: PropTypes.shape({ id: PropTypes.number, origen: PropTypes.string, url: PropTypes.string, archivo: PropTypes.object }),
   versiones: PropTypes.arrayOf(PropTypes.shape({ id: PropTypes.number, url: PropTypes.string, pedido: PropTypes.string, modo: PropTypes.string })).isRequired,
   hayFotoDePieza: PropTypes.bool.isRequired,
   onVersion: PropTypes.func.isRequired,

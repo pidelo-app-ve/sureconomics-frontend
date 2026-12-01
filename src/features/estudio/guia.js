@@ -47,7 +47,7 @@ export const PASOS_ESTUDIO = [
     puntos: [
       "Foto de la pieza: la de la noticia, en su tamaño grande. Es la que sale al empezar.",
       "Subir otra: elija un archivo, arrástrelo encima o péguelo con Ctrl+V.",
-      "Crear con IA: la inteligencia artificial escribe el pedido a partir de la noticia (se puede corregir) y «Generar» hace la imagen. «¿Qué cambiarías?» pide retoques como en un chat («más luz», «sin gente»); cada versión queda en miniatura. También puede pasar la foto de la pieza a vertical. Hay un tope de imágenes al mes, y se ve cuántas quedan.",
+      "Crear con IA: la inteligencia artificial escribe el pedido a partir de la noticia (se puede corregir) y «Generar» hace la imagen. «¿Qué cambiarías?» pide retoques como en un chat («más luz», «sin gente»); cada versión queda en miniatura. «Pasar una foto a vertical» rehace en vertical, sin inventar nada, la foto de la pieza, una que suba (también la del iPhone) o la que ya está en el post. Hay un tope de imágenes al mes, y se ve cuántas quedan.",
       "Suavizar la foto: un desenfoque ligero, apagado al empezar; sirve si la foto tiene poca resolución. «Ajustar encuadre» tiene el zoom y la posición.",
       "Si la imagen es de la IA, el texto de la publicación lleva al final la línea «Imagen generada con IA.».",
     ],

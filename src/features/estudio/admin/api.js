@@ -25,9 +25,19 @@ export const proponerTextos = (id, evitar = []) => pedir(`/piezas/${encodeURICom
 export const proponerPedido = (id, { modo, anterior = "", correccion = "" }) =>
   pedir(`/piezas/${encodeURIComponent(id)}/pedido-de-imagen`, { method: "POST", json: { modo, anterior, correccion } });
 
-/** Genera la imagen con FLUX: `{ imagen, pedido, costo, imagenes }`. */
-export const generarImagen = (id, { modo, pedido, partirDe = null }) =>
-  pedir(`/piezas/${encodeURIComponent(id)}/imagen`, { method: "POST", json: { modo, pedido, partir_de: partirDe } });
+/**
+ * Genera la imagen con FLUX: `{ imagen, pedido, costo, imagenes }`. `foto`: en vertical, el id
+ * de la foto propia (subida con `subirFoto`); sin ella, la de la pieza.
+ */
+export const generarImagen = (id, { modo, pedido, partirDe = null, foto = null }) =>
+  pedir(`/piezas/${encodeURIComponent(id)}/imagen`, { method: "POST", json: { modo, pedido, partir_de: partirDe, foto } });
+
+/** Una foto propia (también la HEIC del iPhone) para pasarla a vertical: `{ id, url, ancho, alto }`. */
+export const subirFoto = (archivo) => {
+  const datos = new FormData();
+  datos.append("file", archivo);
+  return pedir("/fotos", { method: "POST", body: datos });
+};
 
 /** Marca (o desmarca) que la pieza ya tiene post. */
 export const marcarHecho = (id, hecho) => pedir(`/piezas/${encodeURIComponent(id)}/hecho`, { method: "PUT", json: { hecho } });

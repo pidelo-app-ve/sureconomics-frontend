@@ -124,7 +124,8 @@ export const useEstudio = (piezaId) => {
       setErrorDeFoto("Eso no es una imagen: use un JPG, PNG o WebP.");
       return;
     }
-    setFoto({ url: URL.createObjectURL(archivo), cruzada: false, imagenIa: false, origen: "archivo" });
+    // El archivo se guarda: «Pasar una foto a vertical» lo sube si se elige «La que está en el post».
+    setFoto({ url: URL.createObjectURL(archivo), cruzada: false, imagenIa: false, origen: "archivo", archivo });
   }, []);
 
   const usarFotoDeLaPieza = useCallback(() => {

@@ -76,10 +76,7 @@ export const Lienzo = ({ datos, lienzoRef, onMover, onSoltarArchivo }) => {
   };
 
   return (
-    <section className="se-estudio-lienzo" aria-labelledby="estudio-lienzo-titulo" {...ancla("lienzo")}>
-      <h2 id="estudio-lienzo-titulo" className="se-heading-card">
-        4. El post
-      </h2>
+    <div className="se-estudio-lienzo" {...ancla("lienzo")}>
       <div
         className={`se-estudio-lienzo__marco${encima ? " is-encima" : ""}`}
         onDragOver={(e) => {
@@ -97,6 +94,7 @@ export const Lienzo = ({ datos, lienzoRef, onMover, onSoltarArchivo }) => {
           tabIndex={0}
           role="img"
           aria-label={`Post de Instagram: ${datos.textos.titular || "sin titular"}. Elemento elegido: ${NOMBRE_DE_ELEMENTO[seleccion]}; muévalo con las flechas.`}
+          aria-describedby="estudio-lienzo-ayuda"
           onPointerDown={empezar}
           onPointerMove={seguir}
           onPointerUp={soltar}
@@ -104,13 +102,13 @@ export const Lienzo = ({ datos, lienzoRef, onMover, onSoltarArchivo }) => {
           onKeyDown={tecla}
         />
       </div>
-      <div className="se-estudio-mover" role="group" aria-label="Elemento que se mueve con las flechas">
-        <span className="se-form-label">Mover:</span>
+      <div className="se-estudio-chips" role="group" aria-label="Elemento que se mueve con las flechas">
+        <span className="se-estudio-nota-chica">Mover:</span>
         {ELEMENTOS.map((el) => (
           <button
             key={el}
             type="button"
-            className={`se-btn se-btn--small ${seleccion === el ? "se-btn--primary" : "se-btn--secondary"}`}
+            className={`se-estudio-chip${seleccion === el ? " is-on" : ""}`}
             aria-pressed={seleccion === el}
             onClick={() => {
               setSeleccion(el);
@@ -121,13 +119,15 @@ export const Lienzo = ({ datos, lienzoRef, onMover, onSoltarArchivo }) => {
           </button>
         ))}
       </div>
-      <p className="se-admin-meta-hint">Arrastre cada elemento o use las flechas del teclado (con Mayúsculas, de 10 en 10). Puede soltar una foto encima.</p>
+      <p id="estudio-lienzo-ayuda" className="se-estudio-nota-chica">
+        Arrastre cada elemento o use las flechas (con Mayúsculas, de 10 en 10).
+      </p>
       {avisos.map((a) => (
         <p key={a} className="se-estudio-aviso" role="status">
           {AVISOS[a]}
         </p>
       ))}
-    </section>
+    </div>
   );
 };
 

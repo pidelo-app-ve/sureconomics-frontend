@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { dibujarPost } from "../dibujo";
 import { ALTO, ANCHO, cortarComoInstagram } from "../utils";
-import { recorridoEstudio } from "../../../../lib/guias/guiaEstudio";
-
-const { ancla } = recorridoEstudio;
 
 /** Iconos propios, de trazo, a la manera de los del feed (sin imágenes de Meta). */
 const Icono = ({ d, etiqueta }) => (
@@ -38,11 +35,7 @@ export const VistaInstagram = ({ datos, copy, avatarUrl }) => {
   useEffect(() => setAbierto(false), [copy]);
 
   return (
-    <section className="se-estudio-bloque" aria-labelledby="estudio-vista-titulo" {...ancla("vista")}>
-      <h2 id="estudio-vista-titulo" className="se-heading-card">
-        Así se verá en Instagram
-      </h2>
-      <div className="se-ig-telefono">
+    <div className="se-ig-telefono">
         <div className="se-ig-pantalla">
           <div className="se-ig-cabecera">
             <span className="se-ig-avatar" aria-hidden="true">
@@ -74,8 +67,7 @@ export const VistaInstagram = ({ datos, copy, avatarUrl }) => {
             ) : null}
           </p>
         </div>
-      </div>
-    </section>
+    </div>
   );
 };
 

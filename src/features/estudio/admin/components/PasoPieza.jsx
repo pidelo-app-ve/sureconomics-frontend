@@ -3,11 +3,11 @@ import PropTypes from "prop-types";
 import { getFiltros, getPiezas } from "../api";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { recorridoEstudio } from "../../../../lib/guias/guiaEstudio";
+import { Paso } from "./Paso";
 
 const { ancla } = recorridoEstudio;
 
 const FECHAS = [
-  ["", "Cualquier fecha"],
   ["hoy", "Hoy"],
   ["ayer", "Ayer"],
   ["7d", "Últimos 7 días"],
@@ -16,8 +16,8 @@ const FECHAS = [
 const cuando = (iso) =>
   iso ? new Date(iso).toLocaleString("es-VE", { timeZone: "America/Caracas", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
 
-const Selector = ({ etiqueta, valor, opciones, todas, onCambiar }) => (
-  <label className="se-admin-filters__field">
+const Filtro = ({ etiqueta, valor, opciones, todas, onCambiar }) => (
+  <label className="se-estudio-filtro">
     <span className="se-form-label">{etiqueta}</span>
     <select className="se-form-control" value={valor} onChange={(e) => onCambiar(e.target.value)}>
       <option value="">{todas}</option>
@@ -30,7 +30,7 @@ const Selector = ({ etiqueta, valor, opciones, todas, onCambiar }) => (
   </label>
 );
 
-Selector.propTypes = {
+Filtro.propTypes = {
   etiqueta: PropTypes.string.isRequired,
   valor: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
   opciones: PropTypes.arrayOf(PropTypes.shape({ valor: PropTypes.oneOfType([PropTypes.string, PropTypes.number]), nombre: PropTypes.string })).isRequired,
@@ -38,15 +38,12 @@ Selector.propTypes = {
   onCambiar: PropTypes.func.isRequired,
 };
 
-/**
- * La lista de piezas publicadas, con buscador y filtros (fecha, formato, tema, lugar). La
- * marca «Post hecho» dice qué piezas ya tienen el suyo. Al elegir una, se abre el estudio.
- */
-export const SelectorDePieza = ({ elegida, onElegir, recarga }) => {
+/** El buscador y los filtros en una fila, y la lista de piezas publicadas con su marca de «Post hecho». */
+const ListaDePiezas = ({ elegida, onElegir, recarga }) => {
   const [filtros, setFiltros] = useState({ q: "", fecha: "", formato: "", tema: "", lugar: "" });
   const [buscar, setBuscar] = useState("");
   const [pagina, setPagina] = useState(1);
-  const [datos, setDatos] = useState({ items: [], total: 0, por_pagina: 20 });
+  const [datos, setDatos] = useState({ items: [], total: 0 });
   const [estado, setEstado] = useState({ cargando: true, error: null });
   const [opciones, setOpciones] = useState({ formatos: [], temas: [], lugares: [] });
 
@@ -83,36 +80,33 @@ export const SelectorDePieza = ({ elegida, onElegir, recarga }) => {
   };
 
   return (
-    <section className="se-estudio-piezas" aria-labelledby="estudio-piezas-titulo" {...ancla("piezas")}>
-      <h2 id="estudio-piezas-titulo" className="se-heading-card">
-        1. Elija la pieza
-      </h2>
-      <div className="se-admin-filters">
-        <label className="se-admin-filters__field se-admin-filters__field--grow">
+    <>
+      <div className="se-estudio-filtros">
+        <label className="se-estudio-filtro se-estudio-filtro--buscar">
           <span className="se-form-label">Buscar por título</span>
           <input type="search" className="se-form-control" value={buscar} onChange={(e) => setBuscar(e.target.value)} placeholder="Ej.: Repsol, BCV, dólar…" />
         </label>
-        <Selector etiqueta="Fecha" valor={filtros.fecha} opciones={FECHAS.slice(1).map(([valor, nombre]) => ({ valor, nombre }))} todas={FECHAS[0][1]} onCambiar={filtrar("fecha")} />
-        <Selector etiqueta="Formato" valor={filtros.formato} opciones={opciones.formatos} todas="Todos" onCambiar={filtrar("formato")} />
-        <Selector etiqueta="Tema" valor={filtros.tema} opciones={opciones.temas} todas="Todos" onCambiar={filtrar("tema")} />
-        <Selector etiqueta="Lugar" valor={filtros.lugar} opciones={opciones.lugares} todas="Todos" onCambiar={filtrar("lugar")} />
+        <Filtro etiqueta="Fecha" valor={filtros.fecha} opciones={FECHAS.map(([valor, nombre]) => ({ valor, nombre }))} todas="Cualquiera" onCambiar={filtrar("fecha")} />
+        <Filtro etiqueta="Formato" valor={filtros.formato} opciones={opciones.formatos} todas="Todos" onCambiar={filtrar("formato")} />
+        <Filtro etiqueta="Tema" valor={filtros.tema} opciones={opciones.temas} todas="Todos" onCambiar={filtrar("tema")} />
+        <Filtro etiqueta="Lugar" valor={filtros.lugar} opciones={opciones.lugares} todas="Todos" onCambiar={filtrar("lugar")} />
       </div>
       {estado.error ? (
         <p className="se-admin-form-feedback" role="alert">
           {estado.error}
         </p>
       ) : null}
-      <p className="se-admin-meta-hint" aria-live="polite">
+      <p className="se-estudio-nota-chica" aria-live="polite">
         {estado.cargando && pagina === 1 ? "Cargando…" : `${datos.total} ${datos.total === 1 ? "pieza publicada" : "piezas publicadas"}`}
       </p>
       <ul className="se-estudio-piezas__lista">
         {datos.items.map((p) => (
           <li key={p.id}>
-            <button type="button" className={`se-estudio-pieza${p.id === elegida ? " is-elegida" : ""}`} aria-pressed={p.id === elegida} onClick={() => onElegir(p.id)}>
-              {p.foto ? <img src={p.foto} alt="" loading="lazy" width="64" height="64" /> : <span className="se-estudio-pieza__sin-foto" aria-hidden="true" />}
+            <button type="button" className={`se-estudio-pieza${p.id === elegida ? " is-elegida" : ""}`} aria-pressed={p.id === elegida} onClick={() => onElegir(p.id, p.titulo)}>
+              {p.foto ? <img src={p.foto} alt="" loading="lazy" width="56" height="56" /> : <span className="se-estudio-pieza__sin-foto" aria-hidden="true" />}
               <span className="se-estudio-pieza__texto">
                 <span className="se-estudio-pieza__titulo">{p.titulo}</span>
-                <span className="se-admin-meta-hint">
+                <span className="se-estudio-nota-chica">
                   {cuando(p.publicada_en)}
                   {p.lugares?.length ? ` · ${p.lugares.join(", ")}` : ""}
                 </span>
@@ -131,14 +125,64 @@ export const SelectorDePieza = ({ elegida, onElegir, recarga }) => {
           {estado.cargando ? "Cargando…" : "Ver más piezas"}
         </button>
       ) : null}
-    </section>
+    </>
   );
 };
 
-SelectorDePieza.propTypes = {
+ListaDePiezas.propTypes = { elegida: PropTypes.number, onElegir: PropTypes.func.isRequired, recarga: PropTypes.number };
+ListaDePiezas.defaultProps = { elegida: null, recarga: 0 };
+
+/**
+ * Paso 1: la pieza. Con una ya elegida, el paso se pliega en «Pieza: título · Cambiar»;
+ * «Cambiar» vuelve a abrir la lista (la pieza abierta sigue hasta que se elija otra).
+ */
+export const PasoPieza = ({ elegida, titulo, url, abierto, onElegir, onCambiar, onCerrar, recarga }) => {
+  const plegado = Boolean(elegida) && !abierto;
+  return (
+    <Paso
+      n={1}
+      id="estudio-paso-pieza"
+      titulo="Pieza"
+      className={plegado ? "se-estudio-paso--plegado" : ""}
+      accion={
+        elegida && abierto ? (
+          <button type="button" className="se-btn se-btn--secondary se-btn--small" onClick={onCerrar}>
+            Seguir con la elegida
+          </button>
+        ) : null
+      }
+      {...ancla("piezas")}
+    >
+      {plegado ? (
+        <p className="se-estudio-resumen">
+          {url ? (
+            <a href={url} target="_blank" rel="noreferrer">
+              {titulo}
+            </a>
+          ) : (
+            <strong>{titulo}</strong>
+          )}
+          <span aria-hidden="true"> · </span>
+          <button type="button" className="se-estudio-enlace" onClick={onCambiar}>
+            Cambiar
+          </button>
+        </p>
+      ) : (
+        <ListaDePiezas elegida={elegida} onElegir={onElegir} recarga={recarga} />
+      )}
+    </Paso>
+  );
+};
+
+PasoPieza.propTypes = {
   elegida: PropTypes.number,
+  titulo: PropTypes.string,
+  url: PropTypes.string,
+  abierto: PropTypes.bool.isRequired,
   onElegir: PropTypes.func.isRequired,
+  onCambiar: PropTypes.func.isRequired,
+  onCerrar: PropTypes.func.isRequired,
   recarga: PropTypes.number,
 };
 
-SelectorDePieza.defaultProps = { elegida: null, recarga: 0 };
+PasoPieza.defaultProps = { elegida: null, titulo: "", url: null, recarga: 0 };

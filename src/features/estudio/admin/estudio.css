@@ -86,26 +86,6 @@
   padding: var(--se-space-lg) 0;
 }
 
-/* --- La mesa: textos | post | vista previa --- */
-.se-estudio-mesa {
-  display: grid;
-  grid-template-columns: minmax(280px, 1fr) minmax(320px, 440px) minmax(280px, 360px);
-  gap: var(--se-space-lg);
-  align-items: start;
-}
-
-@media (max-width: 1200px) {
-  .se-estudio-mesa {
-    grid-template-columns: minmax(280px, 1fr) minmax(320px, 440px);
-  }
-}
-
-@media (max-width: 760px) {
-  .se-estudio-mesa {
-    grid-template-columns: 1fr;
-  }
-}
-
 .se-estudio-col {
   display: flex;
   flex-direction: column;
@@ -113,8 +93,7 @@
   min-width: 0;
 }
 
-.se-estudio-bloque,
-.se-estudio-lienzo {
+.se-estudio-bloque {
   padding: var(--se-space-md);
   border: 1px solid var(--se-border);
   border-radius: 10px;
@@ -122,7 +101,6 @@
 }
 
 .se-estudio-bloque .se-heading-card,
-.se-estudio-lienzo .se-heading-card,
 .se-estudio-piezas .se-heading-card {
   margin: 0 0 0.6rem;
 }
@@ -404,4 +382,512 @@
   color: #737373;
   font: inherit;
   cursor: pointer;
+}
+
+/* ===================================================================
+   Rediseño (dic-2026): dos zonas. A la izquierda los pasos numerados,
+   uno debajo del otro; a la derecha, fija, la vista previa y la salida.
+   En el teléfono, una columna: pieza → titular → vista → imagen → texto
+   → salida (con `display: contents` en la columna de la derecha).
+   =================================================================== */
+.se-estudio-mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--se-space-xl);
+  row-gap: var(--se-space-md);
+  align-items: start;
+}
+
+.se-estudio-mesa--sola {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+}
+
+.se-estudio-mesa > .se-estudio-paso {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.se-estudio-derecha {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: var(--se-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-sm);
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .se-estudio-mesa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .se-estudio-mesa > .se-estudio-paso {
+    grid-column: auto;
+  }
+
+  .se-estudio-derecha {
+    display: contents;
+  }
+
+  [aria-labelledby="estudio-paso-pieza"] {
+    order: 1;
+  }
+
+  [aria-labelledby="estudio-paso-titular"] {
+    order: 2;
+  }
+
+  .se-estudio-derecha > .se-estudio-aviso,
+  .se-estudio-vista {
+    order: 3;
+  }
+
+  [aria-labelledby="estudio-paso-imagen"] {
+    order: 4;
+  }
+
+  [aria-labelledby="estudio-paso-texto"] {
+    order: 5;
+  }
+
+  .se-estudio-salida {
+    order: 6;
+  }
+
+  .se-estudio-plantilla {
+    order: 7;
+  }
+}
+
+/* --- Un paso, y las cajas de la derecha --- */
+.se-estudio-paso,
+.se-estudio-vista,
+.se-estudio-salida,
+.se-estudio-plantilla {
+  padding: var(--se-space-md) var(--se-space-lg);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface);
+}
+
+.se-estudio-paso__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.se-estudio-paso--plegado .se-estudio-paso__cabeza {
+  margin-bottom: 0.35rem;
+}
+
+.se-estudio-paso__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--se-font-heading);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--adm-text);
+}
+
+.se-estudio-paso__n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--marca-verde);
+  color: var(--adm-white);
+  font-family: var(--se-font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.se-estudio-nota-chica {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--adm-text-muted);
+}
+
+.se-estudio-resumen {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.se-estudio-enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--adm-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.se-estudio-enlace:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+/* --- Control segmentado (el patrón del mapa de publicidad) --- */
+.se-estudio-segmentado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 3px;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  background: var(--adm-surface-2);
+}
+
+.se-estudio-segmentado__opcion {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+  transition: background-color var(--adm-dur) var(--adm-ease), color var(--adm-dur) var(--adm-ease);
+}
+
+.se-estudio-segmentado__opcion:hover:not(:disabled):not(.is-on) {
+  color: var(--adm-text);
+}
+
+.se-estudio-segmentado__opcion.is-on {
+  background: var(--marca-verde);
+  color: var(--adm-white);
+}
+
+.se-estudio-segmentado__opcion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.se-estudio-segmentado__opcion:focus-visible,
+.se-estudio-chip:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-segmentado--pequeno .se-estudio-segmentado__opcion {
+  min-height: 30px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+/* --- Paso 1: filtros en una fila --- */
+.se-estudio-filtros {
+  display: grid;
+  grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(100px, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin-bottom: 0.6rem;
+}
+
+.se-estudio-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.se-estudio-filtro .se-form-control {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .se-estudio-filtros {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .se-estudio-filtro--buscar {
+    grid-column: 1 / -1;
+  }
+}
+
+/* --- Paso 2: opciones compactas y campos --- */
+.se-estudio-opcion small {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--adm-text-muted);
+}
+
+.se-estudio-opcion strong {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.se-estudio-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.se-estudio-campos__titular {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .se-estudio-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Paso 3: la imagen --- */
+.se-estudio-soltar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.9rem;
+  border: 1.5px dashed var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface-2);
+}
+
+.se-estudio-soltar.is-encima {
+  border-color: var(--adm-accent);
+}
+
+.se-estudio-ia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.se-estudio-ia[hidden] {
+  display: none;
+}
+
+.se-estudio-ia .se-estudio-botones {
+  align-items: center;
+  margin: 0;
+}
+
+.se-estudio-modo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1rem;
+}
+
+.se-estudio-pliegue > summary {
+  padding: 0.6rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--adm-text);
+  cursor: pointer;
+}
+
+.se-estudio-pliegue > summary:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-paso .se-estudio-pliegue {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--adm-border);
+}
+
+/* --- Derecha: la vista previa --- */
+.se-estudio-vista {
+  padding: var(--se-space-sm) var(--se-space-md) var(--se-space-md);
+}
+
+.se-estudio-vista__cabeza {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+.se-estudio-vista .se-estudio-lienzo__canvas {
+  width: 100%;
+  max-width: max(240px, calc((100vh - 330px) * 0.8));
+  margin: 0 auto;
+}
+
+.se-estudio-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.se-estudio-chip {
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--adm-border);
+  border-radius: 999px;
+  background: var(--adm-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+}
+
+.se-estudio-chip.is-on {
+  border-color: var(--marca-verde);
+  background: var(--marca-verde);
+  color: var(--adm-white);
+}
+
+.se-estudio-lienzo > .se-estudio-nota-chica {
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+/* --- Derecha: la salida y la plantilla --- */
+.se-estudio-salida {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.se-estudio-salida__principal {
+  width: 100%;
+}
+
+.se-estudio-salida .se-estudio-botones {
+  align-items: center;
+  margin: 0;
+}
+
+.se-estudio-salida .se-estudio-marca {
+  min-height: 32px;
+  margin-left: auto;
+}
+
+.se-estudio-plantilla {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.se-estudio-plantilla[open] {
+  padding-bottom: var(--se-space-md);
+}
+
+/* --- «Crear con IA»: la versión en grande, la tira y el visor a pantalla completa --- */
+.se-estudio-grande {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.se-estudio-grande__imagen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  overflow: hidden;
+  background: var(--adm-surface-2);
+  cursor: zoom-in;
+}
+
+.se-estudio-grande__imagen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.se-estudio-grande__imagen:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-grande__espera {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.se-estudio-grande__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.se-estudio-grande .se-estudio-versiones {
+  margin-top: 0;
+}
+
+.se-estudio-grande .se-estudio-version img {
+  width: 44px;
+  height: 55px;
+}
+
+.se-estudio-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--se-space-md);
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.se-estudio-visor__marco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  max-width: min(100%, 720px);
+}
+
+.se-estudio-visor__marco img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.se-estudio-visor__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-size: 0.875rem;
+}
+
+.se-estudio-visor__pie .se-estudio-botones {
+  margin: 0;
 }

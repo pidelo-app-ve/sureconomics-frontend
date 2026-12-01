@@ -1,7 +1,8 @@
 /**
  * Los pasos de la guía del «Estudio de Instagram» (`admin/EstudioInstagram.jsx`).
- * Anclajes: `[data-tour-estudio="…"]`. Los textos son para marketing: qué es cada cosa y
- * para qué sirve, sin jerga.
+ * Anclajes: `[data-tour-estudio="…"]`. Siguen el orden de la página: los cuatro pasos de la
+ * izquierda y, después, la columna de la derecha (vista previa, salida y plantilla). Los
+ * textos son para marketing: qué es cada cosa y para qué sirve, sin jerga.
  *
  * La guía en sí (`crearRecorrido`) está en `lib/guias/guiaEstudio.js`, con las demás. Solo
  * datos, sin importaciones: los lee también la prueba de las guías, en node.
@@ -10,101 +11,88 @@ export const PASOS_ESTUDIO = [
   {
     titulo: "Qué hay en esta página",
     texto:
-      "Aquí se hace el post de Instagram de cualquier pieza ya publicada en la web: se elige la pieza, " +
-      "se escoge el titular, se ajusta la imagen con la plantilla del equipo y se descarga lista para subir. " +
-      "Todo lo que propone la inteligencia artificial se puede cambiar a mano.",
+      "Aquí se hace el post de Instagram de cualquier pieza ya publicada en la web, en cuatro pasos: la pieza, el " +
+      "titular, la imagen y el texto. A la derecha se ve cómo queda y desde ahí se descarga. Todo lo que propone la " +
+      "inteligencia artificial se puede cambiar a mano.",
   },
   {
     clave: "piezas",
-    titulo: "Elegir la pieza",
+    titulo: "1. La pieza",
     texto: "La lista tiene solo lo que ya está publicado en la web, de lo más nuevo a lo más viejo.",
     puntos: [
       "Buscar: escriba unas palabras del título.",
-      "Fecha: hoy, ayer o los últimos 7 días.",
-      "Formato, tema y lugar: para encontrarla más rápido.",
+      "Fecha, formato, tema y lugar: para encontrarla más rápido.",
       "Post hecho: la marca verde dice que esa pieza ya tiene su post, quién lo hizo y cuándo.",
+      "Cambiar: al elegir una pieza, el paso se recoge; «Cambiar» vuelve a abrir la lista.",
     ],
   },
   {
     clave: "textos",
-    titulo: "Los titulares",
+    titulo: "2. El titular",
     texto:
-      "Al abrir una pieza sale su propio titular. «Proponer con IA» trae 5 opciones de titular con su bajada, " +
-      "escritas con las reglas de redes de SurE. Antes de enseñarlas, el sistema comprueba que cada cifra y cada " +
-      "frase entre comillas estén en la noticia: lo que no está, se descarta y se avisa.",
+      "Al abrir una pieza sale su propio titular. «Proponer con IA» trae 5 opciones con su bajada, escritas con las " +
+      "reglas de redes de SurE. Antes de enseñarlas, el sistema comprueba que cada cifra y cada frase entre comillas " +
+      "estén en la noticia: lo que no está, se descarta y se avisa.",
     puntos: [
       "Elegir una opción: pasa al post al momento.",
-      "Corregir: el titular y la bajada se pueden reescribir a mano.",
+      "Corregir: el titular y la bajada se pueden reescribir a mano; el contador dice si se pasa de largo.",
       "Etiqueta: la palabra roja (VENEZUELA, PETRÓLEO…).",
       "Otras opciones: si ninguna convence, vuelva a pedir y saldrán distintas.",
     ],
   },
   {
+    clave: "imagen",
+    titulo: "3. La imagen",
+    texto: "De dónde sale la foto de fondo, en tres pestañas.",
+    puntos: [
+      "Foto de la pieza: la de la noticia, en su tamaño grande. Es la que sale al empezar.",
+      "Subir otra: elija un archivo, arrástrelo encima o péguelo con Ctrl+V.",
+      "Crear con IA: la inteligencia artificial escribe el pedido a partir de la noticia (se puede corregir) y «Generar» hace la imagen. «¿Qué cambiarías?» pide retoques como en un chat («más luz», «sin gente»); cada versión queda en miniatura. También puede pasar la foto de la pieza a vertical. Hay un tope de imágenes al mes, y se ve cuántas quedan.",
+      "Recorte o foto completa con fondo desenfocado: cómo entra la foto. «Ajustar encuadre» tiene el zoom y la posición.",
+      "Si la imagen es de la IA, el texto de la publicación lleva al final la línea «Imagen generada con IA.».",
+    ],
+  },
+  {
     clave: "copy",
-    titulo: "El texto de la publicación",
+    titulo: "4. El texto de la publicación",
     texto:
       "Es el texto que va debajo de la imagen en Instagram: titular en mayúsculas, dos párrafos, el enlace de la " +
       "biografía y la fuente. Se puede editar. Si la inteligencia artificial vio algo dudoso en la noticia, lo dice " +
       "en la nota editorial, que no se copia.",
   },
   {
-    clave: "lienzo",
-    titulo: "El post",
-    texto:
-      "Así queda la imagen, en su tamaño real de Instagram (1080 × 1350). Cada cosa se puede mover con el ratón: " +
-      "el logo, la etiqueta, el titular, la bajada y el recuadro. También se elige con los botones de «Mover» y se " +
-      "ajusta con las flechas del teclado (con Mayúsculas, de 10 en 10).",
-  },
-  {
-    clave: "ajustes",
-    titulo: "Tamaños y plantilla del equipo",
-    puntos: [
-      "Tamaño y ancho del titular, ancho de la bajada: si un titular largo no cabe, el tamaño baja solo y aquí se avisa.",
-      "Guardar posición como plantilla: lo que haya movido queda para todo el equipo, en todos los posts.",
-      "Volver a la del equipo: deshace lo que movió en este post.",
-      "Logo: se sube una vez y lo usa todo el equipo.",
-    ],
-  },
-  {
-    clave: "foto",
-    titulo: "La foto de fondo",
-    texto: "Por defecto es la foto de la pieza. Se puede cambiar por otra: subiéndola, arrastrándola encima o pegándola.",
-    puntos: [
-      "Recorte: la foto llena todo el post; con posición y zoom se elige qué parte se ve.",
-      "Foto completa con fondo desenfocado: para fotos apaisadas que no conviene cortar.",
-    ],
-  },
-  {
-    clave: "imagen-ia",
-    titulo: "Imagen con inteligencia artificial",
-    texto:
-      "Si la foto no sirve, la inteligencia artificial puede hacer otra. Primero escribe el pedido a partir de la " +
-      "noticia (se puede corregir) y luego «Generar» hace la imagen. Debajo, «¿Qué cambiarías?» sirve para pedir " +
-      "retoques como en un chat («más luz», «sin gente»); cada versión queda en miniatura para volver a ella.",
-    puntos: [
-      "Pasar la foto a vertical: rehace la foto de la pieza en formato vertical, sin inventar nada.",
-      "Copiar pedido: para pegarlo en ChatGPT si prefiere hacerla allí.",
-      "Cuántas quedan: hay un tope de imágenes al mes; cada imagen y cada retoque cuentan.",
-      "Si la imagen es de la IA, el post lleva el rótulo «Imagen generada con IA» y el texto, una línea al final.",
-    ],
-  },
-  {
     clave: "vista",
-    titulo: "Así se verá en Instagram",
+    titulo: "La vista previa",
     texto:
-      "Una vista del post como sale en el feed: la cabecera con la cuenta, la imagen, los botones y el texto cortado " +
-      "con «… más», como lo corta Instagram. Sirve para ver si el comienzo del texto engancha.",
+      "A la derecha, y fija mientras baja por los pasos. «Post» enseña la imagen en su tamaño real de Instagram " +
+      "(1080 × 1350); «En Instagram», cómo sale en el feed, con el texto cortado en «… más» como lo corta Instagram.",
+  },
+  {
+    clave: "lienzo",
+    titulo: "Mover cada cosa",
+    texto:
+      "En «Post», el logo, la etiqueta, el titular, la bajada y el recuadro se mueven con el ratón. También se eligen " +
+      "con los botones de «Mover» y se ajustan con las flechas del teclado (con Mayúsculas, de 10 en 10). Si algo no " +
+      "cabe, debajo sale un aviso.",
   },
   {
     clave: "exportar",
     titulo: "Llevarlo a Instagram",
     puntos: [
-      "Descargar post (PNG): la imagen en 1080 × 1350, lista para subir.",
+      "Descargar post (PNG): la imagen en 1080 × 1350, lista para subir. Al descargar, la pieza se marca como «Post hecho».",
       "Copiar texto: el texto de la publicación, para pegarlo en Instagram.",
       "Copiar imagen: si el navegador lo permite, la imagen va al portapapeles.",
-      "Post hecho: al descargar se marca solo; también se puede marcar o quitar a mano.",
+      "Post hecho: también se puede marcar o quitar a mano.",
       "Publicar directo desde aquí llegará cuando Meta dé el permiso a nuestra cuenta.",
     ],
+  },
+  {
+    clave: "plantilla",
+    titulo: "La plantilla del equipo",
+    texto:
+      "Va recogida porque se usa poco y afecta a todos: los tamaños del titular y de la bajada, «Guardar como " +
+      "plantilla del equipo» (lo que haya movido queda para todos los posts del equipo), «Volver a la del equipo» y " +
+      "el logo, que se sube una vez.",
   },
   {
     clave: "guia",

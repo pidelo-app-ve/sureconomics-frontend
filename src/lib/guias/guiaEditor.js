@@ -53,8 +53,9 @@ export const PASOS_EDITOR = [
     titulo: "Temas, lugares y sello",
     texto:
       "Los temas y lugares ordenan la pieza en el sitio; el primero de cada uno es el principal. Arriba salen " +
-      "los que el panel propone leyendo el texto: un toque los añade. Sin tema no se puede publicar. En «Sello " +
-      "y publicidad» se marca si es educativa o si no debe llevar anuncios.",
+      "los que el panel propone leyendo el texto: un toque los añade. Sin tema y sin lugar no se puede publicar " +
+      "ni programar. El lugar puede ser un país o, si la pieza no es de uno, su región, su continente o «Mundo». " +
+      "En «Sello y publicidad» se marca si es educativa o si no debe llevar anuncios.",
   },
   {
     clave: "publicacion",

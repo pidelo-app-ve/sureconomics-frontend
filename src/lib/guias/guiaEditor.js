@@ -49,6 +49,20 @@ export const PASOS_EDITOR = [
     ],
   },
   {
+    clave: "videoPortada",
+    titulo: "Video de portada",
+    texto:
+      "En noticias, artículos, editoriales e informes se puede poner un video arriba, en lugar de la foto. En la " +
+      "portada, su tarjeta lleva un ▶ para verlo ahí mismo, sin abrir la pieza. Es opcional.",
+    puntos: [
+      "Los videos del canal: los últimos de nuestro canal de YouTube, con su imagen, título, fecha y duración. Un toque lo pone; si son muchos, hay buscador.",
+      "Pegar un enlace: para un video de YouTube que no esté en la lista. Solo se aceptan enlaces de YouTube.",
+      "La imagen del video: se copia sola como foto de la pieza, y es la que se ve antes de darle a ▶ y al compartir en redes. Si la pieza ya tenía su foto, se queda, y se puede cambiar con un toque.",
+      "Cambiar o quitar: «Cambiar» abre otra vez la lista; «Quitar el video» deja la pieza solo con su foto.",
+      "Subir un video: solo si no puede ir a YouTube, porque nuestro servicio de video se paga por minuto guardado.",
+    ],
+  },
+  {
     clave: "clasificacion",
     titulo: "Temas, lugares y sello",
     texto:

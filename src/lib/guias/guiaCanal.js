@@ -39,7 +39,8 @@ export const PASOS_CANAL = [
     titulo: "Los videos largos",
     texto:
       "Los últimos videos normales del canal. El primero que no esté oculto es el de la ventana «Nuestro " +
-      "canal». También se pueden ocultar.",
+      "canal». También se pueden ocultar. Estos videos, y los shorts, se pueden poner además como video de " +
+      "portada de una noticia, desde el editor de la pieza (hasta los ocultos).",
   },
   {
     clave: "guia",

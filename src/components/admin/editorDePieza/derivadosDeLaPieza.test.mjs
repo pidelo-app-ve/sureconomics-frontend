@@ -154,7 +154,7 @@ describe("el lugar, obligatorio como el tema", () => {
     assert.deepEqual(s.faltas, ["lugar"]);
     const fila = s.chequeo.find((c) => c.texto === "Lugar");
     assert.equal(fila.nivel, "falta");
-    assert.equal(fila.detalle, " Falta el lugar: elige un país o una región.");
+    assert.equal(fila.detalle, " Falta el lugar: elija un país o una región.");
     assert.equal(s.bloqueos.publicar, AVISO_SIN_LUGAR);
   });
 

@@ -985,7 +985,7 @@ describe("con una pregunta abierta (preguntando)", () => {
 });
 
 describe("sin lugar no sale (`lugarQueFalta`)", () => {
-  const AVISO = "Falta el lugar: elige un país o una región.";
+  const AVISO = "Falta el lugar: elija un país o una región.";
   const avisoDe = (e) => e.avisos.find((a) => a.tono === "error");
   // Lo que se manda sale en la misma vuelta del clic: se mira antes de esperar, para que
   // una prueba que falla lo diga en vez de quedarse esperando una respuesta.
@@ -1081,6 +1081,6 @@ describe("sin lugar no sale (`lugarQueFalta`)", () => {
   test("en el teléfono, el aviso se lee encima de los botones", () => {
     const html = barra({ esMovil: true, faltas: ["lugar"], bloqueos: { guardar: null, publicar: AVISO } }).html;
     assert.match(textoDe(html), /Falta: lugar/);
-    assert.match(textoDe(html), /Falta el lugar: elige un país o una región\./);
+    assert.match(textoDe(html), /Falta el lugar: elija un país o una región\./);
   });
 });

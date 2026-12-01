@@ -30,7 +30,7 @@ export const estadoDelIngles = (form) => {
 };
 
 /** Lo que se le dice a quien intenta publicar o programar una pieza sin lugar. */
-export const AVISO_SIN_LUGAR = "Falta el lugar: elige un país o una región.";
+export const AVISO_SIN_LUGAR = "Falta el lugar: elija un país o una región.";
 
 const EN_EL_SITIO = new Set(["published", "scheduled"]);
 const mismosLugares = (a, b) => JSON.stringify((a ?? []).map(String)) === JSON.stringify((b ?? []).map(String));

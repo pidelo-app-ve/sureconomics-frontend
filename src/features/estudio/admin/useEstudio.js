@@ -5,7 +5,8 @@
  *
  * La foto de fondo puede ser la de la pieza (su talla de 1400 de `/media`, del mismo
  * origen), una que se sube, arrastra o pega (se queda en el navegador) o una versión de la
- * IA. Solo esta última lleva el rótulo «Imagen generada con IA» y la línea en el copy.
+ * IA. Solo esta última añade al copy la línea «Imagen generada con IA.» (la imagen no
+ * lleva rótulo: decisión editorial de Ramón, dic-2026).
  */
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getFicha, proponerTextos } from "./api";

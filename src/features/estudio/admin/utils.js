@@ -25,8 +25,7 @@ export const ETIQUETA = { peso: 600, tam: 25, alto: 42, radio: 8, relleno: 36 };
 export const TITULAR = { peso: 600, tam: 76, tamMin: 44, paso: 4, maxLineas: 4, interlineado: 1.05, ancho: 790 };
 export const TITULAR_ARRIBA = 92;
 export const BAJADA = { peso: 400, tam: 37, ancho: 640, maxLineas: 2, interlineado: 50, separacion: 34, alfa: 0.9 };
-export const ROTULO_IA = { peso: 400, tam: 20, derecha: 40, base: 48, alfa: 0.75 };
-export const ROTULO_IMAGEN_IA = "Imagen generada con IA";
+/** La línea del copy si la imagen es de la IA. El post no lleva rótulo (Ramón, dic-2026). */
 export const LINEA_IMAGEN_IA = "Imagen generada con IA.";
 /** Ver `rules.BASE`: la línea base cae a medio interlineado más el 80 % de la letra. */
 export const BASE = 0.8;

@@ -10,7 +10,7 @@
  * Poppins se sirve desde nuestro dominio (`/fuentes/poppins-*-latin.woff2`, licencia OFL) y
  * solo la pide el estudio.
  */
-import { ALTO, ANCHO, BAJADA, ETIQUETA, FONDO, LOGO, RECUADRO, ROJO, ROTULO_IA, ROTULO_IMAGEN_IA, TITULAR, encuadreDeFoto, maquetar } from "./utils";
+import { ALTO, ANCHO, BAJADA, ETIQUETA, FONDO, LOGO, RECUADRO, ROJO, TITULAR, encuadreDeFoto, maquetar } from "./utils";
 
 const POPPINS = [
   ["600", "/fuentes/poppins-600-latin.woff2"],
@@ -83,7 +83,7 @@ const conFiltro = (ctx, filtro, dibujar) => {
  * Dibuja el post y devuelve la maqueta (para saber dónde está cada cosa al arrastrar).
  * `seleccion`: el elemento que se está moviendo, con un contorno que no sale al exportar.
  */
-export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto, imagenIa, seleccion = null }) => {
+export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto, seleccion = null }) => {
   ctx.save();
   ctx.fillStyle = FONDO;
   ctx.fillRect(0, 0, ANCHO, ALTO);
@@ -143,12 +143,6 @@ export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto,
   ctx.fillStyle = `rgba(255,255,255,${BAJADA.alfa})`;
   ctx.font = fuente(BAJADA.peso, BAJADA.tam);
   for (const l of caja.bajada.lineas) ctx.fillText(l.texto, l.centro, l.base);
-  if (imagenIa) {
-    ctx.fillStyle = `rgba(255,255,255,${ROTULO_IA.alfa})`;
-    ctx.font = fuente(ROTULO_IA.peso, ROTULO_IA.tam);
-    ctx.textAlign = "right";
-    ctx.fillText(ROTULO_IMAGEN_IA, ANCHO - ROTULO_IA.derecha, ROTULO_IA.base);
-  }
   if (seleccion && caja[seleccion]) {
     const s = caja[seleccion];
     ctx.setLineDash([12, 8]);

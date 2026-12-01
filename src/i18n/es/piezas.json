@@ -45,7 +45,9 @@
       "sinCargar": "El video de esta entrevista todavía no está cargado.",
       "titulo": "Video de la entrevista",
       "tituloConNombre": "Video: {titulo}",
-      "ver": "Ver el video"
+      "ver": "Ver el video",
+      "reproducir": "Ver el video aquí: {titulo}",
+      "reproducirConDuracion": "Ver el video aquí: {titulo} ({duracion})"
     },
     "audio": {
       "sinCargar": "El audio de este podcast todavía no está cargado.",

@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Enlace } from "../Enlace";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { CardMedia } from "./CardMedia";
+import { MediaDeTarjeta } from "../../features/video";
 import { geoPrincipal, temaPrincipal } from "../../lib/contentFilter";
 import { rutaDePieza } from "../../lib/pieza";
 import { listaDePiezas } from "./piezaShape";
@@ -27,9 +28,9 @@ export const ReportGrid = ({ items }) => {
       // de su tema. La redacción la quiere aunque no haya foto.
       <Recorte key={r.id} indice={i}>
       <article className="se-doccard">
-        <Enlace to={rutaDePieza(r)} className="se-doccard__media" aria-label={r.titulo}>
+        <MediaDeTarjeta pieza={r} className="se-doccard__media" enlace={{ "aria-label": r.titulo }}>
           <CardMedia pieza={r} />
-        </Enlace>
+        </MediaDeTarjeta>
         <div className="se-doccard__body">
           {/* Las insignias dicen lo que el lector se lleva: el PDF (con sus páginas) y si
               pide registro. Solo lo que es verdad de esa pieza. */}

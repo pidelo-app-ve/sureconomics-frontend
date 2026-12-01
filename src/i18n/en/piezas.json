@@ -45,7 +45,9 @@
       "sinCargar": "The video for this interview hasn't been uploaded yet.",
       "titulo": "Interview video",
       "tituloConNombre": "Video: {titulo}",
-      "ver": "Watch the video"
+      "ver": "Watch the video",
+      "reproducir": "Watch the video here: {titulo}",
+      "reproducirConDuracion": "Watch the video here: {titulo} ({duracion})"
     },
     "audio": {
       "sinCargar": "The audio for this podcast hasn't been uploaded yet.",

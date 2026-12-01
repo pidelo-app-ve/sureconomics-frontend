@@ -72,3 +72,19 @@ test("con la API caída lo dice y «Reintentar» la vuelve a pedir (no es «no e
   await pantalla.findByRole("heading", { level: 1, name: pieza.data.title });
   assert.equal(veces, 2);
 });
+
+test("una noticia con video de portada lo enseña arriba con su ▶, sin cargar YouTube hasta pulsarlo", async () => {
+  alrededor();
+  const conVideo = structuredClone(pieza);
+  conVideo.data.video_asset = { id: 50, kind: "video", url: "https://www.youtube.com/watch?v=AbCdEfGhIj0", duration_seconds: 188 };
+  servidor.contestar("GET", `/datos/posts/${SLUG}`, conVideo);
+  const { container } = abrir(SLUG);
+  await pantalla.findByRole("heading", { level: 1, name: pieza.data.title });
+  // Sin foto, el video va igual arriba, sobre el relleno: la cabecera lleva su ▶.
+  const boton = pantalla.getByRole("button", { name: `Ver el video aquí: ${pieza.data.title} (3:08)` });
+  assert.ok(boton.closest(".se-piece__head-media"));
+  assert.equal(container.querySelector("iframe"), null);
+  fireEvent.click(boton);
+  const marco = await pantalla.findByTitle(`Video: ${pieza.data.title}`);
+  assert.ok(marco.src.startsWith("https://www.youtube-nocookie.com/embed/AbCdEfGhIj0?"), marco.src);
+});

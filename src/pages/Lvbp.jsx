@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { useEffect, useMemo, useState } from "react";
 import { Enlace } from "../components/Enlace";
 import { CardMedia } from "../components/home/CardMedia";
+import { MediaDeTarjeta } from "../features/video";
 import { TituloDePieza } from "../ui/TituloDePieza";
 import { Escudo, TarjetaJuego, useLvbp } from "../components/lvbp/MarcadorLvbp";
 import { ESPACIOS, PatrocinioCompacto, useEspacios, useHueco } from "../features/publicidad";
@@ -223,9 +224,9 @@ export const Lvbp = () => {
               <div className="se-lvbp-pagina__rejilla">
                 {noticias.map((n) => (
                   <article key={n.id} className="se-artcard">
-                    <Enlace to={rutaDePieza(n)} className="se-artcard__media" aria-label={n.titulo}>
+                    <MediaDeTarjeta pieza={n} className="se-artcard__media" enlace={{ "aria-label": n.titulo }}>
                       <CardMedia pieza={n} />
-                    </Enlace>
+                    </MediaDeTarjeta>
                     <div className="se-artcard__body">
                       <span className="se-meta se-meta--category">{n.formatoNombre}</span>
                       <h3 className="se-artcard__title">

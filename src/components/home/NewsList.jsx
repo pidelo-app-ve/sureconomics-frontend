@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Enlace } from "../Enlace";
 import { CardMedia } from "./CardMedia";
+import { MediaDeTarjeta } from "../../features/video";
 import { geoPrincipal, temaPrincipal } from "../../lib/contentFilter";
 import { rutaDePieza } from "../../lib/pieza";
 import { conAnuncio } from "./conAnuncio";
@@ -42,11 +43,11 @@ export const NewsList = ({ items, espacioDeAnuncio }) => {
     {conAnuncio(
       items.map((n) => (
         <article key={n.id} className="se-artcard">
-          <Enlace to={rutaDePieza(n)} className="se-artcard__media" aria-label={n.titulo}>
+          <MediaDeTarjeta pieza={n} className="se-artcard__media" enlace={{ "aria-label": n.titulo }}>
             {/* The body leads with the place, so the field carries the topic --
                 the one card whose copy is sparse enough to want it. */}
             <CardMedia pieza={n} etiqueta={temaPrincipal(n)} />
-          </Enlace>
+          </MediaDeTarjeta>
           <div className="se-artcard__body">
             {/* The place leads a note, the way the old list had it in the left
                 column: for this outlet "where" is the first thing a reader sorts by. */}

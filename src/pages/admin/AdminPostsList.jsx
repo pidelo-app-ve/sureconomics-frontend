@@ -14,7 +14,8 @@ import { rutaDePieza } from "../../lib/pieza";
 import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
 import { recorridoContenido } from "../../lib/guias/guiaContenido";
 import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
-import { BotonPublicarDeLaLista, publicarFila } from "../../components/admin/PublicarDesdeLaLista";
+import { BotonPublicarDeLaLista } from "../../components/admin/PublicarDesdeLaLista";
+import { publicarFila } from "../../components/admin/publicarFila";
 import { lugarQueFaltaAlPublicar } from "../../components/admin/editorDePieza/derivadosDeLaPieza";
 
 const { ancla } = recorridoContenido;

@@ -7,7 +7,8 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { textoDe } from "../../../scripts/pruebas/pintar.mjs";
-import { BotonPublicarDeLaLista, publicarFila } from "./PublicarDesdeLaLista.jsx";
+import { BotonPublicarDeLaLista } from "./PublicarDesdeLaLista.jsx";
+import { publicarFila } from "./publicarFila.js";
 
 const AVISO = "Falta el lugar: elija un país o una región.";
 // Como llega del listado (`PostAdminListSchema`): con sus `places`.

@@ -5,14 +5,29 @@ import { recorridoEditor } from "../../../lib/guias/guiaEditor";
 const { ancla } = recorridoEditor;
 
 /**
+ * En el teléfono, un solo aviso encima de los botones: el del lugar primero, con su
+ * porqué, y detrás lo demás que falte. Antes salían dos líneas que decían «falta» del
+ * lugar a la vez («Falta: tema, lugar» y «Falta el lugar: …»).
+ */
+const avisoDelTelefono = (faltas, bloqueos) => {
+    const lugar = bloqueos.guardar || bloqueos.publicar;
+    const otras = lugar ? faltas.filter((f) => f !== "lugar") : faltas;
+    const resto = otras.length ? `${lugar ? "También falta" : "Falta"}: ${otras.join(", ")}` : "";
+    return [lugar, resto].filter(Boolean).join(" ");
+};
+
+/**
  * Vista previa, guardar, publicar, despublicar y eliminar: la barra de acciones.
  * `ocupado` (`estaOcupado` de `guardado.js`) apaga todos los de acción a la vez: con
- * uno en marcha no se lanza otro que se cruce con él.
+ * uno en marcha no se lanza otro que se cruce con él. `bloqueos` (de
+ * `estadoDeLaPieza`) apaga «Guardar»/«Programar» o «Publicar» con su porqué, cuando la
+ * pieza saldría sin lugar: el servidor no lo frena en esta puerta (ver `lugarQueFalta`).
  */
 export const BotonesDeLaPieza = ({
     esMovil,
     form,
     faltas,
+    bloqueos = {},
     setVistaPrevia,
     publicarEsPrincipal,
     handleSave,
@@ -32,8 +47,8 @@ export const BotonesDeLaPieza = ({
         className={`se-admin-form-actions${esMovil ? " se-admin-form-actions--movil" : ""}`}
         {...ancla("acciones")}
     >
-        {esMovil && faltas.length ? (
-            <p className="se-admin-form-actions__faltas">Falta: {faltas.join(", ")}</p>
+        {esMovil && avisoDelTelefono(faltas, bloqueos) ? (
+            <p className="se-admin-form-actions__faltas">{avisoDelTelefono(faltas, bloqueos)}</p>
         ) : null}
         <button
             type="button"
@@ -49,7 +64,8 @@ export const BotonesDeLaPieza = ({
             type="button"
             className={publicarEsPrincipal ? "se-btn se-btn--secondary" : "se-btn"}
             onClick={handleSave}
-            disabled={ocupado}
+            disabled={ocupado || Boolean(bloqueos.guardar)}
+            title={bloqueos.guardar || undefined}
         >
             {saveState.status === "loading"
                 ? "Guardando…"
@@ -81,7 +97,8 @@ export const BotonesDeLaPieza = ({
                     type="button"
                     className={publicarEsPrincipal ? "se-btn" : "se-btn se-btn--secondary"}
                     onClick={handlePublish}
-                    disabled={ocupado}
+                    disabled={ocupado || Boolean(bloqueos.publicar)}
+                    title={bloqueos.publicar || undefined}
                 >
                     {actionState.status === "loading" &&
                     actionState.kind === "publish"
@@ -125,6 +142,8 @@ BotonesDeLaPieza.propTypes = {
     esMovil: PropTypes.bool,
     form: PropTypes.object.isRequired,
     faltas: PropTypes.arrayOf(PropTypes.string).isRequired,
+    /** Por qué no se puede guardar o publicar (un texto), o nada. */
+    bloqueos: PropTypes.shape({ guardar: PropTypes.string, publicar: PropTypes.string }),
     setVistaPrevia: PropTypes.func.isRequired,
     publicarEsPrincipal: PropTypes.bool,
     handleSave: PropTypes.func.isRequired,

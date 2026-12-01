@@ -14,6 +14,9 @@ import { rutaDePieza } from "../../lib/pieza";
 import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
 import { recorridoContenido } from "../../lib/guias/guiaContenido";
 import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
+import { BotonPublicarDeLaLista } from "../../components/admin/PublicarDesdeLaLista";
+import { publicarFila } from "../../components/admin/publicarFila";
+import { lugarQueFaltaAlPublicar } from "../../components/admin/editorDePieza/derivadosDeLaPieza";
 
 const { ancla } = recorridoContenido;
 
@@ -120,19 +123,9 @@ export const AdminPostsList = () => {
         return (slug) => byslug.get(slug) ?? slug ?? "—";
     }, [formats]);
 
-    const handlePublish = async (id, title) => {
-        setActionId(id);
-        setActionFeedback({ status: "idle", message: "", error: null });
-        try {
-            await publishAdminPost(id);
-            await load();
-            setActionFeedback({ status: "success", message: `«${title}» se publicó correctamente.`, error: null });
-        } catch (err) {
-            setActionFeedback({ status: "error", message: "", error: err });
-        } finally {
-            setActionId(null);
-        }
-    };
+    // Sin lugar no se publica (`publicarFila`): el servidor no lo frena en esta puerta.
+    const handlePublish = (fila) =>
+        publicarFila(fila, { publicar: publishAdminPost, recargar: load, setActionId, setActionFeedback });
 
     const handleDelete = async (id, title, status) => {
         setActionFeedback({ status: "idle", message: "", error: null });
@@ -173,7 +166,8 @@ export const AdminPostsList = () => {
             missing:
                 (row.format === "entrevista" && !row.video_asset_id && "sin video") ||
                 (row.format === "informe" && !row.document_asset_id && "sin documento") ||
-                (row.format === "podcast" && !row.audio_asset_id && "sin audio"),
+                (row.format === "podcast" && !row.audio_asset_id && "sin audio") ||
+                (status !== "published" && lugarQueFaltaAlPublicar(row) && "sin lugar"),
             estadoClase:
                 status === "published"
                     ? "se-status-pill--positive"
@@ -454,18 +448,12 @@ export const AdminPostsList = () => {
                                             {canPublish ? (
                                                 <span className="se-admin-tarjeta__acciones">
                                                     {d.status !== "published" ? (
-                                                        <button
-                                                            type="button"
+                                                        <BotonPublicarDeLaLista
+                                                            fila={row}
+                                                            busy={d.busy}
+                                                            onPublicar={handlePublish}
                                                             className="se-btn se-btn--small"
-                                                            disabled={d.busy}
-                                                            onClick={() => handlePublish(d.id, d.title)}
-                                                        >
-                                                            {d.busy
-                                                                ? "Publicando…"
-                                                                : d.status === "scheduled"
-                                                                  ? "Publicar ya"
-                                                                  : "Publicar"}
-                                                        </button>
+                                                        />
                                                     ) : null}
                                                     <button
                                                         type="button"
@@ -592,19 +580,13 @@ export const AdminPostsList = () => {
                                                 {status !== "published" && canPublish ? (
                                                     <>
                                                         {" · "}
-                                                        <button
-                                                            type="button"
+                                                        <BotonPublicarDeLaLista
+                                                            fila={row}
+                                                            busy={busy}
+                                                            onPublicar={handlePublish}
                                                             className="se-link se-header__nav-link--button"
-                                                            disabled={busy}
-                                                            onClick={() => handlePublish(id, title)}
-                                                            aria-label={`Publicar «${title}»`}
-                                                        >
-                                                            {busy
-                                                                ? "Publicando…"
-                                                                : status === "scheduled"
-                                                                  ? "Publicar ya"
-                                                                  : "Publicar"}
-                                                        </button>
+                                                            etiqueta={`Publicar «${title}»`}
+                                                        />
                                                     </>
                                                 ) : null}
                                                 {canPublish ? (

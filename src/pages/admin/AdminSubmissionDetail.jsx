@@ -27,7 +27,12 @@ import { enlaceWeb } from "../../lib/enlaces";
 import { BotonGuia, RecorridoVista } from "../../components/recorrido/RecorridoVista";
 import { recorridoRevisarPropuesta } from "../../lib/guias/guiaPropuestasDeLectores";
 import { firmaDePropuesta, firmadaPorColaborador, textoFirmaDeColaborador } from "../../lib/firmaDeColaborador";
-import { listAdminTopics } from "../../services/adminTaxonomyService";
+import { ClasificacionAlAceptar } from "../../components/admin/ClasificacionAlAceptar";
+import {
+  clasificacionParaMandar,
+  faltaParaAceptar,
+  useClasificacionAlAceptar,
+} from "../../components/admin/clasificacionDeLaPropuesta";
 
 const { ancla } = recorridoRevisarPropuesta;
 
@@ -52,9 +57,8 @@ export const AdminSubmissionDetail = () => {
   const [featuredImageFailed, setFeaturedImageFailed] = useState(false);
   const [authorUser, setAuthorUser] = useState(null);
   const [authorUserLoad, setAuthorUserLoad] = useState({ status: "idle", error: null });
-  // El tema de la pieza al aceptar: sin tema el servidor no publica (`topic_required`).
-  const [temas, setTemas] = useState({ status: "idle", items: [] });
-  const [temaId, setTemaId] = useState("");
+  // El tema y el lugar de la pieza al aceptar (aceptar la publica): ver `clasificacionDeLaPropuesta.js`.
+  const clasificacion = useClasificacionAlAceptar(status === "approved");
   const { confirm, ConfirmDialog } = useAdminConfirm();
 
   const numericId = useMemo(() => {
@@ -143,20 +147,6 @@ export const AdminSubmissionDetail = () => {
     setFeaturedImageFailed(false);
   }, [numericId, imgFromRow]);
 
-  // Los temas se piden solo cuando alguien va a aceptar, no al abrir cada ficha.
-  useEffect(() => {
-    if (status !== "approved" || temas.status !== "idle") return;
-    setTemas({ status: "loading", items: [] });
-    listAdminTopics()
-      .then((items) =>
-        setTemas({
-          status: "success",
-          items: (items ?? []).filter((t) => t && t.is_active !== false),
-        })
-      )
-      .catch(() => setTemas({ status: "error", items: [] }));
-  }, [status, temas.status]);
-
   const authorBoard = useMemo(() => {
     const b = buildSubmissionAuthorBoard(row, authorUser);
     return {
@@ -180,12 +170,13 @@ export const AdminSubmissionDetail = () => {
       });
       return;
     }
-    // Una ya decidida no pide tema: el servidor contesta que no se puede cambiar.
+    // Una ya decidida no pide tema ni lugar: el servidor contesta que no se puede cambiar.
     const decidida = ["approved", "rejected"].includes(String(adminPick(row, ["status"], "")).toLowerCase());
-    if (normalized === "approved" && !decidida && !temaId) {
+    const falta = normalized === "approved" && !decidida ? faltaParaAceptar(clasificacion) : null;
+    if (falta) {
       setSaveState({
         status: "error",
-        error: new Error("Elija el tema de la pieza: sin tema no se puede publicar."),
+        error: new Error(falta),
         message: "",
         publishedSlug: null,
       });
@@ -193,9 +184,11 @@ export const AdminSubmissionDetail = () => {
     }
     setSaveState({ status: "loading", error: null, message: "", publishedSlug: null });
     try {
-      const updated = await applyAdminSubmissionWorkflow(numericId, normalized, {
-        topicIds: normalized === "approved" && temaId ? [Number(temaId)] : undefined,
-      });
+      const updated = await applyAdminSubmissionWorkflow(
+        numericId,
+        normalized,
+        normalized === "approved" ? clasificacionParaMandar(clasificacion) : {}
+      );
       setRow(updated);
       const newStatus = adminPick(updated, ["status"], normalized) || normalized;
       setStatus(normalizeStatusForSelect(newStatus));
@@ -507,31 +500,7 @@ export const AdminSubmissionDetail = () => {
                 <option value="rejected">Rechazado</option>
               </select>
             </label>
-            {status === "approved" && pendiente ? (
-              <label className="se-form-field" htmlFor="rev-tema">
-                <span className="se-form-label">Tema de la pieza</span>
-                <select
-                  id="rev-tema"
-                  className="se-form-control"
-                  value={temaId}
-                  onChange={(e) => setTemaId(e.target.value)}
-                  disabled={temas.status === "loading"}
-                  required
-                >
-                  <option value="">{temas.status === "loading" ? "Cargando temas…" : "Elija un tema"}</option>
-                  {temas.items.map((t) => (
-                    <option key={t.id} value={String(t.id)}>
-                      {t.name}
-                    </option>
-                  ))}
-                </select>
-                {temas.status === "error" ? (
-                  <span className="se-admin-login__error" role="alert">
-                    No se pudieron cargar los temas. Recargue la página.
-                  </span>
-                ) : null}
-              </label>
-            ) : null}
+            {status === "approved" && pendiente ? <ClasificacionAlAceptar clasificacion={clasificacion} /> : null}
             <button type="submit" className="se-btn" disabled={saveState.status === "loading"}>
               {saveState.status === "loading" ? "Aplicando…" : "Aplicar estado"}
             </button>

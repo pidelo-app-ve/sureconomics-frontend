@@ -17,17 +17,22 @@ export const getAdminSubmission = async (id) =>
 
 /**
  * @param {string} status - `under_review` | `approved` | `rejected`
- * @param {{ topicIds?: number[] }} [extra] - al aceptar, los temas de la pieza: sin tema
- *   el servidor no publica nada (`topic_required`).
+ * @param {{ topicIds?: number[], placeIds?: number[] }} [extra] - al aceptar, los temas y
+ *   los lugares de la pieza. Sin tema el servidor no publica nada (`topic_required`); sin
+ *   lugar lo frena el panel antes de llamar (`faltaParaAceptar`).
  */
-export const applyAdminSubmissionWorkflow = async (id, status, { topicIds } = {}) => {
+export const applyAdminSubmissionWorkflow = async (id, status, { topicIds, placeIds } = {}) => {
   const s = String(status || "").toLowerCase();
   const encoded = encodeURIComponent(id);
   if (s === "under_review") {
     return unwrapEntity(await adminRequest(`/admin/submissions/${encoded}/under-review`, { method: "PATCH" }));
   }
   if (s === "approved") {
-    const json = topicIds?.length ? { topic_ids: topicIds } : undefined;
+    const elegido = {
+      ...(topicIds?.length ? { topic_ids: topicIds } : {}),
+      ...(placeIds?.length ? { place_ids: placeIds } : {}),
+    };
+    const json = Object.keys(elegido).length ? elegido : undefined;
     return unwrapEntity(await adminRequest(`/admin/submissions/${encoded}/approve`, { method: "PATCH", json }));
   }
   if (s === "rejected") {

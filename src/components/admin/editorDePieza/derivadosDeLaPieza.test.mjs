@@ -6,12 +6,24 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { emptyForm } from "./formulario.js";
-import { estadoDeLaPieza, estadoDelIngles } from "./derivadosDeLaPieza.js";
+import { AVISO_SIN_LUGAR, estadoDeLaPieza, estadoDelIngles, lugarQueFalta } from "./derivadosDeLaPieza.js";
 
 const TEMAS = [{ id: 1, name: "Economía" }, { id: 2, name: "Petróleo" }];
-const LUGARES = [{ children: [{ id: 10, name: "Venezuela" }, { id: 11, name: "Colombia" }] }];
+const LUGARES = [
+  // Lo que no es un país (`gruposDelSelector`): también vale como lugar.
+  { children: [{ id: 1, name: "Mundo" }, { id: 3, name: "Europa" }] },
+  { children: [{ id: 10, name: "Venezuela" }, { id: 11, name: "Colombia" }] },
+];
 
-const lista = (extra = {}) => ({ ...emptyForm(), format: "noticia", title: "Titular", content: "<p>Uno dos tres</p>", topic_ids: [1], ...extra });
+const lista = (extra = {}) => ({
+  ...emptyForm(),
+  format: "noticia",
+  title: "Titular",
+  content: "<p>Uno dos tres</p>",
+  topic_ids: [1],
+  place_ids: [10],
+  ...extra,
+});
 const estado = (form, opciones = {}) =>
   estadoDeLaPieza({
     form,
@@ -30,8 +42,8 @@ describe("qué falta para publicar", () => {
     assert.deepEqual(estado(lista()).faltas, []);
   });
 
-  test("el formulario recién abierto: título, texto y tema", () => {
-    assert.deepEqual(estado({ ...emptyForm(), format: "noticia" }).faltas, ["título", "texto", "tema"]);
+  test("el formulario recién abierto: título, texto, tema y lugar", () => {
+    assert.deepEqual(estado({ ...emptyForm(), format: "noticia" }).faltas, ["título", "texto", "tema", "lugar"]);
   });
 
   test("un título de solo espacios es un título vacío", () => {
@@ -74,7 +86,7 @@ describe("qué falta para publicar", () => {
       { ...emptyForm(), format: "entrevista", status: "scheduled", portada: true, portada_durante: "fecha" },
       { requiredMedia: "video" }
     );
-    assert.deepEqual(s.faltas, ["título", "tema", "video", "fecha", "hasta cuándo abre la portada"]);
+    assert.deepEqual(s.faltas, ["título", "tema", "lugar", "video", "fecha", "hasta cuándo abre la portada"]);
   });
 
   test("un tema que ya no existe en la lista sigue contando como tema puesto", () => {
@@ -90,7 +102,7 @@ describe("la lista «Antes de publicar»", () => {
     assert.equal(nivel(chequeo, "Título"), "bien");
     assert.equal(nivel(chequeo, "Texto"), "bien");
     assert.equal(nivel(chequeo, "Tema"), "bien");
-    assert.equal(nivel(chequeo, "Lugar"), "conviene");
+    assert.equal(nivel(chequeo, "Lugar"), "bien");
     assert.equal(nivel(chequeo, "Foto"), "conviene");
     assert.equal(nivel(chequeo, "Fuente"), "conviene");
     // Sin archivo obligatorio, no hay fila de archivo.
@@ -133,6 +145,85 @@ describe("la lista «Antes de publicar»", () => {
   test("solo cuentan las fuentes con nombre", () => {
     assert.equal(estado(lista({ sources: [{ name: "  ", url: "https://x" }] })).nFuentes, 0);
     assert.equal(estado(lista({ sources: [{ name: "BCV", url: "" }] })).nFuentes, 1);
+  });
+});
+
+describe("el lugar, obligatorio como el tema", () => {
+  test("sin lugar no se publica: falta, y la lista lo dice", () => {
+    const s = estado(lista({ place_ids: [] }));
+    assert.deepEqual(s.faltas, ["lugar"]);
+    const fila = s.chequeo.find((c) => c.texto === "Lugar");
+    assert.equal(fila.nivel, "falta");
+    assert.equal(fila.detalle, " Falta el lugar: elija un país o una región.");
+    assert.equal(s.bloqueos.publicar, AVISO_SIN_LUGAR);
+  });
+
+  test("con un país, nada que decir", () => {
+    const s = estado(lista({ place_ids: [10] }));
+    assert.deepEqual(s.faltas, []);
+    assert.equal(nivel(s.chequeo, "Lugar"), "bien");
+    assert.deepEqual(s.bloqueos, { guardar: null, publicar: null });
+  });
+
+  test("una región, un continente o «Mundo» cuentan como lugar, con su nombre (y sin nada, falta)", () => {
+    assert.deepEqual(estado(lista({ place_ids: [] })).faltas, ["lugar"]);
+    for (const [id, nombre] of [[3, "Europa"], [1, "Mundo"]]) {
+      const s = estado(lista({ place_ids: [id] }));
+      assert.deepEqual(s.faltas, [], nombre);
+      assert.deepEqual(s.lugaresElegidos, [nombre]);
+      assert.equal(s.chequeo.find((c) => c.texto === "Lugar").detalle, ` ${nombre}`);
+      assert.equal(lugarQueFalta({ form: lista({ place_ids: [id], status: "scheduled" }), base: lista(), publicar: true }), null);
+    }
+  });
+
+  test("el tema sigue igual: sin tema falta el tema, con su aviso, y el lugar no lo cambia", () => {
+    const s = estado(lista({ topic_ids: [] }));
+    assert.deepEqual(s.faltas, ["tema"]);
+    assert.equal(s.chequeo.find((c) => c.texto === "Tema").detalle, " Sin tema no se puede publicar.");
+    // El tema lo frena el servidor; estos bloqueos son solo del lugar.
+    assert.deepEqual(s.bloqueos, { guardar: null, publicar: null });
+    assert.deepEqual(estado(lista({ topic_ids: [], place_ids: [] })).faltas, ["tema", "lugar"]);
+  });
+});
+
+describe("cuándo frena el lugar (`lugarQueFalta`)", () => {
+  const sinLugar = (extra = {}) => lista({ place_ids: [], ...extra });
+
+  test("publicar sin lugar: frena; con lugar, no", () => {
+    assert.equal(lugarQueFalta({ form: sinLugar(), base: sinLugar(), publicar: true }), AVISO_SIN_LUGAR);
+    assert.equal(lugarQueFalta({ form: lista(), base: lista(), publicar: true }), null);
+  });
+
+  test("guardar un borrador sin lugar se puede; programarlo (o crearlo ya publicado), no", () => {
+    assert.equal(lugarQueFalta({ form: sinLugar(), base: sinLugar() }), null);
+    assert.equal(lugarQueFalta({ form: sinLugar({ status: "scheduled" }), base: sinLugar() }), AVISO_SIN_LUGAR);
+    assert.equal(lugarQueFalta({ form: sinLugar({ status: "published" }), base: sinLugar() }), AVISO_SIN_LUGAR);
+  });
+
+  test("una publicada sin lugar desde antes: se le corrige una errata (solo se señala)", () => {
+    const vieja = sinLugar({ status: "published" });
+    assert.equal(lugarQueFalta({ form: { ...vieja, title: "Titular corregido" }, base: vieja }), null);
+    assert.deepEqual(estado(vieja).faltas, ["lugar"]);
+    assert.equal(nivel(estado(vieja).chequeo, "Lugar"), "falta");
+  });
+
+  test("quitarle todos los lugares a una publicada o programada: frena", () => {
+    for (const status of ["published", "scheduled"]) {
+      assert.equal(lugarQueFalta({ form: sinLugar({ status }), base: lista({ status }) }), AVISO_SIN_LUGAR, status);
+    }
+  });
+
+  test("la errata solo vale en una que ya salió: una programada sin lugar no se guarda, ni cambiándole la fecha", () => {
+    const programada = sinLugar({ status: "scheduled", published_at: "2026-12-24T09:00" });
+    assert.equal(lugarQueFalta({ form: programada, base: programada }), AVISO_SIN_LUGAR);
+    assert.equal(lugarQueFalta({ form: { ...programada, published_at: "2026-12-25T09:00" }, base: programada }), AVISO_SIN_LUGAR);
+  });
+
+  test("pasar a «Programada» una publicada sin lugar también pide lugar", () => {
+    const publicada = sinLugar({ status: "published" });
+    assert.equal(lugarQueFalta({ form: { ...publicada, status: "scheduled" }, base: publicada }), AVISO_SIN_LUGAR);
+    // Y con lugar, sí.
+    assert.equal(lugarQueFalta({ form: { ...publicada, status: "scheduled", place_ids: [3] }, base: publicada }), null);
   });
 });
 

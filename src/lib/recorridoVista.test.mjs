@@ -104,6 +104,12 @@ for (const [nombre, pasos, recorrido, atributo] of [
   check("puntos con la forma «Nombre: qué es»", pasos.every((p) => (p.puntos ?? []).every((t) => t.includes(": "))));
   check(`anclaje ${atributo}`, recorrido.atributo === atributo);
 }
+{
+  // Lo que hace falta para publicar, dicho en la guía: el tema y también el lugar.
+  const clasificacion = PASOS_EDITOR.find((p) => p.clave === "clasificacion")?.texto ?? "";
+  check("el editor: la guía dice que sin tema y sin lugar no se publica", clasificacion.includes("Sin tema y sin lugar no se puede publicar"));
+  check("el editor: y que una región, un continente o «Mundo» valen como lugar", /región.*continente.*«Mundo»/.test(clasificacion));
+}
 
 // Las guías de la cuenta: los textos son claves, y tienen que existir en los dos idiomas.
 const DIC = { es: diccionario("es"), en: diccionario("en") };

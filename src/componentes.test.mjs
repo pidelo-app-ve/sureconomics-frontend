@@ -52,8 +52,8 @@ const TOPE_NUEVO = 200;
  */
 const TOPES = {
   "src/pages/admin/AdminResumen.jsx#AdminResumen": 624,
-  "src/pages/admin/AdminSubmissionDetail.jsx#AdminSubmissionDetail": 646,
-  "src/pages/admin/AdminPostsList.jsx#AdminPostsList": 596,
+  "src/pages/admin/AdminSubmissionDetail.jsx#AdminSubmissionDetail": 610,
+  "src/pages/admin/AdminPostsList.jsx#AdminPostsList": 575,
   "src/features/publicidad/admin/components/AsistenteDeAnuncio.jsx#AsistenteDeAnuncio": 598,
   "src/pages/admin/AdminPostEditor.jsx#AdminPostEditor": 561,
   "src/features/analitica/admin/AdminAnalitica.jsx#AdminAnalitica": 464,

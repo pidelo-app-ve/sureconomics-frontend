@@ -59,7 +59,7 @@ export const GrupoClasificacion = ({
             buscar={esMovil}
             id="post-places"
             legend="Lugares"
-            hint="Elija el lugar más específico que aplique. Al filtrar por una región aparecen sus países."
+            hint="Elija el lugar más específico que aplique: un país o, si la pieza no es de uno, su región, su continente o «Mundo». Al filtrar por una región aparecen sus países."
             groups={placeGroups}
             value={form.place_ids}
             onChange={(next) => setForm((prev) => ({ ...prev, place_ids: next }))}

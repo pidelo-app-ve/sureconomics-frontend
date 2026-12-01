@@ -616,6 +616,10 @@
   display: none;
 }
 
+.se-estudio-ia > .se-estudio-segmentado {
+  align-self: flex-start;
+}
+
 .se-estudio-ia .se-estudio-botones {
   align-items: center;
   margin: 0;
@@ -660,7 +664,8 @@
 
 .se-estudio-vista .se-estudio-lienzo__canvas {
   width: 100%;
-  max-width: max(240px, calc((100vh - 330px) * 0.8));
+  /* Que la columna de la derecha quepa entera en la ventana al bajar (va fija). */
+  max-width: max(240px, calc((100vh - 470px) * 0.8));
   margin: 0 auto;
 }
 
@@ -715,7 +720,6 @@
 
 .se-estudio-salida .se-estudio-marca {
   min-height: 32px;
-  margin-left: auto;
 }
 
 .se-estudio-plantilla {

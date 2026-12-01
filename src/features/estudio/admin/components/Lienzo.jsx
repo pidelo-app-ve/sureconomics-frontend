@@ -120,7 +120,7 @@ export const Lienzo = ({ datos, lienzoRef, onMover, onSoltarArchivo }) => {
         ))}
       </div>
       <p id="estudio-lienzo-ayuda" className="se-estudio-nota-chica">
-        Arrastre cada elemento o use las flechas (con Mayúsculas, de 10 en 10).
+        Arrastre, o use las flechas (Mayús: de 10 en 10).
       </p>
       {avisos.map((a) => (
         <p key={a} className="se-estudio-aviso" role="status">

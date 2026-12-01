@@ -212,6 +212,19 @@ describe("cuándo frena el lugar (`lugarQueFalta`)", () => {
       assert.equal(lugarQueFalta({ form: sinLugar({ status }), base: lista({ status }) }), AVISO_SIN_LUGAR, status);
     }
   });
+
+  test("la errata solo vale en una que ya salió: una programada sin lugar no se guarda, ni cambiándole la fecha", () => {
+    const programada = sinLugar({ status: "scheduled", published_at: "2026-12-24T09:00" });
+    assert.equal(lugarQueFalta({ form: programada, base: programada }), AVISO_SIN_LUGAR);
+    assert.equal(lugarQueFalta({ form: { ...programada, published_at: "2026-12-25T09:00" }, base: programada }), AVISO_SIN_LUGAR);
+  });
+
+  test("pasar a «Programada» una publicada sin lugar también pide lugar", () => {
+    const publicada = sinLugar({ status: "published" });
+    assert.equal(lugarQueFalta({ form: { ...publicada, status: "scheduled" }, base: publicada }), AVISO_SIN_LUGAR);
+    // Y con lugar, sí.
+    assert.equal(lugarQueFalta({ form: { ...publicada, status: "scheduled", place_ids: [3] }, base: publicada }), null);
+  });
 });
 
 describe("el resumen del estado", () => {

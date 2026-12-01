@@ -1047,6 +1047,15 @@ describe("sin lugar no sale (`lugarQueFalta`)", () => {
     assert.deepEqual(avisoDe(e), { tono: "error", m: AVISO, t: "No se puede publicar" });
   });
 
+  test("una programada sin lugar: cambiarle la fecha no se guarda (todavía no ha salido)", async () => {
+    const e = editor({ inicial: form({ status: "scheduled", published_at: "2026-12-24T09:00", place_ids: [] }) });
+    e.escribir({ published_at: "2026-12-25T09:00" });
+    const guardando = e.guardar();
+    assert.deepEqual(e.nombres(), []);
+    await guardando;
+    assert.deepEqual(avisoDe(e), { tono: "error", m: AVISO, t: "No se puede programar" });
+  });
+
   test("despublicar no pide lugar; volver a publicarla sin él, sí", async () => {
     const e = editor({ inicial: form({ status: "published", slug: "titular", place_ids: [] }) });
     const despublicando = e.despublicar();

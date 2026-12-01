@@ -44,16 +44,21 @@ const mismosLugares = (a, b) => JSON.stringify((a ?? []).map(String)) === JSON.s
  * `piezas/reglas.py`), con su misma excepción, pero aquí y solo aquí: el servidor no la
  * aplica al lugar en `/admin/posts` porque esa puerta es también la del bot de Saúl, que
  * no puede cambiar. Se pide al publicar, al programar y al quitarle los lugares a una que
- * ya está en el sitio; **no** al corregir una errata de una pieza vieja que se publicó
- * sin lugar, que sigue pudiendo guardarse (el editor se lo señala en «Antes de publicar»).
- * No hay formatos que se libren, como tampoco del tema.
+ * ya está publicada; **no** al corregir una errata de una pieza vieja que se publicó sin
+ * lugar, que sigue pudiendo guardarse (el editor se lo señala en «Antes de publicar»).
+ *
+ * La errata vale solo para una que **ya salió** y sigue publicada (decisión de la
+ * revisión del 1-dic-2026): una programada todavía no ha salido, así que sin lugar no se
+ * guarda, ni para cambiarle la fecha; y pasar a «Programada» una publicada sin lugar
+ * también lo pide. No hay formatos que se libren, como tampoco del tema.
  */
 export const lugarQueFalta = ({ form, base, publicar = false }) => {
     if ((form.place_ids ?? []).length) return null;
     if (publicar) return AVISO_SIN_LUGAR;
     if (!EN_EL_SITIO.has(form.status)) return null;
-    const yaEstabaEnElSitio = EN_EL_SITIO.has(base?.status);
-    return !yaEstabaEnElSitio || !mismosLugares(form.place_ids, base?.place_ids) ? AVISO_SIN_LUGAR : null;
+    const errata =
+        form.status === "published" && base?.status === "published" && mismosLugares(form.place_ids, base?.place_ids);
+    return errata ? null : AVISO_SIN_LUGAR;
 };
 
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */

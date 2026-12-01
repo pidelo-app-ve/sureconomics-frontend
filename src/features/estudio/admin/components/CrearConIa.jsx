@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { generarImagen, proponerPedido, subirFoto } from "../api";
-import { textoDeImagenes } from "../utils";
+import { sinCuotaAhora, textoDeImagenes } from "../utils";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { FotoParaVertical } from "./FotoParaVertical";
 import { Segmentado } from "./Paso";
@@ -35,7 +35,8 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
   const [delPost, setDelPost] = useState(null); // { url, id }: la del post, ya subida
 
   const pedido = pedidos[modo];
-  const quedan = imagenes?.configurada && (imagenes.quedan ?? 0) > 0;
+  const sinCuota = sinCuotaAhora(imagenes);
+  const quedan = imagenes?.configurada && (imagenes.quedan ?? 0) > 0 && !sinCuota;
   const deEsteModo = versiones.filter((v) => v.modo === modo);
   const enUso = fotoActual?.origen === "ia" ? fotoActual.id : null;
   const hayEnElPost = Boolean(enUso || (fotoActual?.origen === "archivo" && fotoActual.archivo));
@@ -51,7 +52,10 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
     try {
       return await accion();
     } catch (err) {
-      setError(adminErrorMessage(err, "No se pudo hacer."));
+      const mensaje = adminErrorMessage(err, "No se pudo hacer.");
+      // Sin cuota gratis de Cloudflare: el aviso se queda y «Generar» se apaga hasta la medianoche UTC.
+      if (err?.details?.tipo === "cuota_gratis") onImagenes({ ...imagenes, sin_cuota_hasta: err.details.hasta, aviso: mensaje });
+      else setError(mensaje);
       return null;
     } finally {
       setOcupado(null);
@@ -121,7 +125,9 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
       {modo === "vertical" ? (
         <FotoParaVertical fuente={fuente} onFuente={setFuente} propia={propia} onPropia={setPropia} hayFotoDePieza={hayFotoDePieza} hayEnElPost={hayEnElPost} />
       ) : null}
-      <p className="se-estudio-nota-chica">{textoDeImagenes(imagenes)}</p>
+      <p className={sinCuota ? "se-estudio-aviso" : "se-estudio-nota-chica"} role={sinCuota ? "status" : undefined}>
+        {textoDeImagenes(imagenes)}
+      </p>
       {vista ? (
         <div className="se-estudio-grande">
           <button type="button" className="se-estudio-grande__imagen" onClick={() => setVisor(true)} aria-label="Ver la imagen a pantalla completa">

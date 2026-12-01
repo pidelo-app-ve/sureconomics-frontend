@@ -19,6 +19,7 @@ import {
   mover,
   nombreDelArchivo,
   sanearPlantilla,
+  sinCuotaAhora,
   textoDeImagenes,
 } from "./utils.js";
 
@@ -146,5 +147,16 @@ test("la foto va nítida salvo «Suavizar»", () => {
   assert.equal(encuadreDeFoto(1600, 900).desenfoque, 0);
   assert.equal(encuadreDeFoto(1600, 900, 1, 50, 50, true).desenfoque, 3);
   assert.equal(encuadreDeFoto(1600, 900, 1, 50, 50, "true").desenfoque, 0);
+});
+
+test("sin cuota gratis de Cloudflare se dice y se espera a la medianoche UTC", () => {
+  const imagenes = { configurada: true, quedan: 100, sin_cuota_hasta: "2026-12-02T00:00:00+00:00", aviso: "Se acabó la cuota gratis de hoy de Cloudflare (unas 7 imágenes al día)." };
+  const antes = Date.parse("2026-12-01T23:00:00Z");
+  const despues = Date.parse("2026-12-02T00:01:00Z");
+  assert.equal(sinCuotaAhora(imagenes, antes), true);
+  assert.equal(sinCuotaAhora(imagenes, despues), false);
+  assert.equal(sinCuotaAhora({ configurada: true }), false);
+  assert.match(textoDeImagenes(imagenes, antes), /cuota gratis/);
+  assert.match(textoDeImagenes(imagenes, despues), /Quedan 100 imágenes/);
 });
 

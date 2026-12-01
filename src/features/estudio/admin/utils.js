@@ -291,10 +291,20 @@ export const consultaDePiezas = (filtros = {}) => {
   return texto ? `?${texto}` : "";
 };
 
+/**
+ * Si se acabó la cuota gratis de Cloudflare y aún no es la medianoche UTC que dice el
+ * servidor (`sin_cuota_hasta`): mientras, «Generar» no llama a nadie.
+ */
+export const sinCuotaAhora = (imagenes, ahora = Date.now()) => {
+  const hasta = Date.parse(imagenes?.sin_cuota_hasta ?? "");
+  return Number.isFinite(hasta) && hasta > ahora;
+};
+
 /** «Quedan 12 imágenes este mes», o por qué no se puede. */
-export const textoDeImagenes = (imagenes) => {
+export const textoDeImagenes = (imagenes, ahora = Date.now()) => {
   if (!imagenes) return "";
   if (!imagenes.configurada) return imagenes.motivo || "Las imágenes con IA no están configuradas.";
+  if (sinCuotaAhora(imagenes, ahora)) return imagenes.aviso || "Se acabó la cuota gratis de hoy de Cloudflare. Las imágenes comparten la cuota de Cloudflare con Última hora.";
   const n = imagenes.quedan ?? 0;
   const gasto = `${Number(imagenes.gasto_mes ?? 0).toFixed(2)} de ${Number(imagenes.tope_mes ?? 0).toFixed(2)} USD`;
   if (n <= 0) return `No quedan imágenes este mes (${gasto}).`;

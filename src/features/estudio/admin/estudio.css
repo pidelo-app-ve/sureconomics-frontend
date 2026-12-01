@@ -6,7 +6,7 @@
   margin: 0 0 var(--se-space-sm);
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 0.5rem;
   max-height: 22rem;
   overflow-y: auto;
@@ -357,7 +357,9 @@
   min-width: 0;
 }
 
-@media (max-width: 980px) {
+/* Una columna por debajo de 1180 px de ventana: con el menú del panel (256 px) no caben las
+   dos sin dejar la izquierda en unos 240 px. */
+@media (max-width: 1180px) {
   .se-estudio-mesa {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -483,6 +485,7 @@
 .se-estudio-segmentado {
   display: inline-flex;
   flex-wrap: wrap;
+  max-width: 100%;
   gap: 0.25rem;
   padding: 3px;
   border: 1px solid var(--adm-border);
@@ -531,9 +534,13 @@
 }
 
 /* --- Paso 1: filtros en una fila --- */
+/* La búsqueda, en su fila y a todo el ancho; debajo, Fecha, Formato, Tema y Lugar en una
+   rejilla que se reparte sola: 4 en una fila si caben, 2 × 2 o uno por fila en el teléfono.
+   Nada con ancho fijo: a ningún ancho se sale del recuadro (Ramón, 1-dic, con la columna de
+   unos 750 px los cinco en una fila se cortaban y «Lugar» sobresalía). */
 .se-estudio-filtros {
   display: grid;
-  grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 0.6rem;
   align-items: end;
   margin-bottom: 0.6rem;
@@ -546,18 +553,18 @@
   min-width: 0;
 }
 
-.se-estudio-filtro .se-form-control {
-  width: 100%;
+.se-estudio-filtro--buscar {
+  grid-column: 1 / -1;
 }
 
-@media (max-width: 760px) {
-  .se-estudio-filtros {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .se-estudio-filtro--buscar {
-    grid-column: 1 / -1;
-  }
+.se-estudio-filtro .se-form-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 /* --- Paso 2: opciones compactas y campos --- */
@@ -860,4 +867,30 @@
 
 .se-estudio-visor__pie .se-estudio-botones {
   margin: 0;
+}
+
+/* --- Que nada se salga del recuadro en el teléfono --- */
+.se-estudio-paso,
+.se-estudio-paso * {
+  min-width: 0;
+}
+
+.se-estudio-paso .se-form-control {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  /* «Seguir con la elegida», «Otras opciones»: debajo del título y a todo el ancho. */
+  .se-estudio-paso__cabeza > .se-btn {
+    width: 100%;
+  }
+
+  .se-estudio-paso,
+  .se-estudio-vista,
+  .se-estudio-salida,
+  .se-estudio-plantilla {
+    padding-left: var(--se-space-md);
+    padding-right: var(--se-space-md);
+  }
 }

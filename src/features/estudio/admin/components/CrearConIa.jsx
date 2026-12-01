@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { generarImagen, proponerPedido, subirFoto } from "../api";
-import { sinCuotaAhora, textoDeImagenes } from "../utils";
+import { sinCuotaAhora } from "../utils";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { FotoParaVertical } from "./FotoParaVertical";
 import { Segmentado } from "./Paso";
+import { SaldoDeImagenes } from "./SaldoDeImagenes";
 import { VisorDeVersiones } from "./VisorDeVersiones";
 
 const MODOS = { nueva: "Imagen nueva", vertical: "Pasar una foto a vertical" };
@@ -125,9 +126,7 @@ export const CrearConIa = ({ activo, piezaId, pedidosIniciales, imagenes, fotoAc
       {modo === "vertical" ? (
         <FotoParaVertical fuente={fuente} onFuente={setFuente} propia={propia} onPropia={setPropia} hayFotoDePieza={hayFotoDePieza} hayEnElPost={hayEnElPost} />
       ) : null}
-      <p className={sinCuota ? "se-estudio-aviso" : "se-estudio-nota-chica"} role={sinCuota ? "status" : undefined}>
-        {textoDeImagenes(imagenes)}
-      </p>
+      <SaldoDeImagenes imagenes={imagenes} sinCuota={sinCuota} onImagenes={onImagenes} />
       {vista ? (
         <div className="se-estudio-grande">
           <button type="button" className="se-estudio-grande__imagen" onClick={() => setVisor(true)} aria-label="Ver la imagen a pantalla completa">

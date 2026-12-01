@@ -459,6 +459,40 @@
   color: var(--adm-text-muted);
 }
 
+/* La línea del saldo de «Crear con IA» y, para el admin, «Cambiar tope» en línea. */
+.se-estudio-saldo__cambiar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--adm-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.se-estudio-saldo__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.se-estudio-saldo__form label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.se-estudio-saldo__form .se-form-control {
+  width: 6rem;
+}
+
+.se-estudio-saldo__ayuda,
+.se-estudio-saldo__form .se-admin-form-feedback {
+  flex-basis: 100%;
+}
+
 .se-estudio-resumen {
   margin: 0;
   line-height: 1.45;

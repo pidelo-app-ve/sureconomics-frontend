@@ -21,6 +21,7 @@ import {
   sanearPlantilla,
   sinCuotaAhora,
   textoDeImagenes,
+  topeEscrito,
 } from "./utils.js";
 
 const CASOS = JSON.parse(readFileSync(new URL("./casos-de-plantilla.json", import.meta.url), "utf8"));
@@ -160,3 +161,10 @@ test("sin cuota gratis de Cloudflare se dice y se espera a la medianoche UTC", (
   assert.match(textoDeImagenes(imagenes, despues), /Quedan 100 imágenes/);
 });
 
+test("el tope que escribe el admin: de 0 a 100 USD, con punto o con coma", () => {
+  assert.equal(topeEscrito("2,5"), 2.5);
+  assert.equal(topeEscrito(" 3.25 "), 3.25);
+  assert.equal(topeEscrito("0"), 0);
+  assert.equal(topeEscrito("100"), 100);
+  for (const malo of ["100,01", "-1", "dos", "", null, "2,5,1", "1e2"]) assert.equal(topeEscrito(malo), null, String(malo));
+});

@@ -55,3 +55,6 @@ export const subirLogo = (archivo) => {
 };
 
 export const quitarLogo = () => pedir("/logo", { method: "DELETE" });
+
+/** El tope de gasto en imágenes, en USD al mes (solo el admin): `{ imagenes }`, el saldo nuevo. */
+export const cambiarTope = (usd) => pedir("/tope", { method: "PUT", json: { usd } });

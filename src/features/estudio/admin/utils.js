@@ -300,6 +300,17 @@ export const sinCuotaAhora = (imagenes, ahora = Date.now()) => {
   return Number.isFinite(hasta) && hasta > ahora;
 };
 
+/**
+ * El tope que escribe el admin: un número de 0 a 100 USD, con punto o con coma («2,5» es
+ * 2.5); `null` si no lo es. El servidor lo vuelve a comprobar (`rules.tope_valido`).
+ */
+export const topeEscrito = (texto) => {
+  const limpio = String(texto ?? "").trim().replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(limpio)) return null;
+  const usd = Number(limpio);
+  return usd >= 0 && usd <= 100 ? Math.round(usd * 100) / 100 : null;
+};
+
 /** «Quedan 12 imágenes este mes», o por qué no se puede. */
 export const textoDeImagenes = (imagenes, ahora = Date.now()) => {
   if (!imagenes) return "";

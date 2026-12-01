@@ -4,13 +4,16 @@
  * Lo que se vigila: que antes de pulsar ▶ no haya nada de YouTube (ni marco ni dirección),
  * solo nuestra imagen, el enlace a la pieza y un botón que dice qué hace; que al pulsarlo
  * el reproductor se cargue ahí mismo desde `youtube-nocookie.com`; que el ▶ no se coma el
- * enlace a la pieza; y que una pieza sin video siga siendo el enlace de siempre.
+ * enlace a la pieza; que una pieza sin video (o de un formato que no lo enseña) siga siendo
+ * el enlace de siempre; que acercarse al ▶ no conecte por adelantado con YouTube; y que
+ * suene un video a la vez. Si el reproductor no baja: `FachadaSinRed.pantalla.test.mjs`.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createElement } from "react";
 
-const { pintar, pantalla, fireEvent } = await import("../../../../scripts/pruebas/dom.mjs");
+const { pintar, pantalla, fireEvent, act, pasar } = await import("../../../../scripts/pruebas/dom.mjs");
+const { EVENTO_MEDIO, avisarMedio } = await import("../../../lib/youtube.js");
 const { MediaDeTarjeta, VideoDeCabecera } = await import("./FachadaDeVideo.jsx");
 
 const PIEZA = {
@@ -73,6 +76,11 @@ test("una pieza sin video es el enlace de siempre, sin ▶", () => {
   nadaDeYoutube(container);
 });
 
+test("una pieza de un formato que no enseña video (un podcast) no pone ▶", () => {
+  tarjeta({ ...PIEZA, formatoApi: "podcast" });
+  assert.equal(pantalla.queryByRole("button"), null);
+});
+
 test("un video que no sabemos reproducir aquí (Vimeo) no pone ▶", () => {
   tarjeta({ ...PIEZA, videoUrl: "https://vimeo.com/123" });
   assert.equal(pantalla.queryByRole("button"), null);
@@ -89,4 +97,52 @@ test("la cabecera de la pieza: la foto con su ▶; sin video, la foto tal cual",
   const sin = pintar(createElement(VideoDeCabecera, { pieza: { ...PIEZA, videoUrl: null } }, foto));
   assert.equal(sin.container.querySelector(".se-piece__video"), null);
   assert.ok(sin.container.querySelector("img"));
+});
+
+test("acercarse al ▶ no conecta por adelantado con YouTube: ni preconnect ni prefetch en la cabeza", async () => {
+  const { container } = tarjeta(PIEZA);
+  const boton = pantalla.getByRole("button", { name: BOTON });
+  fireEvent.pointerEnter(boton);
+  fireEvent.focus(boton);
+  await pasar(50);
+  const adelantos = [...document.head.querySelectorAll("link")].filter((l) => /youtube|ytimg|youtu\.be/.test(l.href));
+  assert.deepEqual(adelantos.map((l) => `${l.rel} ${l.href}`), []);
+  assert.equal(document.head.querySelector('link[rel="preconnect"], link[rel="dns-prefetch"], link[rel="prefetch"]'), null);
+  nadaDeYoutube(container);
+});
+
+test("un video a la vez: al arrancar avisa a los demás, y si arranca otro, este se pausa", async () => {
+  const avisos = [];
+  const oir = (e) => avisos.push(e.detail);
+  window.addEventListener(EVENTO_MEDIO, oir);
+  try {
+    tarjeta(PIEZA);
+    fireEvent.click(pantalla.getByRole("button", { name: BOTON }));
+    const marco = await pantalla.findByTitle("Video: El dólar en video");
+    assert.equal(avisos.length, 1, "al arrancar calla a los demás");
+    const mensajes = [];
+    Object.defineProperty(marco, "contentWindow", { value: { postMessage: (m) => mensajes.push(JSON.parse(m)) } });
+    // Arranca otro («Nuestro canal», por ejemplo): este se pausa.
+    act(() => avisarMedio("nuestro-canal"));
+    assert.deepEqual(mensajes.map((m) => m.func), ["pauseVideo"]);
+    // Su propio aviso no lo pausa.
+    act(() => avisarMedio(avisos[0]));
+    assert.equal(mensajes.length, 1);
+  } finally {
+    window.removeEventListener(EVENTO_MEDIO, oir);
+  }
+});
+
+test("las entrevistas también: su tarjeta lleva el ▶ de verdad y sigue abriendo la pieza", async () => {
+  const { InterviewGrid } = await import("../../../components/home/InterviewGrid.jsx");
+  const entrevista = { ...PIEZA, id: "9", slug: "habla-el-bcv", formatoApi: "entrevista", titulo: "Habla el BCV", duracion: "3 min", temas: [], geos: [] };
+  pintar(createElement(InterviewGrid, { items: [entrevista, { ...entrevista, id: "10", slug: "sin-video", titulo: "Sin video", videoUrl: null }] }));
+  const boton = pantalla.getByRole("button", { name: "Ver el video aquí: Habla el BCV (3:08)" });
+  assert.ok(boton.closest(".se-vidcard__thumb"));
+  const [foto, titular] = pantalla.getAllByRole("link", { name: "Habla el BCV" });
+  assert.ok(foto.classList.contains("se-fachada__enlace") && !foto.contains(boton));
+  assert.equal(titular.getAttribute("href"), "/entrevistas/habla-el-bcv");
+  // La que no trae video sigue siendo el enlace de siempre, con su ▶ de adorno.
+  assert.ok(pantalla.getAllByRole("link", { name: "Sin video" })[0].classList.contains("se-vidcard__thumb"));
+  assert.equal(pantalla.getAllByRole("button").length, 1);
 });

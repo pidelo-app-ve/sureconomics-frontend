@@ -27,5 +27,16 @@ export const reproductorDe = (valor) => {
   return id ? { src: urlReproductor(id), youtube: id, vertical: esShort(url) } : null;
 };
 
+/**
+ * Los formatos que enseñan su video: los de foto de portada (noticia, artículo, editorial,
+ * informe) y la entrevista, que es video. Una pieza de otro formato (un podcast) con un
+ * video que quedó de un cambio de formato no enseña nada: ni ▶ ni video arriba.
+ */
+export const FORMATOS_CON_VIDEO = Object.freeze(["noticia", "articulo", "editorial", "informe", "entrevista"]);
+
+/** El reproductor de la pieza (`reproductorDe`), si su formato enseña video; si no, nulo. */
+export const videoDeLaPieza = (pieza) =>
+  FORMATOS_CON_VIDEO.includes(pieza?.formatoApi) ? reproductorDe(pieza?.videoUrl) : null;
+
 /** Si la pieza trae un video que se puede ver en el sitio de su foto (`piezaFromApi`). */
-export const tieneVideo = (pieza) => Boolean(reproductorDe(pieza?.videoUrl));
+export const tieneVideo = (pieza) => Boolean(videoDeLaPieza(pieza));

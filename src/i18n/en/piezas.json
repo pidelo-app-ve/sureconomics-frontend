@@ -47,7 +47,8 @@
       "tituloConNombre": "Video: {titulo}",
       "ver": "Watch the video",
       "reproducir": "Watch the video here: {titulo}",
-      "reproducirConDuracion": "Watch the video here: {titulo} ({duracion})"
+      "reproducirConDuracion": "Watch the video here: {titulo} ({duracion})",
+      "verFuera": "Watch the video in a new tab: {titulo}"
     },
     "audio": {
       "sinCargar": "The audio for this podcast hasn't been uploaded yet.",

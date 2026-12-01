@@ -6,7 +6,8 @@
  * - `MediaDeTarjeta`: la foto de una tarjeta (portada y listados), con su ▶ si hay video.
  * - `VideoDeCabecera`: la foto de arriba de la página de la pieza, con su ▶.
  * - `tieneVideo`: si la pieza trae un video que se pueda ver ahí (la cabecera lo pinta
- *   aunque la pieza no tenga foto).
+ *   aunque la pieza no tenga foto), y `FORMATOS_CON_VIDEO`, los formatos que lo enseñan:
+ *   noticia, artículo, editorial, informe y entrevista.
  *
  * Lo que hay dentro:
  * - `utils.js`: qué reproductor se carga (siempre `youtube-nocookie.com`). Lógica pura,
@@ -23,4 +24,4 @@
  */
 
 export { MediaDeTarjeta, VideoDeCabecera } from "./components/FachadaDeVideo";
-export { tieneVideo } from "./utils";
+export { FORMATOS_CON_VIDEO, tieneVideo } from "./utils";

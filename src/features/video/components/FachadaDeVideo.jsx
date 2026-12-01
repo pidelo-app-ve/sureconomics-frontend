@@ -1,62 +1,73 @@
 import PropTypes from "prop-types";
-import { Suspense, lazy, useState } from "react";
+import { useState } from "react";
 import { Enlace } from "../../../components/Enlace";
 import { IconoPlay } from "../../../components/canal/VistaPrevia";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { rutaDePieza } from "../../../lib/pieza";
 import { duracionReloj } from "../../../lib/youtube";
-import { reproductorDe } from "../utils";
+import { videoDeLaPieza } from "../utils";
+import { cargarReproductor } from "./cargarReproductor";
 import "./video.css";
 
 /**
  * El video de una pieza donde iría su foto, con el patrón «fachada»: hasta que el lector
  * pulsa ▶ solo hay nuestra imagen y un botón. Ni el reproductor ni nada de YouTube se
- * pide antes (ni rastreo, ni cookies, ni peso que le quite el LCP a la foto); al pulsar,
- * el reproductor baja aparte (`ReproductorDeVideo`, con `import()`) y suena ahí mismo.
+ * pide antes (ni rastreo, ni cookies, ni conexión adelantada, ni peso que le quite el LCP a
+ * la foto); al pulsar, el reproductor baja aparte (`cargarReproductor`, con `import()`) y
+ * suena ahí mismo. Si no baja (sin red, o un despliegue con la página abierta), la foto se
+ * queda y el ▶ pasa a ser un enlace al video en otra pestaña: la página nunca se rompe.
  *
  * - `MediaDeTarjeta`: la foto de una tarjeta. Sin video es el enlace de siempre a la pieza;
  *   con video, el enlace sigue siendo la foto entera y el ▶ va encima, aparte: el ▶
  *   reproduce y el resto de la foto (y el titular) abre la pieza.
  * - `VideoDeCabecera`: la foto de arriba de la página de la pieza.
+ *
+ * Solo en los formatos que enseñan su video (`videoDeLaPieza`).
  */
-const ReproductorDeVideo = lazy(() => import("./ReproductorDeVideo.jsx"));
 
 /** Baja el reproductor en cuanto el ratón o el foco llegan al ▶: al pulsar ya está. */
 const precargar = () => {
-  import("./ReproductorDeVideo.jsx").catch(() => {});
+  cargarReproductor().catch(() => {});
 };
 
 const Fachada = ({ pieza, video, className, alReproducir, children }) => {
   const { t } = useIdioma();
-  const [sonando, setSonando] = useState(false);
+  // Nulo: la foto. Después, el reproductor ya bajado, o `false` si no bajó.
+  const [reproductor, setReproductor] = useState(null);
   const dura = duracionReloj(pieza.duracionSegundos);
   const nombre = dura
     ? t("piezas.video.reproducirConDuracion", { titulo: pieza.titulo, duracion: dura })
     : t("piezas.video.reproducir", { titulo: pieza.titulo });
+  const pulsar = () => {
+    alReproducir?.();
+    cargarReproductor()
+      .then((m) => setReproductor(() => m.default))
+      .catch(() => setReproductor(false));
+  };
+  const Reproductor = reproductor || null;
+  let encima;
+  if (reproductor === false) {
+    const fuera = t("piezas.video.verFuera", { titulo: pieza.titulo });
+    encima = (
+      <a className="se-fachada__play" href={pieza.videoUrl} target="_blank" rel="noopener noreferrer" aria-label={fuera} title={fuera}>
+        <IconoPlay tamano={30} />
+      </a>
+    );
+  } else {
+    encima = (
+      <button type="button" className="se-fachada__play" aria-label={nombre} title={nombre} onPointerEnter={precargar} onFocus={precargar} onClick={pulsar}>
+        <IconoPlay tamano={30} />
+      </button>
+    );
+  }
   return (
     <div className={`${className} se-fachada${video.vertical ? " se-fachada--vertical" : ""}`}>
-      {sonando ? (
-        // Mientras baja el reproductor, la foto sigue donde estaba.
-        <Suspense fallback={children}>
-          <ReproductorDeVideo video={video} titulo={pieza.titulo} />
-        </Suspense>
+      {Reproductor ? (
+        <Reproductor video={video} titulo={pieza.titulo} />
       ) : (
         <>
           {children}
-          <button
-            type="button"
-            className="se-fachada__play"
-            aria-label={nombre}
-            title={nombre}
-            onPointerEnter={precargar}
-            onFocus={precargar}
-            onClick={() => {
-              setSonando(true);
-              alReproducir?.();
-            }}
-          >
-            <IconoPlay tamano={30} />
-          </button>
+          {encima}
         </>
       )}
     </div>
@@ -64,7 +75,7 @@ const Fachada = ({ pieza, video, className, alReproducir, children }) => {
 };
 
 Fachada.propTypes = {
-  pieza: PropTypes.shape({ titulo: PropTypes.string, duracionSegundos: PropTypes.number }).isRequired,
+  pieza: PropTypes.shape({ titulo: PropTypes.string, duracionSegundos: PropTypes.number, videoUrl: PropTypes.string }).isRequired,
   video: PropTypes.shape({ src: PropTypes.string.isRequired, vertical: PropTypes.bool }).isRequired,
   className: PropTypes.string.isRequired,
   alReproducir: PropTypes.func,
@@ -79,7 +90,7 @@ Fachada.propTypes = {
  * ya es el enlace que se anuncia). `alReproducir`: la apertura de la portada deja de rotar.
  */
 export const MediaDeTarjeta = ({ pieza, className, enlace, alReproducir, children }) => {
-  const video = reproductorDe(pieza.videoUrl);
+  const video = videoDeLaPieza(pieza);
   if (!video) {
     return (
       <Enlace to={rutaDePieza(pieza)} className={className} {...enlace}>
@@ -97,7 +108,7 @@ export const MediaDeTarjeta = ({ pieza, className, enlace, alReproducir, childre
 };
 
 MediaDeTarjeta.propTypes = {
-  pieza: PropTypes.shape({ videoUrl: PropTypes.string }).isRequired,
+  pieza: PropTypes.shape({ videoUrl: PropTypes.string, formatoApi: PropTypes.string }).isRequired,
   className: PropTypes.string.isRequired,
   enlace: PropTypes.object,
   alReproducir: PropTypes.func,
@@ -106,7 +117,7 @@ MediaDeTarjeta.propTypes = {
 
 /** La foto de arriba de la página de la pieza (`Media`), y su ▶ si la pieza trae video. */
 export const VideoDeCabecera = ({ pieza, children }) => {
-  const video = reproductorDe(pieza.videoUrl);
+  const video = videoDeLaPieza(pieza);
   if (!video) return children;
   return (
     <Fachada pieza={pieza} video={video} className="se-piece__video">
@@ -116,6 +127,6 @@ export const VideoDeCabecera = ({ pieza, children }) => {
 };
 
 VideoDeCabecera.propTypes = {
-  pieza: PropTypes.shape({ videoUrl: PropTypes.string }).isRequired,
+  pieza: PropTypes.shape({ videoUrl: PropTypes.string, formatoApi: PropTypes.string }).isRequired,
   children: PropTypes.node.isRequired,
 };

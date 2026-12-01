@@ -7,7 +7,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { reproductorDe, tieneVideo } from "./utils.js";
+import { FORMATOS_CON_VIDEO, reproductorDe, tieneVideo, videoDeLaPieza } from "./utils.js";
 
 test("un video de YouTube se reproduce desde youtube-nocookie, con autoplay", () => {
   for (const enlace of [
@@ -48,9 +48,14 @@ test("lo que no es un video que sepamos reproducir no se incrusta", () => {
   }
 });
 
-test("una pieza tiene video si su enlace se puede reproducir aquí", () => {
-  assert.equal(tieneVideo({ videoUrl: "https://youtu.be/AbCdEfGhIj0" }), true);
-  assert.equal(tieneVideo({ videoUrl: "https://vimeo.com/1" }), false);
-  assert.equal(tieneVideo({ videoUrl: null }), false);
+test("una pieza tiene video si su formato lo enseña y su enlace se puede reproducir aquí", () => {
+  const yt = "https://youtu.be/AbCdEfGhIj0";
+  assert.deepEqual([...FORMATOS_CON_VIDEO], ["noticia", "articulo", "editorial", "informe", "entrevista"]);
+  for (const formatoApi of FORMATOS_CON_VIDEO) assert.equal(tieneVideo({ formatoApi, videoUrl: yt }), true, formatoApi);
+  // Un podcast con un video que quedó de cuando era noticia: nada.
+  assert.equal(tieneVideo({ formatoApi: "podcast", videoUrl: yt }), false);
+  assert.equal(videoDeLaPieza({ formatoApi: "podcast", videoUrl: yt }), null);
+  assert.equal(tieneVideo({ formatoApi: "noticia", videoUrl: "https://vimeo.com/1" }), false);
+  assert.equal(tieneVideo({ formatoApi: "noticia", videoUrl: null }), false);
   assert.equal(tieneVideo(null), false);
 });

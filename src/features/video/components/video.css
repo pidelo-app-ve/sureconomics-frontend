@@ -22,6 +22,44 @@
   height: auto;
 }
 
+/* Con el ▶ grande encima, la marca pequeña de la esquina se queda solo con la duración
+   (dos ▶ confundían); sin duración, no se pinta. */
+.se-fachada .se-marca-video > svg,
+.se-fachada .se-marca-video--sin-duracion {
+  display: none;
+}
+
+.se-fachada .se-marca-video {
+  padding: 4px 8px;
+}
+
+/* La tarjeta de una entrevista (`InterviewGrid`): su caja centra el ▶ decorativo; con
+   video, el enlace la llena y el ▶ de verdad toma su sitio y su color. */
+.se-vidcard__thumb.se-fachada > .se-fachada__enlace {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+/* Lo de dentro de esa caja (la duración, el sello) va a su tamaño, no estirado como la foto
+   de las demás tarjetas. */
+.se-vidcard__thumb .se-fachada__enlace > * {
+  width: auto;
+  height: auto;
+}
+
+.se-fachada .se-vidcard__play {
+  display: none;
+}
+
+.se-vidcard__thumb.se-fachada > .se-fachada__play {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  background: rgba(185, 83, 42, 0.92);
+}
+
 /* Dos clases para ganarle al `> *` de cada caja, que lo estiraría a toda la foto. */
 .se-fachada > .se-fachada__play {
   position: absolute;
@@ -65,6 +103,13 @@
   .se-fachada > .se-fachada__play {
     transition: none;
   }
+}
+
+/* La entrevista: su caja no estira a sus hijos (centra el ▶), el reproductor sí. */
+.se-vidcard__thumb > .se-fachada__marco {
+  position: absolute;
+  inset: 0;
+  height: 100%;
 }
 
 .se-fachada__marco {

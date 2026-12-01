@@ -9,6 +9,7 @@ import { IconoPlay } from "../canal/VistaPrevia";
 import { duracionReloj } from "../../lib/youtube";
 import { fotoPrincipalLista } from "../../lib/trasLaFoto";
 import { piezaShape } from "./piezaShape";
+import { FORMATOS_CON_VIDEO } from "../../features/video";
 
 /**
  * The image area of a card, for every format.
@@ -61,8 +62,8 @@ const SIZES = "(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) 46vw, 
  * pantalla ya oye el formato en la tarjeta.
  */
 const MarcaDeVideo = ({ pieza }) =>
-  pieza.videoUrl ? (
-    <span className="se-marca-video" aria-hidden="true">
+  pieza.videoUrl && FORMATOS_CON_VIDEO.includes(pieza.formatoApi) ? (
+    <span className={`se-marca-video${pieza.duracionSegundos == null ? " se-marca-video--sin-duracion" : ""}`} aria-hidden="true">
       <IconoPlay tamano={20} />
       {duracionReloj(pieza.duracionSegundos)}
     </span>

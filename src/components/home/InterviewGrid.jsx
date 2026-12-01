@@ -6,6 +6,7 @@ import { fondoDeTema } from "../../lib/tarjeta";
 import { SelloEducativo } from "./SelloEducativo";
 import { listaDePiezas } from "./piezaShape";
 import { TituloDePieza } from "../../ui/TituloDePieza";
+import { MediaDeTarjeta } from "../../features/video";
 
 /** Entrevistas: video thumbnails with a play affordance and a duration. */
 export const InterviewGrid = ({ items }) => (
@@ -14,18 +15,18 @@ export const InterviewGrid = ({ items }) => (
       <article key={v.id} className="se-vidcard">
         {/* El color del tema, como las demás tarjetas. Era un gris pálido fijo, así
             que las entrevistas eran lo único del sitio sin color propio. */}
-        <Enlace
-          to={rutaDePieza(v)}
+        {/* Con video de YouTube o de Stream, el ▶ lo reproduce ahí mismo (`MediaDeTarjeta`). */}
+        <MediaDeTarjeta
+          pieza={v}
           className="se-vidcard__thumb"
-          aria-label={v.titulo}
-          style={{ background: fondoDeTema(temaPrincipal(v)) }}
+          enlace={{ "aria-label": v.titulo, style: { background: fondoDeTema(temaPrincipal(v)) } }}
         >
           <span className="se-vidcard__play" aria-hidden="true" />
           <span className="se-vidcard__dur">{v.duracion}</span>
           {/* Aquí y no en `CardMedia`: esta rejilla es la única que no dibuja su
               imagen a través de ese componente. */}
           <SelloEducativo pieza={v} />
-        </Enlace>
+        </MediaDeTarjeta>
         <div className="se-vidcard__body">
           <span className="se-meta se-meta--category">{temaPrincipal(v)}</span>
           <h3 className="se-vidcard__title">

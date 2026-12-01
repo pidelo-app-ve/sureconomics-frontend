@@ -16,10 +16,12 @@ import handler, {
   descripcionDelResumen,
   enSuIngles,
   esNuestroShell,
+  fichaDeNoticia,
   fotoEnteraParaGoogle,
   imagenParaCompartir,
   inyectar,
   tituloParaBuscadores,
+  videoParaGoogle,
 } from "./pieza.js";
 import { SIZES_DE_CABECERA, fotoDePortada } from "../src/lib/fotoDePieza.js";
 import { anchoDeSizes, tallaElegida } from "../scripts/pruebas/anchoDeSizes.mjs";
@@ -853,6 +855,33 @@ check("fotoDePortada: medidas raras no se ponen",
       res.code === 200 && canonicaDe(res.body) === "https://www.sureconomics.com/en/noticias/bolsas-caen" &&
         res.body.includes('hreflang="es" href="https://www.sureconomics.com/noticias/bolsas-caen"'));
   }
+}
+
+// El video de portada (o el de una entrevista) en la ficha de Google: `VideoObject` dentro
+// de la `NewsArticle`, solo si es de YouTube y hay miniatura (la nuestra, la de compartir).
+{
+  const imagen = { url: "https://www.sureconomics.com/media/image/2026/12/youtube-abc-og.jpg" };
+  const conVideo = {
+    title: "El dólar en video",
+    excerpt: "<p>Lo que pasó hoy.</p>",
+    published_at: "2026-12-01T12:00:00+00:00",
+    format: "noticia",
+    video_asset: { url: "https://www.youtube.com/watch?v=AbCdEfGhIj0", duration_seconds: 188 },
+  };
+  const ficha = fichaDeNoticia(conVideo, { url: "https://www.sureconomics.com/noticias/x", imagen });
+  const v = ficha.video;
+  check("video de YouTube: VideoObject dentro de la ficha", v?.["@type"] === "VideoObject" && ficha["@type"] === "NewsArticle");
+  check("VideoObject con lo que Google pide: nombre, miniatura nuestra y fecha",
+    v?.name === "El dólar en video" && v.thumbnailUrl?.[0] === imagen.url && v.uploadDate === "2026-12-01T12:00:00+00:00");
+  check("VideoObject: descripción, reproductor y duración ISO",
+    v?.description === "Lo que pasó hoy." && v.embedUrl === "https://www.youtube.com/embed/AbCdEfGhIj0" && v.duration === "PT3M8S");
+  check("VideoObject: nada de i.ytimg en la ficha", !JSON.stringify(v).includes("ytimg"));
+  check("sin video, la ficha no trae video",
+    JSON.stringify(fichaDeNoticia({ ...conVideo, video_asset: null }, { url: "u", imagen })).includes("VideoObject") === false);
+  check("un video de nuestro Stream o de Vimeo no se declara",
+    videoParaGoogle({ ...conVideo, video_asset: { url: "https://customer-x.cloudflarestream.com/uid/iframe" } }, imagen) === undefined &&
+      videoParaGoogle({ ...conVideo, video_asset: { url: "https://vimeo.com/1" } }, imagen) === undefined);
+  check("sin miniatura no se declara (Google la exige)", videoParaGoogle(conVideo, null) === undefined);
 }
 
 console.log(fallos ? `\n  ${fallos} fallo(s)` : "\n  todo verde");

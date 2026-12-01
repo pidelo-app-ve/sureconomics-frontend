@@ -88,19 +88,14 @@ export const dibujarPost = (ctx, { foto, logo, textos, plantilla, ajustesDeFoto,
   ctx.fillStyle = FONDO;
   ctx.fillRect(0, 0, ANCHO, ALTO);
   if (foto) {
-    const { modo = "recorte", zoom = 1, posX = 50, posY = 50 } = ajustesDeFoto ?? {};
-    const { suavizar = false } = ajustesDeFoto ?? {};
-    const enc = encuadreDeFoto(foto.naturalWidth || foto.width, foto.naturalHeight || foto.height, modo, zoom, posX, posY, suavizar);
+    const { zoom = 1, posX = 50, posY = 50, suavizar = false } = ajustesDeFoto ?? {};
+    const enc = encuadreDeFoto(foto.naturalWidth || foto.width, foto.naturalHeight || foto.height, zoom, posX, posY, suavizar);
     // Al reducir una foto grande al post, el suavizado bueno del navegador: sin él, los bordes
     // finos salen dentados y la foto parece peor de lo que es.
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    if (enc.fondo) {
-      const f = enc.fondo;
-      conFiltro(ctx, "blur(44px) brightness(.38)", () => ctx.drawImage(foto, f.x, f.y, f.ancho, f.alto));
-    }
     const f = enc.foto;
-    // Nítida, salvo «Suavizar» en el recorte (desde el 1-dic-2026: antes iba siempre con blur(3px)).
+    // Nítida, salvo «Suavizar» (desde el 1-dic-2026: antes iba siempre con blur(3px)).
     if (enc.desenfoque) conFiltro(ctx, `blur(${enc.desenfoque}px)`, () => ctx.drawImage(foto, f.x, f.y, f.ancho, f.alto));
     else ctx.drawImage(foto, f.x, f.y, f.ancho, f.alto);
   }

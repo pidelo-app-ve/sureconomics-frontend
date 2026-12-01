@@ -83,8 +83,8 @@ test("cada elemento se encuentra donde está, y moverlo lo mueve solo a él", ()
   assert.deepEqual(mover(p, "logo", 99999, 0).posiciones.logo, { x: 1350, y: 0 });
 });
 
-test("el encuadre cubre el post en recorte", () => {
-  const { foto } = encuadreDeFoto(1600, 900, "recorte");
+test("el encuadre cubre el post", () => {
+  const { foto } = encuadreDeFoto(1600, 900);
   assert.ok(foto.x <= 0 && foto.y <= 0 && foto.x + foto.ancho >= ANCHO && foto.y + foto.alto >= ALTO);
 });
 
@@ -142,10 +142,9 @@ test("mover el recuadro mueve todo el bloque, como en el HTML de Ramón", () => 
   assert.equal(base.etiqueta.medio, base.etiqueta.y + 22);
 });
 
-test("la foto va nítida salvo «Suavizar» en el recorte", () => {
-  assert.equal(encuadreDeFoto(1600, 900, "recorte").desenfoque, 0);
-  assert.equal(encuadreDeFoto(1600, 900, "recorte", 1, 50, 50, true).desenfoque, 3);
-  assert.equal(encuadreDeFoto(1600, 900, "recorte", 1, 50, 50, "true").desenfoque, 0);
-  assert.equal(encuadreDeFoto(1600, 900, "desenfoque", 1, 50, 50, true).desenfoque, 0);
+test("la foto va nítida salvo «Suavizar»", () => {
+  assert.equal(encuadreDeFoto(1600, 900).desenfoque, 0);
+  assert.equal(encuadreDeFoto(1600, 900, 1, 50, 50, true).desenfoque, 3);
+  assert.equal(encuadreDeFoto(1600, 900, 1, 50, 50, "true").desenfoque, 0);
 });
 

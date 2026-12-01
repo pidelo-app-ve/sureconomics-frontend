@@ -6,11 +6,6 @@ import { Paso, Segmentado } from "./Paso";
 
 const { ancla } = recorridoEstudio;
 
-const MODOS = [
-  ["recorte", "Recorte"],
-  ["desenfoque", "Foto completa con fondo desenfocado"],
-];
-
 const Deslizador = ({ etiqueta, valor, min, max, paso, onCambiar, mostrar }) => (
   <label className="se-estudio-deslizador">
     <span className="se-form-label">
@@ -35,8 +30,8 @@ Deslizador.defaultProps = { mostrar: null };
 
 /**
  * Paso 3: la imagen de fondo. Una sola decisión con tres caminos: la foto de la pieza, otra
- * que se sube (o se arrastra o se pega con Ctrl+V) o una que se crea con IA. Debajo, el modo
- * (recorte o foto completa con fondo desenfocado) y, plegado, el encuadre (zoom y posición).
+ * que se sube (o se arrastra o se pega con Ctrl+V) o una que se crea con IA. Debajo, «Suavizar»
+ * (apagado) y, plegado, el encuadre (zoom y posición). La foto entra siempre recortada a sangre.
  */
 export const PasoImagen = ({ foto, ajustes, onAjustes, onArchivo, onFotoDeLaPieza, hayFotoDePieza, error, ia }) => {
   const [fuente, setFuente] = useState(foto?.origen ?? (hayFotoDePieza ? "pieza" : "archivo"));
@@ -116,23 +111,17 @@ export const PasoImagen = ({ foto, ajustes, onAjustes, onArchivo, onFotoDeLaPiez
           {error}
         </p>
       ) : null}
-      <div className="se-estudio-modo">
-        <span className="se-form-label">Cómo entra la foto</span>
-        <Segmentado etiqueta="Cómo entra la foto" pequeno opciones={MODOS} valor={ajustes.modo} onCambiar={cambiar("modo")} />
-      </div>
-      {ajustes.modo === "recorte" ? (
-        <label className="se-estudio-suavizar">
-          <input type="checkbox" checked={ajustes.suavizar === true} onChange={(e) => cambiar("suavizar")(e.target.checked)} />
-          <span>
-            Suavizar la foto (desenfoque ligero)
-            <small className="se-estudio-nota-chica">Útil si la foto tiene poca resolución.</small>
-          </span>
-        </label>
-      ) : null}
+      <label className="se-estudio-suavizar">
+        <input type="checkbox" checked={ajustes.suavizar === true} onChange={(e) => cambiar("suavizar")(e.target.checked)} />
+        <span>
+          Suavizar la foto (desenfoque ligero)
+          <small className="se-estudio-nota-chica">Útil si la foto tiene poca resolución.</small>
+        </span>
+      </label>
       <details className="se-estudio-pliegue">
         <summary>Ajustar encuadre</summary>
         <Deslizador etiqueta="Zoom" valor={ajustes.zoom} min={1} max={3} paso={0.01} onCambiar={cambiar("zoom")} mostrar={Number(ajustes.zoom).toFixed(2)} />
-        {ajustes.modo === "recorte" ? <Deslizador etiqueta="Posición horizontal" valor={ajustes.posX} min={0} max={100} paso={1} onCambiar={cambiar("posX")} /> : null}
+        <Deslizador etiqueta="Posición horizontal" valor={ajustes.posX} min={0} max={100} paso={1} onCambiar={cambiar("posX")} />
         <Deslizador etiqueta="Posición vertical" valor={ajustes.posY} min={0} max={100} paso={1} onCambiar={cambiar("posY")} />
       </details>
     </Paso>
@@ -141,7 +130,7 @@ export const PasoImagen = ({ foto, ajustes, onAjustes, onArchivo, onFotoDeLaPiez
 
 PasoImagen.propTypes = {
   foto: PropTypes.shape({ origen: PropTypes.string, id: PropTypes.number }),
-  ajustes: PropTypes.shape({ modo: PropTypes.string, zoom: PropTypes.number, posX: PropTypes.number, posY: PropTypes.number, suavizar: PropTypes.bool }).isRequired,
+  ajustes: PropTypes.shape({ zoom: PropTypes.number, posX: PropTypes.number, posY: PropTypes.number, suavizar: PropTypes.bool }).isRequired,
   onAjustes: PropTypes.func.isRequired,
   onArchivo: PropTypes.func.isRequired,
   onFotoDeLaPieza: PropTypes.func.isRequired,

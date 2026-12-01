@@ -14,7 +14,7 @@ import { cargarImagen } from "./dibujo";
 import { conLineaDeIa } from "./utils";
 
 /** La foto entra recortada, centrada y nítida («Suavizar» apagado). */
-const AJUSTES_INICIALES = { modo: "recorte", zoom: 1, posX: 50, posY: 50, suavizar: false };
+const AJUSTES_INICIALES = { zoom: 1, posX: 50, posY: 50, suavizar: false };
 const claveDeVersiones = (id) => `sureconomics_estudio_versiones_${id}`;
 
 const leerVersiones = (id) => {

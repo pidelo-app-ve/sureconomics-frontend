@@ -502,7 +502,8 @@
     "recorte",
     1.5,
     30,
-    70
+    70,
+    false
    ],
    "esperado": {
     "foto": {
@@ -511,7 +512,29 @@
      "ancho": 3636.0,
      "alto": 2045.25
     },
-    "fondo": null
+    "fondo": null,
+    "desenfoque": 0
+   }
+  },
+  {
+   "args": [
+    1600,
+    900,
+    "recorte",
+    1.5,
+    30,
+    70,
+    true
+   ],
+   "esperado": {
+    "foto": {
+     "x": -766.8,
+     "y": -486.675,
+     "ancho": 3636.0,
+     "alto": 2045.25
+    },
+    "fondo": null,
+    "desenfoque": 3
    }
   },
   {
@@ -521,7 +544,8 @@
     "desenfoque",
     1.2,
     50,
-    60
+    60,
+    true
    ],
    "esperado": {
     "foto": {
@@ -535,7 +559,8 @@
      "y": -135.0,
      "ancho": 2880.0,
      "alto": 1620.0
-    }
+    },
+    "desenfoque": 0
    }
   },
   {
@@ -545,7 +570,8 @@
     "recorte",
     1,
     50,
-    50
+    50,
+    false
    ],
    "esperado": {
     "foto": {
@@ -554,7 +580,8 @@
      "ancho": 1090.8,
      "alto": 1939.2
     },
-    "fondo": null
+    "fondo": null,
+    "desenfoque": 0
    }
   },
   {
@@ -564,7 +591,8 @@
     "desenfoque",
     1,
     50,
-    50
+    50,
+    false
    ],
    "esperado": {
     "foto": {
@@ -578,7 +606,8 @@
      "y": -135.0,
      "ancho": 1296.0,
      "alto": 1620.0
-    }
+    },
+    "desenfoque": 0
    }
   }
  ],

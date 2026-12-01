@@ -120,6 +120,15 @@ export const PasoImagen = ({ foto, ajustes, onAjustes, onArchivo, onFotoDeLaPiez
         <span className="se-form-label">Cómo entra la foto</span>
         <Segmentado etiqueta="Cómo entra la foto" pequeno opciones={MODOS} valor={ajustes.modo} onCambiar={cambiar("modo")} />
       </div>
+      {ajustes.modo === "recorte" ? (
+        <label className="se-estudio-suavizar">
+          <input type="checkbox" checked={ajustes.suavizar === true} onChange={(e) => cambiar("suavizar")(e.target.checked)} />
+          <span>
+            Suavizar la foto (desenfoque ligero)
+            <small className="se-estudio-nota-chica">Útil si la foto tiene poca resolución.</small>
+          </span>
+        </label>
+      ) : null}
       <details className="se-estudio-pliegue">
         <summary>Ajustar encuadre</summary>
         <Deslizador etiqueta="Zoom" valor={ajustes.zoom} min={1} max={3} paso={0.01} onCambiar={cambiar("zoom")} mostrar={Number(ajustes.zoom).toFixed(2)} />
@@ -132,7 +141,7 @@ export const PasoImagen = ({ foto, ajustes, onAjustes, onArchivo, onFotoDeLaPiez
 
 PasoImagen.propTypes = {
   foto: PropTypes.shape({ origen: PropTypes.string, id: PropTypes.number }),
-  ajustes: PropTypes.shape({ modo: PropTypes.string, zoom: PropTypes.number, posX: PropTypes.number, posY: PropTypes.number }).isRequired,
+  ajustes: PropTypes.shape({ modo: PropTypes.string, zoom: PropTypes.number, posX: PropTypes.number, posY: PropTypes.number, suavizar: PropTypes.bool }).isRequired,
   onAjustes: PropTypes.func.isRequired,
   onArchivo: PropTypes.func.isRequired,
   onFotoDeLaPieza: PropTypes.func.isRequired,

@@ -633,6 +633,22 @@
   margin-top: 1rem;
 }
 
+.se-estudio-suavizar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
+.se-estudio-suavizar input {
+  margin-top: 0.2rem;
+}
+
+.se-estudio-suavizar small {
+  display: block;
+}
+
 .se-estudio-pliegue > summary {
   padding: 0.6rem 0;
   font-size: 0.875rem;

@@ -141,3 +141,11 @@ test("mover el recuadro mueve todo el bloque, como en el HTML de Ramón", () => 
   assert.equal(base.logo.medio, 135);
   assert.equal(base.etiqueta.medio, base.etiqueta.y + 22);
 });
+
+test("la foto va nítida salvo «Suavizar» en el recorte", () => {
+  assert.equal(encuadreDeFoto(1600, 900, "recorte").desenfoque, 0);
+  assert.equal(encuadreDeFoto(1600, 900, "recorte", 1, 50, 50, true).desenfoque, 3);
+  assert.equal(encuadreDeFoto(1600, 900, "recorte", 1, 50, 50, "true").desenfoque, 0);
+  assert.equal(encuadreDeFoto(1600, 900, "desenfoque", 1, 50, 50, true).desenfoque, 0);
+});
+

@@ -206,7 +206,14 @@ export const maquetar = (textos, plantilla, medir, logo = null) => {
 };
 
 /** Dónde va la foto (`rules.encuadre_de_foto`). `posX`, `posY`: 0 a 100; `zoom`: 1 a 3. */
-export const encuadreDeFoto = (iw, ih, modo, zoom = 1, posX = 50, posY = 50) => {
+/** El desenfoque de la foto con «Suavizar» (el blur(3px) del original); apagado por defecto. */
+export const SUAVIZADO_PX = 3;
+
+/**
+ * Dónde va la foto (`rules.encuadre_de_foto`). `desenfoque`: el de la foto de delante, en
+ * píxeles: 0 (nítida) salvo en el recorte con `suavizar`.
+ */
+export const encuadreDeFoto = (iw, ih, modo, zoom = 1, posX = 50, posY = 50, suavizar = false) => {
   const z = Math.min(3, Math.max(1, Number(zoom) || 1));
   const px = Math.min(100, Math.max(0, Number(posX)));
   const py = Math.min(100, Math.max(0, Number(posY)));
@@ -220,12 +227,17 @@ export const encuadreDeFoto = (iw, ih, modo, zoom = 1, posX = 50, posY = 50) => 
     return {
       foto: { x: ((ANCHO - w) * px) / 100, y: 300 - (h - sinZoom) / 2 + (py - 50) * 6, ancho: w, alto: h },
       fondo: { x: (ANCHO - fw) / 2, y: (ALTO - fh) / 2, ancho: fw, alto: fh },
+      desenfoque: 0,
     };
   }
   // Como `cubrir(foto, zoom * 1.01, posX)` del original: un 1 % de más tapa el borde del desenfoque.
   const w = iw * cubre * z * 1.01;
   const h = ih * cubre * z * 1.01;
-  return { foto: { x: ((ANCHO - w) * px) / 100, y: ((ALTO - h) * py) / 100, ancho: w, alto: h }, fondo: null };
+  return {
+    foto: { x: ((ANCHO - w) * px) / 100, y: ((ALTO - h) * py) / 100, ancho: w, alto: h },
+    fondo: null,
+    desenfoque: suavizar === true ? SUAVIZADO_PX : 0,
+  };
 };
 
 /** El elemento bajo el punto `(x, y)` del post (la etiqueta primero: va encima del borde). */

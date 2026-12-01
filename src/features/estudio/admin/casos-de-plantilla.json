@@ -1,0 +1,701 @@
+{
+ "_explica": "Casos comunes de la plantilla del post: los genera el backend con rules.maquetar y los comprueban las dos maquetas (tests/domains/estudio/test_reglas.py y src/features/estudio/admin/utils.test.mjs). La medida es de mentira (letras × tamaño × 0,62 en Poppins y × 0,5 en Host Grotesk) para no depender de las letras. Si cambia la maqueta, se cambia en los dos lados y se copia este archivo a los dos.",
+ "medida": {
+  "poppins": 0.62,
+  "host_grotesk": 0.5
+ },
+ "maquetas": [
+  {
+   "nombre": "por omisión, titular corto",
+   "textos": {
+    "etiqueta": "Venezuela",
+    "titular": "Repsol pisa el acelerador en Venezuela",
+    "bajada": "Más ganancias y 50 % más producción"
+   },
+   "plantilla": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 0,
+      "y": 0
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": 0,
+      "y": 0
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 76,
+    "anchoTitular": 790,
+    "anchoBajada": 640
+   },
+   "logo": null,
+   "esperado": {
+    "lienzo": {
+     "ancho": 1080,
+     "alto": 1350
+    },
+    "recuadro": {
+     "x": 42,
+     "y": 778,
+     "ancho": 996,
+     "alto": 652,
+     "radio": 58
+    },
+    "logo": {
+     "x": 453.2,
+     "y": 96,
+     "ancho": 173.6,
+     "alto": 78,
+     "texto": "SurE",
+     "base": 156.0
+    },
+    "etiqueta": {
+     "x": 452.25,
+     "y": 757.0,
+     "ancho": 175.5,
+     "alto": 42,
+     "texto": "VENEZUELA",
+     "centro": 540.0,
+     "base": 786.75
+    },
+    "titular": {
+     "x": 145.0,
+     "y": 870,
+     "ancho": 790,
+     "alto": 239.39999999999998,
+     "tam": 76,
+     "interlineado": 79.8,
+     "lineas": [
+      {
+       "texto": "Repsol pisa el",
+       "centro": 540.0,
+       "base": 932.6999999999999
+      },
+      {
+       "texto": "acelerador en",
+       "centro": 540.0,
+       "base": 1012.4999999999999
+      },
+      {
+       "texto": "Venezuela",
+       "centro": 540.0,
+       "base": 1092.3
+      }
+     ]
+    },
+    "bajada": {
+     "x": 220.0,
+     "y": 1143.4,
+     "ancho": 640,
+     "alto": 100,
+     "lineas": [
+      {
+       "texto": "Más ganancias y 50 % más",
+       "centro": 540.0,
+       "base": 1179.5
+      },
+      {
+       "texto": "producción",
+       "centro": 540.0,
+       "base": 1229.5
+      }
+     ]
+    },
+    "avisos": []
+   }
+  },
+  {
+   "nombre": "titular largo que achica la letra, bajada que se corta, con logo y movido",
+   "textos": {
+    "etiqueta": "PETRÓLEO",
+    "titular": "China pone el foco en Venezuela: comercio, tecnología y energía sobre la mesa",
+    "bajada": "Los acuerdos firmados en Caracas suman inversiones en refinerías, puertos y redes eléctricas del oriente del país"
+   },
+   "plantilla": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 10,
+      "y": -6
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": -20,
+      "y": 30
+     },
+     "bajada": {
+      "x": 0,
+      "y": 12
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 76,
+    "anchoTitular": 790,
+    "anchoBajada": 640
+   },
+   "logo": [
+    400,
+    100
+   ],
+   "esperado": {
+    "lienzo": {
+     "ancho": 1080,
+     "alto": 1350
+    },
+    "recuadro": {
+     "x": 42,
+     "y": 778,
+     "ancho": 996,
+     "alto": 652,
+     "radio": 58
+    },
+    "logo": {
+     "x": 394.0,
+     "y": 90,
+     "ancho": 312.0,
+     "alto": 78.0,
+     "texto": null
+    },
+    "etiqueta": {
+     "x": 460.0,
+     "y": 757.0,
+     "ancho": 160.0,
+     "alto": 42,
+     "texto": "PETRÓLEO",
+     "centro": 540.0,
+     "base": 786.75
+    },
+    "titular": {
+     "x": 125.0,
+     "y": 900,
+     "ancho": 790,
+     "alto": 252.0,
+     "tam": 60,
+     "interlineado": 63.0,
+     "lineas": [
+      {
+       "texto": "China pone el foco en",
+       "centro": 520.0,
+       "base": 949.5
+      },
+      {
+       "texto": "Venezuela: comercio,",
+       "centro": 520.0,
+       "base": 1012.5
+      },
+      {
+       "texto": "tecnología y energía",
+       "centro": 520.0,
+       "base": 1075.5
+      },
+      {
+       "texto": "sobre la mesa",
+       "centro": 520.0,
+       "base": 1138.5
+      }
+     ]
+    },
+    "bajada": {
+     "x": 220.0,
+     "y": 1198.0,
+     "ancho": 640,
+     "alto": 100,
+     "lineas": [
+      {
+       "texto": "Los acuerdos firmados en Caracas",
+       "centro": 540.0,
+       "base": 1234.1
+      },
+      {
+       "texto": "suman inversiones en refinerías…",
+       "centro": 540.0,
+       "base": 1284.1
+      }
+     ]
+    },
+    "avisos": [
+     "bajada_cortada"
+    ]
+   }
+  },
+  {
+   "nombre": "titular que no cabe ni con la letra más pequeña, plantilla cambiada",
+   "textos": {
+    "etiqueta": "",
+    "titular": "Bancaribe permitirá abrir cuentas solo con la cédula Bancaribe permitirá abrir cuentas solo con la cédula Bancaribe permitirá abrir cuentas solo con la cédula Bancaribe permitirá abrir cuentas solo con la cédula Bancaribe permitirá abrir cuentas solo con la cédula",
+    "bajada": ""
+   },
+   "plantilla": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 0,
+      "y": 0
+     },
+     "etiqueta": {
+      "x": 5,
+      "y": -40
+     },
+     "titular": {
+      "x": 0,
+      "y": 0
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": -40
+     }
+    },
+    "tamTitular": 90,
+    "anchoTitular": 600,
+    "anchoBajada": 500
+   },
+   "logo": [
+    1000,
+    1000
+   ],
+   "esperado": {
+    "lienzo": {
+     "ancho": 1080,
+     "alto": 1350
+    },
+    "recuadro": {
+     "x": 42,
+     "y": 738,
+     "ancho": 996,
+     "alto": 652,
+     "radio": 58
+    },
+    "logo": {
+     "x": 501.0,
+     "y": 96,
+     "ancho": 78.0,
+     "alto": 78.0,
+     "texto": null
+    },
+    "etiqueta": null,
+    "titular": {
+     "x": 240.0,
+     "y": 870,
+     "ancho": 600,
+     "alto": 724.5000000000001,
+     "tam": 46,
+     "interlineado": 48.300000000000004,
+     "lineas": [
+      {
+       "texto": "Bancaribe permitirá",
+       "centro": 540.0,
+       "base": 907.9499999999999
+      },
+      {
+       "texto": "abrir cuentas solo",
+       "centro": 540.0,
+       "base": 956.2499999999999
+      },
+      {
+       "texto": "con la cédula",
+       "centro": 540.0,
+       "base": 1004.55
+      },
+      {
+       "texto": "Bancaribe permitirá",
+       "centro": 540.0,
+       "base": 1052.85
+      },
+      {
+       "texto": "abrir cuentas solo",
+       "centro": 540.0,
+       "base": 1101.15
+      },
+      {
+       "texto": "con la cédula",
+       "centro": 540.0,
+       "base": 1149.45
+      },
+      {
+       "texto": "Bancaribe permitirá",
+       "centro": 540.0,
+       "base": 1197.75
+      },
+      {
+       "texto": "abrir cuentas solo",
+       "centro": 540.0,
+       "base": 1246.05
+      },
+      {
+       "texto": "con la cédula",
+       "centro": 540.0,
+       "base": 1294.3500000000001
+      },
+      {
+       "texto": "Bancaribe permitirá",
+       "centro": 540.0,
+       "base": 1342.65
+      },
+      {
+       "texto": "abrir cuentas solo",
+       "centro": 540.0,
+       "base": 1390.95
+      },
+      {
+       "texto": "con la cédula",
+       "centro": 540.0,
+       "base": 1439.2500000000002
+      },
+      {
+       "texto": "Bancaribe permitirá",
+       "centro": 540.0,
+       "base": 1487.55
+      },
+      {
+       "texto": "abrir cuentas solo",
+       "centro": 540.0,
+       "base": 1535.8500000000001
+      },
+      {
+       "texto": "con la cédula",
+       "centro": 540.0,
+       "base": 1584.15
+      }
+     ]
+    },
+    "bajada": {
+     "x": 290.0,
+     "y": 1628.5,
+     "ancho": 500,
+     "alto": 0,
+     "lineas": []
+    },
+    "avisos": [
+     "titular_no_cabe",
+     "titular_fuera"
+    ]
+   }
+  },
+  {
+   "nombre": "una palabra que sola no cabe",
+   "textos": {
+    "etiqueta": "MUNDO",
+    "titular": "Supercalifragilisticoespialidosamente",
+    "bajada": "Una palabra"
+   },
+   "plantilla": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 0,
+      "y": 0
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": 0,
+      "y": 0
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 76,
+    "anchoTitular": 400,
+    "anchoBajada": 640
+   },
+   "logo": null,
+   "esperado": {
+    "lienzo": {
+     "ancho": 1080,
+     "alto": 1350
+    },
+    "recuadro": {
+     "x": 42,
+     "y": 778,
+     "ancho": 996,
+     "alto": 652,
+     "radio": 58
+    },
+    "logo": {
+     "x": 453.2,
+     "y": 96,
+     "ancho": 173.6,
+     "alto": 78,
+     "texto": "SurE",
+     "base": 156.0
+    },
+    "etiqueta": {
+     "x": 483.25,
+     "y": 757.0,
+     "ancho": 113.5,
+     "alto": 42,
+     "texto": "MUNDO",
+     "centro": 540.0,
+     "base": 786.75
+    },
+    "titular": {
+     "x": 340.0,
+     "y": 870,
+     "ancho": 400,
+     "alto": 46.2,
+     "tam": 44,
+     "interlineado": 46.2,
+     "lineas": [
+      {
+       "texto": "Supercalifragilisticoespialidosamente",
+       "centro": 540.0,
+       "base": 906.3000000000001
+      }
+     ]
+    },
+    "bajada": {
+     "x": 220.0,
+     "y": 950.2,
+     "ancho": 640,
+     "alto": 50,
+     "lineas": [
+      {
+       "texto": "Una palabra",
+       "centro": 540.0,
+       "base": 986.3000000000001
+      }
+     ]
+    },
+    "avisos": [
+     "titular_no_cabe"
+    ]
+   }
+  }
+ ],
+ "encuadres": [
+  {
+   "args": [
+    1600,
+    900,
+    "recorte",
+    1.5,
+    30,
+    70
+   ],
+   "esperado": {
+    "foto": {
+     "x": -756.0,
+     "y": -472.5,
+     "ancho": 3600.0,
+     "alto": 2025.0
+    },
+    "fondo": null
+   }
+  },
+  {
+   "args": [
+    1600,
+    900,
+    "desenfoque",
+    1.2,
+    50,
+    60
+   ],
+   "esperado": {
+    "foto": {
+     "x": -108.0,
+     "y": 299.25,
+     "ancho": 1296.0,
+     "alto": 729.0
+    },
+    "fondo": {
+     "x": -900.0,
+     "y": -135.0,
+     "ancho": 2880.0,
+     "alto": 1620.0
+    }
+   }
+  },
+  {
+   "args": [
+    900,
+    1600,
+    "recorte",
+    1,
+    50,
+    50
+   ],
+   "esperado": {
+    "foto": {
+     "x": 0.0,
+     "y": -285.0,
+     "ancho": 1080.0,
+     "alto": 1920.0
+    },
+    "fondo": null
+   }
+  },
+  {
+   "args": [
+    1080,
+    1350,
+    "desenfoque",
+    1,
+    50,
+    50
+   ],
+   "esperado": {
+    "foto": {
+     "x": 0.0,
+     "y": 300.0,
+     "ancho": 1080.0,
+     "alto": 1350.0
+    },
+    "fondo": {
+     "x": -108.0,
+     "y": -135.0,
+     "ancho": 1296.0,
+     "alto": 1620.0
+    }
+   }
+  }
+ ],
+ "saneos": [
+  {
+   "entrada": null,
+   "esperado": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 0,
+      "y": 0
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": 0,
+      "y": 0
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 76,
+    "anchoTitular": 790,
+    "anchoBajada": 640
+   }
+  },
+  {
+   "entrada": {
+    "tamTitular": 500,
+    "anchoTitular": "abc",
+    "anchoBajada": 100,
+    "posiciones": {
+     "logo": {
+      "x": 99999,
+      "y": "7.6"
+     },
+     "nada": {
+      "x": 1
+     }
+    }
+   },
+   "esperado": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 1350,
+      "y": 8
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": 0,
+      "y": 0
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 110,
+    "anchoTitular": 790,
+    "anchoBajada": 300
+   }
+  },
+  {
+   "entrada": {
+    "tamTitular": 60.4,
+    "anchoTitular": 700,
+    "anchoBajada": 900,
+    "posiciones": {
+     "titular": {
+      "x": -12.5,
+      "y": 3
+     }
+    }
+   },
+   "esperado": {
+    "version": 2,
+    "posiciones": {
+     "logo": {
+      "x": 0,
+      "y": 0
+     },
+     "etiqueta": {
+      "x": 0,
+      "y": 0
+     },
+     "titular": {
+      "x": -12,
+      "y": 3
+     },
+     "bajada": {
+      "x": 0,
+      "y": 0
+     },
+     "recuadro": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "tamTitular": 60,
+    "anchoTitular": 700,
+    "anchoBajada": 900
+   }
+  }
+ ]
+}

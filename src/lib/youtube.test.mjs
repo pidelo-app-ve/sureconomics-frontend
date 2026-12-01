@@ -21,6 +21,12 @@ for (const [url, id] of [
   ["https://www.youtube.com/live/XH7XySD6nDs", "XH7XySD6nDs"],
   ["https://vimeo.com/123456", null],
   ["https://www.youtube.com/@EfectoCocuyo", null],
+  // Anclado al sitio de YouTube: mencionarlo no basta.
+  ["https://otro.com/?ir=https://www.youtube.com/watch?v=XH7XySD6nDs", null],
+  ["https://www.youtube.com.otro.com/watch?v=XH7XySD6nDs", null],
+  ["https://www.youtube.com/watch?v=XH7XySD6nDsMAS", null],
+  ["https://m.youtube.com/watch?v=XH7XySD6nDs", "XH7XySD6nDs"],
+  ["https://youtube-nocookie.com/embed/XH7XySD6nDs", "XH7XySD6nDs"],
   ["", null],
   [null, null],
 ]) check(String(url), idDeYoutube(url) === id, idDeYoutube(url));

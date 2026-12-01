@@ -265,17 +265,33 @@ export const videoParaGoogle = (pieza, imagen) => {
   const enlace = enlaceWeb(pieza?.video_asset?.url);
   const id = idDeYoutube(enlace);
   if (!id || !imagen?.url) return undefined;
-  const segundos = Number(pieza.video_asset?.duration_seconds);
   return {
     "@type": "VideoObject",
     name: String(pieza.title).slice(0, 110),
     description: descripcionDe(pieza) || String(pieza.title),
     thumbnailUrl: [imagen.url],
-    uploadDate: pieza.published_at || undefined,
+    uploadDate: fechaDelVideo(pieza.video_asset?.label) || pieza.published_at || undefined,
     embedUrl: `https://www.youtube.com/embed/${id}`,
     url: enlace,
-    duration: segundos > 0 ? `PT${Math.floor(segundos / 60)}M${Math.round(segundos % 60)}S` : undefined,
+    duration: duracionIso(pieza.video_asset?.duration_seconds),
   };
+};
+
+/**
+ * La fecha en que el video salió en YouTube: la guarda el servidor en la ficha del video
+ * (`label`, en ISO con su huso) al elegirlo del canal. Si no la sabe, la de la pieza.
+ */
+export const fechaDelVideo = (valor) =>
+  typeof valor === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(valor) && !Number.isNaN(Date.parse(valor))
+    ? valor
+    : null;
+
+/** La duración en ISO 8601, como la pide Google: 3725 s → «PT1H2M5S», 188 → «PT3M8S», 45 → «PT45S». */
+export const duracionIso = (valor) => {
+  const total = Math.round(Number(valor));
+  if (!Number.isFinite(total) || total <= 0) return undefined;
+  const [h, m, s] = [Math.floor(total / 3600), Math.floor((total % 3600) / 60), total % 60];
+  return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}${s ? `${s}S` : ""}`;
 };
 
 export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {

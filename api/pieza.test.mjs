@@ -14,8 +14,10 @@ import handler, {
   IMAGEN_DE_MARCA,
   descripcionDe,
   descripcionDelResumen,
+  duracionIso,
   enSuIngles,
   esNuestroShell,
+  fechaDelVideo,
   fichaDeNoticia,
   fotoEnteraParaGoogle,
   imagenParaCompartir,
@@ -882,6 +884,18 @@ check("fotoDePortada: medidas raras no se ponen",
     videoParaGoogle({ ...conVideo, video_asset: { url: "https://customer-x.cloudflarestream.com/uid/iframe" } }, imagen) === undefined &&
       videoParaGoogle({ ...conVideo, video_asset: { url: "https://vimeo.com/1" } }, imagen) === undefined);
   check("sin miniatura no se declara (Google la exige)", videoParaGoogle(conVideo, null) === undefined);
+  // La fecha del video en YouTube (la guarda el servidor en `label`), si la sabe.
+  const conFecha = { ...conVideo, video_asset: { ...conVideo.video_asset, label: "2026-11-20T12:00:00+00:00" } };
+  check("VideoObject: uploadDate es la del video en YouTube si se sabe",
+    videoParaGoogle(conFecha, imagen).uploadDate === "2026-11-20T12:00:00+00:00");
+  check("y si la etiqueta no es una fecha, la de la pieza",
+    videoParaGoogle({ ...conVideo, video_asset: { ...conVideo.video_asset, label: "Entrevista" } }, imagen).uploadDate === "2026-12-01T12:00:00+00:00");
+  check("fechaDelVideo: sin huso no vale", fechaDelVideo("2026-11-20T12:00:00") === null && fechaDelVideo("2026-11-20T12:00:00Z") === "2026-11-20T12:00:00Z");
+  check("duración ISO con horas, minutos y segundos",
+    duracionIso(3725) === "PT1H2M5S" && duracionIso(188) === "PT3M8S" && duracionIso(45) === "PT45S" &&
+      duracionIso(3600) === "PT1H" && duracionIso(0) === undefined && duracionIso(null) === undefined);
+  check("un enlace que solo menciona YouTube no se declara",
+    videoParaGoogle({ ...conVideo, video_asset: { url: "https://otro.com/?a=https://www.youtube.com/watch?v=AbCdEfGhIj0" } }, imagen) === undefined);
 }
 
 console.log(fallos ? `\n  ${fallos} fallo(s)` : "\n  todo verde");

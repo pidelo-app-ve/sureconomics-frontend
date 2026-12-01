@@ -33,7 +33,6 @@ export const BAJADA = { peso: 400, tam: 37, ancho: 640, maxLineas: 2, interlinea
 export const LINEA_IMAGEN_IA = "Imagen generada con IA.";
 export const RANGOS = { tamTitular: [44, 110], anchoTitular: [400, 1000], anchoBajada: [300, 1000], desplazamiento: 1350 };
 export const ETIQUETAS = ["VENEZUELA", "MUNDO", "ECONOMÍA", "MERCADOS", "PETRÓLEO", "POLÍTICA", "LATINOAMÉRICA"];
-export const MODOS_DE_FOTO = ["recorte", "desenfoque"];
 
 /** Los avisos de `maquetar`, en palabras (los mismos que `rules.AVISOS`). */
 export const AVISOS = {

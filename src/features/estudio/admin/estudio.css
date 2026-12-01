@@ -1,0 +1,930 @@
+/* El estudio de Instagram (`EstudioInstagram.jsx`): solo lo que no tienen las clases del
+   panel (admin.css). Se carga con la página, aparte del sitio. */
+
+.se-estudio-piezas__lista {
+  list-style: none;
+  margin: 0 0 var(--se-space-sm);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 0.5rem;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.se-estudio-pieza {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem;
+  border: 1px solid var(--se-border);
+  border-radius: 8px;
+  background: var(--se-white);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.se-estudio-pieza:hover {
+  border-color: var(--se-gray-500);
+}
+
+.se-estudio-pieza:focus-visible {
+  outline: 2px solid var(--se-form-focus);
+  outline-offset: 2px;
+}
+
+.se-estudio-pieza.is-elegida {
+  border-color: var(--se-accent);
+  box-shadow: inset 0 0 0 1px var(--se-accent);
+}
+
+.se-estudio-pieza img,
+.se-estudio-pieza__sin-foto {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--se-gray-200);
+}
+
+.se-estudio-pieza__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.se-estudio-pieza__titulo {
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.se-estudio-hecho {
+  margin-left: auto;
+  flex: none;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: var(--adm-ok-bg);
+  color: var(--adm-ok);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.se-estudio-opciones {
+  border: 0;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.se-estudio-opcion {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--se-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.se-estudio-opcion > span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.se-estudio-opcion.is-elegida {
+  border-color: var(--se-accent);
+  background: var(--se-offwhite);
+}
+
+.se-estudio-opcion input {
+  margin-top: 0.2rem;
+}
+
+.se-estudio-contador {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--se-gray-700);
+}
+
+.se-estudio-contador.is-fuera {
+  color: var(--se-form-invalid);
+  font-weight: 600;
+}
+
+.se-estudio-copy,
+.se-estudio-pedido {
+  font-family: var(--se-font-ui);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.se-estudio-aviso {
+  margin: 0.5rem 0;
+  padding: 0.55rem 0.7rem;
+  border-left: 3px solid var(--adm-accent);
+  border-radius: 4px;
+  background: var(--adm-surface-2);
+  color: var(--adm-text);
+  font-size: 0.875rem;
+}
+
+.se-estudio-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.5rem 0;
+}
+
+/* --- El lienzo --- */
+.se-estudio-lienzo__marco {
+  position: relative;
+  border-radius: 6px;
+  outline: 2px dashed transparent;
+  outline-offset: 4px;
+}
+
+.se-estudio-lienzo__marco.is-encima {
+  outline-color: var(--se-accent);
+}
+
+.se-estudio-lienzo__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 4px;
+  background: #111814;
+  cursor: grab;
+  touch-action: none;
+}
+
+.se-estudio-lienzo__canvas:active {
+  cursor: grabbing;
+}
+
+.se-estudio-lienzo__canvas:focus-visible {
+  outline: 3px solid var(--se-form-focus);
+  outline-offset: 3px;
+}
+
+.se-estudio-deslizador {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0.45rem 0;
+}
+
+.se-estudio-deslizador input[type="range"] {
+  width: 100%;
+  min-height: 28px;
+}
+
+.se-estudio-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.se-estudio-versiones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.se-estudio-version {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.se-estudio-version img {
+  width: 54px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.se-estudio-version.is-elegida {
+  border-color: var(--se-accent);
+}
+
+.se-estudio-marca {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+
+/* --- La vista de Instagram: un teléfono con CSS, sin imágenes de Meta --- */
+.se-ig-telefono {
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 12px;
+  border-radius: 38px;
+  background: #1b1b1d;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.se-ig-pantalla {
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ffffff;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  padding-top: 18px;
+}
+
+.se-ig-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.se-ig-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #111814;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px #d62976;
+}
+
+.se-ig-avatar img {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.se-ig-mas {
+  margin-left: auto;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.se-ig-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: #111814;
+}
+
+.se-ig-acciones {
+  display: flex;
+  gap: 14px;
+  padding: 8px 10px 4px;
+}
+
+.se-ig-guardar {
+  margin-left: auto;
+}
+
+.se-ig-copy {
+  margin: 0;
+  padding: 2px 10px 16px;
+  line-height: 1.35;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.se-ig-mas-texto {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #737373;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ===================================================================
+   Rediseño (dic-2026): dos zonas. A la izquierda los pasos numerados,
+   uno debajo del otro; a la derecha, fija, la vista previa y la salida.
+   En el teléfono, una columna: pieza → titular → vista → imagen → texto
+   → salida (con `display: contents` en la columna de la derecha).
+   =================================================================== */
+.se-estudio-mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: var(--se-space-xl);
+  row-gap: var(--se-space-md);
+  align-items: start;
+}
+
+.se-estudio-mesa--sola {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+}
+
+.se-estudio-mesa > .se-estudio-paso {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.se-estudio-derecha {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  position: sticky;
+  top: var(--se-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--se-space-sm);
+  min-width: 0;
+}
+
+/* Una columna por debajo de 1180 px de ventana: con el menú del panel (256 px) no caben las
+   dos sin dejar la izquierda en unos 240 px. */
+@media (max-width: 1180px) {
+  .se-estudio-mesa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .se-estudio-mesa > .se-estudio-paso {
+    grid-column: auto;
+  }
+
+  .se-estudio-derecha {
+    display: contents;
+  }
+
+  [aria-labelledby="estudio-paso-pieza"] {
+    order: 1;
+  }
+
+  [aria-labelledby="estudio-paso-titular"] {
+    order: 2;
+  }
+
+  .se-estudio-derecha > .se-estudio-aviso,
+  .se-estudio-vista {
+    order: 3;
+  }
+
+  [aria-labelledby="estudio-paso-imagen"] {
+    order: 4;
+  }
+
+  [aria-labelledby="estudio-paso-texto"] {
+    order: 5;
+  }
+
+  .se-estudio-salida {
+    order: 6;
+  }
+
+  .se-estudio-plantilla {
+    order: 7;
+  }
+}
+
+/* --- Un paso, y las cajas de la derecha --- */
+.se-estudio-paso,
+.se-estudio-vista,
+.se-estudio-salida,
+.se-estudio-plantilla {
+  padding: var(--se-space-md) var(--se-space-lg);
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface);
+}
+
+.se-estudio-paso__cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.se-estudio-paso--plegado .se-estudio-paso__cabeza {
+  margin-bottom: 0.35rem;
+}
+
+.se-estudio-paso__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-family: var(--se-font-heading);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--adm-text);
+}
+
+.se-estudio-paso__n {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--marca-verde);
+  color: var(--adm-white);
+  font-family: var(--se-font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.se-estudio-nota-chica {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--adm-text-muted);
+}
+
+/* La línea del saldo de «Crear con IA» y, para el admin, «Cambiar tope» en línea. */
+.se-estudio-saldo__cambiar {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--adm-accent);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.se-estudio-saldo__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.se-estudio-saldo__form label {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.se-estudio-saldo__form .se-form-control {
+  width: 6rem;
+}
+
+.se-estudio-saldo__ayuda,
+.se-estudio-saldo__form .se-admin-form-feedback {
+  flex-basis: 100%;
+}
+
+.se-estudio-resumen {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.se-estudio-enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--adm-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.se-estudio-enlace:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+/* --- Control segmentado (el patrón del mapa de publicidad) --- */
+.se-estudio-segmentado {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: 0.25rem;
+  padding: 3px;
+  border: 1px solid var(--adm-border);
+  border-radius: 10px;
+  background: var(--adm-surface-2);
+}
+
+.se-estudio-segmentado__opcion {
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+  transition: background-color var(--adm-dur) var(--adm-ease), color var(--adm-dur) var(--adm-ease);
+}
+
+.se-estudio-segmentado__opcion:hover:not(:disabled):not(.is-on) {
+  color: var(--adm-text);
+}
+
+.se-estudio-segmentado__opcion.is-on {
+  background: var(--marca-verde);
+  color: var(--adm-white);
+}
+
+.se-estudio-segmentado__opcion:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.se-estudio-segmentado__opcion:focus-visible,
+.se-estudio-chip:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-segmentado--pequeno .se-estudio-segmentado__opcion {
+  min-height: 30px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8125rem;
+}
+
+/* --- Paso 1: filtros en una fila --- */
+/* La búsqueda, en su fila y a todo el ancho; debajo, Fecha, Formato, Tema y Lugar en una
+   rejilla que se reparte sola: 4 en una fila si caben, 2 × 2 o uno por fila en el teléfono.
+   Nada con ancho fijo: a ningún ancho se sale del recuadro (Ramón, 1-dic, con la columna de
+   unos 750 px los cinco en una fila se cortaban y «Lugar» sobresalía). */
+.se-estudio-filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin-bottom: 0.6rem;
+}
+
+.se-estudio-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.se-estudio-filtro--buscar {
+  grid-column: 1 / -1;
+}
+
+.se-estudio-filtro .se-form-control {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* --- Paso 2: opciones compactas y campos --- */
+.se-estudio-opcion small {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--adm-text-muted);
+}
+
+.se-estudio-opcion strong {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.se-estudio-campos {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.se-estudio-campos__titular {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 760px) {
+  .se-estudio-campos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- Paso 3: la imagen --- */
+.se-estudio-soltar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding: 0.9rem;
+  border: 1.5px dashed var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface-2);
+}
+
+.se-estudio-soltar.is-encima {
+  border-color: var(--adm-accent);
+}
+
+.se-estudio-ia {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.se-estudio-ia[hidden] {
+  display: none;
+}
+
+.se-estudio-foto-vertical {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+}
+
+.se-estudio-foto-vertical .se-estudio-botones {
+  align-items: center;
+  margin: 0;
+  width: 100%;
+}
+
+.se-estudio-foto-vertical__mini {
+  width: 40px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--adm-border);
+}
+
+.se-estudio-ia > .se-estudio-segmentado {
+  align-self: flex-start;
+}
+
+.se-estudio-ia .se-estudio-botones {
+  align-items: center;
+  margin: 0;
+}
+
+.se-estudio-suavizar {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  cursor: pointer;
+}
+
+.se-estudio-suavizar input {
+  margin-top: 0.2rem;
+}
+
+.se-estudio-suavizar small {
+  display: block;
+}
+
+.se-estudio-pliegue > summary {
+  padding: 0.6rem 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--adm-text);
+  cursor: pointer;
+}
+
+.se-estudio-pliegue > summary:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-paso .se-estudio-pliegue {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--adm-border);
+}
+
+/* --- Derecha: la vista previa --- */
+.se-estudio-vista {
+  padding: var(--se-space-sm) var(--se-space-md) var(--se-space-md);
+}
+
+.se-estudio-vista__cabeza {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+.se-estudio-vista .se-estudio-lienzo__canvas {
+  width: 100%;
+  /* Que la columna de la derecha quepa entera en la ventana al bajar (va fija). */
+  max-width: max(240px, calc((100vh - 470px) * 0.8));
+  margin: 0 auto;
+}
+
+.se-estudio-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.se-estudio-chip {
+  min-height: 28px;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--adm-border);
+  border-radius: 999px;
+  background: var(--adm-surface);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--adm-text-muted);
+  cursor: pointer;
+}
+
+.se-estudio-chip.is-on {
+  border-color: var(--marca-verde);
+  background: var(--marca-verde);
+  color: var(--adm-white);
+}
+
+.se-estudio-lienzo > .se-estudio-nota-chica {
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+/* --- Derecha: la salida y la plantilla --- */
+.se-estudio-salida {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.se-estudio-salida__principal {
+  width: 100%;
+}
+
+.se-estudio-salida .se-estudio-botones {
+  align-items: center;
+  margin: 0;
+}
+
+.se-estudio-salida .se-estudio-marca {
+  min-height: 32px;
+}
+
+.se-estudio-plantilla {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.se-estudio-plantilla[open] {
+  padding-bottom: var(--se-space-md);
+}
+
+/* --- «Crear con IA»: la versión en grande, la tira y el visor a pantalla completa --- */
+.se-estudio-grande {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.se-estudio-grande__imagen {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--adm-border);
+  border-radius: var(--adm-radius-md);
+  overflow: hidden;
+  background: var(--adm-surface-2);
+  cursor: zoom-in;
+}
+
+.se-estudio-grande__imagen img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.se-estudio-grande__imagen:focus-visible {
+  outline: 2px solid var(--adm-accent);
+  outline-offset: 2px;
+}
+
+.se-estudio-grande__espera {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.se-estudio-grande__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.se-estudio-grande .se-estudio-versiones {
+  margin-top: 0;
+}
+
+.se-estudio-grande .se-estudio-version img {
+  width: 44px;
+  height: 55px;
+}
+
+.se-estudio-visor {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--se-space-md);
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.se-estudio-visor__marco {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  max-width: min(100%, 720px);
+}
+
+.se-estudio-visor__marco img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 140px);
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.se-estudio-visor__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--adm-radius-md);
+  background: var(--adm-surface);
+  color: var(--adm-text);
+  font-size: 0.875rem;
+}
+
+.se-estudio-visor__pie .se-estudio-botones {
+  margin: 0;
+}
+
+/* --- Que nada se salga del recuadro en el teléfono --- */
+.se-estudio-paso,
+.se-estudio-paso * {
+  min-width: 0;
+}
+
+.se-estudio-paso .se-form-control {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  /* «Seguir con la elegida», «Otras opciones»: debajo del título y a todo el ancho. */
+  .se-estudio-paso__cabeza > .se-btn {
+    width: 100%;
+  }
+
+  .se-estudio-paso,
+  .se-estudio-vista,
+  .se-estudio-salida,
+  .se-estudio-plantilla {
+    padding-left: var(--se-space-md);
+    padding-right: var(--se-space-md);
+  }
+}

@@ -63,8 +63,9 @@ export const deleteAdminPlace = async (id) =>
  *
  * `filas` is the whole tree in reading order with each row's depth, which is all
  * the Lugares table wants. `groups` is every node that holds countries directly --
- * the five regions, and any continent carrying a country with no region between --
- * which is what the pickers render.
+ * the five regions, and any continent carrying a country with no region between.
+ * The editor's picker shows those groups after one with every place that is not a
+ * country (`gruposDelSelector`).
  *
  * Grouping is by parent id rather than by level. Selecting `level === "region"`
  * was the same thing while every country sat under a region, and became a quiet
@@ -101,4 +102,22 @@ export const groupPlaces = (rows) => {
     }));
 
   return { root, filas, groups, byId };
+};
+
+/** El nombre del primer grupo del selector: lo que no es un país. */
+export const GRUPO_DE_ZONAS = "Mundo, continentes y regiones";
+
+/**
+ * Lo que ofrece el selector de lugares del editor (`AxisPicker`), a partir de lo que
+ * devuelve `groupPlaces`: primero un grupo con todo lo que no es un país -- «Mundo», los
+ * continentes y las regiones, en el orden del árbol --, y después los países bajo su
+ * región, como siempre.
+ *
+ * Antes solo se ofrecían países (`groups` solo lleva países dentro), y una pieza sobre
+ * Europa entera, o sobre la economía mundial, no tenía lugar que ponerle. El servidor
+ * acepta cualquier lugar del árbol; era el panel el que no lo dejaba elegir.
+ */
+export const gruposDelSelector = ({ filas, groups }) => {
+  const zonas = (filas ?? []).filter((fila) => fila.level !== "country");
+  return zonas.length ? [{ id: "zonas", name: GRUPO_DE_ZONAS, children: zonas }, ...(groups ?? [])] : groups ?? [];
 };

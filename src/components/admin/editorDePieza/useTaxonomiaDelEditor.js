@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import {
     groupPlaces,
+    gruposDelSelector,
     listAdminFormats,
     listAdminPlaces,
     listAdminTopics,
@@ -20,8 +21,8 @@ export const useTaxonomiaDelEditor = () => {
         ]);
         setFormats(fmts.filter((f) => f.is_active !== false));
         setTopics(tps.filter((t) => t.is_active !== false));
-        const { groups } = groupPlaces(pls.filter((p) => p.is_active !== false));
-        setPlaceGroups(groups);
+        // Países, y también regiones, continentes y «Mundo» (`gruposDelSelector`).
+        setPlaceGroups(gruposDelSelector(groupPlaces(pls.filter((p) => p.is_active !== false))));
     }, []);
 
     useEffect(() => {

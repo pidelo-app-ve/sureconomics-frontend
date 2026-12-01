@@ -1087,9 +1087,12 @@ describe("sin lugar no sale (`lugarQueFalta`)", () => {
     assert.deepEqual(sinBloqueos.botones.filter((b) => b.desactivado), []);
   });
 
-  test("en el teléfono, el aviso se lee encima de los botones", () => {
-    const html = barra({ esMovil: true, faltas: ["lugar"], bloqueos: { guardar: null, publicar: AVISO } }).html;
-    assert.match(textoDe(html), /Falta: lugar/);
-    assert.match(textoDe(html), /Falta el lugar: elija un país o una región\./);
+  test("en el teléfono, un solo aviso encima de los botones: el del lugar, y detrás lo demás", () => {
+    const avisos = (faltas) =>
+      [...barra({ esMovil: true, faltas, bloqueos: { guardar: null, publicar: AVISO } }).html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(
+        ([, dentro]) => textoDe(dentro),
+      );
+    assert.deepEqual(avisos(["lugar"]), ["Falta el lugar: elija un país o una región."]);
+    assert.deepEqual(avisos(["tema", "lugar"]), ["Falta el lugar: elija un país o una región. También falta: tema"]);
   });
 });

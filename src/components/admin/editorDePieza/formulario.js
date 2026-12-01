@@ -55,6 +55,14 @@ export const FORMAT_FIELDS = {
     informe: ["unit"],
 };
 
+/**
+ * Los formatos que enseñan un video: los de foto de portada y la entrevista. La misma lista
+ * que `FORMATOS_CON_VIDEO` de `features/video/utils.js` (lo vigila `formulario.test.mjs`):
+ * aquí escrita para que este archivo siga sin importar nada. En otro formato (un podcast)
+ * el video no se manda: se quita al guardar.
+ */
+export const FORMATOS_QUE_LLEVAN_VIDEO = Object.freeze(["noticia", "articulo", "editorial", "informe", "entrevista"]);
+
 /** Los formatos cuyo cuerpo admite fotos entre párrafos. */
 export const FORMATOS_CON_FOTOS_EN_EL_CUERPO = new Set(["articulo", "noticia", "editorial"]);
 
@@ -406,7 +414,8 @@ export const formToPayload = (form, base = null) => {
     payload.image_asset_id = form.image_asset_id ?? null;
     // Vacío se manda como nulo: es «al centro».
     payload.imagen_foco = (form.imagen_foco ?? "").trim() || null;
-    payload.video_asset_id = form.video_asset_id ?? null;
+    // Nulo en un formato que no lleva video: el que quedó de antes de cambiar de formato se quita.
+    payload.video_asset_id = FORMATOS_QUE_LLEVAN_VIDEO.includes(form.format) ? (form.video_asset_id ?? null) : null;
     payload.document_asset_id = form.document_asset_id ?? null;
     payload.audio_asset_id = form.audio_asset_id ?? null;
     // Se manda siempre, aunque el formato no pida documento. La alternativa -- mandarlo

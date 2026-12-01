@@ -7,3 +7,4 @@
  */
 export { CampoVideoDePortada } from "./CampoVideoDePortada";
 export { admiteVideoDePortada } from "./utils";
+export { FORMATOS_CON_VIDEO } from "../utils";

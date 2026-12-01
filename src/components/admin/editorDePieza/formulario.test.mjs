@@ -8,7 +8,9 @@
  */
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
+import { FORMATOS_CON_VIDEO } from "../../../features/video/utils.js";
 import {
+  FORMATOS_QUE_LLEVAN_VIDEO,
   comparable,
   destacadaHastaDe,
   emptyForm,
@@ -382,4 +384,16 @@ test("el id de la pieza: número si lo es, tal cual si no, y null sin él", () =
   assert.equal(idDeLaPieza("abc"), "abc");
   assert.equal(idDeLaPieza(undefined), null);
   assert.equal(idDeLaPieza(""), null);
+});
+
+describe("el video de la pieza según su formato", () => {
+  test("los formatos que llevan video son los mismos que enseña el sitio", () => {
+    assert.deepEqual([...FORMATOS_QUE_LLEVAN_VIDEO], [...FORMATOS_CON_VIDEO]);
+  });
+
+  test("en un formato que lo lleva, el video se manda; en otro (un podcast), se quita", () => {
+    assert.equal(formToPayload(form({ format: "noticia", video_asset_id: 50 })).video_asset_id, 50);
+    assert.equal(formToPayload(form({ format: "entrevista", video_asset_id: 50 })).video_asset_id, 50);
+    assert.equal(formToPayload(form({ format: "podcast", video_asset_id: 50 })).video_asset_id, null);
+  });
 });

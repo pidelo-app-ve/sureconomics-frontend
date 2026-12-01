@@ -19,6 +19,25 @@ export const sinTildes = (texto) =>
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase();
 
-/** Si lo pegado en el editor tiene pinta de enlace de YouTube (el servidor lo comprueba de verdad). */
-export const pareceDeYoutube = (texto) =>
-  /^(https?:\/\/)?((www|m)\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\/\S+$/i.test(String(texto ?? "").trim());
+/**
+ * Los sitios de YouTube que se aceptan. **La misma lista que el servidor** (`HOSTS` en
+ * `app/domains/videos/rules.py` del backend): si cambia una, cambia la otra. Lo vigilan las
+ * pruebas de los dos lados.
+ */
+export const HOSTS_DE_YOUTUBE = Object.freeze([
+  "youtube.com",
+  "www.youtube.com",
+  "m.youtube.com",
+  "youtu.be",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com",
+]);
+
+/**
+ * Si lo pegado en el editor tiene pinta de enlace de YouTube: `http(s)://` o sin esquema, y
+ * su sitio, exactamente uno de `HOSTS_DE_YOUTUBE`. Lo de dentro lo comprueba el servidor.
+ */
+export const pareceDeYoutube = (texto) => {
+  const partes = /^(?:(https?):\/\/)?([^/?#\s]+)(\/\S*)$/i.exec(String(texto ?? "").trim());
+  return Boolean(partes) && HOSTS_DE_YOUTUBE.includes(partes[2].toLowerCase()) && partes[3].length > 1;
+};

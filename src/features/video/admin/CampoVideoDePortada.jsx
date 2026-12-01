@@ -68,6 +68,9 @@ export const CampoVideoDePortada = ({ form, setForm, assets, setAsset, subirVide
   const [error, setError] = useState("");
   const [aviso, setAviso] = useState("");
   const [imagenDelVideo, setImagenDelVideo] = useState(null);
+  // La imagen del último video puesto, aunque se haya quitado: si la pieza la sigue
+  // llevando de foto, es del video (no una foto propia) y el siguiente la reemplaza.
+  const [caratula, setCaratula] = useState(video?.poster_url ?? null);
 
   const ponerImagen = (imagen) => {
     setAsset("image_asset_id", "image")(imagen.id, imagen);
@@ -78,9 +81,11 @@ export const CampoVideoDePortada = ({ form, setForm, assets, setAsset, subirVide
 
   const usar = (fila, imagen) => {
     // Foto propia: una que no es la imagen del video de antes (ni la de antes de la biblioteca).
-    const fotoDelVideo = Boolean(assets.image?.url) && assets.image?.url === video?.poster_url;
+    const foto = assets.image?.url;
+    const fotoDelVideo = Boolean(foto) && (foto === video?.poster_url || foto === caratula);
     const fotoPropia = form.image_asset_id ? !fotoDelVideo : Boolean(form.featured_image_url);
     setAsset("video_asset_id", "video")(fila.id, fila);
+    setCaratula(imagen?.url ?? fila.poster_url ?? null);
     if (imagen && !fotoPropia) ponerImagen(imagen);
     else setImagenDelVideo(imagen ?? null);
     setCambiando(false);
@@ -106,7 +111,8 @@ export const CampoVideoDePortada = ({ form, setForm, assets, setAsset, subirVide
     }
   };
 
-  const nombre = video?.label || video?.original_filename || "Video";
+  // El título va en `original_filename`; `label` guarda la fecha del video en YouTube.
+  const nombre = video?.original_filename || "Video";
   const dura = duracionReloj(video?.duration_seconds);
 
   return (

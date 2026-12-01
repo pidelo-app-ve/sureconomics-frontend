@@ -625,14 +625,6 @@
   margin: 0;
 }
 
-.se-estudio-modo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-top: 1rem;
-}
-
 .se-estudio-suavizar {
   display: flex;
   align-items: flex-start;

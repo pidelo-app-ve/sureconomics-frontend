@@ -111,8 +111,7 @@ export const CampoVideoDePortada = ({ form, setForm, assets, setAsset, subirVide
     }
   };
 
-  // El título va en `original_filename`; `label` guarda la fecha del video en YouTube.
-  const nombre = video?.original_filename || "Video";
+  const nombre = video?.label || video?.original_filename || "Video";
   const dura = duracionReloj(video?.duration_seconds);
 
   return (

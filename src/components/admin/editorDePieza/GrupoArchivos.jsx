@@ -133,7 +133,7 @@ export const GrupoArchivos = ({ esMovil, form, setForm, assets, setAsset, requir
             <CampoMovil
                 movil={esMovil}
                 titulo="Video de portada"
-                resumen={form.video_asset_id ? assets.video?.original_filename || nombreDeArchivo(assets.video) : "Sin video (opcional)"}
+                resumen={form.video_asset_id ? nombreDeArchivo(assets.video) : "Sin video (opcional)"}
                 miniatura={(form.video_asset_id && assets.video?.poster_url) || undefined}
                 estado={form.video_asset_id ? "ok" : undefined}
             >

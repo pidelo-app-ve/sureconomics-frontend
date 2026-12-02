@@ -1,0 +1,228 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:24:42.131257+00:00",
+      "ancla_riesgo_pais": {
+        "peso": 0.25,
+        "valor": 14.913808194903389
+      },
+      "areas": [
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 4.844041922663902,
+              "nombre": "Reestructuración de la deuda",
+              "slug": "reestructuracion-deuda"
+            },
+            {
+              "aporte": -1.9847147529344311,
+              "nombre": "Ley de Endeudamiento Complementario",
+              "slug": "ley-endeudamiento"
+            },
+            {
+              "aporte": 0.8020669472847498,
+              "nombre": "Inversión de Repsol y Eni (USD 2.000 millones)",
+              "slug": "inversion-repsol-eni"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "media",
+          "id": "ECO",
+          "incertidumbre": 47.15610449100379,
+          "nombre": "Económico",
+          "peso": 0.3,
+          "tendencia": {
+            "cambio_7d": -3.616348547098248,
+            "flecha": "baja"
+          },
+          "valor": 49.84494326111514
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 3.212251376214151,
+              "nombre": "Licencias OFAC petroleras y mineras",
+              "slug": "licencias-ofac"
+            },
+            {
+              "aporte": 2.7669485807578176,
+              "nombre": "Diálogo político",
+              "slug": "dialogo-politico"
+            },
+            {
+              "aporte": -2.0803920047917277,
+              "nombre": "Bloqueo de la marcha de trabajadores a Miraflores",
+              "slug": "marcha-trabajadores"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "confianza": "media",
+          "id": "POL",
+          "incertidumbre": 16.251386346405994,
+          "nombre": "Político",
+          "peso": 0.25,
+          "tendencia": {
+            "cambio_7d": -1.3342331465955937,
+            "flecha": "estable"
+          },
+          "valor": 58.21084735517352
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.252737333347799,
+              "nombre": "Fallo que confirma la validez de los bonos PDVSA 2020",
+              "slug": "fallo-bonos-2020"
+            },
+            {
+              "aporte": 2.1784635148044833,
+              "nombre": "Reforma tributaria y paquete de siete leyes",
+              "slug": "reforma-tributaria"
+            },
+            {
+              "aporte": 1.8572439828530727,
+              "nombre": "Factura digital y máquinas fiscales opcionales",
+              "slug": "factura-digital"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "confianza": "baja",
+          "id": "LEG",
+          "incertidumbre": 2.507346431903082,
+          "nombre": "Legal",
+          "peso": 0.2,
+          "tendencia": {
+            "cambio_7d": -0.08580747010438472,
+            "flecha": "estable"
+          },
+          "valor": 57.07986251905556
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 1.9318726578496912,
+              "nombre": "Visita del director general de la OMS",
+              "slug": "visita-oms"
+            },
+            {
+              "aporte": -1.2893703084395791,
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "slug": "sequia-caroni"
+            },
+            {
+              "aporte": -1.0499999999999998,
+              "nombre": "Paro nacional de docentes, salud y universidades",
+              "slug": "paro-docentes-salud"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "baja",
+          "id": "SOC",
+          "incertidumbre": 26.339992510166418,
+          "nombre": "Social",
+          "peso": 0.15,
+          "tendencia": {
+            "cambio_7d": 1.1872055801305805,
+            "flecha": "estable"
+          },
+          "valor": 48.58316769032186
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.7277983292949726,
+              "nombre": "Autorización de Starlink",
+              "slug": "starlink"
+            },
+            {
+              "aporte": -1.364144909859358,
+              "nombre": "Sudeban ordena cortar relación con Kontigo",
+              "slug": "kontigo"
+            },
+            {
+              "aporte": -1.1756215693363772,
+              "nombre": "Fallas de pago de Cashea",
+              "slug": "cashea"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "media",
+          "id": "TEC",
+          "incertidumbre": 24.723227540775902,
+          "nombre": "Tecnológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": -0.7006627339594118,
+            "flecha": "estable"
+          },
+          "valor": 50.71010169437365
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": -1.2893703084395791,
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "slug": "sequia-caroni"
+            },
+            {
+              "aporte": -0.4812401683708499,
+              "nombre": "Explosión en la refinería de Amuay",
+              "slug": "explosion-amuay"
+            },
+            {
+              "aporte": -0.42,
+              "nombre": "Derrames en el Lago de Maracaibo",
+              "slug": "derrames-zulia"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "media",
+          "id": "ECL",
+          "incertidumbre": 22.18754015646106,
+          "nombre": "Ecológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": -0.7086350872584646,
+            "flecha": "estable"
+          },
+          "valor": 46.80827967770369
+        }
+      ],
+      "fecha": "2026-11-30",
+      "general": {
+        "banda": "Desfavorable",
+        "color": "naranja",
+        "incertidumbre": 25.00768448167006,
+        "tendencia": {
+          "cambio_7d": -0.9960062991304142,
+          "flecha": "estable"
+        },
+        "valor": 43.54262320604423
+      },
+      "lectura_propia": 53.08556154309118,
+      "metodo_version": "1.1",
+      "periodo": {
+        "desde": "2026-09-01",
+        "hasta": "2026-11-30"
+      },
+      "tasa": {
+        "base": 25.185341099314755,
+        "cambio_7d": 0.8564983662381174,
+        "rango": [
+          23.062051965509152,
+          27.071975700669803
+        ],
+        "rendimiento_minimo_usd": 34.25531679998456,
+        "valor": 25.13231679998456
+      }
+    },
+    "success": true
+  }
+}

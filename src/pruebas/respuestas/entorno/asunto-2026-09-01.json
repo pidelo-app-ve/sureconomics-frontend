@@ -1,0 +1,46 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/asuntos/reestructuracion-deuda?fecha=2026-09-01 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:24:41.715878+00:00",
+      "asunto": {
+        "alcance": "nacional",
+        "areas": [
+          "ECO"
+        ],
+        "certeza_nivel": "oficial",
+        "estado": "anunciado",
+        "nombre": "Reestructuración de la deuda",
+        "origen": "prototipo",
+        "slug": "reestructuracion-deuda",
+        "tipo": {
+          "codigo": "E06",
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Reestructuración de deuda (plan, negociación o acuerdo, según su estado)",
+          "puntos": 7.0
+        }
+      },
+      "contribucion": [
+        {
+          "fecha": "2026-09-01",
+          "valor": 2.313046448835895
+        }
+      ],
+      "estados": [
+        {
+          "alcance": null,
+          "certeza_nivel": "oficial",
+          "estado": "anunciado",
+          "fecha": "2026-05-13",
+          "nota": "Anuncio de mayo de 2026, cargado como antecedente del periodo",
+          "publicacion": null,
+          "relacion": "abre",
+          "tipo": null
+        }
+      ],
+      "metodo_version": "1.1"
+    },
+    "success": true
+  }
+}

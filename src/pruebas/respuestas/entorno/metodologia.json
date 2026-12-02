@@ -1,0 +1,1509 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/metodologia -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:24:41+00:00",
+      "ancla_riesgo_pais": {
+        "escala_pp": 20,
+        "peso": 0.25
+      },
+      "areas": [
+        {
+          "id": "ECO",
+          "nombre": "Económico",
+          "peso": 0.3
+        },
+        {
+          "id": "POL",
+          "nombre": "Político",
+          "peso": 0.25
+        },
+        {
+          "id": "LEG",
+          "nombre": "Legal",
+          "peso": 0.2
+        },
+        {
+          "id": "SOC",
+          "nombre": "Social",
+          "peso": 0.15
+        },
+        {
+          "id": "TEC",
+          "nombre": "Tecnológico",
+          "peso": 0.05
+        },
+        {
+          "id": "ECL",
+          "nombre": "Ecológico",
+          "peso": 0.05
+        }
+      ],
+      "catalogo": [
+        {
+          "codigo": "P01",
+          "componentes": [
+            {
+              "componente": "POL.estabilidad_del_gobierno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Negociación política formal instalada o nueva ronda",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "P02",
+          "componentes": [
+            {
+              "componente": "POL.estabilidad_del_gobierno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Negociación rota o suspendida",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "P03",
+          "componentes": [
+            {
+              "componente": "POL.estabilidad_del_gobierno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Acuerdo político firmado entre los actores principales",
+          "puntos": 6.0
+        },
+        {
+          "codigo": "P04",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Elecciones convocadas con fecha y condiciones",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "P05",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Elecciones con resultados reconocidos ampliamente",
+          "puntos": 7.0
+        },
+        {
+          "codigo": "P06",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Elecciones con resultados disputados o desconocidos",
+          "puntos": -7.0
+        },
+        {
+          "codigo": "P07",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Detención o inhabilitación de dirigentes políticos",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "P08",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Liberación de presos políticos",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "P09",
+          "componentes": [
+            {
+              "componente": "POL.conflicto_interno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "alto",
+          "nombre": "Protestas de alcance nacional",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "P10",
+          "componentes": [
+            {
+              "componente": "POL.conflicto_interno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Violencia política o enfrentamientos armados",
+          "puntos": -7.0
+        },
+        {
+          "codigo": "P11",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Sanción internacional a una persona",
+          "puntos": -2.0
+        },
+        {
+          "codigo": "P12",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Sanción internacional a un sector",
+          "puntos": -6.0
+        },
+        {
+          "codigo": "P13",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Licencia general o flexibilización de sanciones",
+          "puntos": 6.0
+        },
+        {
+          "codigo": "P14",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Licencia específica a una empresa",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "P15",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Restablecimiento de relaciones diplomáticas",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "P16",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Ruptura de relaciones diplomáticas",
+          "puntos": -5.0
+        },
+        {
+          "codigo": "P17",
+          "componentes": [
+            {
+              "componente": "POL.estabilidad_del_gobierno",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Cambio de una autoridad económica",
+          "puntos": 0.0
+        },
+        {
+          "codigo": "P18",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Levantamiento de sanciones a personas",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "P19",
+          "componentes": [
+            {
+              "componente": "POL.relaciones_internacionales_y_s",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Acuerdo bilateral relevante (económico, energético o de seguridad)",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "P20",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Retorno o habilitación de dirigentes de oposición",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "E01",
+          "componentes": [
+            {
+              "componente": "ECO.tipo_de_cambio",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Devaluación oficial brusca",
+          "puntos": -5.0
+        },
+        {
+          "codigo": "E02",
+          "componentes": [
+            {
+              "componente": "ECO.tipo_de_cambio",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Unificación o liberalización cambiaria",
+          "puntos": 5.0
+        },
+        {
+          "codigo": "E03",
+          "componentes": [
+            {
+              "componente": "ECO.precios",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Control de precios nuevo",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "E04",
+          "componentes": [
+            {
+              "componente": "ECO.precios",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Eliminación de controles de precios",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "E05",
+          "componentes": [
+            {
+              "componente": "ECO.finanzas_publicas_y_deuda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Impago nuevo de deuda",
+          "puntos": -6.0
+        },
+        {
+          "codigo": "E06",
+          "componentes": [
+            {
+              "componente": "ECO.finanzas_publicas_y_deuda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Reestructuración de deuda (plan, negociación o acuerdo, según su estado)",
+          "puntos": 7.0
+        },
+        {
+          "codigo": "E07",
+          "componentes": [
+            {
+              "componente": "ECO.finanzas_publicas_y_deuda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Acuerdo con un organismo multilateral (FMI, BID, CAF)",
+          "puntos": 5.0
+        },
+        {
+          "codigo": "E08",
+          "componentes": [
+            {
+              "componente": "ECO.actividad_y_petroleo",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Inicio de operación petrolera de una empresa extranjera",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "E09a",
+          "componentes": [
+            {
+              "componente": "ECO.comercio_exterior_e_inversion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Inversión privada o ingreso de divisas: de USD 100 a 500 millones",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "E09b",
+          "componentes": [
+            {
+              "componente": "ECO.comercio_exterior_e_inversion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Inversión privada o ingreso de divisas: de USD 500 a 1.000 millones",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "E09c",
+          "componentes": [
+            {
+              "componente": "ECO.comercio_exterior_e_inversion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Inversión privada o ingreso de divisas: más de USD 1.000 millones",
+          "puntos": 5.0
+        },
+        {
+          "codigo": "E11",
+          "componentes": [
+            {
+              "componente": "ECO.comercio_exterior_e_inversion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Salida o cierre de una empresa relevante",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "E12",
+          "componentes": [
+            {
+              "componente": "ECO.sistema_financiero_y_credito",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Restricción del crédito o aumento del encaje legal",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "E13",
+          "componentes": [
+            {
+              "componente": "ECO.sistema_financiero_y_credito",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Flexibilización del crédito",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "E14",
+          "componentes": [
+            {
+              "componente": "ECO.sistema_financiero_y_credito",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Emisión relevante en el mercado de valores",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "E15",
+          "componentes": [
+            {
+              "componente": "ECO.finanzas_publicas_y_deuda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Aprobación de endeudamiento público nuevo",
+          "puntos": -2.0
+        },
+        {
+          "codigo": "S01",
+          "componentes": [
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "alto",
+          "nombre": "Apagón nacional",
+          "puntos": -6.0
+        },
+        {
+          "codigo": "S02",
+          "componentes": [
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Racionamiento eléctrico regional",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S03",
+          "componentes": [
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Escasez de combustible",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "S04",
+          "componentes": [
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "bajo",
+          "nombre": "Falla prolongada de agua",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S05",
+          "componentes": [
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Restablecimiento o mejora sostenida de un servicio",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "S06",
+          "componentes": [
+            {
+              "componente": "SOC.empleo_e_ingresos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Aumento del salario mínimo o de los bonos oficiales",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "S07",
+          "componentes": [
+            {
+              "componente": "SOC.conflictividad_social",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Huelga o conflicto laboral en un sector",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S08",
+          "componentes": [
+            {
+              "componente": "SOC.migracion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Salida migratoria masiva",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S09",
+          "componentes": [
+            {
+              "componente": "SOC.migracion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Retorno migratorio significativo",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "S10",
+          "componentes": [
+            {
+              "componente": "SOC.salud",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Brote epidemiológico",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "S11",
+          "componentes": [
+            {
+              "componente": "SOC.seguridad_ciudadana",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Hecho de violencia de alto impacto",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S12",
+          "componentes": [
+            {
+              "componente": "SOC.educacion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Paro docente o universitario",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "S13",
+          "componentes": [
+            {
+              "componente": "SOC.educacion",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Medida relevante en educación (salarios, infraestructura escolar, inicio normal de clases)",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "S14",
+          "componentes": [
+            {
+              "componente": "SOC.vivienda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Entrega o programa de vivienda relevante",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "S15",
+          "componentes": [
+            {
+              "componente": "SOC.vivienda",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Damnificados sin vivienda por tiempo prolongado",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "L01",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 0.6
+            },
+            {
+              "componente": "LEG.seguridad_juridica_y_propiedad",
+              "reparto": 0.4
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Ley o decreto que restringe derechos civiles o la libertad de expresión",
+          "puntos": -6.0
+        },
+        {
+          "codigo": "L02",
+          "componentes": [
+            {
+              "componente": "LEG.regulacion_de_la_actividad_eco",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Ley o reforma que favorece la inversión",
+          "puntos": 6.0
+        },
+        {
+          "codigo": "L03",
+          "componentes": [
+            {
+              "componente": "LEG.seguridad_juridica_y_propiedad",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Expropiación u ocupación de una empresa privada",
+          "puntos": -7.0
+        },
+        {
+          "codigo": "L04",
+          "componentes": [
+            {
+              "componente": "LEG.marco_tributario",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Impuesto nuevo o aumento de un impuesto",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "L05",
+          "componentes": [
+            {
+              "componente": "LEG.marco_tributario",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Eliminación o rebaja de un impuesto",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "L06",
+          "componentes": [
+            {
+              "componente": "LEG.regulacion_de_la_actividad_eco",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Simplificación de trámites o permisos",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "L07",
+          "componentes": [
+            {
+              "componente": "LEG.seguridad_juridica_y_propiedad",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Sentencia favorable a contratos o propiedad",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "L08",
+          "componentes": [
+            {
+              "componente": "LEG.seguridad_juridica_y_propiedad",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "alto",
+          "nombre": "Sentencia desfavorable a contratos o propiedad",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "L09",
+          "componentes": [
+            {
+              "componente": "LEG.normas_laborales",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Norma laboral que aumenta costos o rigidez",
+          "puntos": -2.0
+        },
+        {
+          "codigo": "L10",
+          "componentes": [
+            {
+              "componente": "LEG.marco_tributario",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Fiscalizaciones o cierres masivos del SENIAT",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "L11",
+          "componentes": [
+            {
+              "componente": "POL.institucionalidad_y_calidad_de",
+              "reparto": 0.6
+            },
+            {
+              "componente": "LEG.seguridad_juridica_y_propiedad",
+              "reparto": 0.4
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "medio",
+          "nombre": "Renovación de poderes públicos acordada (TSJ, CNE)",
+          "puntos": 4.0
+        },
+        {
+          "codigo": "T01",
+          "componentes": [
+            {
+              "componente": "TEC.libertad_digital",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Bloqueo de sitios web o plataformas",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "T02",
+          "componentes": [
+            {
+              "componente": "TEC.conectividad_y_telecomunicacio",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "medio",
+          "nombre": "Caída nacional de internet o telecomunicaciones",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "T03",
+          "componentes": [
+            {
+              "componente": "TEC.conectividad_y_telecomunicacio",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Inversión o infraestructura nueva de telecomunicaciones",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "T04",
+          "componentes": [
+            {
+              "componente": "TEC.pagos_digitales_y_fintech",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Lanzamiento o expansión de un medio de pago digital",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "T05",
+          "componentes": [
+            {
+              "componente": "TEC.pagos_digitales_y_fintech",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Regulación fintech o cripto que habilita",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "T06",
+          "componentes": [
+            {
+              "componente": "TEC.pagos_digitales_y_fintech",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Regulación fintech o cripto que restringe, o falla grave de una plataforma de pagos",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "T07",
+          "componentes": [
+            {
+              "componente": "TEC.infraestructura",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Nueva capacidad productiva (planta, ampliación)",
+          "puntos": 3.0
+        },
+        {
+          "codigo": "T08",
+          "componentes": [
+            {
+              "componente": "TEC.infraestructura",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Paralización o cierre de capacidad productiva",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "T09",
+          "componentes": [
+            {
+              "componente": "TEC.infraestructura",
+              "reparto": 0.5
+            },
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 0.5
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Déficit de energía que limita la producción",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "T10",
+          "componentes": [
+            {
+              "componente": "TEC.libertad_digital",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Desbloqueo de sitios web o plataformas",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "G01",
+          "componentes": [
+            {
+              "componente": "ECL.clima_y_desastres",
+              "reparto": 0.6
+            },
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 0.4
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "alto",
+          "nombre": "Desastre natural con víctimas o daños mayores",
+          "puntos": -6.0
+        },
+        {
+          "codigo": "G02",
+          "componentes": [
+            {
+              "componente": "ECL.clima_y_desastres",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "corta",
+          "incertidumbre": "bajo",
+          "nombre": "Evento climático con daños limitados",
+          "puntos": -3.0
+        },
+        {
+          "codigo": "G03",
+          "componentes": [
+            {
+              "componente": "ECL.energia_y_ambiente",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Derrame petrolero o incidente ambiental",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "G04",
+          "componentes": [
+            {
+              "componente": "ECL.energia_y_ambiente",
+              "reparto": 0.5
+            },
+            {
+              "componente": "SOC.servicios_publicos",
+              "reparto": 0.5
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Sequía que afecta la generación eléctrica",
+          "puntos": -4.0
+        },
+        {
+          "codigo": "G05",
+          "componentes": [
+            {
+              "componente": "ECL.energia_y_ambiente",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "larga",
+          "incertidumbre": "bajo",
+          "nombre": "Medida o programa ambiental relevante",
+          "puntos": 2.0
+        },
+        {
+          "codigo": "G06",
+          "componentes": [
+            {
+              "componente": "ECL.mineria_y_recursos",
+              "reparto": 1.0
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "bajo",
+          "nombre": "Operativo o denuncia sobre minería ilegal",
+          "puntos": -2.0
+        },
+        {
+          "codigo": "G07",
+          "componentes": [
+            {
+              "componente": "ECL.energia_y_ambiente",
+              "reparto": 0.6
+            },
+            {
+              "componente": "ECO.actividad_y_petroleo",
+              "reparto": 0.4
+            }
+          ],
+          "duracion": "media",
+          "incertidumbre": "medio",
+          "nombre": "Incendio o explosión en una instalación petrolera",
+          "puntos": -4.0
+        }
+      ],
+      "componentes": [
+        {
+          "area": "POL",
+          "id": "POL.estabilidad_del_gobierno",
+          "mezcla": {
+            "coyuntural": 0.0,
+            "estructural": 0.1,
+            "hechos": 0.9
+          },
+          "nombre": "Estabilidad del gobierno",
+          "peso": 0.3,
+          "que_mide": "Capacidad del gobierno de sostenerse y ejecutar: negociaciones, acuerdos, cambios de autoridades"
+        },
+        {
+          "area": "POL",
+          "id": "POL.relaciones_internacionales_y_s",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.0,
+            "hechos": 0.8
+          },
+          "nombre": "Relaciones internacionales y sanciones",
+          "peso": 0.3,
+          "que_mide": "Sanciones, licencias, relaciones diplomáticas"
+        },
+        {
+          "area": "POL",
+          "id": "POL.institucionalidad_y_calidad_de",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.2,
+            "hechos": 0.5
+          },
+          "nombre": "Institucionalidad y calidad democrática",
+          "peso": 0.25,
+          "que_mide": "Se mide con el índice propio de institucionalidad (sección 10)"
+        },
+        {
+          "area": "POL",
+          "id": "POL.conflicto_interno",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.1,
+            "hechos": 0.6
+          },
+          "nombre": "Conflicto interno",
+          "peso": 0.15,
+          "que_mide": "Protestas con demandas políticas y violencia política"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.precios",
+          "mezcla": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "nombre": "Precios",
+          "peso": 0.2,
+          "que_mide": "Inflación y costo de la canasta básica"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.tipo_de_cambio",
+          "mezcla": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "nombre": "Tipo de cambio",
+          "peso": 0.2,
+          "que_mide": "Estabilidad del bolívar y distancia entre el dólar oficial y el paralelo"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.actividad_y_petroleo",
+          "mezcla": {
+            "coyuntural": 0.6,
+            "estructural": 0.0,
+            "hechos": 0.4
+          },
+          "nombre": "Actividad y petróleo",
+          "peso": 0.25,
+          "que_mide": "Producción petrolera y actividad de las empresas"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.finanzas_publicas_y_deuda",
+          "mezcla": {
+            "coyuntural": 0.4,
+            "estructural": 0.1,
+            "hechos": 0.5
+          },
+          "nombre": "Finanzas públicas y deuda",
+          "peso": 0.15,
+          "que_mide": "Deuda, impagos, reestructuración, riesgo país, recaudación"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.sistema_financiero_y_credito",
+          "mezcla": {
+            "coyuntural": 0.5,
+            "estructural": 0.0,
+            "hechos": 0.5
+          },
+          "nombre": "Sistema financiero y crédito",
+          "peso": 0.1,
+          "que_mide": "Crédito bancario, encaje legal, mercado de valores"
+        },
+        {
+          "area": "ECO",
+          "id": "ECO.comercio_exterior_e_inversion",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.1,
+            "hechos": 0.6
+          },
+          "nombre": "Comercio exterior e inversión",
+          "peso": 0.1,
+          "que_mide": "Inversiones y divisas que llegan o se van, comercio con el exterior"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.servicios_publicos",
+          "mezcla": {
+            "coyuntural": 0.4,
+            "estructural": 0.0,
+            "hechos": 0.6
+          },
+          "nombre": "Servicios públicos",
+          "peso": 0.25,
+          "que_mide": "Electricidad, agua, combustible y gas. Incluye los datos de protestas por fallas de servicios del Observatorio Venezolano de Conflictividad Social"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.empleo_e_ingresos",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.3,
+            "hechos": 0.4
+          },
+          "nombre": "Empleo e ingresos",
+          "peso": 0.15,
+          "que_mide": "Empleo, pobreza y salario. Para no repetir lo que ya mide el área Económica, aquí no entra la inflación: solo empleo, pobreza y medidas salariales"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.salud",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.2,
+            "hechos": 0.6
+          },
+          "nombre": "Salud",
+          "peso": 0.12,
+          "que_mide": "Hospitales, medicinas y epidemias"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.seguridad_ciudadana",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.3,
+            "hechos": 0.4
+          },
+          "nombre": "Seguridad ciudadana",
+          "peso": 0.12,
+          "que_mide": "Delito y violencia común"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.educacion",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.2,
+            "hechos": 0.6
+          },
+          "nombre": "Educación",
+          "peso": 0.1,
+          "que_mide": "Funcionamiento del sistema educativo: inicio de clases, paros, salarios docentes, deserción"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.migracion",
+          "mezcla": {
+            "coyuntural": 0.4,
+            "estructural": 0.2,
+            "hechos": 0.4
+          },
+          "nombre": "Migración",
+          "peso": 0.1,
+          "que_mide": "Salida y retorno de venezolanos"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.vivienda",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.1,
+            "hechos": 0.7
+          },
+          "nombre": "Vivienda",
+          "peso": 0.08,
+          "que_mide": "Acceso a vivienda, reconstrucción, damnificados"
+        },
+        {
+          "area": "SOC",
+          "id": "SOC.conflictividad_social",
+          "mezcla": {
+            "coyuntural": 0.5,
+            "estructural": 0.0,
+            "hechos": 0.5
+          },
+          "nombre": "Conflictividad social",
+          "peso": 0.08,
+          "que_mide": "Protestas por servicios o salarios y huelgas, sin demanda política"
+        },
+        {
+          "area": "LEG",
+          "id": "LEG.seguridad_juridica_y_propiedad",
+          "mezcla": {
+            "coyuntural": 0.0,
+            "estructural": 0.3,
+            "hechos": 0.7
+          },
+          "nombre": "Seguridad jurídica y propiedad",
+          "peso": 0.35,
+          "que_mide": "Respeto a contratos y propiedad: sentencias, expropiaciones, fallos sobre activos"
+        },
+        {
+          "area": "LEG",
+          "id": "LEG.marco_tributario",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.0,
+            "hechos": 0.8
+          },
+          "nombre": "Marco tributario",
+          "peso": 0.25,
+          "que_mide": "Impuestos nuevos o eliminados, fiscalizaciones"
+        },
+        {
+          "area": "LEG",
+          "id": "LEG.regulacion_de_la_actividad_eco",
+          "mezcla": {
+            "coyuntural": 0.0,
+            "estructural": 0.3,
+            "hechos": 0.7
+          },
+          "nombre": "Regulación de la actividad económica",
+          "peso": 0.25,
+          "que_mide": "Leyes y trámites para operar e invertir"
+        },
+        {
+          "area": "LEG",
+          "id": "LEG.normas_laborales",
+          "mezcla": {
+            "coyuntural": 0.1,
+            "estructural": 0.0,
+            "hechos": 0.9
+          },
+          "nombre": "Normas laborales",
+          "peso": 0.15,
+          "que_mide": "Costo y rigidez de contratar"
+        },
+        {
+          "area": "TEC",
+          "id": "TEC.conectividad_y_telecomunicacio",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.3,
+            "hechos": 0.4
+          },
+          "nombre": "Conectividad y telecomunicaciones",
+          "peso": 0.3,
+          "que_mide": "Calidad y caídas de internet y telefonía"
+        },
+        {
+          "area": "TEC",
+          "id": "TEC.infraestructura",
+          "mezcla": {
+            "coyuntural": 0.6,
+            "estructural": 0.0,
+            "hechos": 0.4
+          },
+          "nombre": "Infraestructura",
+          "peso": 0.3,
+          "que_mide": "Capacidad instalada, pública y privada, para producir: uso de la capacidad industrial, plantas que abren o cierran, energía disponible para producir"
+        },
+        {
+          "area": "TEC",
+          "id": "TEC.pagos_digitales_y_fintech",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.0,
+            "hechos": 0.8
+          },
+          "nombre": "Pagos digitales y fintech",
+          "peso": 0.2,
+          "que_mide": "Medios de pago digitales y su regulación"
+        },
+        {
+          "area": "TEC",
+          "id": "TEC.libertad_digital",
+          "mezcla": {
+            "coyuntural": 0.4,
+            "estructural": 0.2,
+            "hechos": 0.4
+          },
+          "nombre": "Libertad digital",
+          "peso": 0.2,
+          "que_mide": "Bloqueos y censura en internet"
+        },
+        {
+          "area": "ECL",
+          "id": "ECL.clima_y_desastres",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.2,
+            "hechos": 0.6
+          },
+          "nombre": "Clima y desastres",
+          "peso": 0.4,
+          "que_mide": "Lluvias, sequías, sismos y desastres naturales"
+        },
+        {
+          "area": "ECL",
+          "id": "ECL.energia_y_ambiente",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.0,
+            "hechos": 0.7
+          },
+          "nombre": "Energía y ambiente",
+          "peso": 0.35,
+          "que_mide": "Derrames, quema de gas, incidentes en refinerías"
+        },
+        {
+          "area": "ECL",
+          "id": "ECL.mineria_y_recursos",
+          "mezcla": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Minería y recursos",
+          "peso": 0.25,
+          "que_mide": "Minería ilegal y explotación de recursos naturales"
+        }
+      ],
+      "duraciones": {
+        "corta": {
+          "minimo": 0.0,
+          "vida_media_dias": 14
+        },
+        "larga": {
+          "minimo": 0.5,
+          "vida_media_dias": 180
+        },
+        "media": {
+          "minimo": 0.0,
+          "vida_media_dias": 60
+        }
+      },
+      "hitos_desde": 5,
+      "incertidumbre_niveles": {
+        "alta_desde": 67,
+        "media_desde": 34
+      },
+      "metodo_version": "1.1",
+      "semaforo": [
+        {
+          "banda": "Crítico",
+          "color": "rojo",
+          "desde": 0,
+          "hasta": 29
+        },
+        {
+          "banda": "Desfavorable",
+          "color": "naranja",
+          "desde": 30,
+          "hasta": 44
+        },
+        {
+          "banda": "Neutral",
+          "color": "amarillo",
+          "desde": 45,
+          "hasta": 55
+        },
+        {
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "desde": 56,
+          "hasta": 70
+        },
+        {
+          "banda": "Muy favorable",
+          "color": "verde",
+          "desde": 71,
+          "hasta": 100
+        }
+      ],
+      "tendencia": {
+        "dias": 7,
+        "umbral_puntos": 2
+      },
+      "version": {
+        "cambios": "El número general incorpora un ancla de riesgo país que pesa 25 % (fundamentos, sección 8.1), decidida por Alex Lund el 1 de diciembre de 2026 después de comparar el método en cinco periodos. Los datos de mercado dejan de entrar a las áreas y entran solo por el ancla. El resto de los parámetros son los valores iniciales aprobados en la sesión de validación (versión 1.0).",
+        "numero": "1.1",
+        "vigente_desde": "2026-12-01"
+      }
+    },
+    "success": true
+  }
+}

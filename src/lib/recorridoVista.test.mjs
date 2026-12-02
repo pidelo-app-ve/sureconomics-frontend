@@ -143,7 +143,7 @@ console.log("bienvenida del panel");
   const admin = recorridoPanelPara("admin");
   const editor = recorridoPanelPara("publicador");
   check("empieza sin anclaje y acaba en la ayuda", admin.pasos[0].clave === undefined && admin.pasos.at(-1).clave === "ayuda");
-  check("un paso por grupo del menú (admin ve los cinco)", admin.pasos.filter((p) => p.clave?.startsWith("grupo-")).length === 5);
+  check("un paso por grupo del menú (admin ve los seis)", admin.pasos.filter((p) => p.clave?.startsWith("grupo-")).length === 6);
   const { menuPara } = await import("./menuDelPanel.js");
   const rutasDe = (role) => menuPara(role).flatMap((g) => g.items.map((i) => i.to));
   // Dos roles desde el 10-nov-2026: el editor (`publicador`) lo ve todo menos Personal.

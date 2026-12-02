@@ -199,6 +199,8 @@ export const router = createBrowserRouter([
                     { path: "redes", lazy: pagina(() => import("./pages/admin/AdminRedes"), "AdminRedes") },
                     // El estudio de Instagram: el post de cada pieza publicada (Editor y admin).
                     { path: "estudio", lazy: pagina(() => import("./features/estudio/admin/EstudioInstagram"), "EstudioInstagram") },
+                    // El Termómetro de Venezuela y la Tasa de Riesgo: su vista previa (grupo «Termómetro»; Editor y admin).
+                    { path: "entorno", lazy: pagina(() => import("./features/entorno/admin/Termometro"), "Termometro") },
                     // El canal de YouTube de la casa: «En la calle» y «Nuestro canal».
                     { path: "canal", lazy: pagina(() => import("./pages/admin/AdminCanal"), "AdminCanal") },
                     // La vuelta de TikTok tras dar permiso: es la Redirect URI de Login Kit,

@@ -40,6 +40,7 @@ un tope que solo baja.
 | Audiencia y cookies (aviso, `/cookies`, panel «Audiencia») | `src/features/analitica` |
 | Publicidad (huecos, barra, patrocinios, panel) | `src/features/publicidad` |
 | Boletín «Entorno en Viñetas» (alta, invitación, baja, `/entorno`, panel de números y suscriptores) | `src/features/boletin` |
+| Termómetro de Venezuela y Tasa de Riesgo (fase 1: la vista previa del panel, `/admin/entorno`; su guía, en `lib/guias/guiaEntorno.js`) | `src/features/entorno` |
 | Portada | `src/features/portada` (la página, la primera plana y lo que solo usa ella); qué pieza abre y qué foto se precarga, `lib/apertura.js` (lo comparte con su HTML), y la precarga en la cabecera, `lib/precargarApertura.js`; su HTML (la apertura a la vista y los datos de la primera carga), `api/portada.js`; la caché de la primera página, `hooks/usePieces.js` |
 | Tarjetas y rejillas de cada formato, el buscador y la cinta de mercado | `components/home` (los usan la portada, los listados y la cabecera) |
 | Pieza (artículo, video, informe) | `src/features/pieza` (la página, `/articulo/<slug>`, el cuerpo, los comentarios y lo que solo usa ella); la firma, `ui/PieceByline.jsx` (también en la portada y la vista previa del panel); cómo llega una pieza de la API, `lib/pieza.js`; su HTML para buscadores y redes, `api/pieza.js` |

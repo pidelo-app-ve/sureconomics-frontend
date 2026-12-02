@@ -1,0 +1,503 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/areas/ECO -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:24:42.131257+00:00",
+      "area": {
+        "banda": "Neutral",
+        "color": "amarillo",
+        "confianza": "media",
+        "id": "ECO",
+        "incertidumbre": {
+          "senales": {
+            "atencion": 100,
+            "divergencia": 49.800000000000004,
+            "eventos_proximos": 0,
+            "reversiones": 0,
+            "volatilidad": 65.62034830334595
+          },
+          "valor": 47.15610449100379
+        },
+        "nombre": "Económico",
+        "peso": 0.3,
+        "tendencia": {
+          "cambio_7d": -3.616348547098248,
+          "flecha": "baja"
+        },
+        "valor": 49.84494326111514
+      },
+      "asuntos": [
+        {
+          "alcance": "nacional",
+          "aporte": 4.844041922663902,
+          "certeza_nivel": "oficial",
+          "estado": "en_discusion",
+          "nombre": "Reestructuración de la deuda",
+          "slug": "reestructuracion-deuda",
+          "tipo": {
+            "codigo": "E06",
+            "nombre": "Reestructuración de deuda (plan, negociación o acuerdo, según su estado)",
+            "puntos": 7.0
+          },
+          "ultima_fecha": "2026-11-25"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": -1.9847147529344311,
+          "certeza_nivel": "oficial",
+          "estado": "vigente",
+          "nombre": "Ley de Endeudamiento Complementario",
+          "slug": "ley-endeudamiento",
+          "tipo": {
+            "codigo": "E15",
+            "nombre": "Aprobación de endeudamiento público nuevo",
+            "puntos": -2.0
+          },
+          "ultima_fecha": "2026-11-26"
+        },
+        {
+          "alcance": "sectorial",
+          "aporte": 0.8020669472847498,
+          "certeza_nivel": "medio_confiable",
+          "estado": "anunciado",
+          "nombre": "Inversión de Repsol y Eni (USD 2.000 millones)",
+          "slug": "inversion-repsol-eni",
+          "tipo": {
+            "codigo": "E09c",
+            "nombre": "Inversión privada o ingreso de divisas: más de USD 1.000 millones",
+            "puntos": 5.0
+          },
+          "ultima_fecha": "2026-11-26"
+        },
+        {
+          "alcance": "sectorial",
+          "aporte": 0.3433550237844619,
+          "certeza_nivel": "medio_confiable",
+          "estado": "anunciado",
+          "nombre": "Expansión de Chevron (USD 7.000 millones)",
+          "slug": "inversion-chevron",
+          "tipo": {
+            "codigo": "E09c",
+            "nombre": "Inversión privada o ingreso de divisas: más de USD 1.000 millones",
+            "puntos": 5.0
+          },
+          "ultima_fecha": "2026-10-30"
+        },
+        {
+          "alcance": "regional",
+          "aporte": -0.32082677891389993,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Explosión en la refinería de Amuay",
+          "slug": "explosion-amuay",
+          "tipo": {
+            "codigo": "G07",
+            "nombre": "Incendio o explosión en una instalación petrolera",
+            "puntos": -4.0
+          },
+          "ultima_fecha": "2026-11-26"
+        },
+        {
+          "alcance": "sectorial",
+          "aporte": 0.20181513966089148,
+          "certeza_nivel": "fuente_unica",
+          "estado": "anunciado",
+          "nombre": "Mina de oro Chocó (USD 1.000 millones)",
+          "slug": "mina-choco",
+          "tipo": {
+            "codigo": "E09b",
+            "nombre": "Inversión privada o ingreso de divisas: de USD 500 a 1.000 millones",
+            "puntos": 4.0
+          },
+          "ultima_fecha": "2026-09-16"
+        },
+        {
+          "alcance": "regional",
+          "aporte": -0.17798979985236163,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Incendio en la refinería Cardón",
+          "slug": "incendio-cardon",
+          "tipo": {
+            "codigo": "G07",
+            "nombre": "Incendio o explosión en una instalación petrolera",
+            "puntos": -4.0
+          },
+          "ultima_fecha": "2026-10-06"
+        }
+      ],
+      "componentes": [
+        {
+          "aportes": [],
+          "capas": {
+            "coyuntural": 40.0,
+            "estructural": null,
+            "hechos": 50.0
+          },
+          "confianza": "media",
+          "id": "ECO.precios",
+          "mezcla": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "nombre": "Precios",
+          "peso": 0.2,
+          "que_mide": "Inflación y costo de la canasta básica",
+          "suma_hechos": 0,
+          "valor": 42.0
+        },
+        {
+          "aportes": [],
+          "capas": {
+            "coyuntural": 50.0,
+            "estructural": null,
+            "hechos": 50.0
+          },
+          "confianza": "media",
+          "id": "ECO.tipo_de_cambio",
+          "mezcla": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.8,
+            "estructural": 0.0,
+            "hechos": 0.2
+          },
+          "nombre": "Tipo de cambio",
+          "peso": 0.2,
+          "que_mide": "Estabilidad del bolívar y distancia entre el dólar oficial y el paralelo",
+          "suma_hechos": 0,
+          "valor": 50.0
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Explosión en la refinería de Amuay",
+                "slug": "explosion-amuay"
+              },
+              "valor": -0.32082677891389993
+            },
+            {
+              "asunto": {
+                "nombre": "Incendio en la refinería Cardón",
+                "slug": "incendio-cardon"
+              },
+              "valor": -0.17798979985236163
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 48.337890711058165
+          },
+          "confianza": "media",
+          "id": "ECO.actividad_y_petroleo",
+          "mezcla": {
+            "coyuntural": 0.6,
+            "estructural": 0.0,
+            "hechos": 0.4
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Actividad y petróleo",
+          "peso": 0.25,
+          "que_mide": "Producción petrolera y actividad de las empresas",
+          "suma_hechos": -0.49881657876626156,
+          "valor": 48.337890711058165
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Reestructuración de la deuda",
+                "slug": "reestructuracion-deuda"
+              },
+              "valor": 4.844041922663902
+            },
+            {
+              "asunto": {
+                "nombre": "Ley de Endeudamiento Complementario",
+                "slug": "ley-endeudamiento"
+              },
+              "valor": -1.9847147529344311
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 59.4173014539721
+          },
+          "confianza": "media",
+          "id": "ECO.finanzas_publicas_y_deuda",
+          "mezcla": {
+            "coyuntural": 0.4,
+            "estructural": 0.1,
+            "hechos": 0.5
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Finanzas públicas y deuda",
+          "peso": 0.15,
+          "que_mide": "Deuda, impagos, reestructuración, riesgo país, recaudación",
+          "suma_hechos": 2.8593271697294713,
+          "valor": 59.4173014539721
+        },
+        {
+          "aportes": [],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 50.0
+          },
+          "confianza": "baja",
+          "id": "ECO.sistema_financiero_y_credito",
+          "mezcla": {
+            "coyuntural": 0.5,
+            "estructural": 0.0,
+            "hechos": 0.5
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Sistema financiero y crédito",
+          "peso": 0.1,
+          "que_mide": "Crédito bancario, encaje legal, mercado de valores",
+          "suma_hechos": 0,
+          "valor": 50.0
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Inversión de Repsol y Eni (USD 2.000 millones)",
+                "slug": "inversion-repsol-eni"
+              },
+              "valor": 0.8020669472847498
+            },
+            {
+              "asunto": {
+                "nombre": "Expansión de Chevron (USD 7.000 millones)",
+                "slug": "inversion-chevron"
+              },
+              "valor": 0.3433550237844619
+            },
+            {
+              "asunto": {
+                "nombre": "Mina de oro Chocó (USD 1.000 millones)",
+                "slug": "mina-choco"
+              },
+              "valor": 0.20181513966089148
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 54.47875365254783
+          },
+          "confianza": "media",
+          "id": "ECO.comercio_exterior_e_inversion",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.1,
+            "hechos": 0.6
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Comercio exterior e inversión",
+          "peso": 0.1,
+          "que_mide": "Inversiones y divisas que llegan o se van, comercio con el exterior",
+          "suma_hechos": 1.347237110730103,
+          "valor": 54.47875365254783
+        }
+      ],
+      "fecha": "2026-11-30",
+      "metodo_version": "1.1",
+      "publicaciones": [
+        {
+          "asunto": {
+            "nombre": "Explosión en la refinería de Amuay",
+            "slug": "explosion-amuay"
+          },
+          "contexto": false,
+          "fecha": "2026-11-26",
+          "fuente": "Crónica Uno",
+          "titulo": "Explosión en la refinería de Amuay",
+          "url": "https://cronica.uno/paraguana-tribunal-ordena-reparar-dano-petrolero/"
+        },
+        {
+          "asunto": {
+            "nombre": "Inversión de Repsol y Eni (USD 2.000 millones)",
+            "slug": "inversion-repsol-eni"
+          },
+          "contexto": false,
+          "fecha": "2026-11-26",
+          "fuente": "EFE vía Infobae",
+          "titulo": "Repsol y Eni invertirán US$2.000 millones en cinco años",
+          "url": "https://infobae.com/america/agencias/2026/11/26/repsol-y-eni-invertiran-dos-mil-millones-de-dolares-en-el-proximo-quinquenio-en-venezuela"
+        },
+        {
+          "asunto": {
+            "nombre": "Ley de Endeudamiento Complementario",
+            "slug": "ley-endeudamiento"
+          },
+          "contexto": false,
+          "fecha": "2026-11-26",
+          "fuente": "Efecto Cocuyo",
+          "titulo": "AN sanciona Ley de Endeudamiento Complementario por casi US$14.000 millones",
+          "url": "https://efectococuyo.com/economia/an-aprueba-ley-que-eleva-el-endeudamiento-a-casi-14-000-millones-con-voto-salvado-de-opositores/"
+        },
+        {
+          "asunto": {
+            "nombre": "Reestructuración de la deuda",
+            "slug": "reestructuracion-deuda"
+          },
+          "contexto": false,
+          "fecha": "2026-11-25",
+          "fuente": "EIN Presswire (comunicado del comité)",
+          "titulo": "Comité de acreedores comerciales respalda el plan de reestructuración",
+          "url": "https://www.einpresswire.com/article/959005337/venezuela-commercial-claimholders-committee-welcomes-the-republic-s-recovery-plan"
+        },
+        {
+          "asunto": {
+            "nombre": "Reestructuración de la deuda",
+            "slug": "reestructuracion-deuda"
+          },
+          "contexto": false,
+          "fecha": "2026-11-24",
+          "fuente": "Reuters vía Yahoo Finance",
+          "titulo": "Plan 'Venezuela Renace' revela deuda pública de US$237.500 millones",
+          "url": "https://ca.finance.yahoo.com/news/venezuela-unveils-long-awaited-economic-152405699.html"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-11",
+          "fuente": "Finanzas Digital",
+          "titulo": "OPEP: producción venezolana sube a 1,158 millones de b/d en octubre",
+          "url": "https://finanzasdigital.com/produccion-petrolera-de-venezuela-repunta-en-octubre-opep-merey/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-04",
+          "fuente": "Finanzas Digital",
+          "titulo": "BCV: inflación de octubre fue 6,2%, la más baja de 2026",
+          "url": "https://finanzasdigital.com/inflacion-venezuela-octubre-2026/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-03",
+          "fuente": "Orinoco Corp",
+          "titulo": "Exportaciones petroleras de octubre, estancadas",
+          "url": "https://orinocorp.com/en/news/venezuela-oil-exports-october-2026/"
+        },
+        {
+          "asunto": {
+            "nombre": "Expansión de Chevron (USD 7.000 millones)",
+            "slug": "inversion-chevron"
+          },
+          "contexto": false,
+          "fecha": "2026-10-30",
+          "fuente": "2001 Online",
+          "titulo": "Chevron reitera plan de US$7.000 millones y meta de +20% de producción a fin de año",
+          "url": "https://2001online.com/nacionales/chevron-anuncia-millonaria-inversion-en-venezuela-para-elevar-la-extraccion-petrolera-esta-es-la-meta-trazada-2026103016530"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-10-23",
+          "fuente": "2001 Online",
+          "titulo": "PDVSA reporta producción de 1.252.000 b/d, máximo en siete años",
+          "url": "https://2001online.com/nacionales/chevron-anuncia-millonaria-inversion-en-venezuela-para-elevar-la-extraccion-petrolera-esta-es-la-meta-trazada-2026103016530"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-10-17",
+          "fuente": "El Venezolano News",
+          "titulo": "Gobierno proyecta US$76.000 millones de inversión petrolera en cinco años",
+          "url": "https://elvenezolanonewspaper.com/2026/10/venezuela-preve-una-inversion-petrolera-de-76-000-millones-de-dolares-en-cinco-anos-segun-rodriguez/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-10-08",
+          "fuente": "Bloomberg Línea",
+          "titulo": "Dólar paralelo supera por primera vez los 1.000 bolívares",
+          "url": "https://www.bloomberglinea.com/economia/el-bolivar-alcanza-un-nuevo-hito-mientras-disminuye-la-oferta-de-dolares-en-venezuela/"
+        },
+        {
+          "asunto": {
+            "nombre": "Incendio en la refinería Cardón",
+            "slug": "incendio-cardon"
+          },
+          "contexto": false,
+          "fecha": "2026-10-06",
+          "fuente": "Crónica Uno",
+          "titulo": "Incendio en la refinería Cardón",
+          "url": "https://cronica.uno/paraguana-tribunal-ordena-reparar-dano-petrolero/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-09-30",
+          "fuente": "Discovery Alert (cita Reuters/Bloomberg)",
+          "titulo": "Glencore y Peabody evalúan oferta por activos de Carbozulia",
+          "url": "https://discoveryalert.com/analysis/venezuela-mining-traders-majors-november-2026/"
+        },
+        {
+          "asunto": {
+            "nombre": "Mina de oro Chocó (USD 1.000 millones)",
+            "slug": "mina-choco"
+          },
+          "contexto": false,
+          "fecha": "2026-09-16",
+          "fuente": "N24 / Los Tubazos",
+          "titulo": "Heeney Capital y Mercuria firman acuerdo de 30 años por la mina de oro Chocó",
+          "url": "https://n24.lostubazos.com/2026/09/17/heeney-capital-firma-acuerdo-por-30-anos-con-venezuela-para-explotar-la-mina-de-oro-choco-en-el-callao/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-09-03",
+          "fuente": "Reporte Confidencial (cita a Bloomberg)",
+          "titulo": "Bonos venezolanos tocan máximo de cuatro meses",
+          "url": "https://reporteconfidencial.info/2026/09/03/bonos-venezolanos-se-disparan/"
+        },
+        {
+          "asunto": {
+            "nombre": "Expansión de Chevron (USD 7.000 millones)",
+            "slug": "inversion-chevron"
+          },
+          "contexto": false,
+          "fecha": "2026-09-02",
+          "fuente": "AP vía BNN Bloomberg",
+          "titulo": "Chevron confirma expansión en la Faja del Orinoco",
+          "url": "https://www.bnnbloomberg.ca/markets/oil/2026/09/02/us-oil-giant-chevron-confirms-it-will-expand-operations-in-venezuela/"
+        }
+      ]
+    },
+    "success": true
+  }
+}

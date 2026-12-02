@@ -1,0 +1,592 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/areas/POL -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:24:42.131257+00:00",
+      "area": {
+        "banda": "Favorable",
+        "color": "verde_claro",
+        "confianza": "media",
+        "id": "POL",
+        "incertidumbre": {
+          "senales": {
+            "atencion": 26.785714285714285,
+            "divergencia": 0,
+            "eventos_proximos": 25,
+            "reversiones": 8,
+            "volatilidad": 21.314144964210456
+          },
+          "valor": 16.251386346405994
+        },
+        "nombre": "Político",
+        "peso": 0.25,
+        "tendencia": {
+          "cambio_7d": -1.3342331465955937,
+          "flecha": "estable"
+        },
+        "valor": 58.21084735517352
+      },
+      "asuntos": [
+        {
+          "alcance": "sectorial",
+          "aporte": 3.212251376214151,
+          "certeza_nivel": "oficial",
+          "estado": "vigente",
+          "nombre": "Licencias OFAC petroleras y mineras",
+          "slug": "licencias-ofac",
+          "tipo": {
+            "codigo": "P13",
+            "nombre": "Licencia general o flexibilización de sanciones",
+            "puntos": 6.0
+          },
+          "ultima_fecha": "2026-09-28"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 2.7669485807578176,
+          "certeza_nivel": "oficial",
+          "estado": "reportado",
+          "nombre": "Diálogo político",
+          "slug": "dialogo-politico",
+          "tipo": {
+            "codigo": "P01",
+            "nombre": "Negociación política formal instalada o nueva ronda",
+            "puntos": 3.0
+          },
+          "ultima_fecha": "2026-11-23"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": -2.0803920047917277,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Bloqueo de la marcha de trabajadores a Miraflores",
+          "slug": "marcha-trabajadores",
+          "tipo": {
+            "codigo": "P09",
+            "nombre": "Protestas de alcance nacional",
+            "puntos": -4.0
+          },
+          "ultima_fecha": "2026-11-24"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 1.8344450127685898,
+          "certeza_nivel": "oficial",
+          "estado": "vigente",
+          "nombre": "Salida de funcionarios de la lista de sancionados",
+          "slug": "sanciones-personas",
+          "tipo": {
+            "codigo": "P18",
+            "nombre": "Levantamiento de sanciones a personas",
+            "puntos": 2.0
+          },
+          "ultima_fecha": "2026-10-14"
+        },
+        {
+          "alcance": "sectorial",
+          "aporte": 1.7142549341694435,
+          "certeza_nivel": "oficial",
+          "estado": "vigente",
+          "nombre": "Protección de CITGO frente a acreedores (licencias 5Z y 5AA)",
+          "slug": "proteccion-citgo",
+          "tipo": {
+            "codigo": "P14",
+            "nombre": "Licencia específica a una empresa",
+            "puntos": 3.0
+          },
+          "ultima_fecha": "2026-11-04"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 1.5797593338207645,
+          "certeza_nivel": "oficial",
+          "estado": "en_discusion",
+          "nombre": "Renovación del TSJ",
+          "slug": "renovacion-tsj",
+          "tipo": {
+            "codigo": "L11",
+            "nombre": "Renovación de poderes públicos acordada (TSJ, CNE)",
+            "puntos": 4.0
+          },
+          "ultima_fecha": "2026-11-11"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 1.17290496234625,
+          "certeza_nivel": "oficial",
+          "estado": "anunciado",
+          "nombre": "Acuerdo de cooperación militar con EE. UU.",
+          "slug": "cooperacion-militar",
+          "tipo": {
+            "codigo": "P19",
+            "nombre": "Acuerdo bilateral relevante (económico, energético o de seguridad)",
+            "puntos": 3.0
+          },
+          "ultima_fecha": "2026-11-18"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 0.9796846411136476,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Excarcelaciones de presos políticos",
+          "slug": "excarcelaciones",
+          "tipo": {
+            "codigo": "P08",
+            "nombre": "Liberación de presos políticos",
+            "puntos": 3.0
+          },
+          "ultima_fecha": "2026-09-25"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": 0.9236555375410259,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Regreso de María Corina Machado",
+          "slug": "retorno-machado",
+          "tipo": {
+            "codigo": "P20",
+            "nombre": "Retorno o habilitación de dirigentes de oposición",
+            "puntos": 2.0
+          },
+          "ultima_fecha": "2026-10-25"
+        },
+        {
+          "alcance": "nacional",
+          "aporte": -0.406045285156057,
+          "certeza_nivel": "medio_confiable",
+          "estado": "reportado",
+          "nombre": "Marchas que exigen elecciones",
+          "slug": "marchas-elecciones",
+          "tipo": {
+            "codigo": "P09",
+            "nombre": "Protestas de alcance nacional",
+            "puntos": -4.0
+          },
+          "ultima_fecha": "2026-10-22"
+        }
+      ],
+      "componentes": [
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Diálogo político",
+                "slug": "dialogo-politico"
+              },
+              "valor": 2.7669485807578176
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 59.11995520871896
+          },
+          "confianza": "media",
+          "id": "POL.estabilidad_del_gobierno",
+          "mezcla": {
+            "coyuntural": 0.0,
+            "estructural": 0.1,
+            "hechos": 0.9
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Estabilidad del gobierno",
+          "peso": 0.3,
+          "que_mide": "Capacidad del gobierno de sostenerse y ejecutar: negociaciones, acuerdos, cambios de autoridades",
+          "suma_hechos": 2.7669485807578176,
+          "valor": 59.11995520871896
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Licencias OFAC petroleras y mineras",
+                "slug": "licencias-ofac"
+              },
+              "valor": 3.212251376214151
+            },
+            {
+              "asunto": {
+                "nombre": "Salida de funcionarios de la lista de sancionados",
+                "slug": "sanciones-personas"
+              },
+              "valor": 1.8344450127685898
+            },
+            {
+              "asunto": {
+                "nombre": "Protección de CITGO frente a acreedores (licencias 5Z y 5AA)",
+                "slug": "proteccion-citgo"
+              },
+              "valor": 1.7142549341694435
+            },
+            {
+              "asunto": {
+                "nombre": "Acuerdo de cooperación militar con EE. UU.",
+                "slug": "cooperacion-militar"
+              },
+              "valor": 1.17290496234625
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 74.22789858248653
+          },
+          "confianza": "media",
+          "id": "POL.relaciones_internacionales_y_s",
+          "mezcla": {
+            "coyuntural": 0.2,
+            "estructural": 0.0,
+            "hechos": 0.8
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Relaciones internacionales y sanciones",
+          "peso": 0.3,
+          "que_mide": "Sanciones, licencias, relaciones diplomáticas",
+          "suma_hechos": 7.933856285498434,
+          "valor": 74.22789858248653
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Renovación del TSJ",
+                "slug": "renovacion-tsj"
+              },
+              "valor": 1.5797593338207645
+            },
+            {
+              "asunto": {
+                "nombre": "Excarcelaciones de presos políticos",
+                "slug": "excarcelaciones"
+              },
+              "valor": 0.9796846411136476
+            },
+            {
+              "asunto": {
+                "nombre": "Regreso de María Corina Machado",
+                "slug": "retorno-machado"
+              },
+              "valor": 0.9236555375410259
+            }
+          ],
+          "capas": {
+            "coyuntural": 25.0,
+            "estructural": null,
+            "hechos": 61.40606024424086
+          },
+          "confianza": "alta",
+          "id": "POL.institucionalidad_y_calidad_de",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.2,
+            "hechos": 0.5
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.37499999999999994,
+            "estructural": 0.0,
+            "hechos": 0.625
+          },
+          "nombre": "Institucionalidad y calidad democrática",
+          "peso": 0.25,
+          "que_mide": "Se mide con el índice propio de institucionalidad (sección 10)",
+          "suma_hechos": 3.4830995124754383,
+          "valor": 47.75378765265054
+        },
+        {
+          "aportes": [
+            {
+              "asunto": {
+                "nombre": "Bloqueo de la marcha de trabajadores a Miraflores",
+                "slug": "marcha-trabajadores"
+              },
+              "valor": -2.0803920047917277
+            },
+            {
+              "asunto": {
+                "nombre": "Marchas que exigen elecciones",
+                "slug": "marchas-elecciones"
+              },
+              "valor": -0.406045285156057
+            }
+          ],
+          "capas": {
+            "coyuntural": null,
+            "estructural": null,
+            "hechos": 41.78696203099494
+          },
+          "confianza": "media",
+          "id": "POL.conflicto_interno",
+          "mezcla": {
+            "coyuntural": 0.3,
+            "estructural": 0.1,
+            "hechos": 0.6
+          },
+          "mezcla_efectiva": {
+            "coyuntural": 0.0,
+            "estructural": 0.0,
+            "hechos": 1.0
+          },
+          "nombre": "Conflicto interno",
+          "peso": 0.15,
+          "que_mide": "Protestas con demandas políticas y violencia política",
+          "suma_hechos": -2.4864372899477845,
+          "valor": 41.78696203099494
+        }
+      ],
+      "fecha": "2026-11-30",
+      "metodo_version": "1.1",
+      "publicaciones": [
+        {
+          "asunto": {
+            "nombre": "Bloqueo de la marcha de trabajadores a Miraflores",
+            "slug": "marcha-trabajadores"
+          },
+          "contexto": false,
+          "fecha": "2026-11-24",
+          "fuente": "El Diario",
+          "titulo": "PNB bloquea marcha de trabajadores a Miraflores; al menos cinco lesionados",
+          "url": "https://eldiario.com/2026/11/24/heridos-marcha-miraflores/"
+        },
+        {
+          "asunto": {
+            "nombre": "Diálogo político",
+            "slug": "dialogo-politico"
+          },
+          "contexto": false,
+          "fecha": "2026-11-23",
+          "fuente": "El Nacional",
+          "titulo": "Cuarto ciclo de diálogo acuerda consulta para reformar la Ley de Partidos",
+          "url": "https://www.elnacional.com/2026/11/gobierno-y-an-de-2015-cierran-cuarta-ronda-en-caracas-y-acuerdan-volver-a-reunirse-en-diciembre/"
+        },
+        {
+          "asunto": {
+            "nombre": "Acuerdo de cooperación militar con EE. UU.",
+            "slug": "cooperacion-militar"
+          },
+          "contexto": false,
+          "fecha": "2026-11-18",
+          "fuente": "Reuters vía Military Times",
+          "titulo": "Hegseth anuncia en Caracas acuerdo de cooperación militar con EE.UU.",
+          "url": "https://www.militarytimes.com/news/pentagon-congress/2026/11/19/hegseth-in-caracas-announces-us-venezuela-military-partnership-agreement/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-16",
+          "fuente": "Wikipedia",
+          "titulo": "Delegación venezolana visita Israel por primera vez desde 2009",
+          "url": "https://en.wikipedia.org/wiki/2026_in_Venezuela"
+        },
+        {
+          "asunto": {
+            "nombre": "Renovación del TSJ",
+            "slug": "renovacion-tsj"
+          },
+          "contexto": false,
+          "fecha": "2026-11-11",
+          "fuente": "El Nacional",
+          "titulo": "AN prorroga hasta el 18 de noviembre las postulaciones al TSJ",
+          "url": "https://www.elnacional.com/2026/11/prorrogan-hasta-el-18-de-noviembre-la-postulacion-para-magistrados-del-tsj/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-11",
+          "fuente": "El Diario (EFE)",
+          "titulo": "Foro Penal contabiliza 321 presos políticos",
+          "url": "https://eldiario.com/2026/11/12/presos-politicos-venezuela-8/"
+        },
+        {
+          "asunto": {
+            "nombre": "Protección de CITGO frente a acreedores (licencias 5Z y 5AA)",
+            "slug": "proteccion-citgo"
+          },
+          "contexto": false,
+          "fecha": "2026-11-04",
+          "fuente": "TalCual",
+          "titulo": "OFAC posterga al 18 de diciembre la ejecución sobre CITGO (GL 5AA)",
+          "url": "https://talcualdigital.com/noticias/ofac-extiende-hasta-el-18-de-diciembre-de-2026-proteccion-de-citgo/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-11-02",
+          "fuente": "Wikipedia (cita BBC)",
+          "titulo": "Rubio se reúne con el canciller Oliver Blanco",
+          "url": "https://en.wikipedia.org/wiki/2026_political_prisoner_release_in_Venezuela"
+        },
+        {
+          "asunto": {
+            "nombre": "Renovación del TSJ",
+            "slug": "renovacion-tsj"
+          },
+          "contexto": false,
+          "fecha": "2026-10-28",
+          "fuente": "Infobae",
+          "titulo": "AN abre postulaciones para nuevos magistrados del TSJ",
+          "url": "https://www.infobae.com/venezuela/2026/10/28/la-asamblea-nacional-de-venezuela-abrio-la-convocatoria-de-postulaciones-para-magistrados-del-tribual-supremo-de-justicia/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-10-26",
+          "fuente": "Reuters vía TimesLIVE",
+          "titulo": "Rubio pide reemplazar el sistema electoral antes de votar",
+          "url": "https://www.timeslive.co.za/news/world/2026-10-27-rubio-urges-overhaul-of-venezuelas-election-system-before-vote/"
+        },
+        {
+          "asunto": {
+            "nombre": "Regreso de María Corina Machado",
+            "slug": "retorno-machado"
+          },
+          "contexto": false,
+          "fecha": "2026-10-25",
+          "fuente": "TIME",
+          "titulo": "María Corina Machado regresa a Venezuela",
+          "url": "https://time.com/article/2026/10/26/venezuela-maria-corina-machado-return-opposition-election-democracy/"
+        },
+        {
+          "asunto": {
+            "nombre": "Marchas que exigen elecciones",
+            "slug": "marchas-elecciones"
+          },
+          "contexto": false,
+          "fecha": "2026-10-22",
+          "fuente": "Infobae",
+          "titulo": "Marchas opositoras en cinco ciudades exigen elecciones presidenciales",
+          "url": "https://www.infobae.com/venezuela/2026/10/23/protesta-opositora-en-venezuela-los-manifestantes-marcharon-en-varias-ciudades-para-exigir-elecciones-presidenciales/"
+        },
+        {
+          "asunto": {
+            "nombre": "Diálogo político",
+            "slug": "dialogo-politico"
+          },
+          "contexto": false,
+          "fecha": "2026-10-21",
+          "fuente": "El Diario",
+          "titulo": "Cierra tercera ronda de diálogo con revisión de cuatro leyes",
+          "url": "https://eldiario.com/2026/10/21/dialogo-venezuela/"
+        },
+        {
+          "asunto": null,
+          "contexto": true,
+          "fecha": "2026-10-16",
+          "fuente": "Agora Latam",
+          "titulo": "OFAC extiende hasta abril de 2027 la licencia de socorro por sismos (GL 60A)",
+          "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+        },
+        {
+          "asunto": {
+            "nombre": "Salida de funcionarios de la lista de sancionados",
+            "slug": "sanciones-personas"
+          },
+          "contexto": false,
+          "fecha": "2026-10-14",
+          "fuente": "Washington Trade & Tariff Letter",
+          "titulo": "OFAC saca de la lista SDN a Jorge Rodríguez, presidente de la AN",
+          "url": "https://www.wttlonline.com/stories/ofac-removes-venezuelan-national-assembly-president-jorge-rodrguez-from-sdn-list,15800"
+        },
+        {
+          "asunto": {
+            "nombre": "Diálogo político",
+            "slug": "dialogo-politico"
+          },
+          "contexto": false,
+          "fecha": "2026-10-09",
+          "fuente": "Anadolu / anews",
+          "titulo": "Rubio respalda a Dinorah Figuera y pide a toda la oposición sumarse al diálogo",
+          "url": "https://www.anews.com.tr/world/2026/10/09/rubio-calls-on-all-venezuela-opposition-figures-to-join-talks-with-govt"
+        },
+        {
+          "asunto": {
+            "nombre": "Salida de funcionarios de la lista de sancionados",
+            "slug": "sanciones-personas"
+          },
+          "contexto": false,
+          "fecha": "2026-10-05",
+          "fuente": "Agora Latam",
+          "titulo": "OFAC excluye de la lista SDN a exfuncionarios chavistas en remoción de 125 entradas",
+          "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+        },
+        {
+          "asunto": {
+            "nombre": "Licencias OFAC petroleras y mineras",
+            "slug": "licencias-ofac"
+          },
+          "contexto": false,
+          "fecha": "2026-09-28",
+          "fuente": "El Diario",
+          "titulo": "OFAC amplía licencias petroleras y petroquímicas (GL 46E, 48D, 49B)",
+          "url": "https://eldiario.com/2026/09/28/ofac-amplia-operaciones-petroleo-venezuela/"
+        },
+        {
+          "asunto": {
+            "nombre": "Excarcelaciones de presos políticos",
+            "slug": "excarcelaciones"
+          },
+          "contexto": false,
+          "fecha": "2026-09-25",
+          "fuente": "Infobae",
+          "titulo": "Foro Penal confirma 20 nuevas excarcelaciones de presos políticos",
+          "url": "https://www.infobae.com/venezuela/2026/09/28/el-foro-penal-confirmo-20-nuevas-excarcelaciones-de-presos-politicos-tras-el-segundo-ciclo-de-dialogos-en-venezuela/"
+        },
+        {
+          "asunto": {
+            "nombre": "Renovación del TSJ",
+            "slug": "renovacion-tsj"
+          },
+          "contexto": false,
+          "fecha": "2026-09-25",
+          "fuente": "Diario La Calle",
+          "titulo": "Cierra segundo ciclo de diálogo: acuerdan renovación total del TSJ",
+          "url": "https://lacalle.com.ve/gobierno-nacional-y-an-2015-cierran-segundo-ciclo-de-dialogo/"
+        },
+        {
+          "asunto": {
+            "nombre": "Protección de CITGO frente a acreedores (licencias 5Z y 5AA)",
+            "slug": "proteccion-citgo"
+          },
+          "contexto": false,
+          "fecha": "2026-09-16",
+          "fuente": "Sanctions.com",
+          "titulo": "OFAC difiere al 5 de noviembre la autorización sobre el bono PDVSA 2020 (GL 5Z)",
+          "url": "https://sanctions.com/articles/ofac-delays-pdvsa-bond-authorization-removes-three-entries-from-sdn-list"
+        },
+        {
+          "asunto": {
+            "nombre": "Licencias OFAC petroleras y mineras",
+            "slug": "licencias-ofac"
+          },
+          "contexto": false,
+          "fecha": "2026-09-14",
+          "fuente": "Agora Latam",
+          "titulo": "OFAC emite la Licencia General 52C sobre PDVSA",
+          "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+        },
+        {
+          "asunto": {
+            "nombre": "Licencias OFAC petroleras y mineras",
+            "slug": "licencias-ofac"
+          },
+          "contexto": false,
+          "fecha": "2026-09-02",
+          "fuente": "Agora Latam",
+          "titulo": "OFAC añade el carbón a las licencias mineras (GL 51D, 54C, 55A)",
+          "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+        }
+      ]
+    },
+    "success": true
+  }
+}

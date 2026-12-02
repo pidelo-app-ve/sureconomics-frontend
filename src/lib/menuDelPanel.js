@@ -67,13 +67,13 @@ export const MENU_DEL_PANEL = [
     ],
   },
   {
-    clave: "entorno",
-    nombre: "Entorno",
+    clave: "termometro",
+    nombre: "Termómetro",
     explica: "El Termómetro de Venezuela y la Tasa de Riesgo, antes de salir al público.",
     items: [
       {
         to: "/admin/entorno",
-        nombre: "Termómetro (vista previa)",
+        nombre: "Vista previa",
         permiso: "editorial",
         palabras: "termómetro tasa de riesgo venezuela pestel áreas asuntos riesgo país hitos",
       },

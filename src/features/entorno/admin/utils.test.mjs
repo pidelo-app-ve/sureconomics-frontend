@@ -15,6 +15,7 @@ import {
   curvaDeHistoria,
   curvaDeTasa,
   dentroDelPeriodo,
+  diasDelPeriodo,
   ejeDe,
   etiqueta,
   ESTADOS,
@@ -22,6 +23,7 @@ import {
   fechaLarga,
   fechaVecina,
   franjasDelSemaforo,
+  historiaDeUnArea,
   hitosEnCurva,
   insumosDeLaTasa,
   lecturasDeLaTasa,
@@ -106,6 +108,11 @@ test("el día anterior y el siguiente no se salen del periodo", () => {
   assert.ok(dentroDelPeriodo("2026-11-30", PERIODO));
   assert.ok(!dentroDelPeriodo("2026-11-31x", PERIODO));
   assert.ok(!dentroDelPeriodo("2026-11-30", null));
+  const dias = diasDelPeriodo(PERIODO);
+  assert.equal(dias.length, 91);
+  assert.equal(dias[0], "2026-09-01");
+  assert.equal(dias[90], "2026-11-30");
+  assert.deepEqual(diasDelPeriodo(null), []);
 });
 
 test("el color del semáforo va a su clase; uno desconocido, en gris", () => {
@@ -296,6 +303,15 @@ test("las series de cada curva salen de las respuestas del contrato", () => {
   assert.deepEqual(tasa.banda, { bajo: [24.8], alto: [27.13] });
   assert.deepEqual(curvaDeContribucion([{ fecha: "2026-09-01", valor: 2.6 }]).series[0].valores, [2.6]);
   assert.deepEqual(curvaDeHistoria(null).fechas, []);
+  const conAreas = {
+    serie: [{ fecha: "2026-09-01", valor: 40, lectura_propia: 49, areas: { ECO: 49.5, POL: 47.6 } }],
+    hitos: [{ fecha: "2026-09-01", area: "ECO" }, { fecha: "2026-09-01", area: "POL" }],
+  };
+  const eco = historiaDeUnArea(conAreas, "ECO");
+  assert.deepEqual(eco.serie, [{ fecha: "2026-09-01", valor: 49.5 }]);
+  assert.deepEqual(eco.hitos.map((h) => h.area), ["ECO"], "solo los hitos de esa área");
+  assert.deepEqual(curvaDeHistoria(eco).series.map((s) => s.clave), ["valor"]);
+  assert.equal(historiaDeUnArea(null, "ECO"), null);
 });
 
 test("un rendimiento sin dato lo dice, nunca «NaN» ni «0,0 %»", () => {

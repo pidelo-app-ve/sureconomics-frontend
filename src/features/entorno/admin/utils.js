@@ -58,7 +58,7 @@ export const peso = (fraccion) => {
 };
 
 /** Un rendimiento anual: «34,3 % al año»; sin dato, `sinDato` (el de bolívares falta los días sin inflación publicada). */
-export const alAnio = (x, sinDato = "Sin dato para ese día") => (esNumero(x) ? `${porcentaje(x)} al año` : sinDato);
+export const alAnio = (x, sinDato = "Sin dato para ese día", dec = 1) => (esNumero(x) ? `${porcentaje(x, dec)} al año` : sinDato);
 
 /** Lo que se lee cuando un día no tiene tasa (`tasa: null` en el resumen, 404 en `/tasa`). */
 export const SIN_TASA = "Ese día no hay datos suficientes para calcular la tasa.";
@@ -112,6 +112,14 @@ export const sumarDias = (iso, n) => new Date(Date.parse(`${iso}T00:00:00Z`) + n
 /** Si `iso` es un día del periodo calculado (`{ desde, hasta }`). */
 export const dentroDelPeriodo = (iso, periodo) =>
   /^\d{4}-\d{2}-\d{2}$/.test(iso ?? "") && Boolean(periodo) && iso >= periodo.desde && iso <= periodo.hasta;
+
+/** Todos los días del periodo, del primero al último. */
+export const diasDelPeriodo = (periodo) => {
+  if (!dentroDelPeriodo(periodo?.desde, periodo) || !dentroDelPeriodo(periodo?.hasta, periodo)) return [];
+  const dias = [];
+  for (let f = periodo.desde; f <= periodo.hasta && dias.length < 4000; f = sumarDias(f, 1)) dias.push(f);
+  return dias;
+};
 
 /** El día anterior (`paso` −1) o siguiente (+1) dentro del periodo; `null` si se sale. */
 export const fechaVecina = (iso, paso, periodo) => {
@@ -423,6 +431,19 @@ export const curvaDeHistoria = (historia) => {
   }
   return { fechas, series, hitos: hitosEnCurva(historia?.hitos, fechas, valores) };
 };
+
+/**
+ * La historia de un área sacada de la del número general con `areas=1`: su valor de cada
+ * día y sus hitos (cada hito trae su área). Sin datos, `null`.
+ */
+export const historiaDeUnArea = (historia, id) =>
+  historia
+    ? {
+        area: id,
+        serie: (historia.serie ?? []).map((p) => ({ fecha: p.fecha, valor: esNumero(p.areas?.[id]) ? p.areas[id] : null })),
+        hitos: (historia.hitos ?? []).filter((h) => h.area === id),
+      }
+    : null;
 
 /** La curva de `/tasa/historia`: la tasa, su base y el rango como banda. */
 export const curvaDeTasa = (historia) => {

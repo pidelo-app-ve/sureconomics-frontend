@@ -1,8 +1,9 @@
 /**
  * Los pasos de la guía de la «Vista previa» del Termómetro (`admin/Termometro.jsx`).
  * Anclajes: `[data-tour-entorno="…"]`, en el orden de la página. Los pasos con
- * `abrirArea` abren la primera área (lo que explican tiene que verse). Los textos son
- * para la redacción: qué es cada cosa y para qué sirve, sin jerga.
+ * `abrirArea` abren la primera área y el de `abrirComparacion` enciende la comparación
+ * con una semana antes (lo que explican tiene que verse). Los textos son para la
+ * redacción: qué es cada cosa y para qué sirve, sin jerga.
  *
  * La guía en sí (`crearRecorrido`) está en `lib/guias/guiaEntorno.js`, con las demás. Solo
  * datos, sin importaciones: los lee también la prueba de las guías, en node.
@@ -13,18 +14,37 @@ export const PASOS_ENTORNO = [
     texto:
       "El Termómetro de Venezuela y la Tasa de Riesgo, tal como los calcula hoy el sistema. Es una vista previa: solo " +
       "la ve el equipo, para seguir cómo se mueven los números antes de enseñarlos al público. De arriba abajo: el " +
-      "día, los dos números, las seis áreas, la curva y la tasa por dentro.",
+      "tiempo, los dos números, las seis áreas, lo que cambió, la curva y la tasa por dentro.",
+  },
+  {
+    clave: "tiempo",
+    titulo: "Moverse por el tiempo",
+    texto:
+      "Todo lo de la página es del día que marca esta barra. Al arrastrarla, los números cambian al momento; el " +
+      "detalle (un área abierta, la tasa por dentro) llega en cuanto se suelta.",
+    puntos: [
+      "Reproducir: pasa por todos los días, del primero al último, para ver cómo se movió todo. Se para sola al final.",
+      "Las rayitas cobrizas bajo la barra: los días con un hito, un hecho grande.",
+      "Con el teclado: las flechas mueven un día; Inicio y Fin, al primero y al último.",
+    ],
   },
   {
     clave: "fecha",
-    titulo: "El día que se mira",
-    texto: "Todo lo de la página es de este día. Al cambiarlo, se recalcula la vista entera para esa fecha.",
+    titulo: "El día exacto",
     puntos: [
-      "Fecha: cualquier día con cálculo; fuera de ese periodo no deja elegir.",
+      "Fecha: escriba o elija cualquier día con cálculo; fuera de ese periodo no deja.",
       "Anterior y siguiente: un día atrás o adelante.",
       "Último día: vuelve al más reciente.",
-      "Método y cálculo: arriba se lee con qué versión del método se hizo y cuándo se calculó.",
+      "Método y cálculo: arriba, bajo el título, se lee con qué versión del método se hizo y cuándo se calculó.",
     ],
+  },
+  {
+    clave: "comparar",
+    titulo: "Comparar dos fechas",
+    texto:
+      "Elija con qué comparar: una semana antes, un mes antes, el inicio del periodo u otra fecha. Cada número dice " +
+      "entonces cuánto cambió, con su flecha: en verde si es a mejor y en rojo si es a peor. Ojo: en la tasa, bajar " +
+      "es mejorar.",
   },
   {
     clave: "general",
@@ -37,7 +57,7 @@ export const PASOS_ENTORNO = [
       "Incertidumbre: cuánto se puede mover el número de un día a otro; alta quiere decir que hay que leerlo con cuidado.",
       "Lectura propia: lo que dicen nuestras seis áreas. Es la parte grande del número; cuánto pesa va escrito en la tarjeta.",
       "Ancla de riesgo país: lo que dicen los mercados, sacado de la Tasa de Riesgo. Es la parte pequeña; su peso también va en la tarjeta.",
-      "La regla: la raya es el número general; la L, la lectura propia; la A, el ancla.",
+      "La escala: la raya gruesa es el número general; la L, la lectura propia; la A, el ancla. Con la comparación, la raya hueca es dónde estaba.",
     ],
   },
   {
@@ -62,6 +82,13 @@ export const PASOS_ENTORNO = [
       "Confianza: alta si el área se apoya en varias fuentes de datos, baja si se apoya en pocas.",
       "Al tocar una: se abre debajo, con todo lo que la mueve. Al tocarla otra vez, se cierra.",
     ],
+  },
+  {
+    clave: "minicurvas",
+    titulo: "La mini curva de cada área",
+    texto:
+      "Cómo se movió el área en todo el periodo. Las seis usan la misma escala, así que de un vistazo se ve cuál sube, " +
+      "cuál baja y cuál apenas se mueve. El punto de color es el día elegido; el aro, la fecha con que se compara.",
   },
   {
     clave: "componentes",
@@ -96,6 +123,14 @@ export const PASOS_ENTORNO = [
       "Las marcadas «Contexto» se guardan para entender el área, pero no mueven el número.",
   },
   {
+    clave: "cambios",
+    abrirComparacion: true,
+    titulo: "Qué cambió entre las dos fechas",
+    texto:
+      "Sale al comparar. Dice en una frase cómo se movieron el número general y la tasa, ordena las áreas de la que " +
+      "más se movió a la que menos y enseña los hitos de esas fechas: cada uno abre su ficha, para saber por qué.",
+  },
+  {
     clave: "historia",
     titulo: "La curva",
     puntos: [
@@ -115,6 +150,14 @@ export const PASOS_ENTORNO = [
       "Rendimiento mínimo: en dólares y en bolívares.",
       "Datos de entrada: las cifras con que se calculó, recogidas abajo.",
       "Curva: la tasa día a día, con su rango sombreado.",
+    ],
+  },
+  {
+    clave: "herramientas",
+    titulo: "Para comprobar los números",
+    puntos: [
+      "Ver más decimales: todos los números con dos decimales, para compararlos con el prototipo o con una hoja de cálculo.",
+      "Copiar números del día: copia el día elegido (número general, sus dos partes, la tasa, el rango, el rendimiento y las seis áreas) para pegarlo donde quiera.",
     ],
   },
   {

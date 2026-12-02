@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useState } from "react";
 import { useAuth } from "../../../context/AuthContext";
 import { CabeceraDePagina } from "../../../components/admin/CabeceraDePagina";
 import { RecorridoVista } from "../../../components/recorrido/RecorridoVista";
@@ -6,16 +7,20 @@ import { EmptyState, ErrorState, LoadingState } from "../../../ui";
 import { adminErrorMessage } from "../../../lib/adminErrorMessage";
 import { ancla, recorridoEntorno } from "../../../lib/guias/guiaEntorno";
 import { esEditor } from "../../../lib/menuDelPanel";
+import { Decimales } from "./decimales";
 import { fechaLarga, momento } from "./utils";
 import { useTermometro } from "./useTermometro";
 import { Areas } from "./components/Areas";
+import { BarraDelTiempo } from "./components/BarraDelTiempo";
 import { DetalleDeArea } from "./components/DetalleDeArea";
 import { FichaDeAsunto } from "./components/FichaDeAsunto";
+import { Herramientas } from "./components/Herramientas";
 import { Historia } from "./components/Historia";
 import { Protagonistas } from "./components/Protagonistas";
-import { SelectorDeFecha } from "./components/SelectorDeFecha";
+import { QueCambio } from "./components/QueCambio";
 import { TasaDesglosada } from "./components/TasaDesglosada";
 import "./termometro.css";
+import "./termometro-detalle.css";
 
 const TITULO = "Vista previa";
 const EXPLICA =
@@ -59,7 +64,7 @@ const DiaFallido = ({ resumen, fecha, onUltimo }) => {
         error={sinCalculo ? "Elija otro día o vuelva al último calculado." : adminErrorMessage(resumen.error)}
         onRetry={sinCalculo ? null : resumen.recargar}
       />
-      <button type="button" className="se-btn se-btn--secondary" onClick={onUltimo}>
+      <button type="button" className="se-ent-boton" onClick={onUltimo}>
         Ir al último día
       </button>
     </div>
@@ -69,80 +74,93 @@ const DiaFallido = ({ resumen, fecha, onUltimo }) => {
 DiaFallido.propTypes = { resumen: PropTypes.object.isRequired, fecha: PropTypes.string, onUltimo: PropTypes.func.isRequired };
 DiaFallido.defaultProps = { fecha: null };
 
+/**
+ * El día: los dos números, lo que cambió (con la comparación) y las seis áreas. Sale de
+ * las series al instante; lo que solo trae el resumen del servidor llega un poco después.
+ */
+const ElDia = ({ t }) => {
+  const { dia, antes, metodo, tiempo } = t;
+  if (!dia) return <LoadingState title="Cargando el día…" />;
+  return (
+    <div className="se-ent-dia" aria-busy={dia.pendiente}>
+      <Protagonistas dia={dia} antes={antes?.fecha === tiempo.comparada ? antes : null} metodo={metodo} comparada={tiempo.comparada} />
+      <Areas dia={dia} antes={antes} series={t.series} abierta={t.abierta} onAlternar={t.alternarArea} metodo={metodo} comparada={tiempo.comparada}>
+        <DetalleDeArea pedido={t.area} metodo={metodo} onAsunto={t.abrirAsunto} />
+      </Areas>
+      {antes && t.cambios ? (
+        <QueCambio dia={dia} antes={antes} cambios={t.cambios} comparada={tiempo.comparada} metodo={metodo} onAsunto={t.abrirAsunto} />
+      ) : null}
+    </div>
+  );
+};
+
+ElDia.propTypes = { t: PropTypes.object.isRequired };
+
 /** La página con datos: lo pide todo `useTermometro` y aquí solo se ordena. */
 const VistaDelTermometro = () => {
   const t = useTermometro();
-  const { resumen, metodologia, periodo } = t;
-  // Lo que dice el método (umbrales, ventanas, semáforo, catálogo). Si no llega, la página
-  // sigue y los textos se dicen sin esos números.
-  const metodo = metodologia.datos ?? null;
-  const areas = metodologia.datos?.areas ?? resumen.datos?.areas ?? [];
+  const [decimales, setDecimales] = useState(1);
+  const { resumen, metodo, periodo, tiempo, areas } = t;
   const nombresDeArea = Object.fromEntries(areas.map((a) => [a.id, a.nombre]));
-  const dato = resumen.datos
-    ? `Método ${resumen.datos.metodo_version} · calculado el ${momento(resumen.datos.actualizado)}`
-    : null;
+  const dato = resumen.datos ? `Método ${resumen.datos.metodo_version} · calculado el ${momento(resumen.datos.actualizado)}` : null;
+  const fallido = resumen.estado === "error" && periodo && (tiempo.pedida ?? periodo.hasta) === tiempo.vista;
+  const irAlUltimo = () => tiempo.irA(periodo.hasta, { inmediato: true });
 
   return (
-    <>
+    <Decimales.Provider value={decimales}>
       <CabeceraDePagina
         titulo={TITULO}
         explica={EXPLICA}
         dato={dato}
-        acciones={periodo ? <SelectorDeFecha fecha={t.fecha} periodo={periodo} onCambiar={t.elegirFecha} /> : null}
+        acciones={periodo ? <Herramientas dia={t.dia} decimales={decimales} onDecimales={setDecimales} /> : null}
         guia={recorridoEntorno}
       />
       {!periodo ? (
         <Arranque resumen={resumen} />
       ) : (
         <>
-          {resumen.estado === "error" ? (
-            <DiaFallido resumen={resumen} fecha={t.fecha} onUltimo={() => t.elegirFecha(periodo.hasta)} />
-          ) : (
-            <div className="se-ent-dia" aria-busy={resumen.estado === "cargando"}>
-              {resumen.datos ? (
-                <>
-                  <Protagonistas resumen={resumen.datos} metodo={metodo} />
-                  <Areas areas={resumen.datos.areas ?? []} abierta={t.abierta} onAlternar={t.alternarArea} metodo={metodo}>
-                    <DetalleDeArea pedido={t.area} metodo={metodo} onAsunto={t.abrirAsunto} />
-                  </Areas>
-                </>
-              ) : (
-                <LoadingState title="Cargando el día…" />
-              )}
-            </div>
-          )}
+          <BarraDelTiempo tiempo={tiempo} periodo={periodo} hitos={t.historia.datos?.hitos} />
+          {fallido ? <DiaFallido resumen={resumen} fecha={tiempo.vista} onUltimo={irAlUltimo} /> : <ElDia t={t} />}
           <Historia
             pedido={t.historia}
             areas={areas}
             curva={t.curva}
             onCurva={t.elegirCurva}
             metodo={metodo}
-            fecha={t.fecha}
-            onFecha={t.elegirFecha}
+            fecha={tiempo.vista}
+            comparada={tiempo.comparada}
+            onFecha={(f) => tiempo.irA(f, { inmediato: true })}
             onAsunto={t.abrirAsunto}
           />
-          <TasaDesglosada pedido={t.tasa} historia={t.historiaDeTasa} fecha={t.fecha} onFecha={t.elegirFecha} />
+          <TasaDesglosada
+            pedido={t.tasa}
+            historia={t.historiaDeTasa}
+            fecha={tiempo.vista}
+            comparada={tiempo.comparada}
+            onFecha={(f) => tiempo.irA(f, { inmediato: true })}
+          />
           <FichaDeAsunto
             abierto={Boolean(t.asunto)}
             pedido={t.ficha}
-            fecha={t.fecha}
-            esUltimo={t.fecha === periodo.hasta}
+            fecha={tiempo.pedida ?? periodo.hasta}
+            esUltimo={(tiempo.pedida ?? periodo.hasta) === periodo.hasta}
             metodo={metodo}
             nombresDeArea={nombresDeArea}
             onCerrar={t.cerrarAsunto}
           />
         </>
       )}
-    </>
+    </Decimales.Provider>
   );
 };
 
 /**
  * «Vista previa» (grupo «Termómetro» del panel): el termómetro y la Tasa de Riesgo que calcula el backend
  * (`/admin/entorno/...`, fase 1 del `PLAN-TERMOMETRO.md`), para seguirlos antes de
- * hacerlos públicos. De arriba abajo: el día, los dos números, las seis áreas (que se
- * abren ahí mismo), la curva con sus hitos, la tasa por dentro y el aviso; cada asunto
- * abre su ficha.
+ * hacerlos públicos. De arriba abajo: la barra del tiempo (deslizador, «Reproducir», fecha
+ * y «Comparar con»), los dos números, las seis áreas con su mini curva (que se abren ahí
+ * mismo), lo que cambió entre las dos fechas, la curva con sus hitos, la tasa por dentro y
+ * el aviso; cada asunto abre su ficha.
  *
  * Solo del panel (Editor y Admin); `routes.jsx` la carga aparte, con su `lazy`: nada de
  * esto entra en lo que descarga un lector.

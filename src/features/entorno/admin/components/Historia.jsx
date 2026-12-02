@@ -3,7 +3,8 @@ import { useState } from "react";
 import { ErrorState, LoadingState } from "../../../../ui";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
-import { bandaDe, curvaDeHistoria, esNumero, fechaCorta, nombreDeTipo, numero } from "../utils";
+import { useDecimales } from "../decimales";
+import { bandaDe, curvaDeHistoria, esNumero, fechaCorta, historiaDeUnArea, nombreDeTipo, numero } from "../utils";
 import { BotonDeAsunto, LeyendaDeRelaciones, Relacion, TipoDeHecho } from "./BotonDeAsunto";
 import { Curva } from "./Curva";
 import { METODO } from "./Protagonistas";
@@ -52,19 +53,24 @@ ListaDeHitos.defaultProps = { metodo: null };
 
 /**
  * La curva histórica: el número general con la lectura propia de fondo y los hitos, o la
- * curva de un área (`curva`, el id; vacío, la general). Tocar un punto lleva a ese día.
+ * curva de un área (`curva`, el id; vacío, la general), sacada de la misma respuesta
+ * (`/historia?areas=1`) sin pedir otra. Tocar un punto lleva a ese día; con la comparación,
+ * se marcan las dos fechas y el tramo entre ellas.
  */
-export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, onFecha, onAsunto }) => {
+export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, comparada, onFecha, onAsunto }) => {
+  const dec = useDecimales();
   const semaforo = metodo?.semaforo ?? null;
   const nombreDe = (id) => areas.find((a) => a.id === id)?.nombre ?? id;
-  const datos = pedido.datos ? curvaDeHistoria(pedido.datos) : null;
+  const historia = curva ? historiaDeUnArea(pedido.datos, curva) : pedido.datos;
+  const datos = historia ? curvaDeHistoria(historia) : null;
   const titulo = curva ? `Curva de ${nombreDe(curva)}` : "Curva del número general";
   const describir = (i) => {
     const valor = datos.series[datos.series.length - 1].valores[i];
-    const lineas = [`${curva ? nombreDe(curva) : "General"}: ${numero(valor)} · ${bandaDe(valor, semaforo)?.banda ?? ""}`];
-    if (!curva && datos.series.length > 1) lineas.push(`Lectura propia: ${numero(datos.series[0].valores[i])}`);
+    const banda = bandaDe(valor, semaforo)?.banda;
+    const lineas = [`${curva ? nombreDe(curva) : "General"}: ${numero(valor, dec)}${banda ? ` · ${banda}` : ""}`];
+    if (!curva && datos.series.length > 1) lineas.push(`Lectura propia: ${numero(datos.series[0].valores[i], dec)}`);
     const delDia = datos.hitos.find((h) => h.i === i);
-    if (delDia) lineas.push(...delDia.hitos.map((h) => `◆ ${h.asunto?.nombre ?? h.tipo}`));
+    if (delDia) lineas.push(...delDia.hitos.map((h) => `Hito: ${h.asunto?.nombre ?? h.tipo}`));
     return lineas;
   };
 
@@ -97,6 +103,7 @@ export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, onFecha
             {!curva ? <li className="se-ent-leyenda__propia">Lectura propia</li> : null}
             {datos.hitos.length ? <li className="se-ent-leyenda__hito">Hito</li> : null}
             <li className="se-ent-leyenda__elegida">Día elegido</li>
+            {comparada ? <li className="se-ent-leyenda__comparada">Fecha comparada</li> : null}
           </ul>
           <Curva
             fechas={datos.fechas}
@@ -104,11 +111,12 @@ export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, onFecha
             franjas={semaforo}
             hitos={datos.hitos}
             fechaElegida={fecha}
+            fechaComparada={comparada}
             onElegir={onFecha}
             etiqueta={`${titulo}, del ${fechaCorta(datos.fechas[0], true)} al ${fechaCorta(datos.fechas[datos.fechas.length - 1], true)}`}
             describir={describir}
           />
-          <ListaDeHitos hitos={pedido.datos.hitos ?? []} metodo={metodo} onAsunto={onAsunto} />
+          <ListaDeHitos hitos={historia.hitos ?? []} metodo={metodo} onAsunto={onAsunto} />
         </div>
       )}
     </section>
@@ -122,8 +130,9 @@ Historia.propTypes = {
   onCurva: PropTypes.func.isRequired,
   metodo: METODO,
   fecha: PropTypes.string,
+  comparada: PropTypes.string,
   onFecha: PropTypes.func.isRequired,
   onAsunto: PropTypes.func.isRequired,
 };
 
-Historia.defaultProps = { metodo: null, fecha: null };
+Historia.defaultProps = { metodo: null, fecha: null, comparada: null };

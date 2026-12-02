@@ -28,16 +28,18 @@ const useAncho = () => {
  * - `banda`: un relleno entre dos listas (el rango de la tasa). `franjas`: el semáforo de
  *   fondo. `hitos`: rombos (`hitosEnCurva`). `cero`: la línea del cero.
  * - `fechaElegida` se marca con una raya; con `onElegir`, tocar un punto (o Intro) elige ese día.
+ * - `fechaComparada`, con una raya discontinua, y el tramo entre las dos, sombreado.
  *
  * Con el teclado: se entra con Tab, las flechas recorren los días (Inicio y Fin, los
  * extremos) y el globo dice la fecha y los valores, que también lee el lector de pantalla.
  */
-export const Curva = ({ fechas, series, banda, franjas, hitos, cero, fechaElegida, onElegir, alto, etiqueta, describir }) => {
+export const Curva = ({ fechas, series, banda, franjas, hitos, cero, fechaElegida, fechaComparada, onElegir, alto, etiqueta, describir }) => {
   const [ref, ancho] = useAncho();
   const [activo, setActivo] = useState(null);
   const listo = ancho > 0 && fechas.length > 0;
   const c = listo ? prepararCurva({ fechas, series, banda, ancho, alto, incluirCero: cero }) : null;
   const elegida = fechas.indexOf(fechaElegida);
+  const comparada = fechaComparada ? fechas.indexOf(fechaComparada) : -1;
   const decimales = c?.eje.marcas.some((m) => !Number.isInteger(m)) ? 1 : 0;
 
   const indiceDe = (e) => c.indiceEn(e.clientX - e.currentTarget.getBoundingClientRect().left);
@@ -92,6 +94,15 @@ export const Curva = ({ fechas, series, banda, franjas, hitos, cero, fechaElegid
           {cero && c.eje.min < 0 && c.eje.max > 0 ? (
             <line className="se-ent-curva__cero" x1={c.margen.izquierda} x2={ancho - c.margen.derecha} y1={c.y(0)} y2={c.y(0)} />
           ) : null}
+          {comparada >= 0 && elegida >= 0 ? (
+            <rect
+              className="se-ent-curva__tramo"
+              x={Math.min(c.x(comparada), c.x(elegida))}
+              width={Math.abs(c.x(elegida) - c.x(comparada))}
+              y={c.margen.arriba}
+              height={alto - c.margen.arriba - c.margen.abajo}
+            />
+          ) : null}
           {c.relleno ? <path className="se-ent-curva__banda" d={c.relleno} /> : null}
           {c.trazos.map((t) => (
             <path key={t.clave} className={`se-ent-curva__linea se-ent-curva__linea--${t.clave}`} d={t.d} />
@@ -107,6 +118,9 @@ export const Curva = ({ fechas, series, banda, franjas, hitos, cero, fechaElegid
               transform={`rotate(45 ${c.x(h.i)} ${c.y(h.valor)})`}
             />
           ))}
+          {comparada >= 0 ? (
+            <line className="se-ent-curva__comparada" x1={c.x(comparada)} x2={c.x(comparada)} y1={c.margen.arriba} y2={alto - c.margen.abajo} />
+          ) : null}
           {elegida >= 0 ? (
             <line className="se-ent-curva__elegida" x1={c.x(elegida)} x2={c.x(elegida)} y1={c.margen.arriba} y2={alto - c.margen.abajo} />
           ) : null}
@@ -146,6 +160,7 @@ Curva.propTypes = {
   hitos: PropTypes.array,
   cero: PropTypes.bool,
   fechaElegida: PropTypes.string,
+  fechaComparada: PropTypes.string,
   onElegir: PropTypes.func,
   alto: PropTypes.number,
   etiqueta: PropTypes.string.isRequired,
@@ -158,6 +173,7 @@ Curva.defaultProps = {
   hitos: null,
   cero: false,
   fechaElegida: null,
+  fechaComparada: null,
   onElegir: null,
   alto: 240,
 };

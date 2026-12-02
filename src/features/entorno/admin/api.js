@@ -18,8 +18,11 @@ export const getResumen = (fecha) => pedir("/resumen", { fecha });
 /** Un área por dentro: componentes con sus capas, los asuntos que la mueven y sus publicaciones. */
 export const getArea = (id, fecha) => pedir(`/areas/${encodeURIComponent(id)}`, { fecha });
 
-/** La curva del número general (con la lectura propia y el ancla) o, con `area`, la de un área; y sus hitos. */
-export const getHistoria = (area) => pedir("/historia", { area });
+/**
+ * La curva del número general día a día, con la lectura propia, el ancla, la incertidumbre y
+ * las seis áreas de cada día (`areas=1`); o, con `area`, la de un área. Y sus hitos.
+ */
+export const getHistoria = (area = "") => pedir("/historia", area ? { area } : { areas: 1 });
 
 /** Un asunto en un día: su estado de ese día, sus pasos hasta entonces y su impulso de cada día. */
 export const getAsunto = (slug, fecha) => pedir(`/asuntos/${encodeURIComponent(slug)}`, { fecha });

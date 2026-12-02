@@ -1,8 +1,12 @@
 import PropTypes from "prop-types";
 import { ancla } from "../../../../lib/guias/guiaLectura";
+import { FORMATO_META } from "../../../../lib/pieza";
 import { CIFRAS, enlaceDePublicacion, firmaDePublicacion } from "../lecturaUtils";
 import { fechaCorta, numero } from "../utils";
 import { HechoLeido } from "./HechoLeido";
+
+/** La sección del sitio donde vive cada formato («noticia» → «noticias»). */
+const seccionDe = (formato) => FORMATO_META[formato]?.slug;
 
 const ESTADOS_DE_LECTURA = { ajena: "No trata de Venezuela: no entra al termómetro.", error: "La IA no pudo leerla." };
 
@@ -30,7 +34,7 @@ Cifras.propTypes = { cifras: PropTypes.array.isRequired };
  * lista, donde se para la guía.
  */
 export const PublicacionLeida = ({ publicacion, areas, primera, ocupado, onAprobar, onCorregir, onDescartar }) => {
-  const enlace = enlaceDePublicacion(publicacion);
+  const enlace = enlaceDePublicacion(publicacion, seccionDe);
   const firma = firmaDePublicacion(publicacion);
   const primerHecho = publicacion.evidencias.find((e) => !e.sin_hecho)?.id;
   return (

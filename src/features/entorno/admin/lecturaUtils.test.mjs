@@ -63,7 +63,13 @@ test("las cifras se leen en español", () => {
 });
 
 test("una publicación solo enlaza a una dirección segura", () => {
-  assert.equal(enlaceDePublicacion({ origen: "propia", url: "/la-pieza" }), "/la-pieza");
+  // De una pieza propia se guarda «/slug»: la sección la pone su formato (sin ella, «/slug» da 404).
+  const seccionDe = (formato) => ({ noticia: "noticias", articulo: "articulos" })[formato];
+  assert.equal(enlaceDePublicacion({ origen: "propia", formato: "noticia", url: "/la-pieza" }, seccionDe), "/noticias/la-pieza");
+  assert.equal(enlaceDePublicacion({ origen: "propia", formato: "articulo", url: "/la-pieza" }, seccionDe), "/articulos/la-pieza");
+  assert.equal(enlaceDePublicacion({ origen: "propia", formato: "otro", url: "/la-pieza" }, seccionDe), null);
+  assert.equal(enlaceDePublicacion({ origen: "propia", formato: "noticia", url: "/la-pieza" }), null);
+  assert.equal(enlaceDePublicacion({ origen: "propia", formato: "noticia", url: "/noticias/la-pieza" }, seccionDe), "/noticias/la-pieza");
   assert.equal(enlaceDePublicacion({ origen: "externa", url: "https://medio.example/nota" }), "https://medio.example/nota");
   assert.equal(enlaceDePublicacion({ origen: "externa", url: "javascript:alert(1)" }), null);
   assert.equal(enlaceDePublicacion({ origen: "propia", url: "//otro.example" }), null);

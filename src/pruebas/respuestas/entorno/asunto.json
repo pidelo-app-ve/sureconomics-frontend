@@ -1,0 +1,438 @@
+{
+  "_origen": "Hecha el 2-dic-2026 con los datos del prototipo del kit (calc_proto.js sobre datos_proto.js y las semillas), con la forma de docs/termometro/CONTRATO-FASE-1.md: GET /admin/entorno/asuntos/licencias-ofac -> 200. El backend de la fase 1 aún no existía; cuando exista, se graba de él.",
+  "respuesta": {
+    "success": true,
+    "data": {
+      "metodo_version": "1.1",
+      "actualizado": "2026-12-02T10:00:00+00:00",
+      "asunto": {
+        "slug": "licencias-ofac",
+        "nombre": "Licencias OFAC petroleras y mineras",
+        "origen": "prototipo",
+        "tipo": {
+          "codigo": "P13",
+          "nombre": "Licencia general o flexibilización de sanciones",
+          "puntos": 6,
+          "duracion": "larga",
+          "incertidumbre": "medio"
+        },
+        "areas": [
+          "POL"
+        ],
+        "alcance": "sectorial",
+        "estado": "vigente",
+        "certeza_nivel": "oficial"
+      },
+      "estados": [
+        {
+          "fecha": "2026-09-02",
+          "relacion": "abre",
+          "estado": "vigente",
+          "alcance": null,
+          "certeza_nivel": "oficial",
+          "tipo": null,
+          "nota": null,
+          "publicacion": {
+            "titulo": "OFAC añade el carbón a las licencias mineras (GL 51D, 54C, 55A)",
+            "fuente": "Agora Latam",
+            "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+          }
+        },
+        {
+          "fecha": "2026-09-14",
+          "relacion": "continua",
+          "estado": null,
+          "alcance": null,
+          "certeza_nivel": null,
+          "tipo": null,
+          "nota": null,
+          "publicacion": {
+            "titulo": "OFAC emite la Licencia General 52C sobre PDVSA",
+            "fuente": "Agora Latam",
+            "url": "https://www.agoralatam.com/insights/ofac-venezuela-sanctions-october-2026-update"
+          }
+        },
+        {
+          "fecha": "2026-09-28",
+          "relacion": "continua",
+          "estado": null,
+          "alcance": null,
+          "certeza_nivel": null,
+          "tipo": null,
+          "nota": null,
+          "publicacion": {
+            "titulo": "OFAC amplía licencias petroleras y petroquímicas (GL 46E, 48D, 49B)",
+            "fuente": "El Diario",
+            "url": "https://eldiario.com/2026/09/28/ofac-amplia-operaciones-petroleo-venezuela/"
+          }
+        }
+      ],
+      "contribucion": [
+        {
+          "fecha": "2026-09-01",
+          "valor": 0
+        },
+        {
+          "fecha": "2026-09-02",
+          "valor": 3.5999999999999996
+        },
+        {
+          "fecha": "2026-09-03",
+          "valor": 3.5930818569970353
+        },
+        {
+          "fecha": "2026-09-04",
+          "valor": 3.586190303273298
+        },
+        {
+          "fecha": "2026-09-05",
+          "valor": 3.5793252366352126
+        },
+        {
+          "fecha": "2026-09-06",
+          "valor": 3.5724865552819756
+        },
+        {
+          "fecha": "2026-09-07",
+          "valor": 3.5656741578040467
+        },
+        {
+          "fecha": "2026-09-08",
+          "valor": 3.5588879431816425
+        },
+        {
+          "fecha": "2026-09-09",
+          "valor": 3.552127810783242
+        },
+        {
+          "fecha": "2026-09-10",
+          "valor": 3.5453936603640916
+        },
+        {
+          "fecha": "2026-09-11",
+          "valor": 3.5386853920647217
+        },
+        {
+          "fecha": "2026-09-12",
+          "valor": 3.532002906409461
+        },
+        {
+          "fecha": "2026-09-13",
+          "valor": 3.525346104304966
+        },
+        {
+          "fecha": "2026-09-14",
+          "valor": 3.5999999999999996
+        },
+        {
+          "fecha": "2026-09-15",
+          "valor": 3.5930818569970353
+        },
+        {
+          "fecha": "2026-09-16",
+          "valor": 3.586190303273298
+        },
+        {
+          "fecha": "2026-09-17",
+          "valor": 3.5793252366352126
+        },
+        {
+          "fecha": "2026-09-18",
+          "valor": 3.5724865552819756
+        },
+        {
+          "fecha": "2026-09-19",
+          "valor": 3.5656741578040467
+        },
+        {
+          "fecha": "2026-09-20",
+          "valor": 3.5588879431816425
+        },
+        {
+          "fecha": "2026-09-21",
+          "valor": 3.552127810783242
+        },
+        {
+          "fecha": "2026-09-22",
+          "valor": 3.5453936603640916
+        },
+        {
+          "fecha": "2026-09-23",
+          "valor": 3.5386853920647217
+        },
+        {
+          "fecha": "2026-09-24",
+          "valor": 3.532002906409461
+        },
+        {
+          "fecha": "2026-09-25",
+          "valor": 3.525346104304966
+        },
+        {
+          "fecha": "2026-09-26",
+          "valor": 3.5187148870387492
+        },
+        {
+          "fecha": "2026-09-27",
+          "valor": 3.512109156277717
+        },
+        {
+          "fecha": "2026-09-28",
+          "valor": 3.5999999999999996
+        },
+        {
+          "fecha": "2026-09-29",
+          "valor": 3.5930818569970353
+        },
+        {
+          "fecha": "2026-09-30",
+          "valor": 3.586190303273298
+        },
+        {
+          "fecha": "2026-10-01",
+          "valor": 3.5793252366352126
+        },
+        {
+          "fecha": "2026-10-02",
+          "valor": 3.5724865552819756
+        },
+        {
+          "fecha": "2026-10-03",
+          "valor": 3.5656741578040467
+        },
+        {
+          "fecha": "2026-10-04",
+          "valor": 3.5588879431816425
+        },
+        {
+          "fecha": "2026-10-05",
+          "valor": 3.552127810783242
+        },
+        {
+          "fecha": "2026-10-06",
+          "valor": 3.5453936603640916
+        },
+        {
+          "fecha": "2026-10-07",
+          "valor": 3.5386853920647217
+        },
+        {
+          "fecha": "2026-10-08",
+          "valor": 3.532002906409461
+        },
+        {
+          "fecha": "2026-10-09",
+          "valor": 3.525346104304966
+        },
+        {
+          "fecha": "2026-10-10",
+          "valor": 3.5187148870387492
+        },
+        {
+          "fecha": "2026-10-11",
+          "valor": 3.512109156277717
+        },
+        {
+          "fecha": "2026-10-12",
+          "valor": 3.505528814066709
+        },
+        {
+          "fecha": "2026-10-13",
+          "valor": 3.498973762827048
+        },
+        {
+          "fecha": "2026-10-14",
+          "valor": 3.492443905355091
+        },
+        {
+          "fecha": "2026-10-15",
+          "valor": 3.48593914482079
+        },
+        {
+          "fecha": "2026-10-16",
+          "valor": 3.479459384766253
+        },
+        {
+          "fecha": "2026-10-17",
+          "valor": 3.4730045291043177
+        },
+        {
+          "fecha": "2026-10-18",
+          "valor": 3.4665744821171223
+        },
+        {
+          "fecha": "2026-10-19",
+          "valor": 3.4601691484546904
+        },
+        {
+          "fecha": "2026-10-20",
+          "valor": 3.4537884331335125
+        },
+        {
+          "fecha": "2026-10-21",
+          "valor": 3.4474322415351426
+        },
+        {
+          "fecha": "2026-10-22",
+          "valor": 3.4411004794047897
+        },
+        {
+          "fecha": "2026-10-23",
+          "valor": 3.4347930528499253
+        },
+        {
+          "fecha": "2026-10-24",
+          "valor": 3.428509868338887
+        },
+        {
+          "fecha": "2026-10-25",
+          "valor": 3.422250832699494
+        },
+        {
+          "fecha": "2026-10-26",
+          "valor": 3.4160158531176643
+        },
+        {
+          "fecha": "2026-10-27",
+          "valor": 3.4098048371360385
+        },
+        {
+          "fecha": "2026-10-28",
+          "valor": 3.40361769265261
+        },
+        {
+          "fecha": "2026-10-29",
+          "valor": 3.3974543279193576
+        },
+        {
+          "fecha": "2026-10-30",
+          "valor": 3.391314651540885
+        },
+        {
+          "fecha": "2026-10-31",
+          "valor": 3.3851985724730667
+        },
+        {
+          "fecha": "2026-11-01",
+          "valor": 3.379106000021698
+        },
+        {
+          "fecha": "2026-11-02",
+          "valor": 3.373036843841148
+        },
+        {
+          "fecha": "2026-11-03",
+          "valor": 3.3669910139330232
+        },
+        {
+          "fecha": "2026-11-04",
+          "valor": 3.360968420644829
+        },
+        {
+          "fecha": "2026-11-05",
+          "valor": 3.3549689746686444
+        },
+        {
+          "fecha": "2026-11-06",
+          "valor": 3.348992587039794
+        },
+        {
+          "fecha": "2026-11-07",
+          "valor": 3.3430391691355306
+        },
+        {
+          "fecha": "2026-11-08",
+          "valor": 3.337108632673722
+        },
+        {
+          "fecha": "2026-11-09",
+          "valor": 3.33120088971154
+        },
+        {
+          "fecha": "2026-11-10",
+          "valor": 3.325315852644156
+        },
+        {
+          "fecha": "2026-11-11",
+          "valor": 3.319453434203444
+        },
+        {
+          "fecha": "2026-11-12",
+          "valor": 3.313613547456686
+        },
+        {
+          "fecha": "2026-11-13",
+          "valor": 3.3077961058052803
+        },
+        {
+          "fecha": "2026-11-14",
+          "valor": 3.3020010229834615
+        },
+        {
+          "fecha": "2026-11-15",
+          "valor": 3.2962282130570175
+        },
+        {
+          "fecha": "2026-11-16",
+          "valor": 3.2904775904220185
+        },
+        {
+          "fecha": "2026-11-17",
+          "valor": 3.284749069803544
+        },
+        {
+          "fecha": "2026-11-18",
+          "valor": 3.2790425662544225
+        },
+        {
+          "fecha": "2026-11-19",
+          "valor": 3.2733579951539666
+        },
+        {
+          "fecha": "2026-11-20",
+          "valor": 3.267695272206724
+        },
+        {
+          "fecha": "2026-11-21",
+          "valor": 3.2620543134412237
+        },
+        {
+          "fecha": "2026-11-22",
+          "valor": 3.256435035208731
+        },
+        {
+          "fecha": "2026-11-23",
+          "valor": 3.2508373541820075
+        },
+        {
+          "fecha": "2026-11-24",
+          "valor": 3.2452611873540773
+        },
+        {
+          "fecha": "2026-11-25",
+          "valor": 3.239706452036994
+        },
+        {
+          "fecha": "2026-11-26",
+          "valor": 3.2341730658606145
+        },
+        {
+          "fecha": "2026-11-27",
+          "valor": 3.228660946771379
+        },
+        {
+          "fecha": "2026-11-28",
+          "valor": 3.223170013031093
+        },
+        {
+          "fecha": "2026-11-29",
+          "valor": 3.217700183215715
+        },
+        {
+          "fecha": "2026-11-30",
+          "valor": 3.212251376214151
+        }
+      ]
+    }
+  }
+}

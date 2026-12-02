@@ -1,0 +1,228 @@
+{
+  "_origen": "Hecha el 2-dic-2026 con los datos del prototipo del kit (calc_proto.js sobre datos_proto.js y las semillas), con la forma de docs/termometro/CONTRATO-FASE-1.md: GET /admin/entorno/resumen -> 200. El backend de la fase 1 aún no existía; cuando exista, se graba de él.",
+  "respuesta": {
+    "success": true,
+    "data": {
+      "fecha": "2026-11-30",
+      "metodo_version": "1.1",
+      "actualizado": "2026-12-02T10:00:00+00:00",
+      "periodo": {
+        "desde": "2026-09-01",
+        "hasta": "2026-11-30"
+      },
+      "general": {
+        "valor": 43.54262320604423,
+        "banda": "Desfavorable",
+        "color": "naranja",
+        "tendencia": {
+          "cambio_7d": -0.9960062991304213,
+          "flecha": "estable"
+        },
+        "incertidumbre": 25.00768448167006
+      },
+      "lectura_propia": 53.085561543091174,
+      "ancla_riesgo_pais": {
+        "valor": 14.913808194903389,
+        "peso": 0.25
+      },
+      "areas": [
+        {
+          "id": "ECO",
+          "nombre": "Económico",
+          "peso": 0.3,
+          "valor": 49.844943261115134,
+          "banda": "Neutral",
+          "color": "amarillo",
+          "tendencia": {
+            "cambio_7d": -3.616348547098255,
+            "flecha": "baja"
+          },
+          "incertidumbre": 47.156104491003795,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "reestructuracion-deuda",
+              "nombre": "Reestructuración de la deuda",
+              "aporte": 4.844041922663902
+            },
+            {
+              "slug": "ley-endeudamiento",
+              "nombre": "Ley de Endeudamiento Complementario",
+              "aporte": -1.9847147529344311
+            },
+            {
+              "slug": "inversion-repsol-eni",
+              "nombre": "Inversión de Repsol y Eni (USD 2.000 millones)",
+              "aporte": 0.8020669472847498
+            }
+          ]
+        },
+        {
+          "id": "POL",
+          "nombre": "Político",
+          "peso": 0.25,
+          "valor": 58.21084735517353,
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "tendencia": {
+            "cambio_7d": -1.3342331465955795,
+            "flecha": "estable"
+          },
+          "incertidumbre": 16.25138634640599,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "licencias-ofac",
+              "nombre": "Licencias OFAC petroleras y mineras",
+              "aporte": 3.212251376214151
+            },
+            {
+              "slug": "dialogo-politico",
+              "nombre": "Diálogo político",
+              "aporte": 2.7669485807578176
+            },
+            {
+              "slug": "marcha-trabajadores",
+              "nombre": "Bloqueo de la marcha de trabajadores a Miraflores",
+              "aporte": -2.0803920047917277
+            }
+          ]
+        },
+        {
+          "id": "LEG",
+          "nombre": "Legal",
+          "peso": 0.2,
+          "valor": 57.07986251905556,
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "tendencia": {
+            "cambio_7d": -0.08580747010438472,
+            "flecha": "estable"
+          },
+          "incertidumbre": 2.507346431903082,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "fallo-bonos-2020",
+              "nombre": "Fallo que confirma la validez de los bonos PDVSA 2020",
+              "aporte": 2.252737333347799
+            },
+            {
+              "slug": "reforma-tributaria",
+              "nombre": "Reforma tributaria y paquete de siete leyes",
+              "aporte": 2.1784635148044833
+            },
+            {
+              "slug": "factura-digital",
+              "nombre": "Factura digital y máquinas fiscales opcionales",
+              "aporte": 1.8572439828530727
+            }
+          ]
+        },
+        {
+          "id": "SOC",
+          "nombre": "Social",
+          "peso": 0.15,
+          "valor": 48.58316769032186,
+          "banda": "Neutral",
+          "color": "amarillo",
+          "tendencia": {
+            "cambio_7d": 1.1872055801305734,
+            "flecha": "estable"
+          },
+          "incertidumbre": 26.339992510166432,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "visita-oms",
+              "nombre": "Visita del director general de la OMS",
+              "aporte": 1.931872657849691
+            },
+            {
+              "slug": "sequia-caroni",
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "aporte": -1.2893703084395791
+            },
+            {
+              "slug": "paro-docentes-salud",
+              "nombre": "Paro nacional de docentes, salud y universidades",
+              "aporte": -1.0499999999999998
+            }
+          ]
+        },
+        {
+          "id": "TEC",
+          "nombre": "Tecnológico",
+          "peso": 0.05,
+          "valor": 50.71010169437365,
+          "banda": "Neutral",
+          "color": "amarillo",
+          "tendencia": {
+            "cambio_7d": -0.7006627339594189,
+            "flecha": "estable"
+          },
+          "incertidumbre": 24.723227540775873,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "starlink",
+              "nombre": "Autorización de Starlink",
+              "aporte": 2.7277983292949726
+            },
+            {
+              "slug": "kontigo",
+              "nombre": "Sudeban ordena cortar relación con Kontigo",
+              "aporte": -1.364144909859358
+            },
+            {
+              "slug": "cashea",
+              "nombre": "Fallas de pago de Cashea",
+              "aporte": -1.1756215693363772
+            }
+          ]
+        },
+        {
+          "id": "ECL",
+          "nombre": "Ecológico",
+          "peso": 0.05,
+          "valor": 46.80827967770369,
+          "banda": "Neutral",
+          "color": "amarillo",
+          "tendencia": {
+            "cambio_7d": -0.7086350872584646,
+            "flecha": "estable"
+          },
+          "incertidumbre": 22.18754015646106,
+          "confianza": "media",
+          "asuntos_principales": [
+            {
+              "slug": "sequia-caroni",
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "aporte": -1.2893703084395791
+            },
+            {
+              "slug": "explosion-amuay",
+              "nombre": "Explosión en la refinería de Amuay",
+              "aporte": -0.4812401683708499
+            },
+            {
+              "slug": "derrames-zulia",
+              "nombre": "Derrames en el Lago de Maracaibo",
+              "aporte": -0.42
+            }
+          ]
+        }
+      ],
+      "tasa": {
+        "valor": 25.13231679998456,
+        "rango": [
+          23.062051965509156,
+          27.071975700669807
+        ],
+        "base": 25.185341099314755,
+        "rendimiento_minimo_usd": 34.25531679998456,
+        "cambio_7d": 0.8564983662381174
+      }
+    }
+  }
+}

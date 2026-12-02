@@ -1,0 +1,46 @@
+{
+  "_origen": "Hecha el 2-dic-2026 con los datos del prototipo del kit (calc_proto.js sobre datos_proto.js y las semillas), con la forma de docs/termometro/CONTRATO-FASE-1.md: GET /admin/entorno/tasa -> 200. El backend de la fase 1 aún no existía; cuando exista, se graba de él.",
+  "respuesta": {
+    "success": true,
+    "data": {
+      "fecha": "2026-11-30",
+      "metodo_version": "1.1",
+      "actualizado": "2026-12-02T10:00:00+00:00",
+      "tasa": 25.13231679998456,
+      "base": 25.185341099314755,
+      "rango": [
+        23.062051965509156,
+        27.071975700669807
+      ],
+      "cambio_7d": 0.8564983662381174,
+      "lecturas": {
+        "fundamentos": 27.125,
+        "mercado": 23.11507626483935,
+        "financiamiento_local": null,
+        "inversores": 24.8
+      },
+      "pesos": {
+        "fundamentos": 0.35,
+        "mercado": 0.3,
+        "financiamiento_local": 0.2,
+        "inversores": 0.15
+      },
+      "ajuste_entorno": -0.18052429933019454,
+      "ajuste_moneda": 0.1275000000000002,
+      "rendimiento_minimo_usd": 34.25531679998456,
+      "rendimiento_bolivares": 521.6151512807053,
+      "insumos": {
+        "diferencial_calificacion_pp": 17.5,
+        "embi_pb": 4473,
+        "factor_correccion": 0.3333993388984711,
+        "costo_local_pct": null,
+        "tasa_sin_riesgo_pct": 4.923,
+        "prima_inversores_pct": 29,
+        "lectura_propia": 53.085561543091174,
+        "lectura_propia_promedio_12m": 52.363464345770396,
+        "brecha_pct": 16.6,
+        "brecha_mediana_12m": 15.75
+      }
+    }
+  }
+}

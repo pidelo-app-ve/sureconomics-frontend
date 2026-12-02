@@ -14,7 +14,7 @@ const TEXTO_DEL_GRUPO = {
   automatico: "Lo que llega solo y aquí se revisa: titulares en caliente, los avisos de noticias, el resumen diario, la cinta de mercado, el canal de YouTube, las redes y el béisbol.",
   comercial: "Lo que se vende: la publicidad (con el mapa de dónde sale cada anuncio), el boletín Entorno en Viñetas y su lista, y los cursos de Educación.",
   lectores: "Quién lee y cómo participa: la audiencia, las cuentas de lectores y los juegos.",
-  termometro: "El Termómetro de Venezuela y la Tasa de Riesgo en vista previa: cómo se mueven día a día, con sus seis áreas y los asuntos que los mueven, antes de enseñarlos al público.",
+  termometro: "El Termómetro de Venezuela y la Tasa de Riesgo en vista previa: cómo se mueven día a día, con sus seis áreas y los asuntos que los mueven, antes de enseñarlos al público. Y lo que la IA lee en cada noticia, con lo que espera revisión.",
   sistema: "Los temas y los lugares con que se clasifica todo, las cuentas del equipo (solo las ve el admin) y su perfil.",
 };
 

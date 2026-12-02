@@ -35,3 +35,25 @@ export const getHistoriaDeTasa = () => pedir("/tasa/historia");
 
 /** El método vigente: versión, áreas, componentes, catálogo, semáforo y ancla. */
 export const getMetodologia = () => pedir("/metodologia");
+
+// —— La lectura de noticias (fase 3): qué leyó la IA de cada pieza y la cola de revisión ——
+
+/**
+ * El estado de la lectura (encendida, IA, gasto y contadores) y las publicaciones leídas de
+ * una `vista` («revisar», «aplicadas», «contexto», «descartadas» o «todas»), por páginas.
+ */
+export const getLectura = (vista, pagina = 1) => pedir("/lectura", { vista, pagina });
+
+/** Lo que puede elegir quien corrige un hecho: tipos, asuntos abiertos y las listas cerradas. */
+export const getOpcionesDeRevision = () => pedir("/lectura/opciones");
+
+const mandar = async (ruta, method, json) => unwrapEntity(await adminRequest(`${RAIZ}${ruta}`, { method, json }));
+
+/** Aprueba un hecho pendiente; `cambios` lleva solo lo que se corrigió (o nada). */
+export const aprobarHecho = (id, cambios = {}) => mandar(`/lectura/evidencias/${encodeURIComponent(id)}/aprobar`, "POST", cambios);
+
+/** Descarta un hecho pendiente, con su motivo si lo hay. */
+export const descartarHecho = (id, motivo = "") => mandar(`/lectura/evidencias/${encodeURIComponent(id)}/descartar`, "POST", { motivo });
+
+/** Enciende o apaga la lectura automática (solo el Admin). Devuelve el estado nuevo. */
+export const encenderLectura = (activa) => mandar("/lectura/activa", "PUT", { activa });

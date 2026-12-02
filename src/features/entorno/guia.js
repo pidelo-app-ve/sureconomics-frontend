@@ -173,3 +173,82 @@ export const PASOS_ENTORNO = [
     texto: "Este botón abre esta guía otra vez.",
   },
 ];
+
+/**
+ * Los pasos de la guía de «Lectura de noticias» (`admin/Lectura.jsx`). Anclajes:
+ * `[data-tour-lectura="…"]`, en el orden de la página. La guía se arma en
+ * `lib/guias/guiaLectura.js`.
+ */
+export const PASOS_LECTURA = [
+  {
+    titulo: "Qué hay en esta página",
+    texto:
+      "El Termómetro se mueve con hechos: una ley, una sanción, una inversión, un apagón. Aquí se ve cómo la IA lee " +
+      "cada noticia publicada sobre Venezuela, qué hecho encuentra en ella y qué hace con él. Lo seguro lo aplica " +
+      "sola; lo dudoso o lo importante espera a que una persona lo revise.",
+  },
+  {
+    clave: "estado",
+    titulo: "Si la lectura está encendida",
+    texto: "El resumen de cómo va todo, de un vistazo.",
+    puntos: [
+      "Lectura automática: encendida, cada diez minutos entra lo que se publica y la IA lee unas pocas noticias. Apagada, no se lee ni se gasta nada. Solo el Admin la enciende o la apaga.",
+      "Por leer y Leídas: las noticias que esperan y las que ya pasaron por la IA.",
+      "Hechos por revisar: lo que le toca mirar a una persona. Si hay alguno, el número sale en color.",
+      "Aplicados solos y Aprobados: los hechos que ya cuentan en el termómetro.",
+      "Asuntos abiertos: las historias en marcha («Reestructuración de la deuda», «Diálogo político»…).",
+      "Gasto de la lectura: lo que ha costado la IA este mes, frente a su tope.",
+    ],
+  },
+  {
+    clave: "vistas",
+    titulo: "Qué quiere ver",
+    texto: "Cada pestaña enseña un grupo de noticias leídas, con cuántas tiene.",
+    puntos: [
+      "Por revisar: las que tienen algún hecho pendiente. Es la lista de trabajo.",
+      "Ya cuentan: las que traen un hecho que ya mueve el termómetro.",
+      "Solo contexto: opinión, análisis o notas sin un hecho nuevo. Se guardan, pero no mueven los números.",
+      "Descartados: los hechos que alguien rechazó, con su motivo.",
+      "Todo lo leído: todas, de la más reciente a la más antigua.",
+    ],
+  },
+  {
+    clave: "lista",
+    titulo: "Las noticias leídas",
+    texto: "Una ficha por noticia, la más reciente arriba. Si hay muchas, abajo salen las páginas.",
+  },
+  {
+    clave: "noticia",
+    titulo: "Una noticia",
+    texto:
+      "Arriba, su fecha, su formato y cuántas fuentes cita (cada fuente de más sube la certeza de sus hechos). El " +
+      "título lleva a la pieza. Debajo, cómo la resumió la IA en una línea: sirve para comprobar que entendió de qué trata.",
+  },
+  {
+    clave: "hecho",
+    titulo: "Un hecho",
+    texto: "Lo que la IA encontró en la noticia. Una noticia puede traer varios hechos, o ninguno.",
+    puntos: [
+      "El tipo de hecho y sus puntos: de −10 a +10, lo que ese hecho mejora o empeora el entorno para invertir.",
+      "El asunto: la historia a la que pertenece. Si es «nuevo propuesto», todavía no existe y se abrirá al aprobarlo.",
+      "Las etiquetas: cómo se relaciona con el asunto (lo abre, lo continúa, lo confirma…), en qué estado está (anunciado, en discusión, vigente…), a quién alcanza, qué tan firme es la fuente y qué día ocurrió.",
+      "Las barras: qué tan segura está la IA del tipo, del asunto y de la relación. Por debajo de 85 %, el hecho va a revisión.",
+      "Por qué no se aplicó solo: el motivo, cuando espera a una persona.",
+    ],
+  },
+  {
+    clave: "acciones",
+    titulo: "Aprobar, corregir o descartar",
+    texto: "Lo que se puede hacer con un hecho pendiente. Queda apuntado quién lo decidió.",
+    puntos: [
+      "Aprobar: la IA acertó. El hecho entra a su asunto y el termómetro se recalcula desde ese día.",
+      "Corregir y aprobar: la IA se equivocó en algo (el tipo, el asunto, el estado…). Se cambia eso y se aprueba.",
+      "Descartar: no es un hecho, o ya estaba contado. No mueve nada y queda en «Descartados» con su motivo.",
+    ],
+  },
+  {
+    clave: "guia",
+    titulo: "Vuelva aquí cuando quiera",
+    texto: "Este botón abre esta guía otra vez.",
+  },
+];

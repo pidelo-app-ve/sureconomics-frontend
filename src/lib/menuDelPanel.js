@@ -77,6 +77,12 @@ export const MENU_DEL_PANEL = [
         permiso: "editorial",
         palabras: "termómetro tasa de riesgo venezuela pestel áreas asuntos riesgo país hitos",
       },
+      {
+        to: "/admin/entorno/lectura",
+        nombre: "Lectura de noticias",
+        permiso: "editorial",
+        palabras: "termómetro ia lectura hechos asuntos revisar aprobar corregir descartar cola de revisión",
+      },
     ],
   },
   {

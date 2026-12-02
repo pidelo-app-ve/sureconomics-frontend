@@ -1,0 +1,248 @@
+/* «Lectura de noticias» (`Lectura.jsx`): solo lo que no tienen las clases del panel ni las
+   del termómetro (`termometro.css`, que se carga con ella por sus tokens `--ent-*`, sus
+   bloques y sus datos pequeños). Una pantalla de trabajo: cada noticia es un bloque blanco
+   y cada hecho, una ficha dentro, separada por un filete; lo que espera a una persona lleva
+   una raya cobriza a la izquierda, para verlo de un vistazo al bajar por la lista. */
+
+.se-lec-estado__arriba {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.se-lec-estado__arriba > div { flex: 1 1 22rem; min-width: 0; }
+
+.se-lec-luz {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+
+.se-lec-luz__punto {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--ent-sin);
+}
+
+.se-lec-luz--encendida .se-lec-luz__punto { background: var(--ent-verde); box-shadow: 0 0 0 4px rgba(15, 107, 71, 0.16); }
+
+.se-lec-cuentas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0;
+  margin: 1rem 0 0.75rem;
+  border-top: 1px solid var(--ent-borde);
+}
+
+.se-lec-cuenta {
+  padding: 0.7rem 0.9rem 0.6rem 0;
+  border-bottom: 1px solid var(--ent-borde);
+}
+
+.se-lec-cuenta dt { font-size: 0.78rem; color: var(--ent-suave); }
+.se-lec-cuenta dd { margin: 0.1rem 0 0; font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+.se-lec-cuenta--destacada dd { color: var(--ent-tasa); }
+
+.se-lec-gasto { margin: 0; }
+
+.se-lec-alerta {
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid var(--ent-rojo);
+  background: rgba(180, 35, 24, 0.06);
+  font-size: 0.88rem;
+}
+
+.se-lec-aviso {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--adm-radius-md, 14px);
+  border: 1px solid var(--ent-borde);
+  font-size: 0.92rem;
+}
+
+.se-lec-aviso--ok { border-color: rgba(15, 107, 71, 0.35); background: rgba(15, 107, 71, 0.07); }
+.se-lec-aviso--error { border-color: rgba(180, 35, 24, 0.4); background: rgba(180, 35, 24, 0.06); }
+
+.se-lec-aviso__cerrar {
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  color: inherit;
+}
+
+.se-lec-aviso__cerrar:hover { background: rgba(0, 0, 0, 0.06); }
+.se-lec-aviso__cerrar:focus-visible,
+.se-lec-pestana:focus-visible { outline: 2px solid var(--ent-foco); outline-offset: 2px; }
+
+/* —— Pestañas —— */
+
+.se-lec-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0 0 1rem;
+  border-bottom: 1px solid var(--ent-borde);
+}
+
+.se-lec-pestana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: -1px;
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--ent-suave);
+  cursor: pointer;
+}
+
+.se-lec-pestana:hover { color: var(--ent-texto); }
+.se-lec-pestana--activa { border-bottom-color: var(--ent-linea); color: var(--ent-texto); font-weight: 700; }
+
+.se-lec-pestana__cuenta {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--ent-fondo-2);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.se-lec-lista[aria-busy="true"] { opacity: 0.55; transition: opacity 0.2s ease; }
+
+/* —— Una noticia leída —— */
+
+.se-lec-pub__cabeza .se-ent-dato { margin: 0 0 0.2rem; text-transform: capitalize; }
+.se-lec-pub__titulo { margin: 0; font-size: 1.12rem; line-height: 1.3; text-wrap: balance; }
+.se-lec-pub__resumen { margin: 0.4rem 0 0; font-size: 0.9rem; line-height: 1.45; color: var(--ent-suave); max-width: 70ch; }
+
+/* —— Un hecho —— */
+
+.se-lec-hecho {
+  margin: 0.9rem 0 0;
+  padding: 0.85rem 0 0 0.9rem;
+  border-top: 1px solid var(--ent-borde);
+  border-left: 3px solid transparent;
+  font-size: 0.92rem;
+}
+
+.se-lec-hecho--pendiente { border-left-color: var(--ent-tasa); }
+.se-lec-hecho--contexto { padding-left: 0; color: var(--ent-suave); }
+.se-lec-hecho--contexto p { margin: 0; }
+
+.se-lec-hecho__tipo { margin: 0; font-weight: 700; line-height: 1.35; }
+
+.se-lec-puntos {
+  margin-left: 0.5rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 6px;
+  background: var(--ent-fondo-2);
+  font-size: 0.86rem;
+}
+
+.se-lec-hecho__asunto { margin: 0.25rem 0 0; }
+
+.se-lec-rasgos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.4rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.se-lec-rasgos li {
+  padding: 0.12rem 0.55rem;
+  border: 1px solid var(--ent-borde);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.se-lec-confianza {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.3rem 1.25rem;
+  margin: 0.7rem 0 0;
+}
+
+.se-lec-confianza__fila { min-width: 0; }
+.se-lec-confianza dt { font-size: 0.76rem; color: var(--ent-suave); }
+.se-lec-confianza dd { display: flex; align-items: center; gap: 0.5rem; margin: 0.1rem 0 0; font-size: 0.82rem; }
+
+.se-lec-barra {
+  flex: 1 1 auto;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: var(--ent-fondo-2);
+  overflow: hidden;
+}
+
+.se-lec-barra > span { display: block; height: 100%; border-radius: inherit; background: var(--ent-linea); }
+
+.se-lec-decision { margin: 0.7rem 0 0; font-size: 0.86rem; color: var(--ent-suave); }
+
+.se-lec-decision__marca {
+  padding: 0.1rem 0.5rem;
+  border-radius: 6px;
+  font-weight: 700;
+  color: var(--ent-texto);
+  background: var(--ent-fondo-2);
+}
+
+.se-lec-decision--ok .se-lec-decision__marca { background: rgba(15, 107, 71, 0.12); }
+.se-lec-decision--espera .se-lec-decision__marca { background: var(--ent-tasa-suave); }
+
+.se-lec-motivos { margin: 0.5rem 0 0; font-size: 0.86rem; }
+.se-lec-motivos p { margin: 0; color: var(--ent-suave); }
+.se-lec-motivos ul { margin: 0.15rem 0 0; padding-left: 1.1rem; }
+
+.se-lec-acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0 0; }
+
+.se-lec-cifras {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--ent-borde);
+  font-size: 0.86rem;
+}
+
+.se-lec-cifras p { margin: 0; color: var(--ent-suave); }
+.se-lec-cifras ul { margin: 0.2rem 0 0; padding-left: 1.1rem; }
+
+/* —— Los formularios de corregir y descartar (cuelgan del body: van sin `.se-ent`) —— */
+
+.se-lec-formulario { display: grid; gap: 0.85rem; }
+.se-lec-formulario__par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+.se-lec-campo { display: grid; gap: 0.25rem; min-width: 0; }
+.se-lec-campo .se-form-input { width: 100%; min-width: 0; }
+.se-lec-campo > span:last-child:not(.se-form-label) { font-size: 0.8rem; line-height: 1.4; color: var(--adm-text-muted, rgba(0, 0, 0, 0.56)); }
+.se-lec-formulario .se-lec-alerta { border-left-color: #b42318; }
+
+@media (max-width: 640px) {
+  .se-lec-formulario__par { grid-template-columns: minmax(0, 1fr); }
+  .se-lec-acciones .se-btn { flex: 1 1 100%; }
+  .se-lec-pestana { padding: 0.5rem 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se-lec-lista[aria-busy="true"] { transition: none; }
+}

@@ -65,7 +65,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
     >
       <div className="se-lec-formulario">
         <Campo etiqueta="Tipo de hecho" ayuda={evidencia.interpretado ? "La IA no encontró un tipo en el catálogo. Si elige uno, valdrá sus puntos." : undefined}>
-          <select className="se-form-input" value={f.tipo_hecho} onChange={poner("tipo_hecho")}>
+          <select className="se-form-control" value={f.tipo_hecho} onChange={poner("tipo_hecho")}>
             {evidencia.interpretado && <option value="">Fuera del catálogo ({puntosDelHecho(evidencia.puntos)})</option>}
             {tiposPorArea(opciones).map(({ area, tipos }) => (
               <optgroup key={area.id} label={area.nombre}>
@@ -79,7 +79,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
           </select>
         </Campo>
         <Campo etiqueta="Asunto" ayuda="La historia a la que pertenece el hecho.">
-          <select className="se-form-input" value={f.asunto} onChange={poner("asunto")}>
+          <select className="se-form-control" value={f.asunto} onChange={poner("asunto")}>
             <option value={NUEVO}>Un asunto nuevo</option>
             {(opciones?.asuntos ?? []).map((a) => (
               <option key={a.id} value={String(a.id)}>
@@ -90,11 +90,11 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
         </Campo>
         {asuntoNuevo && (
           <Campo etiqueta="Nombre del asunto nuevo" ayuda="Corto y neutral: «Paro de docentes», no «Grave crisis en las escuelas».">
-            <input className="se-form-input" type="text" maxLength={200} value={f.asunto_nombre} onChange={poner("asunto_nombre")} />
+            <input className="se-form-control" type="text" maxLength={200} value={f.asunto_nombre} onChange={poner("asunto_nombre")} />
           </Campo>
         )}
         <Campo etiqueta="Relación con el asunto" ayuda={asuntoNuevo ? "Un asunto nuevo siempre se abre." : RELACIONES_EXPLICA[f.relacion]}>
-          <select className="se-form-input" value={asuntoNuevo ? "abre" : f.relacion} disabled={asuntoNuevo} onChange={poner("relacion")}>
+          <select className="se-form-control" value={asuntoNuevo ? "abre" : f.relacion} disabled={asuntoNuevo} onChange={poner("relacion")}>
             {(opciones?.relaciones ?? []).map((r) => (
               <option key={r} value={r} disabled={!asuntoNuevo && r === "abre"}>
                 {etiqueta(RELACIONES, r)}
@@ -104,7 +104,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
         </Campo>
         <div className="se-lec-formulario__par">
           <Campo etiqueta="Estado">
-            <select className="se-form-input" value={f.estado} onChange={poner("estado")}>
+            <select className="se-form-control" value={f.estado} onChange={poner("estado")}>
               {estadosDe(opciones).map((e) => (
                 <option key={e} value={e}>
                   {etiqueta(ESTADOS, e)}
@@ -113,7 +113,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
             </select>
           </Campo>
           <Campo etiqueta="Alcance">
-            <select className="se-form-input" value={f.alcance} onChange={poner("alcance")}>
+            <select className="se-form-control" value={f.alcance} onChange={poner("alcance")}>
               {(opciones?.alcances ?? []).map((a) => (
                 <option key={a} value={a}>
                   {etiqueta(ALCANCES, a)}
@@ -124,7 +124,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
         </div>
         <div className="se-lec-formulario__par">
           <Campo etiqueta="Certeza">
-            <select className="se-form-input" value={f.certeza_nivel} onChange={poner("certeza_nivel")}>
+            <select className="se-form-control" value={f.certeza_nivel} onChange={poner("certeza_nivel")}>
               {(opciones?.certezas ?? []).map((c) => (
                 <option key={c} value={c}>
                   {etiqueta(CERTEZAS, c)}
@@ -133,7 +133,7 @@ export const CorregirHecho = ({ evidencia, opciones, ocupado, onGuardar, onCerra
             </select>
           </Campo>
           <Campo etiqueta="Día del hecho">
-            <input className="se-form-input" type="date" value={f.fecha} onChange={poner("fecha")} />
+            <input className="se-form-control" type="date" value={f.fecha} onChange={poner("fecha")} />
           </Campo>
         </div>
         {falta && (

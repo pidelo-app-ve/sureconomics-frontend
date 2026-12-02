@@ -30,7 +30,7 @@ export const DescartarHecho = ({ evidencia, ocupado, onDescartar, onCerrar }) =>
     >
       <label className="se-lec-campo">
         <span className="se-form-label">Por qué se descarta (opcional)</span>
-        <textarea className="se-form-input" rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder="Ej.: es una opinión, no un hecho; ya estaba contado; el dato es de otro país…" />
+        <textarea className="se-form-control" rows={3} maxLength={500} value={motivo} onChange={(e) => setMotivo(e.target.value)} placeholder="Ej.: es una opinión, no un hecho; ya estaba contado; el dato es de otro país…" />
         <span className="se-ent-dato">No mueve el termómetro y deja de salir en «Por revisar». Queda guardado en «Descartados».</span>
       </label>
     </ModalDelPanel>

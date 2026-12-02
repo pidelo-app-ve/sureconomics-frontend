@@ -208,7 +208,9 @@ export const PASOS_LECTURA = [
       "Además de las noticias del sitio, pueden entrar los titulares de Última hora sobre Venezuela: cada uno es un " +
       "hecho contado por varios medios, y cuantos más lo cuentan, más firme se considera. Son muchos más que las " +
       "noticias propias, así que el gasto de la IA sube: por eso tienen su propio botón y solo lo pulsa el Admin. Al " +
-      "dejar de sumarlos, los que no se hayan leído salen de la cola.",
+      "dejar de sumarlos, los que no se hayan leído salen de la cola. Un titular que cuenta lo mismo que una noticia " +
+      "del sitio no se lee otra vez, para no sumar el mismo hecho dos veces: sale contado como «repetido» y sus " +
+      "medios pasan a ser fuentes de esa noticia.",
   },
   {
     clave: "vistas",

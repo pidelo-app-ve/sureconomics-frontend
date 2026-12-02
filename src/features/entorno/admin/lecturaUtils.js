@@ -67,10 +67,20 @@ export const paginasDe = (total, porPagina) => Math.max(1, Math.ceil((total || 0
  * A dónde enlaza una publicación: una pieza propia, a su página del sitio; un titular de
  * Última hora, a su sitio en esa página; una de otro medio, a su dirección si es de la web.
  * Cualquier otra cosa no se enlaza.
+ *
+ * De una pieza propia se guarda solo su «/slug»: la sección («/noticias», «/articulos»…)
+ * sale de su formato, como en el resto del sitio. `seccionDe` la da (un formato → su
+ * sección); sin ella, o con un formato que no tiene sección, no hay enlace (antes llevaba
+ * a «/slug», que no existe: página no encontrada).
  */
-export const enlaceDePublicacion = (p) => {
+export const enlaceDePublicacion = (p, seccionDe = () => null) => {
   const url = String(p?.url ?? "");
-  if (p?.origen === "propia" && /^\/[^/]/.test(url)) return url;
+  if (p?.origen === "propia") {
+    const slug = /^\/([^/?#]+)$/.exec(url)?.[1];
+    const seccion = slug ? seccionDe(p.formato) : null;
+    if (slug) return seccion ? `/${seccion}/${slug}` : null;
+    return /^\/[^/]/.test(url) ? url : null;
+  }
   if (p?.formato === "titular" && /^\/ultima-hora#t-\d+$/.test(url)) return url;
   return /^https?:\/\//i.test(url) ? url : null;
 };

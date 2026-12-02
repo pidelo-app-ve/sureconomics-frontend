@@ -100,6 +100,7 @@ export const EstadoDeLectura = ({ estado, esAdmin, ocupado, onEncender, onTitula
         Gasto de la lectura este mes: <strong className="se-ent-num">{gastoLegible(ia)}</strong>
         {ia.modelo ? ` · modelo ${ia.modelo}` : ""}
         {origenes ? ` · han entrado ${numero(origenes.sitio, 0)} del sitio y ${numero(origenes.titulares, 0)} de Última hora` : ""}
+        {publicaciones.repetida > 0 ? ` · ${numero(publicaciones.repetida, 0)} ${publicaciones.repetida === 1 ? "titular repetido" : "titulares repetidos"}, que no se leen: ya los cuenta una noticia del sitio` : ""}
       </p>
       <Fallos sinLeer={publicaciones.error} ultimoError={estado.ultimo_error} ocupado={ocupado === "reintentar"} onReintentar={esAdmin ? onReintentar : undefined} />
     </section>

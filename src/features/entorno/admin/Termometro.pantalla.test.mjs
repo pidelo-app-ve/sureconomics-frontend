@@ -157,3 +157,42 @@ test("quien no es Editor ni Admin no ve nada ni pide nada", async () => {
   await pantalla.findByText("Esta página es del Editor y del Admin.");
   assert.equal(servidor.peticiones.length, 0);
 });
+
+test("un día sin inflación publicada: el rendimiento en bolívares lo dice", async () => {
+  contestarTodo();
+  const tasa = grabada("entorno/tasa.json");
+  tasa.data.rendimiento_bolivares = null;
+  servidor.contestar("GET", `${RAIZ}/tasa`, tasa);
+  abrir();
+  const fila = (await pantalla.findByText("Rendimiento mínimo exigido en bolívares")).closest("div");
+  assert.match(fila.textContent, /Sin dato de inflación para ese día/);
+  assert.doesNotMatch(document.body.textContent, /NaN/);
+});
+
+test("un día sin tasa: los dos bloques de la tasa lo dicen y el resto sigue", async () => {
+  const resumen = grabada("entorno/resumen.json");
+  resumen.data.tasa = null;
+  contestarTodo({ resumen });
+  servidor.contestar("GET", `${RAIZ}/tasa`, NO_HAY("No hay tasa para esa fecha."));
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  await waitFor(() => assert.equal(pantalla.getAllByText("Ese día no hay datos suficientes para calcular la tasa.").length, 2));
+  assert.match(pantalla.getByRole("heading", { name: "Termómetro de Venezuela" }).closest("section").textContent, /43,5 de 100/);
+  assert.equal(pantalla.queryByRole("alert"), null, "un 404 de la tasa no es un error de la página");
+  fireEvent.click(botonDeArea("Político"));
+  await pantalla.findByText("Estabilidad del gobierno");
+});
+
+test("los hitos: un área cada uno y los puntos sin decimales («+7», no «+7.0»)", async () => {
+  contestarTodo();
+  const historia = grabada("entorno/historia.json");
+  historia.data.hitos = [
+    { fecha: "2026-11-24", asunto: { slug: "reestructuracion-deuda", nombre: "Reestructuración de la deuda" }, tipo: "E06", puntos: 7.0, relacion: "continua", area: "ECO" },
+  ];
+  servidor.contestar("GET", `${RAIZ}/historia`, historia);
+  abrir();
+  const boton = await pantalla.findByRole("button", { name: "Reestructuración de la deuda" });
+  const fila = boton.closest("li");
+  assert.match(fila.textContent, /E06 \(\+7\)/);
+  assert.doesNotMatch(fila.textContent, /7\.0|7,0/);
+});

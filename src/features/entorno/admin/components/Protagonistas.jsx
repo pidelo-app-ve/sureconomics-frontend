@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
-import { claseDeColor, esNumero, nivelDeIncertidumbre, numero, peso, porcentaje, pp, ppConSigno, tendenciaLegible } from "../utils";
+import { SIN_TASA, claseDeColor, esNumero, nivelDeIncertidumbre, numero, peso, porcentaje, pp, ppConSigno, tendenciaLegible } from "../utils";
 
 /** La banda del semáforo: el punto de color y, siempre, su nombre (el color no va solo). */
 export const Banda = ({ banda, color }) => (
@@ -113,8 +113,34 @@ export const Protagonistas = ({ resumen, semaforo }) => {
         </dl>
       </section>
 
-      <section className="se-ent-bloque se-ent-tasa" aria-labelledby="se-ent-tasa-t" {...ancla("tasa")}>
-        <h2 className="se-ent-bloque__titulo" id="se-ent-tasa-t">Tasa de Riesgo Venezuela</h2>
+      <TarjetaDeTasa tasa={tasa} />
+    </div>
+  );
+};
+
+Protagonistas.propTypes = {
+  resumen: PropTypes.shape({
+    general: PropTypes.object.isRequired,
+    lectura_propia: PropTypes.number,
+    ancla_riesgo_pais: PropTypes.object,
+    tasa: PropTypes.object,
+  }).isRequired,
+  semaforo: PropTypes.array,
+};
+
+Protagonistas.defaultProps = { semaforo: null };
+
+/**
+ * La Tasa de Riesgo del día. Un día sin datos para calcularla (`tasa: null` en el
+ * resumen) lo dice en su sitio: el resto de la página sigue igual.
+ */
+const TarjetaDeTasa = ({ tasa }) => (
+  <section className="se-ent-bloque se-ent-tasa" aria-labelledby="se-ent-tasa-t" {...ancla("tasa")}>
+    <h2 className="se-ent-bloque__titulo" id="se-ent-tasa-t">Tasa de Riesgo Venezuela</h2>
+    {!tasa ? (
+      <p className="se-ent-nota">{SIN_TASA}</p>
+    ) : (
+      <>
         <p className="se-ent-cifra">
           {numero(tasa.valor)}
           <span className="se-ent-cifra__de"> puntos porcentuales</span>
@@ -135,19 +161,10 @@ export const Protagonistas = ({ resumen, semaforo }) => {
           </div>
         </dl>
         <p className="se-ent-nota">Lo que pide de más quien invierte en Venezuela frente a un país estable.</p>
-      </section>
-    </div>
-  );
-};
+      </>
+    )}
+  </section>
+);
 
-Protagonistas.propTypes = {
-  resumen: PropTypes.shape({
-    general: PropTypes.object.isRequired,
-    lectura_propia: PropTypes.number,
-    ancla_riesgo_pais: PropTypes.object,
-    tasa: PropTypes.object.isRequired,
-  }).isRequired,
-  semaforo: PropTypes.array,
-};
-
-Protagonistas.defaultProps = { semaforo: null };
+TarjetaDeTasa.propTypes = { tasa: PropTypes.object };
+TarjetaDeTasa.defaultProps = { tasa: null };

@@ -3,7 +3,7 @@ import { ErrorState, LoadingState } from "../../../../ui";
 import { Plegable } from "../../../../components/admin/Plegable";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
-import { curvaDeTasa, fechaCorta, insumosDeLaTasa, lecturasDeLaTasa, peso, porcentaje, pp, ppConSigno } from "../utils";
+import { SIN_TASA, alAnio, curvaDeTasa, fechaCorta, insumosDeLaTasa, lecturasDeLaTasa, peso, pp, ppConSigno } from "../utils";
 import { Curva } from "./Curva";
 
 /** Las cuatro lecturas con su peso; la que no tiene dato lo dice y su peso pasa a las demás. */
@@ -71,11 +71,11 @@ const Cuenta = ({ tasa }) => (
     </div>
     <div>
       <dt>Rendimiento mínimo exigido en dólares</dt>
-      <dd>{porcentaje(tasa.rendimiento_minimo_usd)} al año</dd>
+      <dd>{alAnio(tasa.rendimiento_minimo_usd)}</dd>
     </div>
     <div>
       <dt>Rendimiento mínimo exigido en bolívares</dt>
-      <dd>{porcentaje(tasa.rendimiento_bolivares)} al año</dd>
+      <dd>{alAnio(tasa.rendimiento_bolivares, "Sin dato de inflación para ese día")}</dd>
     </div>
   </dl>
 );
@@ -91,6 +91,7 @@ export const TasaDesglosada = ({ pedido, historia, fecha, onFecha }) => {
   const curva = historia.datos ? curvaDeTasa(historia.datos) : null;
   const describir = (i) => {
     const p = historia.datos.serie[i];
+    if (p.tasa === null || p.tasa === undefined) return ["Sin tasa ese día"];
     return [`Tasa: ${pp(p.tasa)}`, `Base: ${pp(p.base)}`, `Rango: ${pp(p.minimo)} a ${pp(p.maximo)}`];
   };
 
@@ -101,7 +102,10 @@ export const TasaDesglosada = ({ pedido, historia, fecha, onFecha }) => {
       </h2>
       <div className="se-ent-desglose">
         <div aria-busy={pedido.estado === "cargando"}>
-          {pedido.estado === "error" ? (
+          {/* Un 404 es un día sin tasa, no un fallo: se dice en su sitio y la página sigue. */}
+          {pedido.estado === "error" && pedido.error?.status === 404 ? (
+            <p className="se-ent-nota">{SIN_TASA}</p>
+          ) : pedido.estado === "error" ? (
             <ErrorState title="No se pudo cargar la tasa de ese día." error={adminErrorMessage(pedido.error)} onRetry={pedido.recargar} />
           ) : !tasa ? (
             <LoadingState title="Cargando la tasa…" />

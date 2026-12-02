@@ -4,6 +4,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  SIN_TASA,
+  alAnio,
   bandaDe,
   capasDe,
   claseDeColor,
@@ -258,4 +260,20 @@ test("las series de cada curva salen de las respuestas del contrato", () => {
   assert.deepEqual(tasa.banda, { bajo: [24.8], alto: [27.13] });
   assert.deepEqual(curvaDeContribucion([{ fecha: "2026-09-01", valor: 2.6 }]).series[0].valores, [2.6]);
   assert.deepEqual(curvaDeHistoria(null).fechas, []);
+});
+
+test("un rendimiento sin dato lo dice, nunca «NaN» ni «0,0 %»", () => {
+  assert.equal(alAnio(34.26), "34,3 % al año");
+  assert.equal(alAnio(null, "Sin dato de inflación para ese día"), "Sin dato de inflación para ese día");
+  assert.equal(alAnio(Number.NaN), "Sin dato para ese día");
+  assert.equal(alAnio(0), "0,0 % al año", "un cero de verdad sí se enseña");
+  assert.match(SIN_TASA, /no hay datos suficientes para calcular la tasa/);
+});
+
+test("los puntos de un hito llegan como 7.0 en el JSON y se leen «+7»", () => {
+  const hito = JSON.parse('{"fecha": "2026-11-24", "tipo": "E06", "puntos": 7.0, "area": "ECO"}');
+  assert.equal(conSigno(hito.puntos, 0), "+7");
+  assert.equal(conSigno(JSON.parse("-6.0"), 0), "−6");
+  const curva = curvaDeHistoria({ area: null, serie: [{ fecha: "2026-11-24", valor: 43.2, lectura_propia: 52 }], hitos: [hito] });
+  assert.equal(curva.hitos[0].hitos[0].area, "ECO", "un solo área por hito, tal cual llega");
 });

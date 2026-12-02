@@ -53,6 +53,12 @@ export const peso = (fraccion) => {
   return `${numero(p, Math.abs(p - Math.round(p)) < 0.05 ? 0 : 1)}${FINO}%`;
 };
 
+/** Un rendimiento anual: «34,3 % al año»; sin dato, `sinDato` (el de bolívares falta los días sin inflación publicada). */
+export const alAnio = (x, sinDato = "Sin dato para ese día") => (esNumero(x) ? `${porcentaje(x)} al año` : sinDato);
+
+/** Lo que se lee cuando un día no tiene tasa (`tasa: null` en el resumen, 404 en `/tasa`). */
+export const SIN_TASA = "Ese día no hay datos suficientes para calcular la tasa.";
+
 /* ─── Fechas ───────────────────────────────────────────────────────────────── */
 
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];

@@ -3,21 +3,26 @@ import { useState } from "react";
 import { ErrorState, LoadingState } from "../../../../ui";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
-import { RELACIONES, bandaDe, conSigno, curvaDeHistoria, etiqueta, fechaCorta, numero } from "../utils";
+import { bandaDe, curvaDeHistoria, esNumero, fechaCorta, nombreDeTipo, numero } from "../utils";
+import { BotonDeAsunto, LeyendaDeRelaciones, Relacion, TipoDeHecho } from "./BotonDeAsunto";
 import { Curva } from "./Curva";
-import { BotonDeAsunto } from "./DetalleDeArea";
+import { METODO } from "./Protagonistas";
 
 const HITOS_A_LA_VISTA = 8;
 
-/** Los hitos en lista, el más reciente primero: cada uno abre la ficha de su asunto. */
-const ListaDeHitos = ({ hitos, onAsunto }) => {
+/**
+ * Los hitos en lista, el más reciente primero: cada uno abre la ficha de su asunto. El
+ * umbral (`hitos_desde`) y el nombre de cada tipo salen del método; sin él, no se dicen.
+ */
+const ListaDeHitos = ({ hitos, metodo, onAsunto }) => {
   const [todos, setTodos] = useState(false);
   const ordenados = [...hitos].sort((a, b) => (a.fecha < b.fecha ? 1 : -1));
   const vista = todos ? ordenados : ordenados.slice(0, HITOS_A_LA_VISTA);
-  if (!hitos.length) return <p className="se-ent-nota">En este periodo no hubo hitos (hechos de ±5 puntos o más).</p>;
+  const desde = esNumero(metodo?.hitos_desde) ? `los hechos de ±${numero(metodo.hitos_desde, 0)} puntos o más` : "los hechos más grandes";
+  if (!hitos.length) return <p className="se-ent-nota">En este periodo no hubo hitos ({desde}).</p>;
   return (
     <>
-      <h3 className="se-ent-subtitulo">Hitos: los hechos de ±5 puntos o más</h3>
+      <h3 className="se-ent-subtitulo">Hitos: {desde}</h3>
       <ul className="se-ent-hitos">
         {vista.map((h) => (
           <li key={`${h.fecha}|${h.asunto?.slug}|${h.relacion}`}>
@@ -25,13 +30,14 @@ const ListaDeHitos = ({ hitos, onAsunto }) => {
             <span>
               {h.asunto ? <BotonDeAsunto asunto={h.asunto} onAbrir={onAsunto} /> : null}
               <span className="se-ent-dato">
-                {" "}
-                {h.tipo} ({conSigno(h.puntos, 0)}) · {etiqueta(RELACIONES, h.relacion).toLowerCase()}
+                <TipoDeHecho codigo={h.tipo} nombre={nombreDeTipo(h.tipo, metodo?.catalogo)} puntos={h.puntos} /> ·{" "}
+                <Relacion relacion={h.relacion} />
               </span>
             </span>
           </li>
         ))}
       </ul>
+      <LeyendaDeRelaciones relaciones={vista.map((h) => h.relacion)} />
       {ordenados.length > HITOS_A_LA_VISTA ? (
         <button type="button" className="se-ent-enlace se-ent-mas" onClick={() => setTodos((t) => !t)} aria-expanded={todos}>
           {todos ? "Ver menos" : `Ver los ${ordenados.length} hitos`}
@@ -41,13 +47,15 @@ const ListaDeHitos = ({ hitos, onAsunto }) => {
   );
 };
 
-ListaDeHitos.propTypes = { hitos: PropTypes.arrayOf(PropTypes.object).isRequired, onAsunto: PropTypes.func.isRequired };
+ListaDeHitos.propTypes = { hitos: PropTypes.arrayOf(PropTypes.object).isRequired, metodo: METODO, onAsunto: PropTypes.func.isRequired };
+ListaDeHitos.defaultProps = { metodo: null };
 
 /**
  * La curva histórica: el número general con la lectura propia de fondo y los hitos, o la
  * curva de un área (`curva`, el id; vacío, la general). Tocar un punto lleva a ese día.
  */
-export const Historia = ({ pedido, areas, curva, onCurva, semaforo, fecha, onFecha, onAsunto }) => {
+export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, onFecha, onAsunto }) => {
+  const semaforo = metodo?.semaforo ?? null;
   const nombreDe = (id) => areas.find((a) => a.id === id)?.nombre ?? id;
   const datos = pedido.datos ? curvaDeHistoria(pedido.datos) : null;
   const titulo = curva ? `Curva de ${nombreDe(curva)}` : "Curva del número general";
@@ -100,7 +108,7 @@ export const Historia = ({ pedido, areas, curva, onCurva, semaforo, fecha, onFec
             etiqueta={`${titulo}, del ${fechaCorta(datos.fechas[0], true)} al ${fechaCorta(datos.fechas[datos.fechas.length - 1], true)}`}
             describir={describir}
           />
-          <ListaDeHitos hitos={pedido.datos.hitos ?? []} onAsunto={onAsunto} />
+          <ListaDeHitos hitos={pedido.datos.hitos ?? []} metodo={metodo} onAsunto={onAsunto} />
         </div>
       )}
     </section>
@@ -112,10 +120,10 @@ Historia.propTypes = {
   areas: PropTypes.arrayOf(PropTypes.shape({ id: PropTypes.string, nombre: PropTypes.string })).isRequired,
   curva: PropTypes.string.isRequired,
   onCurva: PropTypes.func.isRequired,
-  semaforo: PropTypes.array,
+  metodo: METODO,
   fecha: PropTypes.string,
   onFecha: PropTypes.func.isRequired,
   onAsunto: PropTypes.func.isRequired,
 };
 
-Historia.defaultProps = { semaforo: null, fecha: null };
+Historia.defaultProps = { metodo: null, fecha: null };

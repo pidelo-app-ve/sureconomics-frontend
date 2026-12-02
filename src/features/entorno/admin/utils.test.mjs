@@ -8,6 +8,7 @@ import {
   alAnio,
   bandaDe,
   capasDe,
+  duracionLegible,
   claseDeColor,
   conSigno,
   curvaDeContribucion,
@@ -27,7 +28,9 @@ import {
   marcasDeFecha,
   momento,
   nivelDeIncertidumbre,
+  nombreDeTipo,
   numero,
+  pesoDeCapa,
   peso,
   porcentaje,
   pp,
@@ -35,6 +38,7 @@ import {
   prepararCurva,
   sumarDias,
   tendenciaLegible,
+  tramosDelSemaforo,
 } from "./utils.js";
 
 const SEMAFORO = [
@@ -119,21 +123,35 @@ test("la banda redondea como el motor: 44,5 ya es Neutral, 44,4 sigue Desfavorab
   assert.equal(bandaDe(null, SEMAFORO), null);
 });
 
-test("la tendencia se lee con flecha, palabra y cambio", () => {
-  assert.deepEqual(tendenciaLegible({ cambio_7d: 2.39, flecha: "sube" }), { simbolo: "↑", texto: "sube", detalle: "+2,4 en 7 días", clase: "sube" });
-  assert.equal(tendenciaLegible({ cambio_7d: -3, flecha: "baja" }).simbolo, "↓");
-  assert.equal(tendenciaLegible({ cambio_7d: 0.1, flecha: "rara" }).texto, "estable");
-  const sin = tendenciaLegible(null);
-  assert.equal(sin.clase, "sin");
-  assert.match(sin.detalle, /7 días/);
+test("la tendencia se lee con flecha, palabra y cambio; los días, del método", () => {
+  assert.deepEqual(tendenciaLegible({ cambio_7d: 2.39, flecha: "sube" }, 7), { simbolo: "↑", texto: "sube", detalle: "+2,4 en 7 días", clase: "sube" });
+  assert.equal(tendenciaLegible({ cambio_7d: -3, flecha: "baja" }, 7).simbolo, "↓");
+  assert.equal(tendenciaLegible({ cambio_7d: 0.1, flecha: "rara" }, 7).texto, "estable");
+  assert.match(tendenciaLegible(null, 7).detalle, /hacen falta 7 días/);
+  assert.equal(tendenciaLegible(null, 7).clase, "sin");
+  // Sin el método no se inventa la ventana.
+  assert.equal(tendenciaLegible({ cambio_7d: 2.39, flecha: "sube" }).detalle, "+2,4");
+  assert.doesNotMatch(tendenciaLegible(null).detalle, /\d/);
 });
 
-test("la incertidumbre en palabras", () => {
-  assert.equal(nivelDeIncertidumbre(12.4), "baja");
-  assert.equal(nivelDeIncertidumbre(34), "media");
-  assert.equal(nivelDeIncertidumbre(66.9), "media");
-  assert.equal(nivelDeIncertidumbre(67), "alta");
-  assert.equal(nivelDeIncertidumbre(null), null);
+test("la incertidumbre en palabras, con los umbrales del método", () => {
+  const niveles = { media_desde: 34, alta_desde: 67 };
+  assert.equal(nivelDeIncertidumbre(12.4, niveles), "baja");
+  assert.equal(nivelDeIncertidumbre(34, niveles), "media");
+  assert.equal(nivelDeIncertidumbre(66.9, niveles), "media");
+  assert.equal(nivelDeIncertidumbre(67, niveles), "alta");
+  assert.equal(nivelDeIncertidumbre(20, { media_desde: 10, alta_desde: 15 }), "alta", "si el método cambia, cambia la palabra");
+  assert.equal(nivelDeIncertidumbre(null, niveles), null);
+  assert.equal(nivelDeIncertidumbre(50, null), null, "sin umbrales, sin palabra");
+});
+
+test("la duración de un tipo de hecho, en llano y con los números del método", () => {
+  const duraciones = { media: { vida_media_dias: 60, minimo: 0 }, larga: { vida_media_dias: 180, minimo: 0.5 } };
+  assert.equal(duracionLegible("larga", duraciones), "larga: pierde la mitad de su fuerza en 180 días y nunca baja del 50 %");
+  assert.equal(duracionLegible("media", duraciones), "media: pierde la mitad de su fuerza en 60 días");
+  assert.equal(duracionLegible("larga", null), null);
+  assert.equal(nombreDeTipo("E06", [{ codigo: "E06", nombre: "Reestructuración de deuda" }]), "Reestructuración de deuda");
+  assert.equal(nombreDeTipo("E06", null), null);
 });
 
 test("una palabra del método que no se conoce sale sin guiones bajos", () => {
@@ -142,34 +160,40 @@ test("una palabra del método que no se conoce sale sin guiones bajos", () => {
   assert.equal(etiqueta(ESTADOS, null), "—");
 });
 
-test("capa vacía: no pesa y su parte pasa a las demás", () => {
+test("las capas: el peso del día sale de mezcla_efectiva y se dice en llano", () => {
   const capas = capasDe({
     mezcla: { estructural: 0.1, coyuntural: 0.3, hechos: 0.6 },
+    mezcla_efectiva: { estructural: 0, coyuntural: 0.3333, hechos: 0.6667 },
     capas: { estructural: null, coyuntural: 40, hechos: 55.2 },
   });
   assert.deepEqual(capas.map((c) => c.clave), ["estructural", "coyuntural", "hechos"]);
   assert.equal(capas[0].sinDato, true);
-  assert.equal(capas[0].efectivo, 0);
-  assert.equal(capas[1].efectivo.toFixed(4), (0.3 / 0.9).toFixed(4));
-  assert.equal(capas[2].efectivo.toFixed(4), (0.6 / 0.9).toFixed(4));
-  const vacio = capasDe({ mezcla: { hechos: 1 }, capas: {} });
-  assert.ok(vacio.every((c) => c.sinDato && c.efectivo === 0), "sin ninguna capa, nadie pesa");
+  assert.equal(pesoDeCapa(capas[0]), "su 10 % pasa a las otras");
+  assert.equal(pesoDeCapa(capas[1]), "cuenta 33,3 % (le tocaba 30 %)");
+  assert.equal(pesoDeCapa(capas[2]), "cuenta 66,7 % (le tocaba 60 %)");
+  const igual = capasDe({ mezcla: { hechos: 0.9 }, mezcla_efectiva: { hechos: 0.9 }, capas: { hechos: 50 } });
+  assert.equal(pesoDeCapa(igual[2]), "cuenta 90 %");
+  const sinCampo = capasDe({ mezcla: { hechos: 0.9 }, capas: { hechos: 50 } });
+  assert.equal(sinCampo[2].efectivo, null, "sin mezcla_efectiva no se calcula aquí");
+  assert.equal(pesoDeCapa(sinCampo[2]), "cuenta 90 %");
+  assert.equal(pesoDeCapa(capasDe({ mezcla: { coyuntural: 0 }, capas: {} })[1]), "no entra");
 });
 
-test("las lecturas de la tasa: la que no tiene dato reparte su peso y la base cuadra", () => {
+test("las lecturas de la tasa: el peso del día sale de pesos_efectivos", () => {
   const tasa = {
     lecturas: { fundamentos: 27.125, mercado: 23.11507626483935, financiamiento_local: null, inversores: 24.8 },
     pesos: { fundamentos: 0.35, mercado: 0.3, financiamiento_local: 0.2, inversores: 0.15 },
+    pesos_efectivos: { fundamentos: 0.4375, mercado: 0.375, financiamiento_local: 0, inversores: 0.1875 },
   };
   const filas = lecturasDeLaTasa(tasa);
   assert.deepEqual(filas.map((f) => f.clave), ["fundamentos", "mercado", "financiamiento_local", "inversores"]);
   const local = filas.find((f) => f.clave === "financiamiento_local");
   assert.equal(local.sinDato, true);
-  assert.equal(local.peso, 0.2, "el peso nominal se sigue viendo");
-  assert.equal(local.efectivo, 0);
-  assert.equal(filas.reduce((s, f) => s + f.efectivo, 0).toFixed(10), "1.0000000000");
+  assert.equal(local.peso, 0.2, "el peso del método se sigue viendo");
+  assert.equal(filas[0].efectivo, 0.4375);
   const base = filas.reduce((s, f) => s + (f.valor ?? 0) * f.efectivo, 0);
-  assert.equal(base.toFixed(2), "25.19", "es la base del contrato (25,19)");
+  assert.equal(base.toFixed(2), "25.19", "con los pesos del servidor, la base del contrato (25,19)");
+  assert.equal(lecturasDeLaTasa({ ...tasa, pesos_efectivos: undefined })[0].efectivo, null, "sin el campo, no se inventa");
 });
 
 test("los datos de entrada de la tasa, con su unidad o «sin dato»", () => {
@@ -222,11 +246,23 @@ test("la curva: escalas, trazos con huecos y la banda del rango", () => {
   assert.equal(uno.indiceEn(80), 0, "con un solo día no hay división por cero");
 });
 
+test("los tramos del semáforo van seguidos, sin suponer límites enteros", () => {
+  const tramos = tramosDelSemaforo(SEMAFORO);
+  assert.deepEqual(tramos.map((t) => [t.desde, t.hasta]), [[0, 30], [30, 45], [45, 56], [56, 71], [71, 100]]);
+  const decimales = tramosDelSemaforo([
+    { desde: 0, hasta: 29.99, color: "rojo" },
+    { desde: 30, hasta: 59.5, color: "amarillo" },
+    { desde: 59.5, hasta: 100, color: "verde" },
+  ]);
+  assert.deepEqual(decimales.map((t) => [t.desde, t.hasta]), [[0, 30], [30, 59.5], [59.5, 100]]);
+  assert.deepEqual(tramosDelSemaforo(null), []);
+});
+
 test("las franjas del semáforo se recortan al eje", () => {
   const franjas = franjasDelSemaforo(SEMAFORO, { min: 40, max: 55 });
   assert.deepEqual(franjas.map((f) => f.color), ["naranja", "amarillo"]);
   assert.equal(franjas[0].desde, 40);
-  assert.equal(franjas[0].hasta, 44.5);
+  assert.equal(franjas[0].hasta, 45);
   assert.equal(franjas[1].hasta, 55);
   assert.deepEqual(franjasDelSemaforo(null, { min: 0, max: 100 }), []);
 });

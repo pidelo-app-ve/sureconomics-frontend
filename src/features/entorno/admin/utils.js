@@ -1,7 +1,11 @@
 /**
  * Lo que la página del termómetro hace sin pintar: escribir números y fechas en español,
- * elegir el color y la banda del semáforo, repartir los pesos de la tasa y de las capas, y
- * preparar las series de las curvas. Sin React ni red: lo prueba `utils.test.mjs` en node.
+ * elegir el color y la banda del semáforo, decir en llano los pesos de la tasa y de las capas,
+ * y preparar las series de las curvas. Sin React ni red: lo prueba `utils.test.mjs` en node.
+ *
+ * Ningún número del método va escrito aquí: los umbrales, ventanas y pesos llegan del
+ * servidor (`/metodologia`, `pesos_efectivos`, `mezcla_efectiva`). Si no llegan, el texto
+ * se dice sin ellos; nunca con un valor inventado.
  *
  * Los números llegan del servidor sin redondear (`CONTRATO-FASE-1.md`): se redondean aquí,
  * al pintar, siempre a un decimal salvo que se diga otra cosa.
@@ -58,6 +62,18 @@ export const alAnio = (x, sinDato = "Sin dato para ese día") => (esNumero(x) ? 
 
 /** Lo que se lee cuando un día no tiene tasa (`tasa: null` en el resumen, 404 en `/tasa`). */
 export const SIN_TASA = "Ese día no hay datos suficientes para calcular la tasa.";
+
+/**
+ * Qué es el número de un asunto (el `aporte` del servidor): la fuerza de sus hechos, no lo
+ * que sube el termómetro. Se dice igual en el área y en la ficha.
+ */
+export const IMPULSO_EXPLICA =
+  "Impulso: la fuerza de sus hechos, en puntos del catálogo de hechos (ya contados su estado, su certeza y el " +
+  "tiempo que pasó). Empuja el área hacia arriba o hacia abajo, pero no es lo que sube el número: antes pasa por " +
+  "la curva, la mezcla de capas y los pesos.";
+
+/** Los puntos de un tipo de hecho, enteros y con signo: 7.0 → «+7». */
+export const puntosDeTipo = (x) => (esNumero(x) ? conSigno(x, Number.isInteger(x) ? 0 : 1) : null);
 
 /* ─── Fechas ───────────────────────────────────────────────────────────────── */
 
@@ -120,19 +136,43 @@ export const bandaDe = (valor, semaforo) => {
 
 const FLECHAS = { sube: "↑", baja: "↓", estable: "→" };
 
-/** La tendencia a 7 días, para leer: `{ simbolo, texto, detalle, clase }`. */
-export const tendenciaLegible = (tendencia) => {
-  if (!tendencia) return { simbolo: "", texto: "sin tendencia", detalle: "hacen falta 7 días de historia", clase: "sin" };
+/**
+ * La tendencia, para leer: `{ simbolo, texto, detalle, clase }`. `dias` es la ventana del
+ * método (`tendencia.dias` de `/metodologia`); sin ella no se dice cuántos días son.
+ */
+export const tendenciaLegible = (tendencia, dias = null) => {
+  const ventana = esNumero(dias) ? `${numero(dias, 0)} días` : null;
+  if (!tendencia) {
+    return { simbolo: "", texto: "sin tendencia", detalle: ventana ? `hacen falta ${ventana} de historia` : "todavía no hay historia suficiente", clase: "sin" };
+  }
   const texto = FLECHAS[tendencia.flecha] ? tendencia.flecha : "estable";
-  return { simbolo: FLECHAS[texto], texto, detalle: `${conSigno(tendencia.cambio_7d)} en 7 días`, clase: texto };
+  const cambio = conSigno(tendencia.cambio_7d);
+  return { simbolo: FLECHAS[texto], texto, detalle: ventana ? `${cambio} en ${ventana}` : cambio, clase: texto };
 };
 
-/** La incertidumbre (0-100) en palabras: baja, media o alta. */
-export const nivelDeIncertidumbre = (v) => {
-  if (!esNumero(v)) return null;
-  if (v < 34) return "baja";
-  return v < 67 ? "media" : "alta";
+/**
+ * La incertidumbre (0-100) en palabras, con los umbrales del método
+ * (`incertidumbre_niveles` de `/metodologia`: `media_desde`, `alta_desde`). Sin ellos, `null`.
+ */
+export const nivelDeIncertidumbre = (v, niveles) => {
+  if (!esNumero(v) || !esNumero(niveles?.media_desde) || !esNumero(niveles?.alta_desde)) return null;
+  if (v < niveles.media_desde) return "baja";
+  return v < niveles.alta_desde ? "media" : "alta";
 };
+
+/**
+ * Cuánto dura el efecto de un tipo de hecho, en llano, con las `duraciones` del método:
+ * «larga: pierde la mitad de su fuerza en 180 días y nunca baja del 50 %». Sin el dato, `null`.
+ */
+export const duracionLegible = (clave, duraciones) => {
+  const d = duraciones?.[clave];
+  if (!d || !esNumero(d.vida_media_dias)) return null;
+  const piso = esNumero(d.minimo) && d.minimo > 0 ? ` y nunca baja del ${peso(d.minimo)}` : "";
+  return `${clave}: pierde la mitad de su fuerza en ${numero(d.vida_media_dias, 0)} días${piso}`;
+};
+
+/** El nombre de un tipo de hecho por su código, del catálogo del método; sin catálogo, `null`. */
+export const nombreDeTipo = (codigo, catalogo) => (Array.isArray(catalogo) ? catalogo.find((t) => t.codigo === codigo)?.nombre ?? null : null);
 
 /* ─── Palabras del método ─────────────────────────────────────────────────── */
 
@@ -149,11 +189,22 @@ export const ESTADOS = {
 };
 export const CERTEZAS = { oficial: "Oficial", medio_confiable: "Medio confiable", fuente_unica: "Fuente única", rumor: "Rumor", desmentido: "Desmentido" };
 export const RELACIONES = { abre: "Abre", confirma: "Confirma", amplia: "Amplía", continua: "Continúa", modifica: "Modifica", revierte: "Revierte", desmiente: "Desmiente" };
+/** Qué quiere decir cada paso de una historia, para la leyenda y el globo del ratón. */
+export const RELACIONES_EXPLICA = {
+  abre: "empieza la historia",
+  confirma: "otra fuente dice lo mismo: gana certeza",
+  amplia: "se suma un detalle nuevo",
+  continua: "la historia sigue y recobra fuerza",
+  modifica: "cambia su estado o su alcance",
+  revierte: "se echa atrás",
+  desmiente: "se desmiente: deja de contar",
+};
 export const ALCANCES = { nacional: "Nacional", sectorial: "Sectorial", regional: "Regional" };
 export const CONFIANZAS = { alta: "Alta", media: "Media", baja: "Baja" };
+export const INCERTIDUMBRES_DEL_TIPO = { bajo: "baja", medio: "media", alto: "alta" };
 export const SENALES = {
   volatilidad: "Volatilidad",
-  reversiones: "Reversiones",
+  reversiones: "Cambios bruscos y hechos inciertos",
   atencion: "Atención de la prensa",
   divergencia: "Divergencia",
   eventos_proximos: "Fechas grandes próximas",
@@ -173,23 +224,31 @@ export const CAPAS = [
   { clave: "hechos", nombre: "Hechos" },
 ];
 
-/** Reparte los pesos entre lo que tiene dato: lo que no tiene, pesa 0 y su peso pasa a los demás. */
-const repartir = (filas) => {
-  const total = filas.reduce((s, f) => s + (f.sinDato ? 0 : f.peso), 0);
-  return filas.map((f) => ({ ...f, efectivo: f.sinDato || total <= 0 ? 0 : f.peso / total }));
-};
-
 /**
- * Las tres capas de un componente con su peso en la mezcla. Una capa sin datos ese día
- * (`null`) no pesa y su parte se reparte entre las otras (la regla de capa vacía).
+ * Las tres capas de un componente: su valor (`null`, sin datos), su peso en la mezcla del
+ * método (`peso`) y el que le toca ese día tras repartir el de las capas vacías
+ * (`efectivo`, de `mezcla_efectiva`; `null` si el servidor no lo manda).
  */
 export const capasDe = (componente) =>
-  repartir(
-    CAPAS.map(({ clave, nombre }) => {
-      const valor = componente?.capas?.[clave];
-      return { clave, nombre, valor: esNumero(valor) ? valor : null, peso: componente?.mezcla?.[clave] ?? 0, sinDato: !esNumero(valor) };
-    }),
-  );
+  CAPAS.map(({ clave, nombre }) => {
+    const valor = componente?.capas?.[clave];
+    const efectivo = componente?.mezcla_efectiva?.[clave];
+    return {
+      clave,
+      nombre,
+      valor: esNumero(valor) ? valor : null,
+      sinDato: !esNumero(valor),
+      peso: componente?.mezcla?.[clave] ?? 0,
+      efectivo: esNumero(efectivo) ? efectivo : null,
+    };
+  });
+
+/** Lo que cuenta una capa, en llano: «cuenta 100 % (le tocaba 90 %)», «sin datos: su 10 % pasa a las otras». */
+export const pesoDeCapa = (capa) => {
+  if (capa.sinDato) return capa.peso > 0 ? `su ${peso(capa.peso)} pasa a las otras` : "no entra";
+  if (capa.efectivo === null || Math.abs(capa.efectivo - capa.peso) < 0.0005) return `cuenta ${peso(capa.peso)}`;
+  return `cuenta ${peso(capa.efectivo)} (le tocaba ${peso(capa.peso)})`;
+};
 
 export const LECTURAS = [
   { clave: "fundamentos", nombre: "Fundamentos", explica: "lo que dicen las calificadoras de riesgo" },
@@ -198,14 +257,22 @@ export const LECTURAS = [
   { clave: "inversores", nombre: "Inversores", explica: "la prima que piden quienes invierten" },
 ];
 
-/** Las cuatro lecturas de la tasa con su peso; una sin dato (`null`) no entra y su peso se reparte. */
+/**
+ * Las cuatro lecturas de la tasa: su valor (`null`, sin dato), su peso en el método y el
+ * que le toca ese día (`efectivo`, de `pesos_efectivos`; `null` si el servidor no lo manda).
+ */
 export const lecturasDeLaTasa = (tasa) =>
-  repartir(
-    LECTURAS.map((l) => {
-      const valor = tasa?.lecturas?.[l.clave];
-      return { ...l, valor: esNumero(valor) ? valor : null, peso: tasa?.pesos?.[l.clave] ?? 0, sinDato: !esNumero(valor) };
-    }),
-  );
+  LECTURAS.map((l) => {
+    const valor = tasa?.lecturas?.[l.clave];
+    const efectivo = tasa?.pesos_efectivos?.[l.clave];
+    return {
+      ...l,
+      valor: esNumero(valor) ? valor : null,
+      sinDato: !esNumero(valor),
+      peso: tasa?.pesos?.[l.clave] ?? 0,
+      efectivo: esNumero(efectivo) ? efectivo : null,
+    };
+  });
 
 /** Los datos de entrada de la tasa, en palabras y con su unidad. */
 export const insumosDeLaTasa = (insumos) => {
@@ -316,10 +383,21 @@ export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, marge
   return { eje, x, y, util, margen, trazos: series.map((s) => ({ clave: s.clave, d: trazo(s.valores) })), relleno, indiceEn };
 };
 
+/**
+ * Los tramos del semáforo, seguidos y sin huecos: cada uno va de su `desde` al `desde` del
+ * siguiente (el último, hasta su `hasta`). No supone que los límites sean enteros.
+ */
+export const tramosDelSemaforo = (semaforo) => {
+  const orden = (Array.isArray(semaforo) ? semaforo : []).filter((b) => esNumero(b.desde)).sort((a, b) => a.desde - b.desde);
+  return orden
+    .map((b, k) => ({ color: b.color, banda: b.banda, desde: b.desde, hasta: k + 1 < orden.length ? orden[k + 1].desde : b.hasta }))
+    .filter((t) => esNumero(t.hasta) && t.hasta > t.desde);
+};
+
 /** Las franjas del semáforo que caen dentro del eje, para el fondo de una curva de 0 a 100. */
 export const franjasDelSemaforo = (semaforo, eje) =>
-  (Array.isArray(semaforo) ? semaforo : [])
-    .map((b) => ({ color: b.color, banda: b.banda, desde: Math.max(eje.min, b.desde - 0.5), hasta: Math.min(eje.max, b.hasta + 0.5) }))
+  tramosDelSemaforo(semaforo)
+    .map((t) => ({ ...t, desde: Math.max(eje.min, t.desde), hasta: Math.min(eje.max, t.hasta) }))
     .filter((f) => f.hasta > f.desde);
 
 /** Los hitos sobre la curva: dónde cae cada uno (un rombo por día aunque haya varios). */

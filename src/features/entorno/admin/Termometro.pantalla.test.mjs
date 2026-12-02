@@ -1,11 +1,14 @@
 /**
- * «Termómetro (vista previa)» en pantalla (`scripts/pruebas/dom.mjs`). `npm test`.
+ * La «Vista previa» del Termómetro en pantalla (`scripts/pruebas/dom.mjs`). `npm test`.
  *
- * Con las respuestas de `src/pruebas/respuestas/entorno/` (los datos del prototipo del kit
- * con la forma del contrato de la fase 1). Lo que se vigila: el día entero se pinta con
- * sus números en español; un área se despliega ahí mismo y un asunto abre su ficha; cambiar
- * de día lo pide todo para ese día; y los estados vacío, de error y de un día sin cálculo.
- * Las curvas no se miran aquí (happy-dom no mide anchos): para eso, las capturas.
+ * Con las respuestas grabadas del backend de la fase 1 (`src/pruebas/respuestas/entorno/`,
+ * con los campos que el contrato añadió tras la revisión; cada archivo dice en su `_origen`
+ * de dónde sale). Lo que se vigila: el día entero se pinta
+ * con sus números en español; un área se despliega ahí mismo y un asunto abre su ficha del
+ * día elegido; cambiar de día lo pide todo para ese día; los días raros (sin historia de una
+ * semana, sin inflación, sin tasa); que sin `/metodologia` la página siga sin inventar
+ * números; y los estados vacío, de error y de un día sin cálculo. Las curvas no se miran
+ * aquí (happy-dom no mide anchos): para eso, las capturas.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -16,34 +19,45 @@ const { Termometro } = await import("./Termometro.jsx");
 
 const RAIZ = "/admin/entorno";
 const NO_HAY = (mensaje) => ({ estado: 404, cuerpo: { success: false, error: { message: mensaje } } });
+const DIAS_GRABADOS = ["2026-09-01", "2026-11-03"];
+const delDia = (zona) => (p) => grabada(`entorno/${zona}${DIAS_GRABADOS.includes(p.consulta.fecha) ? `-${p.consulta.fecha}` : ""}.json`);
 
-/** Todas las rutas del día, con lo grabado. `resumen` puede ser otra respuesta (o una función). */
-const contestarTodo = ({ resumen = grabada("entorno/resumen.json") } = {}) => {
+/** Todas las rutas, con lo grabado (el resumen y la tasa, del día pedido si está grabado). */
+const contestarTodo = ({ resumen = delDia("resumen"), tasa = delDia("tasa") } = {}) => {
   servidor.contestar("GET", `${RAIZ}/resumen`, resumen);
-  servidor.contestar("GET", `${RAIZ}/tasa`, grabada("entorno/tasa.json"));
+  servidor.contestar("GET", `${RAIZ}/tasa`, tasa);
   servidor.contestar("GET", `${RAIZ}/historia`, grabada("entorno/historia.json"));
   servidor.contestar("GET", `${RAIZ}/tasa/historia`, grabada("entorno/tasa-historia.json"));
   servidor.contestar("GET", `${RAIZ}/metodologia`, grabada("entorno/metodologia.json"));
   servidor.contestar("GET", `${RAIZ}/areas/POL`, grabada("entorno/area-pol.json"));
-  servidor.contestar("GET", `${RAIZ}/asuntos/licencias-ofac`, grabada("entorno/asunto.json"));
+  servidor.contestar("GET", `${RAIZ}/areas/ECO`, grabada("entorno/area-eco.json"));
+  servidor.contestar("GET", `${RAIZ}/asuntos/reestructuracion-deuda`, delDia("asunto"));
 };
 
 const abrir = (rol = "publicador") => pintar(createElement(Termometro), { ruta: RAIZ, rol });
-const botonDeArea = (nombre) => pantalla.getAllByRole("button", { expanded: false }).find((b) => b.textContent.startsWith(nombre));
+const botonDeArea = (nombre) => pantalla.getAllByRole("button").find((b) => b.getAttribute("aria-controls") === "se-ent-detalle-area" && b.textContent.startsWith(nombre));
+const seccion = (titulo) => pantalla.getByRole("heading", { name: titulo }).closest("section");
+const irAlDia = (fecha) => fireEvent.change(pantalla.getByLabelText("Fecha"), { target: { value: fecha } });
+const detalle = () => document.getElementById("se-ent-detalle-area");
 
 test("pinta el día: los dos números en español, las seis áreas cerradas y el aviso", async () => {
   contestarTodo();
   abrir();
   await pantalla.findByText("Las seis áreas");
-  const general = pantalla.getByRole("heading", { name: "Termómetro de Venezuela" }).closest("section");
+  assert.ok(pantalla.getByRole("heading", { name: "Vista previa", level: 1 }));
+  const general = seccion("Termómetro de Venezuela");
+  // Los textos que dependen del método esperan a /metodologia, que llega después.
+  await waitFor(() => assert.match(general.textContent, /−1,0 en 7 días/, "los días de la tendencia salen del método"));
   assert.match(general.textContent, /43,5 de 100/);
   assert.match(general.textContent, /Desfavorable/, "la banda va escrita, no solo en color");
   assert.match(general.textContent, /53,1/);
   assert.match(general.textContent, /14,9/);
-  assert.match(general.textContent, /pesa 75 %/);
+  assert.match(general.textContent, /pesa 75 %/, "el peso sale de ancla_riesgo_pais.peso");
   assert.match(general.textContent, /pesa 25 %/);
-  const tasa = pantalla.getByRole("heading", { name: "Tasa de Riesgo Venezuela" }).closest("section");
-  assert.match(tasa.textContent, /25,1 puntos porcentuales/);
+  assert.match(general.textContent, /L lectura propia · A ancla de riesgo país/, "las letras de la regla, con su leyenda");
+  assert.match(general.textContent, /Incertidumbre baja \(25 de 100\)/);
+  const tasa = seccion("Tasa de Riesgo Venezuela");
+  assert.match(tasa.textContent, /25,1 puntos porcentuales \(pp\)/);
   assert.match(tasa.textContent, /23,1 pp a 27,1 pp/);
   assert.match(tasa.textContent, /34,3 % al año, en dólares/);
   const areas = pantalla.getAllByRole("button").filter((b) => b.getAttribute("aria-controls") === "se-ent-detalle-area");
@@ -52,14 +66,17 @@ test("pinta el día: los dos números en español, las seis áreas cerradas y el
   assert.match(pantalla.getByRole("contentinfo").textContent, /No constituye una recomendación de inversión/);
   assert.equal(pantalla.getByLabelText("Fecha").value, "2026-11-30");
   assert.ok(pantalla.getByRole("button", { name: "Día siguiente" }).disabled, "el último día no tiene siguiente");
-  assert.match(pantalla.getByText(/^Método 1\.1/).textContent, /calculado el 2 de diciembre de 2026/);
-  // La tasa por dentro: la lectura sin dato lo dice.
+  // La tasa por dentro: la lectura sin dato lo dice, y el peso del día sale de pesos_efectivos.
   // (Testing Library lee el espacio duro como uno normal.)
   await pantalla.findByText(/Sin dato; su peso \(20 %\) se reparte entre las demás/);
+  const lecturas = pantalla.getByRole("table");
+  assert.ok(within(lecturas).getByRole("columnheader", { name: "Peso que le toca hoy" }));
+  assert.match(within(lecturas).getByRole("row", { name: /Fundamentos/ }).textContent, /35 %43,8 %/);
+  assert.match(seccion("La Tasa de Riesgo por dentro").textContent, /tan alto por la inflación/);
   assert.deepEqual(servidor.a(`${RAIZ}/resumen`).map((p) => p.consulta), [{}], "el primer día es el último, sin fecha");
 });
 
-test("un área se despliega ahí mismo: componentes con sus capas, asuntos y publicaciones", async () => {
+test("un área se despliega ahí mismo: capas en llano, impulso y publicaciones", async () => {
   contestarTodo();
   abrir();
   await pantalla.findByText("Las seis áreas");
@@ -67,47 +84,131 @@ test("un área se despliega ahí mismo: componentes con sus capas, asuntos y pub
   fireEvent.click(politico);
   assert.equal(politico.getAttribute("aria-expanded"), "true");
   await pantalla.findByText("Estabilidad del gobierno");
-  const detalle = document.getElementById("se-ent-detalle-area");
-  assert.ok(within(detalle).getAllByText("sin datos").length > 0, "una capa vacía dice «sin datos»");
-  assert.ok(within(detalle).getAllByText(/Contexto: no mueve el número/).length > 0);
-  const enlace = within(detalle).getByRole("link", { name: /PNB bloquea marcha de trabajadores/ });
+  const d = detalle();
+  assert.ok(within(d).getAllByText("sin datos").length > 0, "una capa vacía dice «sin datos»");
+  assert.ok(within(d).getAllByText(/^cuenta 100 % \(le tocaba 90 %\)$/).length > 0, "la mezcla del día, en llano");
+  assert.ok(within(d).getAllByText(/pasa a las otras/).length > 0);
+  assert.match(d.textContent, /cambios bruscos y hechos inciertos \d+/);
+  assert.match(d.textContent, /Impulso: la fuerza de sus hechos/);
+  assert.match(d.textContent, /impulso \+3,2/);
+  assert.ok(within(d).getAllByText(/Contexto: no mueve el número/).length > 0);
+  const enlace = within(d).getByRole("link", { name: /PNB bloquea marcha de trabajadores/ });
   assert.equal(enlace.getAttribute("target"), "_blank");
   assert.equal(enlace.getAttribute("rel"), "noopener noreferrer");
-  assert.equal(within(detalle).getAllByRole("listitem").filter((li) => li.querySelector("a")).length, 8, "ocho publicaciones a la vista");
-  fireEvent.click(within(detalle).getByRole("button", { name: "Ver las 24 publicaciones" }));
-  assert.equal(within(detalle).getAllByRole("listitem").filter((li) => li.querySelector("a")).length, 24);
+  const conEnlace = () => within(d).getAllByRole("listitem").filter((li) => li.querySelector("a")).length;
+  assert.equal(conEnlace(), 8, "ocho publicaciones a la vista");
+  fireEvent.click(within(d).getByRole("button", { name: "Ver las 23 publicaciones" }));
+  assert.equal(conEnlace(), 23);
   fireEvent.click(politico);
   assert.equal(politico.getAttribute("aria-expanded"), "false", "al tocarla otra vez, se cierra");
   assert.equal(pantalla.queryByText("Estabilidad del gobierno"), null);
 });
 
-test("un asunto abre su ficha con su línea de tiempo", async () => {
+test("un asunto abre su ficha: tipo con su código detrás, impulso y duración del método", async () => {
   contestarTodo();
   abrir();
   await pantalla.findByText("Las seis áreas");
-  fireEvent.click(botonDeArea("Político"));
-  const detalle = await waitFor(() => {
-    const d = document.getElementById("se-ent-detalle-area");
-    assert.ok(within(d).queryByText("Los asuntos que la mueven"));
-    return d;
-  });
-  fireEvent.click(within(detalle).getAllByRole("button", { name: "Licencias OFAC petroleras y mineras" })[0]);
-  const ficha = await pantalla.findByRole("dialog", { name: "Licencias OFAC petroleras y mineras" });
+  fireEvent.click(botonDeArea("Económico"));
+  await waitFor(() => assert.ok(within(detalle()).queryByText("Los asuntos que la empujan")));
+  fireEvent.click(within(detalle()).getAllByRole("button", { name: "Reestructuración de la deuda" })[0]);
+  const ficha = await pantalla.findByRole("dialog", { name: "Reestructuración de la deuda" });
   await within(ficha).findByText("La historia, paso a paso");
-  assert.match(ficha.textContent, /2 de septiembre de 2026/);
-  assert.match(ficha.textContent, /P13 · Licencia general o flexibilización de sanciones \(\+6 puntos\)/);
+  assert.match(ficha.textContent, /Reestructuración de deuda \(plan, negociación o acuerdo, según su estado\) \(\+7\) E06/);
+  assert.match(ficha.textContent, /larga: pierde la mitad de su fuerza en 180 días y nunca baja del 50 %/);
   assert.match(ficha.textContent, /incertidumbre media/);
-  assert.equal(servidor.a(`${RAIZ}/asuntos/licencias-ofac`).length, 1);
+  assert.match(ficha.textContent, /Su impulso, día a día \(en puntos del catálogo de hechos\)/);
+  assert.ok(within(ficha).getByText("Ahora"), "el último día, «Ahora»");
+  assert.equal(within(ficha).getAllByTitle("empieza la historia").length, 1, "«Abre» explica qué es al pasar el ratón");
+  assert.deepEqual(servidor.a(`${RAIZ}/asuntos/reestructuracion-deuda`).map((p) => p.consulta), [{}]);
+});
+
+test("la ficha es la del día elegido: lo pide con su fecha y lo dice", async () => {
+  contestarTodo();
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  irAlDia("2026-09-01");
+  await waitFor(() => assert.match(seccion("Termómetro de Venezuela").textContent, /40,2 de 100/));
+  fireEvent.click(botonDeArea("Económico"));
+  await waitFor(() => assert.ok(within(detalle()).queryByText("Los asuntos que la empujan")));
+  fireEvent.click(within(detalle()).getAllByRole("button", { name: "Reestructuración de la deuda" })[0]);
+  const ficha = await pantalla.findByRole("dialog", { name: "Reestructuración de la deuda" });
+  await within(ficha).findByText("El 1 de septiembre de 2026");
+  assert.match(ficha.textContent, /Anunciado/, "el estado de ese día, no el de hoy");
+  assert.deepEqual(servidor.a(`${RAIZ}/asuntos/reestructuracion-deuda`).map((p) => p.consulta.fecha), ["2026-09-01"]);
+});
+
+test("un asunto que ese día aún no existía lo dice, sin error", async () => {
+  contestarTodo();
+  servidor.contestar("GET", `${RAIZ}/asuntos/reestructuracion-deuda`, grabada("entorno/asunto-aun-no-existia.json"));
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  fireEvent.click(botonDeArea("Económico"));
+  await waitFor(() => assert.ok(within(detalle()).queryByText("Los asuntos que la empujan")));
+  fireEvent.click(within(detalle()).getAllByRole("button", { name: "Reestructuración de la deuda" })[0]);
+  const ficha = await pantalla.findByRole("dialog");
+  await within(ficha).findByText("El 30 de noviembre de 2026 este asunto todavía no había empezado.");
+  assert.equal(within(ficha).queryByRole("alert"), null);
+});
+
+test("el primer día no tiene tendencia: lo dice con la ventana del método", async () => {
+  contestarTodo();
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  irAlDia("2026-09-01");
+  await waitFor(() => assert.match(seccion("Termómetro de Venezuela").textContent, /sin tendencia · hacen falta 7 días de historia/));
+  assert.match(seccion("Tasa de Riesgo Venezuela").textContent, /Sin cambio semanal todavía/);
+  assert.ok(pantalla.getByRole("button", { name: "Día anterior" }).disabled, "el primer día no tiene anterior");
+});
+
+test("un día sin inflación publicada: el rendimiento en bolívares lo dice", async () => {
+  contestarTodo();
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  irAlDia("2026-11-03");
+  await waitFor(() => assert.deepEqual(servidor.a(`${RAIZ}/tasa`).map((p) => p.consulta.fecha), [undefined, "2026-11-03"]));
+  const fila = (await pantalla.findByText("Rendimiento mínimo exigido en bolívares")).closest("div");
+  await waitFor(() => assert.match(fila.textContent, /Sin dato de inflación para ese día/));
+  assert.doesNotMatch(document.body.textContent, /NaN/);
+  assert.doesNotMatch(seccion("La Tasa de Riesgo por dentro").textContent, /tan alto por la inflación/);
+});
+
+test("un día sin tasa: los dos bloques de la tasa lo dicen y el resto sigue", async () => {
+  const resumen = grabada("entorno/resumen.json");
+  resumen.data.tasa = null;
+  contestarTodo({ resumen, tasa: NO_HAY("No hay tasa para esa fecha.") });
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  await waitFor(() => assert.equal(pantalla.getAllByText("Ese día no hay datos suficientes para calcular la tasa.").length, 2));
+  assert.match(seccion("Termómetro de Venezuela").textContent, /43,5 de 100/);
+  assert.equal(pantalla.queryByRole("alert"), null, "un 404 de la tasa no es un error de la página");
+  fireEvent.click(botonDeArea("Político"));
+  await pantalla.findByText("Estabilidad del gobierno");
+});
+
+test("sin /metodologia la página sigue y no inventa los números del método", async () => {
+  contestarTodo();
+  servidor.contestar("GET", `${RAIZ}/metodologia`, { estado: 500, cuerpo: { success: false, error: { message: "Internal Server Error" } } });
+  abrir();
+  await pantalla.findByText("Las seis áreas");
+  const general = seccion("Termómetro de Venezuela");
+  await waitFor(() => assert.match(general.textContent, /Incertidumbre \(25 de 100\)/), "sin umbrales, sin palabra");
+  assert.doesNotMatch(general.textContent, /7 días/);
+  await pantalla.findByText("Hitos: los hechos más grandes");
+  assert.doesNotMatch(document.body.textContent, /±5/);
+});
+
+test("los hitos: el nombre del tipo, el código detrás y los puntos sin decimales", async () => {
+  contestarTodo();
+  abrir();
+  await pantalla.findByText("Hitos: los hechos de ±5 puntos o más");
+  const fila = pantalla.getAllByRole("button", { name: "Inversión de Repsol y Eni (USD 2.000 millones)" })[0].closest("li");
+  assert.match(fila.textContent, /Inversión privada o ingreso de divisas: más de USD 1\.000 millones \(\+5\) E09c/);
+  assert.doesNotMatch(fila.textContent, /5\.0|5,0/);
+  assert.ok(within(fila).getByTitle("empieza la historia"));
 });
 
 test("cambiar de día lo pide todo para ese día", async () => {
-  contestarTodo({
-    resumen: (p) => {
-      const r = grabada("entorno/resumen.json");
-      if (p.consulta.fecha) r.data.fecha = p.consulta.fecha;
-      return r;
-    },
-  });
+  contestarTodo();
   abrir();
   await pantalla.findByText("Las seis áreas");
   fireEvent.click(pantalla.getByRole("button", { name: "Día anterior" }));
@@ -119,9 +220,7 @@ test("cambiar de día lo pide todo para ese día", async () => {
 });
 
 test("un día sin cálculo lo dice y ofrece volver al último", async () => {
-  contestarTodo({
-    resumen: (p) => (p.consulta.fecha === "2026-11-29" ? NO_HAY("No hay cálculo para esa fecha.") : grabada("entorno/resumen.json")),
-  });
+  contestarTodo({ resumen: (p) => (p.consulta.fecha === "2026-11-29" ? NO_HAY("No hay foto del termómetro del 2026-11-29.") : grabada("entorno/resumen.json")) });
   abrir();
   await pantalla.findByText("Las seis áreas");
   fireEvent.click(pantalla.getByRole("button", { name: "Día anterior" }));
@@ -156,43 +255,4 @@ test("quien no es Editor ni Admin no ve nada ni pide nada", async () => {
   abrir("escritor");
   await pantalla.findByText("Esta página es del Editor y del Admin.");
   assert.equal(servidor.peticiones.length, 0);
-});
-
-test("un día sin inflación publicada: el rendimiento en bolívares lo dice", async () => {
-  contestarTodo();
-  const tasa = grabada("entorno/tasa.json");
-  tasa.data.rendimiento_bolivares = null;
-  servidor.contestar("GET", `${RAIZ}/tasa`, tasa);
-  abrir();
-  const fila = (await pantalla.findByText("Rendimiento mínimo exigido en bolívares")).closest("div");
-  assert.match(fila.textContent, /Sin dato de inflación para ese día/);
-  assert.doesNotMatch(document.body.textContent, /NaN/);
-});
-
-test("un día sin tasa: los dos bloques de la tasa lo dicen y el resto sigue", async () => {
-  const resumen = grabada("entorno/resumen.json");
-  resumen.data.tasa = null;
-  contestarTodo({ resumen });
-  servidor.contestar("GET", `${RAIZ}/tasa`, NO_HAY("No hay tasa para esa fecha."));
-  abrir();
-  await pantalla.findByText("Las seis áreas");
-  await waitFor(() => assert.equal(pantalla.getAllByText("Ese día no hay datos suficientes para calcular la tasa.").length, 2));
-  assert.match(pantalla.getByRole("heading", { name: "Termómetro de Venezuela" }).closest("section").textContent, /43,5 de 100/);
-  assert.equal(pantalla.queryByRole("alert"), null, "un 404 de la tasa no es un error de la página");
-  fireEvent.click(botonDeArea("Político"));
-  await pantalla.findByText("Estabilidad del gobierno");
-});
-
-test("los hitos: un área cada uno y los puntos sin decimales («+7», no «+7.0»)", async () => {
-  contestarTodo();
-  const historia = grabada("entorno/historia.json");
-  historia.data.hitos = [
-    { fecha: "2026-11-24", asunto: { slug: "reestructuracion-deuda", nombre: "Reestructuración de la deuda" }, tipo: "E06", puntos: 7.0, relacion: "continua", area: "ECO" },
-  ];
-  servidor.contestar("GET", `${RAIZ}/historia`, historia);
-  abrir();
-  const boton = await pantalla.findByRole("button", { name: "Reestructuración de la deuda" });
-  const fila = boton.closest("li");
-  assert.match(fila.textContent, /E06 \(\+7\)/);
-  assert.doesNotMatch(fila.textContent, /7\.0|7,0/);
 });

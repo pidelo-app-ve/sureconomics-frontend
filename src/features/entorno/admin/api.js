@@ -21,8 +21,8 @@ export const getArea = (id, fecha) => pedir(`/areas/${encodeURIComponent(id)}`, 
 /** La curva del número general (con la lectura propia y el ancla) o, con `area`, la de un área; y sus hitos. */
 export const getHistoria = (area) => pedir("/historia", { area });
 
-/** Un asunto: sus estados con fecha y lo que aportó cada día. */
-export const getAsunto = (slug) => pedir(`/asuntos/${encodeURIComponent(slug)}`);
+/** Un asunto en un día: su estado de ese día, sus pasos hasta entonces y su impulso de cada día. */
+export const getAsunto = (slug, fecha) => pedir(`/asuntos/${encodeURIComponent(slug)}`, { fecha });
 
 /** La Tasa de Riesgo Venezuela desglosada: lecturas, ajustes, base, rango y rendimientos. */
 export const getTasa = (fecha) => pedir("/tasa", { fecha });

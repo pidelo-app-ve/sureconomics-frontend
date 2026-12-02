@@ -1,5 +1,5 @@
 /**
- * Los pasos de la guía del «Termómetro (vista previa)» (`admin/Termometro.jsx`).
+ * Los pasos de la guía de la «Vista previa» del Termómetro (`admin/Termometro.jsx`).
  * Anclajes: `[data-tour-entorno="…"]`, en el orden de la página. Los pasos con
  * `abrirArea` abren la primera área (lo que explican tiene que verse). Los textos son
  * para la redacción: qué es cada cosa y para qué sirve, sin jerga.
@@ -33,10 +33,11 @@ export const PASOS_ENTORNO = [
       "Cómo está el entorno para hacer negocios en Venezuela, de 0 (crítico) a 100 (muy favorable). Va siempre con " +
       "su banda escrita, no solo con su color.",
     puntos: [
-      "Flecha: si subió, bajó o sigue estable en los últimos 7 días, y cuánto.",
+      "Flecha: si subió, bajó o siguió estable frente a unos días antes, y cuánto (la tarjeta dice cuántos días).",
       "Incertidumbre: cuánto se puede mover el número de un día a otro; alta quiere decir que hay que leerlo con cuidado.",
-      "Lectura propia: lo que dicen nuestras seis áreas. Pesa el 75 %.",
-      "Ancla de riesgo país: lo que dicen los mercados, sacado de la Tasa de Riesgo. Pesa el 25 %.",
+      "Lectura propia: lo que dicen nuestras seis áreas. Es la parte grande del número; cuánto pesa va escrito en la tarjeta.",
+      "Ancla de riesgo país: lo que dicen los mercados, sacado de la Tasa de Riesgo. Es la parte pequeña; su peso también va en la tarjeta.",
+      "La regla: la raya es el número general; la L, la lectura propia; la A, el ancla.",
     ],
   },
   {
@@ -53,9 +54,11 @@ export const PASOS_ENTORNO = [
   {
     clave: "areas",
     titulo: "Las seis áreas",
-    texto: "Política, economía, sociedad, tecnología, ecología y lo legal: el número general es su suma, cada una con su peso.",
+    texto:
+      "Política, economía, sociedad, tecnología, ecología y lo legal. La lectura propia es su promedio, cada una con su " +
+      "peso; el número general mezcla después esa lectura con el ancla de riesgo país.",
     puntos: [
-      "Peso: cuánto cuenta en el número general.",
+      "Peso: cuánto cuenta en la lectura propia.",
       "Confianza: alta si el área se apoya en varias fuentes de datos, baja si se apoya en pocas.",
       "Al tocar una: se abre debajo, con todo lo que la mueve. Al tocarla otra vez, se cierra.",
     ],
@@ -71,17 +74,18 @@ export const PASOS_ENTORNO = [
       "Estructural: datos de fondo, que cambian despacio.",
       "Coyuntural: datos del día a día.",
       "Hechos: lo que pasa y sale en las noticias.",
-      "Sin datos: esa capa no tuvo dato ese día; su parte se reparte entre las otras.",
+      "Sin datos: esa capa no tuvo dato ese día; su parte pasa a las otras, y por eso una capa puede contar más de lo que le tocaba.",
     ],
   },
   {
     clave: "asuntos",
     abrirArea: true,
-    titulo: "Los asuntos que la mueven",
+    titulo: "Los asuntos que la empujan",
     texto:
-      "Un asunto es una historia que sigue viva («Reestructuración de la deuda»), con su estado y cuánto suma o resta " +
-      "al área ese día. Al tocarlo se abre su ficha: cada paso de la historia con su fecha y su fuente, y la curva de " +
-      "lo que fue aportando.",
+      "Un asunto es una historia que sigue viva («Reestructuración de la deuda»), con su estado y su impulso: la fuerza " +
+      "con que empuja el área hacia arriba o hacia abajo ese día. El impulso no son puntos del termómetro: antes de " +
+      "mover el número pasa por la mezcla y los pesos. Al tocar un asunto se abre su ficha, con cada paso de la " +
+      "historia (pase el ratón por «Abre», «Continúa»… para ver qué quiere decir) y la curva de su impulso.",
   },
   {
     clave: "publicaciones",

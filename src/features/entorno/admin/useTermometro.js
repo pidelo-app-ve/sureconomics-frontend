@@ -63,7 +63,7 @@ export const useTermometro = () => {
   const historiaDeTasa = usePedido(getHistoriaDeTasa, "historia-tasa", hay);
   const metodologia = usePedido(getMetodologia, "metodologia", hay);
   const area = usePedido(() => getArea(abierta, fecha), `area|${abierta}|${fecha}`, hay && Boolean(abierta));
-  const ficha = usePedido(() => getAsunto(asunto), `asunto|${asunto}`, Boolean(asunto));
+  const ficha = usePedido(() => getAsunto(asunto, fecha), `asunto|${asunto}|${fecha}`, Boolean(asunto));
 
   // Los pasos de la guía que hablan de un área por dentro (`abrirArea`) abren la primera.
   const primera = resumen.datos?.areas?.[0]?.id ?? null;

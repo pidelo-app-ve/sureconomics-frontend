@@ -1,0 +1,13 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, sin commit, con los «Añadidos tras la revisión»; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/asuntos/falla-electrica-noviembre?fecha=2026-09-01 -> 404. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "estado": 404,
+    "cuerpo": {
+      "error": {
+        "code": "not_found",
+        "message": "El asunto «falla-electrica-noviembre» aún no existía el 2026-09-01."
+      },
+      "success": false
+    }
+  }
+}

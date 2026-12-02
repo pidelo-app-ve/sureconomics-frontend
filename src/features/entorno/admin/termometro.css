@@ -302,6 +302,18 @@
 
 .se-ent-regla__fin--alto { left: auto; right: 0; }
 
+.se-ent-regla__leyenda { margin: 0.1rem 0 0; font-size: 0.72rem; }
+
+.se-ent-regla__leyenda-aguja {
+  display: inline-block;
+  width: 3px;
+  height: 0.75rem;
+  margin-right: 0.2rem;
+  vertical-align: -0.1rem;
+  border-radius: 2px;
+  background: var(--ent-texto);
+}
+
 .se-ent-mezcla {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -487,6 +499,27 @@
 }
 
 .se-ent-aporte.is-resta { color: var(--ent-rojo); }
+
+.se-ent-aporte__rotulo {
+  display: block;
+  font-family: var(--se-font-ui);
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--ent-suave);
+}
+
+/* El código de un tipo de hecho (E06, P13): detrás del nombre, en pequeño. */
+.se-ent-codigo {
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--adm-surface-2, #f2f2f0);
+  font-size: 0.68rem;
+  color: var(--ent-suave);
+}
+
+.se-ent-relacion[title] { text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+
+.se-ent-cuenta__nota { margin: -0.5rem 0 1rem; }
 
 .se-ent-publicaciones a { color: var(--ent-texto); font-weight: 600; }
 

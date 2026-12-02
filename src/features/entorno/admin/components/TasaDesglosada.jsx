@@ -9,13 +9,13 @@ import { Curva } from "./Curva";
 /** Las cuatro lecturas con su peso; la que no tiene dato lo dice y su peso pasa a las demás. */
 const Lecturas = ({ tasa }) => (
   <table className="se-ent-tabla">
-    <caption className="se-ent-subtitulo">Las cuatro lecturas</caption>
+    <caption className="se-ent-subtitulo">Las cuatro lecturas, en puntos porcentuales (pp)</caption>
     <thead>
       <tr>
         <th scope="col">Lectura</th>
         <th scope="col">Valor</th>
-        <th scope="col">Peso</th>
-        <th scope="col">Cuenta</th>
+        <th scope="col">Peso en el método</th>
+        <th scope="col">Peso que le toca hoy</th>
       </tr>
     </thead>
     <tbody>
@@ -33,7 +33,7 @@ const Lecturas = ({ tasa }) => (
             <>
               <td>{pp(l.valor)}</td>
               <td>{peso(l.peso)}</td>
-              <td>{peso(l.efectivo)}</td>
+              <td>{l.efectivo === null ? "—" : peso(l.efectivo)}</td>
             </>
           )}
         </tr>
@@ -46,38 +46,46 @@ Lecturas.propTypes = { tasa: PropTypes.object.isRequired };
 
 /** De la base a la tasa, como una cuenta, y lo que debe rendir un proyecto. */
 const Cuenta = ({ tasa }) => (
-  <dl className="se-ent-cuenta">
-    <div>
-      <dt>Base (las lecturas, con su peso)</dt>
-      <dd>{pp(tasa.base, 2)}</dd>
-    </div>
-    <div>
-      <dt>Ajuste por el entorno</dt>
-      <dd>{ppConSigno(tasa.ajuste_entorno, 2)}</dd>
-    </div>
-    <div>
-      <dt>Ajuste por la moneda</dt>
-      <dd>{ppConSigno(tasa.ajuste_moneda, 2)}</dd>
-    </div>
-    <div className="se-ent-cuenta__total">
-      <dt>Tasa de Riesgo Venezuela</dt>
-      <dd>{pp(tasa.tasa, 2)}</dd>
-    </div>
-    <div>
-      <dt>Rango</dt>
-      <dd>
-        {pp(tasa.rango?.[0])} a {pp(tasa.rango?.[1])}
-      </dd>
-    </div>
-    <div>
-      <dt>Rendimiento mínimo exigido en dólares</dt>
-      <dd>{alAnio(tasa.rendimiento_minimo_usd)}</dd>
-    </div>
-    <div>
-      <dt>Rendimiento mínimo exigido en bolívares</dt>
-      <dd>{alAnio(tasa.rendimiento_bolivares, "Sin dato de inflación para ese día")}</dd>
-    </div>
-  </dl>
+  <>
+    <dl className="se-ent-cuenta">
+      <div>
+        <dt>Base (las lecturas, con su peso)</dt>
+        <dd>{pp(tasa.base, 2)}</dd>
+      </div>
+      <div>
+        <dt>Ajuste por el entorno</dt>
+        <dd>{ppConSigno(tasa.ajuste_entorno, 2)}</dd>
+      </div>
+      <div>
+        <dt>Ajuste por la moneda</dt>
+        <dd>{ppConSigno(tasa.ajuste_moneda, 2)}</dd>
+      </div>
+      <div className="se-ent-cuenta__total">
+        <dt>Tasa de Riesgo Venezuela</dt>
+        <dd>{pp(tasa.tasa, 2)}</dd>
+      </div>
+      <div>
+        <dt>Rango</dt>
+        <dd>
+          {pp(tasa.rango?.[0])} a {pp(tasa.rango?.[1])}
+        </dd>
+      </div>
+      <div>
+        <dt>Rendimiento mínimo exigido en dólares</dt>
+        <dd>{alAnio(tasa.rendimiento_minimo_usd)}</dd>
+      </div>
+      <div>
+        <dt>Rendimiento mínimo exigido en bolívares</dt>
+        <dd>{alAnio(tasa.rendimiento_bolivares, "Sin dato de inflación para ese día")}</dd>
+      </div>
+    </dl>
+    {tasa.rendimiento_bolivares !== null && tasa.rendimiento_bolivares !== undefined ? (
+      <p className="se-ent-nota se-ent-cuenta__nota">
+        En bolívares sale tan alto por la inflación: además de lo que pide en dólares, el proyecto tiene que ganar lo que el
+        bolívar pierde por la subida de precios.
+      </p>
+    ) : null}
+  </>
 );
 
 Cuenta.propTypes = { tasa: PropTypes.object.isRequired };

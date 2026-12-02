@@ -17,7 +17,7 @@ import { SelectorDeFecha } from "./components/SelectorDeFecha";
 import { TasaDesglosada } from "./components/TasaDesglosada";
 import "./termometro.css";
 
-const TITULO = "Termómetro (vista previa)";
+const TITULO = "Vista previa";
 const EXPLICA =
   "El Termómetro de Venezuela y la Tasa de Riesgo tal como los calcula el sistema, día a día. Solo lo ve el equipo " +
   "mientras se prepara para el público.";
@@ -73,7 +73,9 @@ DiaFallido.defaultProps = { fecha: null };
 const VistaDelTermometro = () => {
   const t = useTermometro();
   const { resumen, metodologia, periodo } = t;
-  const semaforo = metodologia.datos?.semaforo ?? null;
+  // Lo que dice el método (umbrales, ventanas, semáforo, catálogo). Si no llega, la página
+  // sigue y los textos se dicen sin esos números.
+  const metodo = metodologia.datos ?? null;
   const areas = metodologia.datos?.areas ?? resumen.datos?.areas ?? [];
   const nombresDeArea = Object.fromEntries(areas.map((a) => [a.id, a.nombre]));
   const dato = resumen.datos
@@ -99,9 +101,9 @@ const VistaDelTermometro = () => {
             <div className="se-ent-dia" aria-busy={resumen.estado === "cargando"}>
               {resumen.datos ? (
                 <>
-                  <Protagonistas resumen={resumen.datos} semaforo={semaforo} />
-                  <Areas areas={resumen.datos.areas ?? []} abierta={t.abierta} onAlternar={t.alternarArea}>
-                    <DetalleDeArea pedido={t.area} onAsunto={t.abrirAsunto} />
+                  <Protagonistas resumen={resumen.datos} metodo={metodo} />
+                  <Areas areas={resumen.datos.areas ?? []} abierta={t.abierta} onAlternar={t.alternarArea} metodo={metodo}>
+                    <DetalleDeArea pedido={t.area} metodo={metodo} onAsunto={t.abrirAsunto} />
                   </Areas>
                 </>
               ) : (
@@ -114,7 +116,7 @@ const VistaDelTermometro = () => {
             areas={areas}
             curva={t.curva}
             onCurva={t.elegirCurva}
-            semaforo={semaforo}
+            metodo={metodo}
             fecha={t.fecha}
             onFecha={t.elegirFecha}
             onAsunto={t.abrirAsunto}
@@ -124,6 +126,8 @@ const VistaDelTermometro = () => {
             abierto={Boolean(t.asunto)}
             pedido={t.ficha}
             fecha={t.fecha}
+            esUltimo={t.fecha === periodo.hasta}
+            metodo={metodo}
             nombresDeArea={nombresDeArea}
             onCerrar={t.cerrarAsunto}
           />
@@ -134,7 +138,7 @@ const VistaDelTermometro = () => {
 };
 
 /**
- * «Termómetro (vista previa)»: el termómetro y la Tasa de Riesgo que calcula el backend
+ * «Vista previa» (grupo «Termómetro» del panel): el termómetro y la Tasa de Riesgo que calcula el backend
  * (`/admin/entorno/...`, fase 1 del `PLAN-TERMOMETRO.md`), para seguirlos antes de
  * hacerlos públicos. De arriba abajo: el día, los dos números, las seis áreas (que se
  * abren ahí mismo), la curva con sus hitos, la tasa por dentro y el aviso; cada asunto

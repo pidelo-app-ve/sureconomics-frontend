@@ -1,0 +1,52 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, sin commit, con los «Añadidos tras la revisión»; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/tasa?fecha=2026-11-03 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:12:17.971319+00:00",
+      "ajuste_entorno": -0.6046512729201154,
+      "ajuste_moneda": -0.36000000000000004,
+      "base": 25.185341099314755,
+      "cambio_7d": 0.0578857700231481,
+      "fecha": "2026-11-03",
+      "insumos": {
+        "brecha_mediana_12m": 15.5,
+        "brecha_pct": 13.1,
+        "costo_local_pct": null,
+        "diferencial_calificacion_pp": 17.5,
+        "embi_pb": 4473.0,
+        "factor_correccion": 0.3333993388984711,
+        "lectura_propia": 54.04906078775299,
+        "lectura_propia_promedio_12m": 51.63045569607253,
+        "prima_inversores_pct": 29.0,
+        "tasa_sin_riesgo_pct": 4.894
+      },
+      "lecturas": {
+        "financiamiento_local": null,
+        "fundamentos": 27.125,
+        "inversores": 24.8,
+        "mercado": 23.11507626483935
+      },
+      "metodo_version": "1.1",
+      "pesos": {
+        "financiamiento_local": 0.2,
+        "fundamentos": 0.35,
+        "inversores": 0.15,
+        "mercado": 0.3
+      },
+      "pesos_efectivos": {
+        "financiamiento_local": 0,
+        "fundamentos": 0.4375,
+        "inversores": 0.1875,
+        "mercado": 0.375
+      },
+      "rango": [
+        22.150424991919234,
+        26.160348727079885
+      ],
+      "rendimiento_bolivares": null,
+      "rendimiento_minimo_usd": 33.31468982639464,
+      "tasa": 24.22068982639464
+    },
+    "success": true
+  }
+}

@@ -1,5 +1,5 @@
 /**
- * La guía del «Termómetro (vista previa)» (`features/entorno/admin/Termometro.jsx`).
+ * La guía de la «Vista previa» del Termómetro (`features/entorno/admin/Termometro.jsx`).
  * Anclajes: `[data-tour-entorno="…"]`. Sus pasos viven con la página, en
  * `features/entorno/guia.js`; aquí se arma la guía con ellos.
  */

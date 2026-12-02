@@ -1,0 +1,228 @@
+{
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, sin commit, con los «Añadidos tras la revisión»; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-11-03 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-02T16:12:17.971319+00:00",
+      "ancla_riesgo_pais": {
+        "peso": 0.25,
+        "valor": 14.913808194903389
+      },
+      "areas": [
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.1163617243977426,
+              "nombre": "Reestructuración de la deuda",
+              "slug": "reestructuracion-deuda"
+            },
+            {
+              "aporte": 0.46903678484843797,
+              "nombre": "Expansión de Chevron (USD 7.000 millones)",
+              "slug": "inversion-chevron"
+            },
+            {
+              "aporte": 0.27568760519928837,
+              "nombre": "Mina de oro Chocó (USD 1.000 millones)",
+              "slug": "mina-choco"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "media",
+          "id": "ECO",
+          "incertidumbre": 43.11202592244034,
+          "nombre": "Económico",
+          "peso": 0.3,
+          "tendencia": {
+            "cambio_7d": 4.007748638627703,
+            "flecha": "sube"
+          },
+          "valor": 53.49665247525962
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 3.3669910139330232,
+              "nombre": "Licencias OFAC petroleras y mineras",
+              "slug": "licencias-ofac"
+            },
+            {
+              "aporte": 2.58165431173299,
+              "nombre": "Diálogo político",
+              "slug": "dialogo-politico"
+            },
+            {
+              "aporte": 1.9258747122872903,
+              "nombre": "Salida de funcionarios de la lista de sancionados",
+              "slug": "sanciones-personas"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "confianza": "media",
+          "id": "POL",
+          "incertidumbre": 20.848713780210993,
+          "nombre": "Político",
+          "peso": 0.25,
+          "tendencia": {
+            "cambio_7d": 0.29375310520771336,
+            "flecha": "estable"
+          },
+          "valor": 58.08856901951229
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.368085207188828,
+              "nombre": "Fallo que confirma la validez de los bonos PDVSA 2020",
+              "slug": "fallo-bonos-2020"
+            },
+            {
+              "aporte": 2.2856732455592583,
+              "nombre": "Reforma tributaria y paquete de siete leyes",
+              "slug": "reforma-tributaria"
+            },
+            {
+              "aporte": 1.9511717534876207,
+              "nombre": "Factura digital y máquinas fiscales opcionales",
+              "slug": "factura-digital"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "confianza": "baja",
+          "id": "LEG",
+          "incertidumbre": 30.24256621482724,
+          "nombre": "Legal",
+          "peso": 0.2,
+          "tendencia": {
+            "cambio_7d": 0.4833479772191396,
+            "flecha": "estable"
+          },
+          "valor": 57.42320021503837
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": -1.761331747192297,
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "slug": "sequia-caroni"
+            },
+            {
+              "aporte": -1.1412118169725223,
+              "nombre": "Falla eléctrica en Caracas y seis estados",
+              "slug": "falla-electrica-noviembre"
+            },
+            {
+              "aporte": -0.9673390159774431,
+              "nombre": "Déficit eléctrico de 3.000 MW",
+              "slug": "crisis-electrica"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "baja",
+          "id": "SOC",
+          "incertidumbre": 27.965898438486484,
+          "nombre": "Social",
+          "peso": 0.15,
+          "tendencia": {
+            "cambio_7d": -0.5397464907496285,
+            "flecha": "estable"
+          },
+          "valor": 46.85932705319818
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.8623275440416047,
+              "nombre": "Autorización de Starlink",
+              "slug": "starlink"
+            },
+            {
+              "aporte": -0.9673390159774431,
+              "nombre": "Déficit eléctrico de 3.000 MW",
+              "slug": "crisis-electrica"
+            },
+            {
+              "aporte": 0.8134319108704877,
+              "nombre": "Desbloqueo de 14 medios digitales",
+              "slug": "desbloqueo-medios"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "media",
+          "id": "TEC",
+          "incertidumbre": 9.74712254285713,
+          "nombre": "Tecnológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": -0.00030267445589515773,
+            "flecha": "estable"
+          },
+          "valor": 52.403841018620284
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": -1.761331747192297,
+              "nombre": "Sequía récord en la cuenca del Caroní",
+              "slug": "sequia-caroni"
+            },
+            {
+              "aporte": -0.573736907836846,
+              "nombre": "Derrames en el Lago de Maracaibo",
+              "slug": "derrames-zulia"
+            },
+            {
+              "aporte": -0.3647118478349753,
+              "nombre": "Incendio en la refinería Cardón",
+              "slug": "incendio-cardon"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "confianza": "baja",
+          "id": "ECL",
+          "incertidumbre": 7.734691797330235,
+          "nombre": "Ecológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": 0.2561700920665615,
+            "flecha": "estable"
+          },
+          "valor": 46.88383276757229
+        }
+      ],
+      "fecha": "2026-11-03",
+      "general": {
+        "banda": "Desfavorable",
+        "color": "naranja",
+        "incertidumbre": 29.26327494753264,
+        "tendencia": {
+          "cambio_7d": 0.7432878984129303,
+          "flecha": "estable"
+        },
+        "valor": 44.2652476395406
+      },
+      "lectura_propia": 54.04906078775299,
+      "metodo_version": "1.1",
+      "periodo": {
+        "desde": "2026-09-01",
+        "hasta": "2026-11-30"
+      },
+      "tasa": {
+        "base": 25.185341099314755,
+        "cambio_7d": 0.0578857700231481,
+        "rango": [
+          22.150424991919234,
+          26.160348727079885
+        ],
+        "rendimiento_minimo_usd": 33.31468982639464,
+        "valor": 24.22068982639464
+      }
+    },
+    "success": true
+  }
+}

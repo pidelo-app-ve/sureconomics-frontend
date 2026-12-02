@@ -55,5 +55,11 @@ export const aprobarHecho = (id, cambios = {}) => mandar(`/lectura/evidencias/${
 /** Descarta un hecho pendiente, con su motivo si lo hay. */
 export const descartarHecho = (id, motivo = "") => mandar(`/lectura/evidencias/${encodeURIComponent(id)}/descartar`, "POST", { motivo });
 
-/** Enciende o apaga la lectura automática (solo el Admin). Devuelve el estado nuevo. */
-export const encenderLectura = (activa) => mandar("/lectura/activa", "PUT", { activa });
+/**
+ * Enciende o apaga la lectura automática (`{ activa }`) o la entrada de los titulares de
+ * Última hora (`{ titulares }`); solo el Admin. Devuelve el estado nuevo.
+ */
+export const encenderLectura = (cambio) => mandar("/lectura/activa", "PUT", cambio);
+
+/** Devuelve a la cola las noticias que la IA no pudo leer (solo el Admin). Devuelve el estado nuevo. */
+export const reintentarLectura = () => mandar("/lectura/reintentar", "POST", {});

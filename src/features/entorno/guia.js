@@ -192,13 +192,23 @@ export const PASOS_LECTURA = [
     titulo: "Si la lectura está encendida",
     texto: "El resumen de cómo va todo, de un vistazo.",
     puntos: [
-      "Lectura automática: encendida, cada diez minutos entra lo que se publica y la IA lee unas pocas noticias. Apagada, no se lee ni se gasta nada. Solo el Admin la enciende o la apaga.",
-      "Por leer y Leídas: las noticias que esperan y las que ya pasaron por la IA.",
+      "Lectura automática: al encenderla, lo publicado que falta aparece enseguida en «Por leer» y la IA empieza a leer unas pocas noticias cada dos minutos; cuando se acaba la cola, mira cada diez. Apagada, no se lee ni se gasta nada. Solo el Admin la enciende o la apaga.",
+      "Por leer y Leídas: las noticias que esperan y las que ya pasaron por la IA. Mientras hay cola, la página se pone al día sola.",
       "Hechos por revisar: lo que le toca mirar a una persona. Si hay alguno, el número sale en color.",
       "Aplicados solos y Aprobados: los hechos que ya cuentan en el termómetro.",
       "Asuntos abiertos: las historias en marcha («Reestructuración de la deuda», «Diálogo político»…).",
-      "Gasto de la lectura: lo que ha costado la IA este mes, frente a su tope.",
+      "Gasto de la lectura: lo que ha costado la IA este mes, frente a su tope, y cuántas publicaciones han entrado del sitio y de Última hora.",
+      "Si la IA falla: sale un aviso con lo que contestó. Las noticias que no pudo leer tras tres intentos se devuelven a la cola con «Reintentar», cuando ya se arregló lo que fallaba.",
     ],
+  },
+  {
+    clave: "titulares",
+    titulo: "Los titulares de Última hora",
+    texto:
+      "Además de las noticias del sitio, pueden entrar los titulares de Última hora sobre Venezuela: cada uno es un " +
+      "hecho contado por varios medios, y cuantos más lo cuentan, más firme se considera. Son muchos más que las " +
+      "noticias propias, así que el gasto de la IA sube: por eso tienen su propio botón y solo lo pulsa el Admin. Al " +
+      "dejar de sumarlos, los que no se hayan leído salen de la cola.",
   },
   {
     clave: "vistas",

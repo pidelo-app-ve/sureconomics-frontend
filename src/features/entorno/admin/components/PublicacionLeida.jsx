@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import { ancla } from "../../../../lib/guias/guiaLectura";
-import { CIFRAS, enlaceDePublicacion } from "../lecturaUtils";
+import { CIFRAS, enlaceDePublicacion, firmaDePublicacion } from "../lecturaUtils";
 import { fechaCorta, numero } from "../utils";
 import { HechoLeido } from "./HechoLeido";
 
@@ -31,14 +31,15 @@ Cifras.propTypes = { cifras: PropTypes.array.isRequired };
  */
 export const PublicacionLeida = ({ publicacion, areas, primera, ocupado, onAprobar, onCorregir, onDescartar }) => {
   const enlace = enlaceDePublicacion(publicacion);
+  const firma = firmaDePublicacion(publicacion);
   const primerHecho = publicacion.evidencias.find((e) => !e.sin_hecho)?.id;
   return (
     <article className="se-ent-bloque se-lec-pub" {...ancla(primera && "noticia")}>
       <header className="se-lec-pub__cabeza">
         <p className="se-ent-dato">
           {fechaCorta(publicacion.fecha, true)}
-          {publicacion.formato ? ` · ${publicacion.formato}` : ""}
-          {publicacion.origen === "propia" ? " · SurEconomics" : publicacion.medio ? ` · ${publicacion.medio}` : ""}
+          {publicacion.formato && publicacion.formato !== "titular" ? ` · ${publicacion.formato}` : ""}
+          {firma ? ` · ${firma}` : ""}
           {publicacion.fuentes > 0 ? ` · cita ${publicacion.fuentes} fuente${publicacion.fuentes === 1 ? "" : "s"}` : ""}
         </p>
         <h3 className="se-lec-pub__titulo">

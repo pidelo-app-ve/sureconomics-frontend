@@ -55,7 +55,7 @@ const VistaDeLaLectura = ({ esAdmin }) => {
 
   return (
     <>
-      <EstadoDeLectura estado={datos.estado} esAdmin={esAdmin} ocupado={l.ocupado === "activa"} onEncender={l.encender} />
+      <EstadoDeLectura estado={datos.estado} esAdmin={esAdmin} ocupado={l.ocupado} onEncender={l.encender} onTitulares={l.sumarTitulares} onReintentar={l.reintentar} />
       {l.aviso && (
         <p className={`se-lec-aviso se-lec-aviso--${l.aviso.tipo}`} role={l.aviso.tipo === "error" ? "alert" : "status"}>
           {l.aviso.texto}
@@ -65,7 +65,7 @@ const VistaDeLaLectura = ({ esAdmin }) => {
         </p>
       )}
       <Pestanas vista={l.vista} estado={datos.estado} onCambiar={l.cambiarVista} />
-      <div className="se-lec-lista" aria-busy={estado === "cargando"} {...ancla("lista")}>
+      <div className="se-lec-lista" aria-busy={l.cargando} {...ancla("lista")}>
         {datos.publicaciones.length === 0 ? (
           <EmptyState title={vacio} description={vacioExplica} />
         ) : (

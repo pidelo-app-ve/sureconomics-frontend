@@ -7,6 +7,7 @@ import {
   enlaceDePublicacion,
   estadosDe,
   faltaEnElFormulario,
+  firmaDePublicacion,
   formularioDe,
   gastoLegible,
   nombreDeArea,
@@ -68,6 +69,17 @@ test("una publicación solo enlaza a una dirección segura", () => {
   assert.equal(enlaceDePublicacion({ origen: "propia", url: "//otro.example" }), null);
   assert.equal(enlaceDePublicacion({ origen: "externa", url: "/la-pieza" }), null);
   assert.equal(enlaceDePublicacion(null), null);
+  // Un titular de Última hora enlaza a su sitio en esa página, y a ningún otro camino del sitio.
+  assert.equal(enlaceDePublicacion({ origen: "externa", formato: "titular", url: "/ultima-hora#t-123" }), "/ultima-hora#t-123");
+  assert.equal(enlaceDePublicacion({ origen: "externa", formato: "titular", url: "/admin" }), null);
+});
+
+test("la firma dice de dónde viene cada publicación", () => {
+  assert.equal(firmaDePublicacion({ origen: "propia", medio: "x" }), "SurEconomics");
+  assert.equal(firmaDePublicacion({ origen: "externa", formato: "titular", medio: "Reuters, EFE" }), "Última hora · Reuters, EFE");
+  assert.equal(firmaDePublicacion({ origen: "externa", formato: "titular", medio: null }), "Última hora");
+  assert.equal(firmaDePublicacion({ origen: "externa", medio: "Infobae" }), "Infobae");
+  assert.equal(firmaDePublicacion({ origen: "externa" }), "");
 });
 
 test("el formulario arranca con lo que propuso la IA", () => {

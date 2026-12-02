@@ -64,13 +64,22 @@ export const gastoLegible = (ia) => (ia ? `${numero(ia.gasto_mes ?? 0, 2)} de ${
 export const paginasDe = (total, porPagina) => Math.max(1, Math.ceil((total || 0) / (porPagina || 1)));
 
 /**
- * A dónde enlaza una publicación: una pieza propia, a su página del sitio; una de otro
- * medio, a su dirección si es de la web. Cualquier otra cosa no se enlaza.
+ * A dónde enlaza una publicación: una pieza propia, a su página del sitio; un titular de
+ * Última hora, a su sitio en esa página; una de otro medio, a su dirección si es de la web.
+ * Cualquier otra cosa no se enlaza.
  */
 export const enlaceDePublicacion = (p) => {
   const url = String(p?.url ?? "");
   if (p?.origen === "propia" && /^\/[^/]/.test(url)) return url;
+  if (p?.formato === "titular" && /^\/ultima-hora#t-\d+$/.test(url)) return url;
   return /^https?:\/\//i.test(url) ? url : null;
+};
+
+/** De dónde viene una publicación, para su ficha: «SurEconomics», «Última hora · Reuters, EFE» o el medio. */
+export const firmaDePublicacion = (p) => {
+  if (p?.origen === "propia") return "SurEconomics";
+  if (p?.formato === "titular") return p.medio ? `Última hora · ${p.medio}` : "Última hora";
+  return p?.medio || "";
 };
 
 /** El nombre de un área por su clave («ECO» → «Económico»). */

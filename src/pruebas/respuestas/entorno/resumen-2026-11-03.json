@@ -1,8 +1,8 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, sin commit, con los «Añadidos tras la revisión»; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-11-03 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-11-03 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:12:17.971319+00:00",
+      "actualizado": "2026-12-02T16:24:41.903144+00:00",
       "ancla_riesgo_pais": {
         "peso": 0.25,
         "valor": 14.913808194903389

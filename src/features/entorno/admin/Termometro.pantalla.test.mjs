@@ -26,7 +26,7 @@ const delDia = (zona) => (p) => grabada(`entorno/${zona}${DIAS_GRABADOS.includes
 const contestarTodo = ({ resumen = delDia("resumen"), tasa = delDia("tasa") } = {}) => {
   servidor.contestar("GET", `${RAIZ}/resumen`, resumen);
   servidor.contestar("GET", `${RAIZ}/tasa`, tasa);
-  servidor.contestar("GET", `${RAIZ}/historia`, grabada("entorno/historia.json"));
+  servidor.contestar("GET", `${RAIZ}/historia`, grabada("entorno/historia-areas.json"));
   servidor.contestar("GET", `${RAIZ}/tasa/historia`, grabada("entorno/tasa-historia.json"));
   servidor.contestar("GET", `${RAIZ}/metodologia`, grabada("entorno/metodologia.json"));
   servidor.contestar("GET", `${RAIZ}/areas/POL`, grabada("entorno/area-pol.json"));
@@ -54,7 +54,8 @@ test("pinta el día: los dos números en español, las seis áreas cerradas y el
   assert.match(general.textContent, /14,9/);
   assert.match(general.textContent, /pesa 75 %/, "el peso sale de ancla_riesgo_pais.peso");
   assert.match(general.textContent, /pesa 25 %/);
-  assert.match(general.textContent, /L lectura propia · A ancla de riesgo país/, "las letras de la regla, con su leyenda");
+  assert.match(general.textContent, /L 53,1/, "la L de la escala, con su número");
+  assert.match(general.textContent, /A 14,9/);
   assert.match(general.textContent, /Incertidumbre baja \(25 de 100\)/);
   const tasa = seccion("Tasa de Riesgo Venezuela");
   assert.match(tasa.textContent, /25,1 puntos porcentuales \(pp\)/);

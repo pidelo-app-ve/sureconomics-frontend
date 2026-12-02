@@ -63,3 +63,14 @@ export const encenderLectura = (cambio) => mandar("/lectura/activa", "PUT", camb
 
 /** Devuelve a la cola las noticias que la IA no pudo leer (solo el Admin). Devuelve el estado nuevo. */
 export const reintentarLectura = () => mandar("/lectura/reintentar", "POST", {});
+
+// —— Los datos que no salen de las noticias (fase 2): indicadores y sus lecturas ——
+
+/** Cada indicador con su último dato, y cómo fue la última vez que se trajeron los automáticos. */
+export const getDatos = () => pedir("/datos");
+
+/** Pide al sistema que traiga ya los datos con fuente automática (solo el Admin). */
+export const pedirDatos = () => mandar("/datos/traer", "POST", {});
+
+/** Carga a mano una lectura de un indicador; si ya había una de esa fecha, la corrige. */
+export const cargarDato = (indicadorId, cuerpo) => mandar(`/datos/${encodeURIComponent(indicadorId)}/lecturas`, "POST", cuerpo);

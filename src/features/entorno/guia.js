@@ -264,3 +264,56 @@ export const PASOS_LECTURA = [
     texto: "Este botón abre esta guía otra vez.",
   },
 ];
+
+/**
+ * Los pasos de la guía de «Datos» (`admin/Datos.jsx`). Anclajes: `[data-tour-datos="…"]`,
+ * en el orden de la página. La guía se arma en `lib/guias/guiaDatos.js`.
+ */
+export const PASOS_DATOS = [
+  {
+    titulo: "Qué hay en esta página",
+    texto:
+      "El Termómetro se mueve con dos cosas: los hechos que traen las noticias y las cifras de fondo, como la " +
+      "inflación, el riesgo país o los índices del Banco Mundial. Aquí están esas cifras: cuál es el último dato de " +
+      "cada una, si sigue valiendo y cuánto aporta.",
+  },
+  {
+    clave: "estado",
+    titulo: "Los datos que se traen solos",
+    texto: "Algunas fuentes publican sus datos de forma que el sistema puede leerlos sin ayuda.",
+    puntos: [
+      "Se traen solos dos veces al día: no hay que hacer nada.",
+      "Traer ahora: para no esperar. Tarda un minuto como mucho y la página se pone al día sola. Solo lo pulsa el Admin.",
+      "Si una fuente no contesta, sale un aviso con su nombre. Las demás siguen, y esa se vuelve a intentar sola.",
+      "Tabla en pruebas: la lista de indicadores es una propuesta que aún tienen que aprobar quienes diseñaron el método.",
+    ],
+  },
+  {
+    clave: "grupos",
+    titulo: "A dónde va cada dato",
+    texto: "Los indicadores salen agrupados por el papel que tienen en el cálculo.",
+    puntos: [
+      "Capa estructural: índices que cambian despacio, un dato al año. Son el piso de cada componente.",
+      "Capa coyuntural: las cifras del mes. Mueven el componente con cada dato nuevo.",
+      "Solo para la Tasa de Riesgo: insumos de la tasa que no entran a ninguna área.",
+    ],
+  },
+  {
+    clave: "indicador",
+    titulo: "Un indicador",
+    texto: "Una fila por cifra.",
+    puntos: [
+      "A la izquierda: qué es, a qué área y componente va, y de dónde viene.",
+      "En el centro: su último dato, de qué fecha es y cuándo se supo. El termómetro de un día pasado solo cuenta lo que ya se había publicado ese día.",
+      "Vigente, Vencido o Sin dato: cada cifra vale un número de días. Pasado ese plazo deja de contar, para que el termómetro no se apoye en un dato viejo.",
+      "Los puntos de 100: lo que ese dato le da a su componente.",
+      "Cargar un dato: para escribirlo a mano o corregirlo. El dato anterior no se borra: queda guardado.",
+      "Ver sus lecturas más recientes: el historial corto de esa cifra, con su fuente.",
+    ],
+  },
+  {
+    clave: "guia",
+    titulo: "Vuelva aquí cuando quiera",
+    texto: "Este botón abre esta guía otra vez.",
+  },
+];

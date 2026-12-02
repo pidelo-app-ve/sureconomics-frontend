@@ -83,6 +83,12 @@ export const MENU_DEL_PANEL = [
         permiso: "editorial",
         palabras: "termómetro ia lectura hechos asuntos revisar aprobar corregir descartar cola de revisión",
       },
+      {
+        to: "/admin/entorno/datos",
+        nombre: "Datos",
+        permiso: "editorial",
+        palabras: "termómetro datos indicadores inflación riesgo país embi banco mundial gobernanza tasa de riesgo cargar a mano fuentes",
+      },
     ],
   },
   {

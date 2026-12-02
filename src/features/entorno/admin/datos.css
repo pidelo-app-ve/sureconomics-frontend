@@ -1,0 +1,54 @@
+/* «Datos» (`Datos.jsx`): solo lo que no traen `termometro.css` (tokens `--ent-*`, bloques,
+   datos pequeños) ni `lectura.css` (el aviso, la alerta y el formulario del modal, que esta
+   página reutiliza). Cada indicador es una fila de tres zonas: qué es, su último dato y el
+   botón; en el teléfono se apilan. Una raya a la izquierda dice su estado de un vistazo. */
+
+.se-dat-titulo { margin: 0 0 0.25rem; font-weight: 700; }
+.se-dat-pruebas { margin: 0.75rem 0 0; }
+
+.se-dat-grupo__nombre { margin: 0 0 0.2rem; font-size: 1.12rem; line-height: 1.3; }
+
+.se-dat-lista { margin-top: 0.6rem; }
+
+.se-dat-ind {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.4rem 1.25rem;
+  padding: 0.85rem 0 0.85rem 0.9rem;
+  border-top: 1px solid var(--ent-borde);
+  border-left: 3px solid var(--ent-verde);
+}
+
+.se-dat-ind--vencido { border-left-color: var(--ent-tasa); }
+.se-dat-ind--sin { border-left-color: var(--ent-sin); }
+
+.se-dat-ind p { margin: 0; }
+.se-dat-ind__que,
+.se-dat-ind__dato { min-width: 0; }
+.se-dat-ind__nombre { margin: 0 0 0.2rem; font-size: 0.98rem; line-height: 1.35; overflow-wrap: anywhere; }
+.se-dat-ind__valor { font-size: 1.35rem; font-weight: 700; line-height: 1.15; }
+.se-dat-ind__estado { margin-top: 0.3rem; }
+
+.se-dat-chip {
+  display: inline-block;
+  padding: 0.08rem 0.5rem;
+  border-radius: 6px;
+  background: var(--ent-fondo-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.se-dat-ind--vigente .se-dat-chip { background: rgba(15, 107, 71, 0.12); }
+.se-dat-ind--vencido .se-dat-chip { background: var(--ent-tasa-suave); }
+
+.se-dat-recientes { grid-column: 1 / -1; font-size: 0.86rem; }
+.se-dat-recientes summary { cursor: pointer; color: var(--ent-suave); }
+.se-dat-recientes summary:focus-visible { outline: 2px solid var(--ent-foco); outline-offset: 2px; }
+.se-dat-recientes ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.se-dat-recientes li { margin-bottom: 0.15rem; overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .se-dat-ind { grid-template-columns: minmax(0, 1fr); }
+  .se-dat-ind__accion .se-btn { width: 100%; }
+}

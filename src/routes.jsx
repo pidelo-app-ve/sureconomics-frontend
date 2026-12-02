@@ -203,6 +203,7 @@ export const router = createBrowserRouter([
                     { path: "entorno", lazy: pagina(() => import("./features/entorno/admin/Termometro"), "Termometro") },
                     // Lo que la IA lee en cada noticia para el termómetro, y la cola de revisión.
                     { path: "entorno/lectura", lazy: pagina(() => import("./features/entorno/admin/Lectura"), "Lectura") },
+                    { path: "entorno/datos", lazy: pagina(() => import("./features/entorno/admin/Datos"), "Datos") },
                     // El canal de YouTube de la casa: «En la calle» y «Nuestro canal».
                     { path: "canal", lazy: pagina(() => import("./pages/admin/AdminCanal"), "AdminCanal") },
                     // La vuelta de TikTok tras dar permiso: es la Redirect URI de Login Kit,

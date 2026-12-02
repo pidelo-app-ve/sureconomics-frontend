@@ -1,0 +1,83 @@
+/**
+ * Lo puro de «Datos» (`Datos.jsx`): en qué grupo va cada indicador, cómo se dice su último
+ * dato y su estado, y lo que se manda al cargar uno a mano. Sin React: lo prueba node.
+ */
+import { esNumero, numero } from "./utils.js";
+
+/** Los grupos de la página, en su orden: a dónde va el dato. */
+export const GRUPOS = [
+  {
+    clave: "estructural",
+    nombre: "Capa estructural",
+    explica: "Índices que cambian despacio, casi siempre un dato al año. Dan el piso de cada componente.",
+  },
+  {
+    clave: "coyuntural",
+    nombre: "Capa coyuntural",
+    explica: "Cifras del mes: inflación, brecha cambiaria, riesgo país, producción. Mueven el componente con cada dato nuevo.",
+  },
+  {
+    clave: "tasa",
+    nombre: "Solo para la Tasa de Riesgo",
+    explica: "Insumos de la tasa que no entran a ninguna área del termómetro.",
+  },
+];
+
+/** Los indicadores repartidos en sus grupos (un grupo sin indicadores no sale). */
+export const agruparDatos = (indicadores) => {
+  const lista = Array.isArray(indicadores) ? indicadores : [];
+  const grupoDe = (i) => (i.componente ? i.capa : "tasa");
+  return GRUPOS.map((g) => ({ ...g, indicadores: lista.filter((i) => grupoDe(i) === g.clave) })).filter((g) => g.indicadores.length > 0);
+};
+
+/** El estado del último dato de un indicador: `{ clave: "sin" | "vencido" | "vigente", texto }`. */
+export const estadoDelDato = (i) => {
+  if (!i?.ultima) return { clave: "sin", texto: "Sin dato" };
+  if (i.vencida) return { clave: "vencido", texto: `Vencido: pasó de ${i.max_dias} días` };
+  return { clave: "vigente", texto: "Vigente" };
+};
+
+/** «25,66 puntos», «4262 pb», «8,4 %»: el valor con su unidad, con los decimales que hacen falta. */
+export const valorConUnidad = (valor, unidad) => {
+  if (!esNumero(valor)) return "—";
+  const decimales = Number.isInteger(valor) || Math.abs(valor) >= 1000 ? 0 : Math.abs(valor) >= 100 ? 1 : 2;
+  return `${numero(valor, decimales)} ${unidad ?? ""}`.trim();
+};
+
+/** A dónde va un indicador, en una línea: «Político · Estabilidad del gobierno» o el insumo de la tasa. */
+export const destinoDe = (i) => {
+  const partes = [];
+  if (i?.componente) partes.push(`${i.area?.nombre ?? "Área"} · ${i.componente.nombre ?? i.componente.id}`);
+  if (i?.insumo_tasa) partes.push(i.componente ? "también insumo de la Tasa de Riesgo" : "Insumo de la Tasa de Riesgo");
+  if (i?.mercado) partes.push("dato de mercado: solo cuenta por el ancla");
+  return partes.join(" · ");
+};
+
+/** Cuántas series fallaron la última vez, con su nombre y lo que contestó la fuente. */
+export const seriesCaidas = (estado) =>
+  Object.entries(estado?.series ?? {})
+    .filter(([, s]) => s && s.ok === false)
+    .map(([serie, s]) => ({ serie, error: s.error || "no contestó" }));
+
+/** El formulario de cargar un dato a mano, vacío: el día en que se supo, hoy. */
+export const formularioDeDato = (hoy) => ({ valor: "", fecha_dato: "", fecha_publicacion: hoy, url: "", nota: "" });
+
+/** Qué le falta al formulario para poder mandarse; `null` si está completo. */
+export const faltaEnElDato = (f, hoy) => {
+  const valor = Number(String(f.valor).trim().replace(",", "."));
+  if (String(f.valor).trim() === "" || !Number.isFinite(valor)) return "Escriba el valor como un número (por ejemplo 8,4).";
+  if (!f.fecha_dato) return "Indique a qué fecha corresponde el dato.";
+  if (f.fecha_dato > hoy || (f.fecha_publicacion && f.fecha_publicacion > hoy)) return "Las fechas no pueden ser futuras.";
+  if (f.fecha_publicacion && f.fecha_publicacion < f.fecha_dato) return "Un dato no se publica antes de su fecha.";
+  if (f.url && !/^https?:\/\//i.test(f.url.trim())) return "El enlace tiene que empezar por https://";
+  return null;
+};
+
+/** Lo que viaja al servidor: solo lo escrito. */
+export const cuerpoDelDato = (f) => {
+  const cuerpo = { valor: String(f.valor).trim().replace(",", "."), fecha_dato: f.fecha_dato };
+  if (f.fecha_publicacion) cuerpo.fecha_publicacion = f.fecha_publicacion;
+  if (f.url?.trim()) cuerpo.url = f.url.trim();
+  if (f.nota?.trim()) cuerpo.nota = f.nota.trim();
+  return cuerpo;
+};

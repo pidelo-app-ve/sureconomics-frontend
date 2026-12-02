@@ -14,12 +14,12 @@ export const GRUPOS = [
   {
     clave: "coyuntural",
     nombre: "Capa coyuntural",
-    explica: "Cifras del mes: inflación, brecha cambiaria, riesgo país, producción. Mueven el componente con cada dato nuevo.",
+    explica: "Cifras del mes: inflación, brecha cambiaria, producción petrolera, presos políticos. Mueven el componente con cada dato nuevo.",
   },
   {
     clave: "tasa",
     nombre: "Solo para la Tasa de Riesgo",
-    explica: "Insumos de la tasa que no entran a ninguna área del termómetro.",
+    explica: "Insumos de la tasa que no entran a ninguna área del termómetro. El riesgo país está aquí: desde la versión 1.1 del método solo cuenta por la tasa y, a través de ella, por el ancla.",
   },
 ];
 

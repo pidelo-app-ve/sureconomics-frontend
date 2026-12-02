@@ -295,7 +295,7 @@ export const PASOS_DATOS = [
     puntos: [
       "Capa estructural: índices que cambian despacio, un dato al año. Son el piso de cada componente.",
       "Capa coyuntural: las cifras del mes. Mueven el componente con cada dato nuevo.",
-      "Solo para la Tasa de Riesgo: insumos de la tasa que no entran a ninguna área.",
+      "Solo para la Tasa de Riesgo: insumos de la tasa que no entran a ninguna área, como el riesgo país o el bono del Tesoro.",
     ],
   },
   {

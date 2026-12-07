@@ -48,19 +48,19 @@ test("pinta el día: los dos números en español, las seis áreas cerradas y el
   const general = seccion("Termómetro de Venezuela");
   // Los textos que dependen del método esperan a /metodologia, que llega después.
   await waitFor(() => assert.match(general.textContent, /−1,0 en 7 días/, "los días de la tendencia salen del método"));
-  assert.match(general.textContent, /43,5 de 100/);
-  assert.match(general.textContent, /Desfavorable/, "la banda va escrita, no solo en color");
-  assert.match(general.textContent, /53,1/);
-  assert.match(general.textContent, /14,9/);
+  assert.match(general.textContent, /46,2 de 100/);
+  assert.match(general.textContent, /100Neutral/, "la banda va escrita, no solo en color");
+  assert.match(general.textContent, /53,4/);
+  assert.match(general.textContent, /24,4/);
   assert.match(general.textContent, /pesa 75 %/, "el peso sale de ancla_riesgo_pais.peso");
   assert.match(general.textContent, /pesa 25 %/);
-  assert.match(general.textContent, /L 53,1/, "la L de la escala, con su número");
-  assert.match(general.textContent, /A 14,9/);
+  assert.match(general.textContent, /L 53,4/, "la L de la escala, con su número");
+  assert.match(general.textContent, /A 24,4/);
   assert.match(general.textContent, /Incertidumbre baja \(25 de 100\)/);
   const tasa = seccion("Tasa de Riesgo Venezuela");
-  assert.match(tasa.textContent, /25,1 puntos porcentuales \(pp\)/);
-  assert.match(tasa.textContent, /23,1 pp a 27,1 pp/);
-  assert.match(tasa.textContent, /34,3 % al año, en dólares/);
+  assert.match(tasa.textContent, /30,7 puntos porcentuales \(pp\)/);
+  assert.match(tasa.textContent, /24,7 pp a 44,7 pp/);
+  assert.match(tasa.textContent, /39,9 % al año, en dólares/);
   const areas = pantalla.getAllByRole("button").filter((b) => b.getAttribute("aria-controls") === "se-ent-detalle-area");
   assert.equal(areas.length, 6);
   assert.ok(areas.every((b) => b.getAttribute("aria-expanded") === "false"));
@@ -72,7 +72,12 @@ test("pinta el día: los dos números en español, las seis áreas cerradas y el
   await pantalla.findByText(/Sin dato; su peso \(20 %\) se reparte entre las demás/);
   const lecturas = pantalla.getByRole("table");
   assert.ok(within(lecturas).getByRole("columnheader", { name: "Peso que le toca hoy" }));
-  assert.match(within(lecturas).getByRole("row", { name: /Fundamentos/ }).textContent, /35 %43,8 %/);
+  // El método 1.3: Damodaran pesa 40 % y hoy le toca 54,5 % (su parte del crédito local, sin dato);
+  // el riesgo país entra tal cual y se queda en su 25 %.
+  assert.match(within(lecturas).getByRole("row", { name: /Calificadoras/ }).textContent, /40\s%54,5\s%/);
+  assert.match(within(lecturas).getByRole("row", { name: /Mercado/ }).textContent, /44,7\spp25\s%25\s%/);
+  // El último riesgo país tiene 28 días: pasó de los 15 y conviene cargar el de la prensa.
+  assert.match(seccion("La Tasa de Riesgo por dentro").textContent, /tiene 28\sdías\. Conviene cargar el que publica la prensa/);
   assert.match(seccion("La Tasa de Riesgo por dentro").textContent, /tan alto por la inflación/);
   assert.deepEqual(servidor.a(`${RAIZ}/resumen`).map((p) => p.consulta), [{}], "el primer día es el último, sin fecha");
 });
@@ -128,7 +133,7 @@ test("la ficha es la del día elegido: lo pide con su fecha y lo dice", async ()
   abrir();
   await pantalla.findByText("Las seis áreas");
   irAlDia("2026-09-01");
-  await waitFor(() => assert.match(seccion("Termómetro de Venezuela").textContent, /40,2 de 100/));
+  await waitFor(() => assert.match(seccion("Termómetro de Venezuela").textContent, /42,6 de 100/));
   fireEvent.click(botonDeArea("Económico"));
   await waitFor(() => assert.ok(within(detalle()).queryByText("Los asuntos que la empujan")));
   fireEvent.click(within(detalle()).getAllByRole("button", { name: "Reestructuración de la deuda" })[0]);
@@ -180,7 +185,7 @@ test("un día sin tasa: los dos bloques de la tasa lo dicen y el resto sigue", a
   abrir();
   await pantalla.findByText("Las seis áreas");
   await waitFor(() => assert.equal(pantalla.getAllByText("Ese día no hay datos suficientes para calcular la tasa.").length, 2));
-  assert.match(seccion("Termómetro de Venezuela").textContent, /43,5 de 100/);
+  assert.match(seccion("Termómetro de Venezuela").textContent, /46,2 de 100/);
   assert.equal(pantalla.queryByRole("alert"), null, "un 404 de la tasa no es un error de la página");
   fireEvent.click(botonDeArea("Político"));
   await pantalla.findByText("Estabilidad del gobierno");

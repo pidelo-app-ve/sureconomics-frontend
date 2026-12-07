@@ -45,6 +45,11 @@ test("el destino se dice en una línea", () => {
   assert.equal(destinoDe(WGI), "Político · Estabilidad del gobierno");
   assert.equal(destinoDe(EMBI), "Económico · Finanzas públicas y deuda · también insumo de la Tasa de Riesgo · dato de mercado: solo cuenta por el ancla");
   assert.equal(destinoDe(BONO), "Insumo de la Tasa de Riesgo");
+  // Los índices del mismo bloque se promedian entre sí antes de entrar (método 1.3).
+  assert.equal(
+    destinoDe({ ...WGI, bloque: "estado_de_derecho", componente: { id: "LEG.seguridad_juridica_y_propiedad", nombre: "Seguridad jurídica y propiedad" }, area: { nombre: "Legal" } }),
+    "Legal · Seguridad jurídica y propiedad · bloque «estado de derecho»",
+  );
 });
 
 test("las series que fallaron salen con lo que contestó la fuente", () => {

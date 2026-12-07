@@ -1,51 +1,60 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/tasa -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 7-dic-2026 del backend con el método 1.3 (rama entorno-datos en 28b6483; create_app(\"testing\") con el prototipo del kit 1.3 calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/tasa -> 200. Cómo: scratchpad/guiones/grabar_13.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:24:42.131257+00:00",
+      "actualizado": "2026-12-07T16:10:22.690263+00:00",
       "ajuste_entorno": -0.18052429933019631,
       "ajuste_moneda": 0.1275000000000002,
-      "base": 25.185341099314755,
+      "base": 30.79090909090909,
       "cambio_7d": 0.8564983662381174,
+      "embi": {
+        "antiguedad_dias": 28,
+        "aviso_dias": 15,
+        "desvanecimiento_dias": 60,
+        "validez_dias": 120
+      },
       "fecha": "2026-11-30",
       "insumos": {
         "brecha_mediana_12m": 15.75,
         "brecha_pct": 16.6,
         "costo_local_pct": null,
         "diferencial_calificacion_pp": 17.5,
+        "embi_antiguedad_dias": 28,
         "embi_pb": 4473.0,
-        "factor_correccion": 0.3333993388984711,
-        "lectura_propia": 53.08556154309118,
-        "lectura_propia_promedio_12m": 52.363464345770396,
+        "lectura_propia": 53.43712404309118,
+        "lectura_propia_promedio_12m": 52.715026845770396,
+        "multiplicador_volatilidad": 1.5234,
         "prima_inversores_pct": 29.0,
+        "prima_mercado_estable_pct": 4.23,
+        "prima_pais_damodaran_pp": 26.66,
         "tasa_sin_riesgo_pct": 4.923
       },
       "lecturas": {
         "financiamiento_local": null,
-        "fundamentos": 27.125,
-        "inversores": 24.8,
-        "mercado": 23.11507626483935
+        "fundamentos": 26.66,
+        "inversores": 24.77,
+        "mercado": 44.73
       },
-      "metodo_version": "1.1",
+      "metodo_version": "1.3",
       "pesos": {
         "financiamiento_local": 0.2,
-        "fundamentos": 0.35,
+        "fundamentos": 0.4,
         "inversores": 0.15,
-        "mercado": 0.3
+        "mercado": 0.25
       },
       "pesos_efectivos": {
         "financiamiento_local": 0,
-        "fundamentos": 0.4375,
-        "inversores": 0.1875,
-        "mercado": 0.375
+        "fundamentos": 0.5454545454545455,
+        "inversores": 0.2045454545454545,
+        "mercado": 0.25
       },
       "rango": [
-        23.062051965509152,
-        27.071975700669803
+        24.716975700669803,
+        44.6769757006698
       ],
-      "rendimiento_bolivares": 521.6151512807053,
-      "rendimiento_minimo_usd": 34.25531679998456,
-      "tasa": 25.13231679998456
+      "rendimiento_bolivares": 547.7083782243104,
+      "rendimiento_minimo_usd": 39.8908847915789,
+      "tasa": 30.737884791578896
     },
     "success": true
   }

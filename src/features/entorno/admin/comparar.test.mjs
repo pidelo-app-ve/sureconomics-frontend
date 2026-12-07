@@ -145,12 +145,12 @@ test("copiar los números del día: una tabla de texto con dos decimales", () =>
   const texto = tablaDelDia({ ...RESUMEN });
   const filas = Object.fromEntries(texto.split("\n").slice(1).map((l) => l.split("\t")));
   assert.match(texto, /^Termómetro de Venezuela · 30 de noviembre de 2026/);
-  assert.equal(filas["Número general"], "43,54");
-  assert.equal(filas["Lectura propia"], "53,09");
-  assert.equal(filas["Ancla de riesgo país"], "14,91");
-  assert.equal(filas["Tasa de Riesgo (pp)"], "25,13");
-  assert.equal(filas["Rango (pp)"], "23,06 a 27,07");
-  assert.equal(filas["Rendimiento mínimo en dólares (%)"], "34,26");
+  assert.equal(filas["Número general"], "46,17");
+  assert.equal(filas["Lectura propia"], "53,44");
+  assert.equal(filas["Ancla de riesgo país"], "24,37");
+  assert.equal(filas["Tasa de Riesgo (pp)"], "30,74");
+  assert.equal(filas["Rango (pp)"], "24,72 a 44,68");
+  assert.equal(filas["Rendimiento mínimo en dólares (%)"], "39,89");
   assert.equal(filas["Económico"], "49,84");
   assert.equal(filas["Ecológico"], "46,81");
   assert.equal(tablaDelDia(null), "");

@@ -25,6 +25,7 @@ import {
   franjasDelSemaforo,
   historiaDeUnArea,
   hitosEnCurva,
+  avisoDelEmbi,
   insumosDeLaTasa,
   lecturasDeLaTasa,
   marcasDeFecha,
@@ -188,18 +189,19 @@ test("las capas: el peso del día sale de mezcla_efectiva y se dice en llano", (
 
 test("las lecturas de la tasa: el peso del día sale de pesos_efectivos", () => {
   const tasa = {
-    lecturas: { fundamentos: 27.125, mercado: 23.11507626483935, financiamiento_local: null, inversores: 24.8 },
-    pesos: { fundamentos: 0.35, mercado: 0.3, financiamiento_local: 0.2, inversores: 0.15 },
-    pesos_efectivos: { fundamentos: 0.4375, mercado: 0.375, financiamiento_local: 0, inversores: 0.1875 },
+    lecturas: { fundamentos: 26.66, mercado: 44.73, financiamiento_local: null, inversores: 24.77 },
+    pesos: { fundamentos: 0.4, mercado: 0.25, financiamiento_local: 0.2, inversores: 0.15 },
+    pesos_efectivos: { fundamentos: 0.5454545454545455, mercado: 0.25, financiamiento_local: 0, inversores: 0.20454545454545456 },
   };
   const filas = lecturasDeLaTasa(tasa);
   assert.deepEqual(filas.map((f) => f.clave), ["fundamentos", "mercado", "financiamiento_local", "inversores"]);
   const local = filas.find((f) => f.clave === "financiamiento_local");
   assert.equal(local.sinDato, true);
   assert.equal(local.peso, 0.2, "el peso del método se sigue viendo");
-  assert.equal(filas[0].efectivo, 0.4375);
+  assert.equal(filas[0].nombre, "Calificadoras");
+  assert.equal(filas[0].efectivo, 0.5454545454545455);
   const base = filas.reduce((s, f) => s + (f.valor ?? 0) * f.efectivo, 0);
-  assert.equal(base.toFixed(2), "25.19", "con los pesos del servidor, la base del contrato (25,19)");
+  assert.equal(base.toFixed(2), "30.79", "con los pesos del servidor, la base del método 1.3 (30,79)");
   assert.equal(lecturasDeLaTasa({ ...tasa, pesos_efectivos: undefined })[0].efectivo, null, "sin el campo, no se inventa");
 });
 
@@ -208,7 +210,39 @@ test("los datos de entrada de la tasa, con su unidad o «sin dato»", () => {
   assert.equal(filas["Riesgo país (EMBI)"], "4473\u00a0pb");
   assert.equal(filas["Costo del financiamiento local"], "sin dato");
   assert.equal(filas["Tasa sin riesgo (bono de EE. UU.)"], "4,92\u00a0%");
-  assert.equal(insumosDeLaTasa(null).length, 10);
+  assert.equal(insumosDeLaTasa(null).length, 13);
+  const damodaran = Object.fromEntries(
+    insumosDeLaTasa({ prima_pais_damodaran_pp: 26.66, multiplicador_volatilidad: 1.5234, prima_mercado_estable_pct: 4.23, embi_antiguedad_dias: 28 }),
+  );
+  assert.equal(damodaran["Prima país de Damodaran"], "26,66\u00a0pp");
+  assert.equal(damodaran["Multiplicador de volatilidad"], "1,5234");
+  assert.equal(damodaran["Prima de un mercado estable"], "4,23\u00a0%");
+  assert.equal(damodaran["Antigüedad del último EMBI"], "28\u00a0días");
+  assert.equal(Object.fromEntries(insumosDeLaTasa({ embi_antiguedad_dias: 1 }))["Antigüedad del último EMBI"], "1\u00a0día");
+  assert.equal("Factor de corrección por impago" in filas, false, "el método 1.3 ya no lo tiene");
+});
+
+test("el aviso del riesgo país: nada si está al día, a cargar si pasa de 15 días, en rojo si pierde peso", () => {
+  const con = (antiguedad_dias, mercado = 0.25) => ({
+    embi: { antiguedad_dias, validez_dias: 120, desvanecimiento_dias: 60, aviso_dias: 15 },
+    pesos_efectivos: { mercado },
+  });
+  assert.equal(avisoDelEmbi(con(3)), null);
+  assert.equal(avisoDelEmbi(con(15)), null, "el día 15 todavía no");
+  const viejo = avisoDelEmbi(con(28));
+  assert.equal(viejo.grave, false);
+  assert.match(viejo.texto, /tiene 28\u00a0días\. Conviene cargar el que publica la prensa\. Cárguelo en Termómetro → Datos\./);
+  assert.equal(avisoDelEmbi(con(120)).grave, false, "el día 120 aún vale entero");
+  const bajando = avisoDelEmbi(con(150, 0.125));
+  assert.equal(bajando.grave, true);
+  assert.match(bajando.texto, /tiene 150\u00a0días: pasó de los 120 y su peso está bajando \(hoy cuenta 12,5\u00a0%\)/);
+  const fuera = avisoDelEmbi(con(180, 0));
+  assert.equal(fuera.grave, true);
+  assert.match(fuera.texto, /tiene 180\u00a0días y ya no cuenta en la tasa/);
+  // Sin EMBI no hay antigüedad: la tabla ya dice «sin dato». Sin los plazos, no se inventan.
+  assert.equal(avisoDelEmbi({ embi: { antiguedad_dias: null, validez_dias: 120 } }), null);
+  assert.equal(avisoDelEmbi({ embi: { antiguedad_dias: 400 } }), null);
+  assert.equal(avisoDelEmbi({}), null);
 });
 
 test("el eje: topes y marcas redondos que cubren todos los valores", () => {

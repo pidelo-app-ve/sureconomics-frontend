@@ -1,8 +1,8 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/areas/POL -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 7-dic-2026 del backend con el método 1.3 (rama entorno-datos en 28b6483; create_app(\"testing\") con el prototipo del kit 1.3 calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/areas/POL -> 200. Cómo: scratchpad/guiones/grabar_13.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:24:42.131257+00:00",
+      "actualizado": "2026-12-07T16:10:22.690263+00:00",
       "area": {
         "banda": "Favorable",
         "color": "verde_claro",
@@ -24,7 +24,7 @@
           "cambio_7d": -1.3342331465955937,
           "flecha": "estable"
         },
-        "valor": 58.21084735517352
+        "valor": 59.61709735517352
       },
       "asuntos": [
         {
@@ -281,7 +281,7 @@
             }
           ],
           "capas": {
-            "coyuntural": 25.0,
+            "coyuntural": 40.0,
             "estructural": null,
             "hechos": 61.40606024424086
           },
@@ -301,7 +301,7 @@
           "peso": 0.25,
           "que_mide": "Se mide con el índice propio de institucionalidad (sección 10)",
           "suma_hechos": 3.4830995124754383,
-          "valor": 47.75378765265054
+          "valor": 53.37878765265054
         },
         {
           "aportes": [
@@ -345,7 +345,7 @@
         }
       ],
       "fecha": "2026-11-30",
-      "metodo_version": "1.1",
+      "metodo_version": "1.3",
       "publicaciones": [
         {
           "asunto": {

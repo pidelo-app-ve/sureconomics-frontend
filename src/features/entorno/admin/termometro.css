@@ -131,6 +131,20 @@
   color: var(--ent-suave);
 }
 
+/* El último riesgo país se está quedando viejo: una raya a la izquierda; en rojo si ya pierde peso. */
+.se-ent-aviso-embi {
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.35rem 0 0.35rem 0.6rem;
+  border-left: 3px solid var(--ent-naranja);
+  color: var(--ent-texto);
+}
+
+.se-ent-aviso-embi.is-grave {
+  border-left-color: var(--ent-rojo);
+  color: var(--ent-rojo);
+  font-weight: 600;
+}
+
 .se-ent-etiqueta {
   display: inline-block;
   margin-left: 0.35rem;

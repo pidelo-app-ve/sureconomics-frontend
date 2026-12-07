@@ -1,11 +1,11 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-09-01 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 7-dic-2026 del backend con el método 1.3 (rama entorno-datos en 28b6483; create_app(\"testing\") con el prototipo del kit 1.3 calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-09-01 -> 200. Cómo: scratchpad/guiones/grabar_13.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:24:41.715878+00:00",
+      "actualizado": "2026-12-07T16:10:22.509195+00:00",
       "ancla_riesgo_pais": {
         "peso": 0.25,
-        "valor": 13.158786882807572
+        "valor": 21.563194777948553
       },
       "areas": [
         {
@@ -36,7 +36,7 @@
           "nombre": "Político",
           "peso": 0.25,
           "tendencia": null,
-          "valor": 47.65625
+          "valor": 49.0625
         },
         {
           "asuntos_principales": [],
@@ -93,23 +93,30 @@
         "color": "naranja",
         "incertidumbre": 12.4165,
         "tendencia": null,
-        "valor": 40.248418214577846
+        "valor": 42.613192063363094
       },
-      "lectura_propia": 49.278295325167946,
-      "metodo_version": "1.1",
+      "lectura_propia": 49.629857825167946,
+      "metodo_version": "1.3",
       "periodo": {
         "desde": "2026-09-01",
         "hasta": "2026-11-30"
       },
       "tasa": {
-        "base": 26.531693889352347,
+        "base": 35.58090909090909,
         "cambio_7d": null,
+        "embi_antiguedad_dias": 1,
+        "pesos_efectivos": {
+          "financiamiento_local": 0,
+          "fundamentos": 0.5454545454545455,
+          "inversores": 0.2045454545454545,
+          "mercado": 0.25
+        },
         "rango": [
-          24.8,
-          27.125
+          24.77,
+          63.89
         ],
-        "rendimiento_minimo_usd": 35.53169388935235,
-        "valor": 26.531693889352347
+        "rendimiento_minimo_usd": 44.61090909090909,
+        "valor": 35.58090909090909
       }
     },
     "success": true

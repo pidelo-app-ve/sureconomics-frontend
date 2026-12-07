@@ -38,7 +38,7 @@ test("al arrastrar, el número cambia al momento y el detalle se pide al soltar"
   await abrir();
   const pedidosAntes = servidor.a(`${RAIZ}/resumen`).length;
   fireEvent.change(deslizador(), { target: { value: "0" } });
-  await waitFor(() => assert.match(general().textContent, /40,2 de 100/), "sale de las series");
+  await waitFor(() => assert.match(general().textContent, /42,6 de 100/), "sale de las series");
   assert.equal(deslizador().getAttribute("aria-valuetext"), "1 de septiembre de 2026");
   assert.equal(servidor.a(`${RAIZ}/resumen`).length, pedidosAntes, "todavía sin pedir nada");
   await waitFor(() => assert.deepEqual(servidor.a(`${RAIZ}/resumen`).map((p) => p.consulta.fecha), [undefined, "2026-09-01"]));
@@ -57,8 +57,8 @@ test("comparar con una semana antes: cada número dice cuánto cambió y si es a
   const deLaTasa = within(tasa()).getAllByText(/\+0,9\spp/)[0].closest(".se-ent-dif");
   assert.ok(deLaTasa.classList.contains("se-ent-dif--empeora"), "la tasa subió: también a peor");
   const cambios = pantalla.getByRole("heading", { name: "Qué cambió del 23 nov 2026 al 30 nov 2026" }).closest("section");
-  assert.match(cambios.textContent, /El número general bajó 1,0 \(de 44,5 a 43,5\), a peor\./);
-  assert.match(cambios.textContent, /La Tasa de Riesgo subió 0,9 pp \(de 24,3 a 25,1\), a peor\./);
+  assert.match(cambios.textContent, /El número general bajó 1,0 \(de 47,2 a 46,2\), a peor\./);
+  assert.match(cambios.textContent, /La Tasa de Riesgo subió 0,9 pp \(de 29,9 a 30,7\), a peor\./);
   const filas = within(cambios).getAllByRole("listitem").filter((li) => li.closest(".se-ent-movidas"));
   assert.deepEqual(filas.map((li) => li.querySelector(".se-ent-movidas__nombre").textContent), ["Económico", "Político", "Social", "Ecológico", "Tecnológico", "Legal"]);
   assert.ok(within(cambios).getByRole("button", { name: "Reestructuración de la deuda" }), "los hitos del tramo, con su ficha");
@@ -82,12 +82,12 @@ test("más decimales y copiar los números del día", async () => {
   Object.defineProperty(globalThis.navigator, "clipboard", { configurable: true, value: { writeText: async (t) => { copiado = t; } } });
   await abrir();
   fireEvent.click(pantalla.getByRole("checkbox", { name: "Ver más decimales" }));
-  await waitFor(() => assert.match(general().textContent, /43,54 de 100/));
-  assert.match(tasa().textContent, /25,13 puntos porcentuales/);
+  await waitFor(() => assert.match(general().textContent, /46,17 de 100/));
+  assert.match(tasa().textContent, /30,74 puntos porcentuales/);
   fireEvent.click(pantalla.getByRole("button", { name: "Copiar números del día" }));
   await pantalla.findByText("Copiados los números del 30 nov 2026");
   assert.match(copiado, /^Termómetro de Venezuela · 30 de noviembre de 2026\n/);
-  assert.match(copiado, /Número general\t43,54/);
-  assert.match(copiado, /Rendimiento mínimo en dólares \(%\)\t34,26/);
+  assert.match(copiado, /Número general\t46,17/);
+  assert.match(copiado, /Rendimiento mínimo en dólares \(%\)\t39,89/);
   assert.match(copiado, /Ecológico\t46,81/);
 });

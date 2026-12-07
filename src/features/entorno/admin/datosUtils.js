@@ -19,7 +19,8 @@ export const GRUPOS = [
   {
     clave: "tasa",
     nombre: "Solo para la Tasa de Riesgo",
-    explica: "Insumos de la tasa que no entran a ninguna área del termómetro. El riesgo país está aquí: desde la versión 1.1 del método solo cuenta por la tasa y, a través de ella, por el ancla.",
+    explica:
+      "Insumos de la tasa que no entran a ninguna área del termómetro. El riesgo país (EMBI) está aquí: solo cuenta por la tasa y, a través de ella, por el ancla; conviene cargar el que publica la prensa cada dos semanas. Los cuatro valores de Damodaran (prima país, diferencial, multiplicador y prima de un mercado estable) salen del mismo archivo y se cargan juntos cuando publica uno nuevo, en enero y, si lo hace, en julio.",
   },
 ];
 
@@ -48,6 +49,8 @@ export const valorConUnidad = (valor, unidad) => {
 export const destinoDe = (i) => {
   const partes = [];
   if (i?.componente) partes.push(`${i.area?.nombre ?? "Área"} · ${i.componente.nombre ?? i.componente.id}`);
+  // Los del mismo bloque miden lo mismo: se promedian entre sí antes de entrar al componente.
+  if (i?.bloque) partes.push(`bloque «${i.bloque.replaceAll("_", " ")}»`);
   if (i?.insumo_tasa) partes.push(i.componente ? "también insumo de la Tasa de Riesgo" : "Insumo de la Tasa de Riesgo");
   if (i?.mercado) partes.push("dato de mercado: solo cuenta por el ancla");
   return partes.join(" · ");

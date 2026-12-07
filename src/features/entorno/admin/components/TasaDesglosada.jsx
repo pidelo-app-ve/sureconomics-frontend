@@ -3,7 +3,18 @@ import { ErrorState, LoadingState } from "../../../../ui";
 import { Plegable } from "../../../../components/admin/Plegable";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
-import { SIN_TASA, alAnio, curvaDeTasa, fechaCorta, insumosDeLaTasa, lecturasDeLaTasa, peso, pp, ppConSigno } from "../utils";
+import {
+  SIN_TASA,
+  alAnio,
+  avisoDelEmbi,
+  curvaDeTasa,
+  fechaCorta,
+  insumosDeLaTasa,
+  lecturasDeLaTasa,
+  peso,
+  pp,
+  ppConSigno,
+} from "../utils";
 import { useDecimales } from "../decimales";
 import { Curva } from "./Curva";
 
@@ -45,6 +56,19 @@ const Lecturas = ({ tasa }) => {
 };
 
 Lecturas.propTypes = { tasa: PropTypes.object.isRequired };
+
+/** El aviso de que el último riesgo país se está quedando viejo; en rojo si ya pierde peso. */
+const AvisoDelEmbi = ({ tasa }) => {
+  const aviso = avisoDelEmbi(tasa);
+  if (!aviso) return null;
+  return (
+    <p className={`se-ent-nota se-ent-aviso-embi${aviso.grave ? " is-grave" : ""}`} role={aviso.grave ? "alert" : "status"}>
+      {aviso.texto}
+    </p>
+  );
+};
+
+AvisoDelEmbi.propTypes = { tasa: PropTypes.object.isRequired };
 
 /** De la base a la tasa, como una cuenta, y lo que debe rendir un proyecto. */
 const Cuenta = ({ tasa }) => {
@@ -126,6 +150,7 @@ export const TasaDesglosada = ({ pedido, historia, fecha, comparada, onFecha }) 
           ) : (
             <>
               <Lecturas tasa={tasa} />
+              <AvisoDelEmbi tasa={tasa} />
               <Cuenta tasa={tasa} />
               <Plegable titulo="Datos de entrada" resumen={`Del ${fechaCorta(tasa.fecha, true)}`}>
                 <dl className="se-ent-pares se-ent-pares--lista">

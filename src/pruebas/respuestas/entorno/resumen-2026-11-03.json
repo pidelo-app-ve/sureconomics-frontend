@@ -1,11 +1,11 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-11-03 -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 7-dic-2026 del backend con el método 1.3 (rama entorno-datos en 28b6483; create_app(\"testing\") con el prototipo del kit 1.3 calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/resumen?fecha=2026-11-03 -> 200. Cómo: scratchpad/guiones/grabar_13.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:24:41.903144+00:00",
+      "actualizado": "2026-12-07T16:10:22.634094+00:00",
       "ancla_riesgo_pais": {
         "peso": 0.25,
-        "valor": 14.913808194903389
+        "valor": 24.374488726111842
       },
       "areas": [
         {
@@ -68,7 +68,7 @@
             "cambio_7d": 0.29375310520771336,
             "flecha": "estable"
           },
-          "valor": 58.08856901951229
+          "valor": 59.49481901951229
         },
         {
           "asuntos_principales": [
@@ -197,30 +197,37 @@
       ],
       "fecha": "2026-11-03",
       "general": {
-        "banda": "Desfavorable",
-        "color": "naranja",
+        "banda": "Neutral",
+        "color": "amarillo",
         "incertidumbre": 29.26327494753264,
         "tendencia": {
-          "cambio_7d": 0.7432878984129303,
+          "cambio_7d": 1.0032074027533824,
           "flecha": "estable"
         },
-        "valor": 44.2652476395406
+        "valor": 46.89408964734271
       },
-      "lectura_propia": 54.04906078775299,
-      "metodo_version": "1.1",
+      "lectura_propia": 54.40062328775299,
+      "metodo_version": "1.3",
       "periodo": {
         "desde": "2026-09-01",
         "hasta": "2026-11-30"
       },
       "tasa": {
-        "base": 25.185341099314755,
-        "cambio_7d": 0.0578857700231481,
+        "base": 30.79090909090909,
+        "cambio_7d": -0.7565064271797795,
+        "embi_antiguedad_dias": 1,
+        "pesos_efectivos": {
+          "financiamiento_local": 0,
+          "fundamentos": 0.5454545454545455,
+          "inversores": 0.2045454545454545,
+          "mercado": 0.25
+        },
         "rango": [
-          22.150424991919234,
-          26.160348727079885
+          23.805348727079885,
+          43.76534872707988
         ],
-        "rendimiento_minimo_usd": 33.31468982639464,
-        "valor": 24.22068982639464
+        "rendimiento_minimo_usd": 38.95025781798898,
+        "valor": 29.826257817988974
       }
     },
     "success": true

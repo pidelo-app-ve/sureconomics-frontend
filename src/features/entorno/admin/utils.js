@@ -259,8 +259,8 @@ export const pesoDeCapa = (capa) => {
 };
 
 export const LECTURAS = [
-  { clave: "fundamentos", nombre: "Fundamentos", explica: "lo que dicen las calificadoras de riesgo" },
-  { clave: "mercado", nombre: "Mercado", explica: "el riesgo país que pagan los bonos" },
+  { clave: "fundamentos", nombre: "Calificadoras", explica: "la prima país que publica Damodaran, tal cual" },
+  { clave: "mercado", nombre: "Mercado", explica: "el riesgo país (EMBI) que pagan los bonos, tal cual" },
   { clave: "financiamiento_local", nombre: "Financiamiento local", explica: "lo que cuesta pedir prestado dentro del país" },
   { clave: "inversores", nombre: "Inversores", explica: "la prima que piden quienes invierten" },
 ];
@@ -282,14 +282,50 @@ export const lecturasDeLaTasa = (tasa) =>
     };
   });
 
+/** «1 día», «28 días». */
+const dias = (n) => `${numero(n, 0)}${FINO}${n === 1 ? "día" : "días"}`;
+
+/**
+ * Lo que hay que saber del último riesgo país (EMBI) según lo viejo que es
+ * (`tasa.embi`: su antigüedad y los plazos del método): `null` si está al día o no hay.
+ *
+ * - Pasó del plazo de aviso: conviene cargar el que publica la prensa.
+ * - Pasó de su validez: grave, su peso en la tasa ya está bajando.
+ * - Pasó también del desvanecimiento: grave, ya no cuenta.
+ */
+export const avisoDelEmbi = (tasa) => {
+  const e = tasa?.embi;
+  if (!esNumero(e?.antiguedad_dias)) return null;
+  const tiene = `El último riesgo país (EMBI) tiene ${dias(e.antiguedad_dias)}`;
+  const donde = "Cárguelo en Termómetro → Datos.";
+  if (esNumero(e.validez_dias) && e.antiguedad_dias > e.validez_dias) {
+    const fin = e.validez_dias + (e.desvanecimiento_dias ?? 0);
+    const efectivo = tasa?.pesos_efectivos?.mercado;
+    const texto =
+      e.antiguedad_dias >= fin
+        ? `${tiene} y ya no cuenta en la tasa. ${donde}`
+        : `${tiene}: pasó de los ${numero(e.validez_dias, 0)} y su peso está bajando${
+            esNumero(efectivo) ? ` (hoy cuenta ${peso(efectivo)})` : ""
+          }. ${donde}`;
+    return { grave: true, texto };
+  }
+  if (esNumero(e.aviso_dias) && e.antiguedad_dias > e.aviso_dias) {
+    return { grave: false, texto: `${tiene}. Conviene cargar el que publica la prensa. ${donde}` };
+  }
+  return null;
+};
+
 /** Los datos de entrada de la tasa, en palabras y con su unidad. */
 export const insumosDeLaTasa = (insumos) => {
   const i = insumos ?? {};
   const sinDato = (x, f) => (esNumero(x) ? f(x) : "sin dato");
   return [
+    ["Prima país de Damodaran", sinDato(i.prima_pais_damodaran_pp, (x) => pp(x, 2))],
     ["Diferencial por calificación", sinDato(i.diferencial_calificacion_pp, (x) => pp(x, 2))],
+    ["Multiplicador de volatilidad", sinDato(i.multiplicador_volatilidad, (x) => numero(x, 4))],
+    ["Prima de un mercado estable", sinDato(i.prima_mercado_estable_pct, (x) => porcentaje(x, 2))],
     ["Riesgo país (EMBI)", sinDato(i.embi_pb, (x) => `${numero(x, 0)}${FINO}pb`)],
-    ["Factor de corrección por impago", sinDato(i.factor_correccion, (x) => numero(x, 2))],
+    ["Antigüedad del último EMBI", sinDato(i.embi_antiguedad_dias, dias)],
     ["Costo del financiamiento local", sinDato(i.costo_local_pct, (x) => porcentaje(x, 2))],
     ["Tasa sin riesgo (bono de EE. UU.)", sinDato(i.tasa_sin_riesgo_pct, (x) => porcentaje(x, 2))],
     ["Prima que piden los inversores", sinDato(i.prima_inversores_pct, (x) => porcentaje(x, 1))],

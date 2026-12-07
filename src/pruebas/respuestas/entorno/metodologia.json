@@ -1,10 +1,11 @@
 {
-  "_origen": "Grabada el 2-dic-2026 del backend de la fase 1 (wt-entorno-back, rama entorno-fase-1 en 01d2eeb; create_app(\"testing\") con el prototipo del kit calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/metodologia -> 200. Cómo: scratchpad/entorno-demo/grabar_backend.py.",
+  "_origen": "Grabada el 7-dic-2026 del backend con el método 1.3 (rama entorno-datos en 28b6483; create_app(\"testing\") con el prototipo del kit 1.3 calculado del 1-sep al 30-nov) con su cliente de pruebas: GET /admin/entorno/metodologia -> 200. Cómo: scratchpad/guiones/grabar_13.py.",
   "respuesta": {
     "data": {
-      "actualizado": "2026-12-02T16:24:41+00:00",
+      "actualizado": "2026-12-07T16:10:22+00:00",
       "ancla_riesgo_pais": {
-        "escala_pp": 20,
+        "exponente": 1.1,
+        "mitad_pp": 11,
         "peso": 0.25
       },
       "areas": [
@@ -1461,7 +1462,7 @@
         "alta_desde": 67,
         "media_desde": 34
       },
-      "metodo_version": "1.1",
+      "metodo_version": "1.3",
       "semaforo": [
         {
           "banda": "Crítico",
@@ -1499,9 +1500,9 @@
         "umbral_puntos": 2
       },
       "version": {
-        "cambios": "El número general incorpora un ancla de riesgo país que pesa 25 % (fundamentos, sección 8.1), decidida por Alex Lund el 1 de diciembre de 2026 después de comparar el método en cinco periodos. Los datos de mercado dejan de entrar a las áreas y entran solo por el ancla. El resto de los parámetros son los valores iniciales aprobados en la sesión de validación (versión 1.0).",
-        "numero": "1.1",
-        "vigente_desde": "2026-12-01"
+        "cambios": "Versión consolidada del 4 de diciembre de 2026: reemplaza a la 1.1 y a la nota de cambio 1.2. La Tasa de Riesgo usa el EMBI tal cual (puntos básicos ÷ 100) con 25 % de peso fijo y la prima país que publica Damodaran, tal cual; desaparece el factor de corrección por impago. El EMBI no vence de golpe: vale 120 días y después su peso baja en línea recta hasta cero en 60 días más. El ancla de riesgo país pasa a 100 ÷ (1 + (base ÷ 11) ^ 1,1), para que no quede en cero en los años de impago. Indicadores: componente de cada índice de gobernanza, bloques en Seguridad jurídica, escala de 0 a 100 del Banco Mundial, validez de 550 días de los datos anuales, escala de 5 años con historia mínima, dólar paralelo por mediana de referencias, Encovi y nueve tramos de presos políticos (fundamentos, secciones 7, 8.1 y 15; decisiones del 3 y del 4 de diciembre, sección 22.1).",
+        "numero": "1.3",
+        "vigente_desde": "2026-12-04"
       }
     },
     "success": true

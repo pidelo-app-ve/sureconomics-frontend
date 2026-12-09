@@ -50,6 +50,8 @@ test("el destino se dice en una línea", () => {
     destinoDe({ ...WGI, bloque: "estado_de_derecho", componente: { id: "LEG.seguridad_juridica_y_propiedad", nombre: "Seguridad jurídica y propiedad" }, area: { nombre: "Legal" } }),
     "Legal · Seguridad jurídica y propiedad · bloque «estado de derecho»",
   );
+  assert.match(destinoDe({ ...WGI, bloque: "corrupcion" }), /bloque «corrupción»$/, "con su tilde");
+  assert.match(destinoDe({ ...WGI, bloque: "otro_bloque" }), /bloque «otro bloque»$/, "uno nuevo, legible igual");
 });
 
 test("las series que fallaron salen con lo que contestó la fuente", () => {

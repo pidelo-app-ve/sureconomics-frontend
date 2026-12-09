@@ -45,12 +45,15 @@ export const valorConUnidad = (valor, unidad) => {
   return `${numero(valor, decimales)} ${unidad ?? ""}`.trim();
 };
 
+/** Cómo se lee cada bloque del catálogo (su clave va sin tildes). */
+const NOMBRES_DE_BLOQUE = { corrupcion: "corrupción", estado_de_derecho: "estado de derecho" };
+
 /** A dónde va un indicador, en una línea: «Político · Estabilidad del gobierno» o el insumo de la tasa. */
 export const destinoDe = (i) => {
   const partes = [];
   if (i?.componente) partes.push(`${i.area?.nombre ?? "Área"} · ${i.componente.nombre ?? i.componente.id}`);
   // Los del mismo bloque miden lo mismo: se promedian entre sí antes de entrar al componente.
-  if (i?.bloque) partes.push(`bloque «${i.bloque.replaceAll("_", " ")}»`);
+  if (i?.bloque) partes.push(`bloque «${NOMBRES_DE_BLOQUE[i.bloque] ?? i.bloque.replaceAll("_", " ")}»`);
   if (i?.insumo_tasa) partes.push(i.componente ? "también insumo de la Tasa de Riesgo" : "Insumo de la Tasa de Riesgo");
   if (i?.mercado) partes.push("dato de mercado: solo cuenta por el ancla");
   return partes.join(" · ");

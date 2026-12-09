@@ -263,6 +263,10 @@ test("las fechas del eje: el 1 y el 15; con muchas, menos", () => {
   const marcas = marcasDeFecha(dos);
   assert.ok(marcas.length <= 7);
   assert.ok(marcas.every((m) => / \d{4}$/.test(m.texto)), "saltando meses, con el año");
+  // De mayo a diciembre en un teléfono (cuatro fechas sin año): con el año caben dos, no cuatro.
+  const siete = Array.from({ length: 211 }, (_, i) => sumarDias("2026-05-13", i));
+  assert.deepEqual(marcasDeFecha(siete, 4).map((m) => m.texto), ["1 jun 2026", "1 oct 2026"]);
+  assert.equal(marcasDeFecha(siete, 7).length, 7, "en el escritorio caben todas, sin año");
 });
 
 test("la curva: escalas, trazos con huecos y la banda del rango", () => {

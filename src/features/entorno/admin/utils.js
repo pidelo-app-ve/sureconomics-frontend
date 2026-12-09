@@ -379,7 +379,10 @@ export const marcasDeFecha = (fechas, tope = 7) => {
   const quince = fechas.map((f, i) => ({ f, i })).filter(({ f }) => f.endsWith("-01") || f.endsWith("-15"));
   if (quince.length <= tope) return quince.map(({ f, i }) => ({ i, texto: fechaCorta(f) }));
   const primeros = quince.filter(({ f }) => f.endsWith("-01"));
-  const salto = Math.ceil(primeros.length / tope);
+  // Saltando meses, cada fecha lleva el año y ocupa más: caben dos tercios (en el teléfono,
+  // «1 jun 2026» y «1 ago 2026» se pisaban).
+  let salto = Math.ceil(primeros.length / tope);
+  if (salto > 1) salto = Math.ceil(primeros.length / Math.max(2, Math.floor((tope * 2) / 3)));
   return primeros.filter((_, k) => k % salto === 0).map(({ f, i }) => ({ i, texto: fechaCorta(f, salto > 1) }));
 };
 

@@ -38,6 +38,11 @@ test("el valor se escribe con su unidad y los decimales justos", () => {
   assert.equal(valorConUnidad(4261.95, "pb"), "4262 pb"); // en español, cuatro cifras van sin punto
   assert.equal(valorConUnidad(321, "personas"), "321 personas");
   assert.equal(valorConUnidad(376.9, "%"), "376,9 %");
+  // Por debajo de 10, los decimales que tiene (hasta cuatro): el multiplicador de Damodaran entero.
+  assert.equal(valorConUnidad(1.5234, "veces"), "1,5234 veces");
+  assert.equal(valorConUnidad(4.23, "%"), "4,23 %");
+  assert.equal(valorConUnidad(8.4, "%"), "8,40 %", "con dos como mínimo, como antes");
+  assert.equal(valorConUnidad(1.23456789, "veces"), "1,2346 veces");
   assert.equal(valorConUnidad(null, "%"), "—");
 });
 

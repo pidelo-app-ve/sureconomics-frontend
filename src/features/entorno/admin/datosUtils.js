@@ -38,10 +38,16 @@ export const estadoDelDato = (i) => {
   return { clave: "vigente", texto: "Vigente" };
 };
 
-/** «25,66 puntos», «4262 pb», «8,4 %»: el valor con su unidad, con los decimales que hacen falta. */
+/**
+ * «25,66 puntos», «4262 pb», «8,40 %», «1,5234 veces»: el valor con su unidad, con los
+ * decimales que hacen falta. Por debajo de 10 se enseñan los que tiene, hasta cuatro: el
+ * multiplicador de Damodaran (1,5234) no se redondea a 1,52.
+ */
 export const valorConUnidad = (valor, unidad) => {
   if (!esNumero(valor)) return "—";
-  const decimales = Number.isInteger(valor) || Math.abs(valor) >= 1000 ? 0 : Math.abs(valor) >= 100 ? 1 : 2;
+  const suyos = Math.min(4, (String(valor).split(".")[1] ?? "").length);
+  const abs = Math.abs(valor);
+  const decimales = Number.isInteger(valor) || abs >= 1000 ? 0 : abs >= 100 ? 1 : abs < 10 ? Math.max(2, suyos) : 2;
   return `${numero(valor, decimales)} ${unidad ?? ""}`.trim();
 };
 

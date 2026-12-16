@@ -20,42 +20,42 @@
         {
             "source": "/noticias{/}?",
             "destination": "/articulos?formato=noticias",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/editorial{/}?",
             "destination": "/articulos?formato=editorial",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/entrevistas{/}?",
             "destination": "/audiovisual?ver=entrevistas",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/podcast{/}?",
             "destination": "/audiovisual?ver=podcast",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/en/noticias{/}?",
             "destination": "/en/articulos?formato=noticias",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/en/editorial{/}?",
             "destination": "/en/articulos?formato=editorial",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/en/entrevistas{/}?",
             "destination": "/en/audiovisual?ver=entrevistas",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/en/podcast{/}?",
             "destination": "/en/audiovisual?ver=podcast",
-            "permanent": false
+            "permanent": true
         },
         {
             "source": "/:ruta((?!api/|datos/|media/|assets/|\\.well-known/)(?!(?:en/)?(?:noticias|articulos|editorial|entrevistas|informes|podcast|articulo|[A-Za-z]*[A-Z][A-Za-z]*)/[^/]+/$).+)/",
@@ -181,6 +181,10 @@
             "destination": "/api/sitemap"
         },
         {
+            "source": "/sitemap-en.xml",
+            "destination": "/api/sitemap?tipo=en"
+        },
+        {
             "source": "/sitemap-noticias.xml",
             "destination": "/api/sitemap?tipo=noticias"
         },
@@ -225,6 +229,20 @@
         {
             "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
             "destination": "/api/pagina?ruta=:ruta&lang=en"
+        },
+        {
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "destination": "/api/pagina?ruta=:ruta&lang=es"
         },
         {
             "source": "/((?:en/?)?)",

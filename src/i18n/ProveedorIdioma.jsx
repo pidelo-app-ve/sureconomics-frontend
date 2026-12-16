@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { createContext, useContext, useEffect, useMemo } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+import { consultaLimpiaDeNavegacion } from "../lib/canonica";
 import { IDIOMA_BASE, NOMBRE_DEL_IDIOMA, fijarIdioma, rutaEnIdioma, sinPrefijo, traducir } from "./motor";
 
 /**
@@ -26,7 +27,7 @@ const crearValor = (lang, pathname = "/", search = "") => {
     nombreDelOtroIdioma: NOMBRE_DEL_IDIOMA[otroIdioma],
     t: (clave, vars) => traducir(lang, clave, vars),
     ruta: (destino) => rutaEnIdioma(destino, lang),
-    rutaEnOtroIdioma: rutaEnIdioma(sinPrefijo(pathname) + search, otroIdioma),
+    rutaEnOtroIdioma: rutaEnIdioma(sinPrefijo(pathname) + consultaLimpiaDeNavegacion(search), otroIdioma),
   };
 };
 

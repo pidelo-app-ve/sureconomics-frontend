@@ -107,6 +107,7 @@ export const ENTORNO = {
   imagen: { url: `${SITIO}/brand/og-entorno.jpg`, medido: true },
   url: `${SITIO}/entorno`,
   tipo: "website",
+  alternativas: { es: `${SITIO}/entorno`, en: `${SITIO}/en/entorno` },
 };
 
 /**
@@ -287,16 +288,96 @@ export const duracionIso = (valor) => {
   return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}${s ? `${s}S` : ""}`;
 };
 
+/** Perfiles verificados de la redacción y dirección para E-E-A-T (YMYL) en `Person`. */
+const AUTORES_VERIFICADOS = {
+  "oscar doval": {
+    jobTitle: "Director General",
+    sameAs: ["https://www.linkedin.com/in/oscardoval"],
+  },
+  "pablo quintero": {
+    jobTitle: "Editor en Jefe",
+    sameAs: ["https://www.linkedin.com/in/pablo-andr%C3%A9s-quintero-m-07a821119"],
+  },
+  "alex lund": {
+    jobTitle: "Comité Editorial",
+    sameAs: ["https://www.linkedin.com/in/alex-lund-77ba56151"],
+  },
+  "saul benarroch": {
+    jobTitle: "Analista Económico",
+    sameAs: ["https://www.linkedin.com/in/saul-benarroch-3361bb411"],
+  },
+  "mateo rodriguez": {
+    jobTitle: "Colaborador Económico",
+    sameAs: ["https://www.linkedin.com/in/mateo-r-025673219"],
+  },
+  "daniel berconsky": {
+    jobTitle: "Junta Directiva",
+    sameAs: ["https://www.linkedin.com/in/daniel-berconsky-b99b4816a"],
+  },
+  "aknaton matute": {
+    jobTitle: "Junta Directiva",
+    sameAs: ["https://www.linkedin.com/in/aknatonmatute"],
+  },
+};
+
+const normalizarAutor = (nombre) =>
+  String(nombre ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+
+const rutaListadoDeFormato = (formato, en) => {
+  const prefijo = en ? "/en" : "";
+  if (formato === "informe") return `${SITIO}${prefijo}/informes`;
+  if (formato === "entrevista") return `${SITIO}${prefijo}/audiovisual?ver=entrevistas`;
+  if (formato === "podcast") return `${SITIO}${prefijo}/audiovisual?ver=podcast`;
+  const seccion = SECCION_DE_FORMATO[formato];
+  return seccion ? `${SITIO}${prefijo}/articulos?formato=${seccion}` : `${SITIO}${prefijo}/articulos`;
+};
+
+export const migasDeNoticia = (pieza, { url, idioma = "es" }) => {
+  const en = idioma === "en";
+  const nombreSeccion = (en ? FORMAT_NAME : NOMBRE_DE_FORMATO)[pieza.format] || (en ? "Articles" : "Artículos");
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: en ? "Home" : "Inicio", item: en ? `${SITIO}/en` : `${SITIO}/` },
+      { "@type": "ListItem", position: 2, name: nombreSeccion, item: rutaListadoDeFormato(pieza.format, en) },
+      { "@type": "ListItem", position: 3, name: String(pieza.title).slice(0, 110), item: url },
+    ],
+  };
+};
+
 export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   // En la pieza de un lector (`firma_de_colaborador`), `byline` es el nombre que se copió
-  // de su cuenta al aceptarla: una persona, se llame como se llame.
+  // de su cuenta al aceptarla: una persona, se llame como se llame (sin asignarle perfiles
+  // verificados de la casa).
   const autor = String(pieza.byline || "").trim();
   const esRedaccion =
     !autor || (!pieza.firma_de_colaborador && /redacci[oó]n|sureconomics/i.test(autor));
+  const verificado = !esRedaccion && !pieza.firma_de_colaborador ? AUTORES_VERIFICADOS[normalizarAutor(autor)] : null;
+  const fichaAutor = esRedaccion
+    ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
+    : verificado
+      ? {
+          "@type": "Person",
+          name: autor,
+          jobTitle: verificado.jobTitle,
+          url: `${SITIO}${idioma === "en" ? "/en" : ""}/quienes-somos`,
+          sameAs: verificado.sameAs,
+        }
+      : { "@type": "Person", name: autor };
+  const tipoSchema = pieza.format === "informe" ? "Report" : "NewsArticle";
   const ficha = {
     "@context": "https://schema.org",
-    "@type": "NewsArticle",
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    "@type": tipoSchema,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+      breadcrumb: migasDeNoticia(pieza, { url, idioma }),
+    },
     url,
     headline: String(pieza.title).slice(0, 110),
     description: descripcionDe(pieza) || undefined,
@@ -306,14 +387,20 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
     inLanguage: idioma,
     isAccessibleForFree: true,
     articleSection: pieza.topics?.[0]?.name || NOMBRE_DE_FORMATO[pieza.format] || undefined,
-    author: esRedaccion
-      ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
-      : { "@type": "Person", name: autor },
+    author: fichaAutor,
     publisher: {
       "@type": "NewsMediaOrganization",
+      "@id": `${SITIO}/#medio`,
       name: "SurEconomics",
       url: SITIO,
       logo: { "@type": "ImageObject", url: LOGO },
+      parentOrganization: { "@type": "Organization", name: "RendiGroup", url: "https://rendigroup.com" },
+      sameAs: [
+        "https://www.instagram.com/sur_economics",
+        "https://x.com/Sur_economics",
+        "https://www.tiktok.com/@surecon0mics",
+        "https://rendigroup.com",
+      ],
     },
     video: videoParaGoogle(pieza, imagen),
   };
@@ -572,7 +659,11 @@ export default async function handler(req, res) {
   // la buena en un salto y no en dos.
   const seccionBuena = seccionDeLaPieza(pieza, seccionNormal);
   const conBarra = query._barra === "1";
-  if (seccionPedida !== seccionBuena || slug !== slugHallado || conBarra) {
+  // Los enlaces antiguos con `?v=` duplicaban URLs en Search Console: consolidamos con 301
+  // hacia la ruta limpia en un solo salto (dejando `200` solo a Twitterbot por tarjetas viejas).
+  const esTarjetaDeX = /Twitterbot/i.test(String(req?.headers?.["user-agent"] ?? ""));
+  const conVersion = query.v !== undefined && !esTarjetaDeX;
+  if (seccionPedida !== seccionBuena || slug !== slugHallado || conBarra || conVersion) {
     res.setHeader("X-Pieza-Meta", "otra-direccion");
     // Sin `max-age`, una 301 se guarda en el navegador para siempre. Si la pieza cambia de
     // formato, la 301 vieja y la nueva se apuntarían la una a la otra y el lector daría
@@ -581,23 +672,26 @@ export default async function handler(req, res) {
     res.setHeader("Cache-Control", "public, max-age=0, s-maxage=300");
     res.redirect(
       301,
-      `${prefijo}/${seccionBuena}/${encodeURIComponent(slugHallado)}${consultaDelLector(query, PARAMETROS_INTERNOS)}`
+      `${prefijo}/${seccionBuena}/${encodeURIComponent(slugHallado)}${consultaDelLector(query, [...PARAMETROS_INTERNOS, "v"])}`
     );
     return;
   }
 
-  // Las dos direcciones de la pieza. Con versión en inglés (`en_ingles`, la regla del
-  // servidor), cada una es la canónica de sí misma y declara a la otra. Sin ella, `/en`
-  // enseña el original en español: canónica al español y `noindex`, igual que la página
-  // al cargar (ver `useMetaPagina`), para que un buscador no vea dos veces lo mismo.
-  // Siempre con la sección y el slug buenos, nunca los pedidos (aquí ya son los mismos).
+  // Las dos direcciones de la pieza.
+  // - `tieneIngles`: hay traducción (`en_ingles`), así que `/en` pinta el texto en inglés.
+  // - `inglesRevisado`: además de existir, un humano la revisó (`!traduccion_automatica`).
+  //   Solo entonces `/en` se indexa y ambas versiones se enlazan por `hreflang`.
+  // - Si en `/en` falta traducción o sigue sin revisar, sale con `noindex, follow`, sin
+  //   `hreflang` y con canónica autorreferente limpia a `/en/…` (sin apuntar al español
+  //   junto a un `noindex`, que son señales contradictorias para Google).
   const urlEs = `${SITIO}/${seccionBuena}/${slugHallado}`;
   const urlEn = `${SITIO}/en/${seccionBuena}/${slugHallado}`;
   const tieneIngles = Boolean(pieza.en_ingles);
+  const inglesRevisado = Boolean(pieza.en_ingles && !pieza.traduccion_automatica);
   const enIngles = pideIngles && tieneIngles;
   const idioma = enIngles ? "en" : "es";
   const leida = enIngles ? enSuIngles(pieza) : pieza;
-  const url = enIngles ? urlEn : urlEs;
+  const url = pideIngles ? urlEn : urlEs;
   const imagen =
     imagenParaCompartir(pieza.image_asset?.url || pieza.featured_image_url, pieza.imagen_foco) ?? IMAGEN_DE_MARCA;
   const html = inyectar(shell, {
@@ -616,8 +710,8 @@ export default async function handler(req, res) {
     datos: pieza,
     idioma,
     locale: enIngles ? "en_US" : "es_LA",
-    alternativas: tieneIngles ? { es: urlEs, en: urlEn } : null,
-    noindex: pideIngles && !tieneIngles,
+    alternativas: inglesRevisado ? { es: urlEs, en: urlEn } : null,
+    noindex: pideIngles && !inglesRevisado,
   });
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");

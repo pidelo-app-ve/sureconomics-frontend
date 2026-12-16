@@ -1,7 +1,7 @@
 /**
  * Los mapas del sitio, con la API simulada. `node api/sitemap.test.mjs`, o `npm run test:sitemap`.
  */
-import handler, { SECCION_DE, enIngles, mapaCompleto, mapaDeNoticias, urlDe } from "./sitemap.js";
+import handler, { SECCION_DE, enIngles, esInglesRevisado, mapaCompleto, mapaDeNoticias, mapaEnIngles, urlDe } from "./sitemap.js";
 
 let fallos = 0;
 const check = (nombre, ok, detalle) => {
@@ -40,15 +40,23 @@ check("lleva la portada", completo.includes("<loc>https://www.sureconomics.com/<
 check("ni cuenta ni panel", !completo.includes("/cuenta") && !completo.includes("/admin"));
 check("con su última edición", completo.includes("<lastmod>"));
 check("las consultas escapadas", completo.includes("/articulos?formato=noticias"));
-check("cada página fija también en inglés", completo.includes("<loc>https://www.sureconomics.com/en</loc>") && completo.includes("<loc>https://www.sureconomics.com/en/informes</loc>"));
-check("con sus dos idiomas enlazados", completo.includes('hreflang="en" href="https://www.sureconomics.com/en/informes"') && completo.includes('hreflang="x-default" href="https://www.sureconomics.com/informes"'));
-check("las piezas sin versión en inglés", !completo.includes("/en/noticias/pieza-1"));
-const conIngles = mapaCompleto([{ ...pieza(1, 2), en_ingles: true }]);
+check("sitemap.xml solo declara <loc> en español (el inglés va a sitemap-en.xml)", !/<loc>https:\/\/www\.sureconomics\.com\/en(?:\/|<)/.test(completo));
+check("las páginas fijas enlazan su par en inglés con hreflang", completo.includes('hreflang="en" href="https://www.sureconomics.com/en/informes"') && completo.includes('hreflang="x-default" href="https://www.sureconomics.com/informes"'));
+check("las piezas sin versión en inglés no declaran /en", !completo.includes("/en/noticias/pieza-1"));
+const automatica = mapaCompleto([{ ...pieza(1, 2), en_ingles: true, traduccion_automatica: true }]);
+const revisada = mapaCompleto([{ ...pieza(1, 2), en_ingles: true, traduccion_automatica: false }]);
 const aMedias = mapaCompleto([{ ...pieza(1, 2), title_en: "Piece one", en_ingles: false }]);
 check("una traducción a medias no entra en inglés", !aMedias.includes("/en/noticias/pieza-1"));
-check("la pieza con inglés va en los dos idiomas", conIngles.includes("<loc>https://www.sureconomics.com/en/noticias/pieza-1</loc>"));
-check("y los dos enlazados", conIngles.includes('hreflang="en" href="https://www.sureconomics.com/en/noticias/pieza-1"'));
-check("dentro de cada <url> solo etiquetas, sin texto suelto", !/<\/loc>[^<\s]/.test(completo) && !/<url>[^<\s]/.test(completo));
+check("una traducción automática sin revisar NO declara hreflang a /en", !automatica.includes("/en/noticias/pieza-1") && !esInglesRevisado({ en_ingles: true, traduccion_automatica: true }));
+check("una traducción revisada sí enlaza su hreflang /en en sitemap.xml", revisada.includes('hreflang="en" href="https://www.sureconomics.com/en/noticias/pieza-1"') && esInglesRevisado({ en_ingles: true, traduccion_automatica: false }));
+const mapaEn = mapaEnIngles([
+  { ...pieza(1, 2), en_ingles: true, traduccion_automatica: true },
+  { ...pieza(3, 4), en_ingles: true, traduccion_automatica: false },
+]);
+check("sitemap-en.xml lleva las páginas fijas en inglés", mapaEn.includes("<loc>https://www.sureconomics.com/en</loc>") && mapaEn.includes("<loc>https://www.sureconomics.com/en/informes</loc>"));
+check("sitemap-en.xml excluye traducciones automáticas sin revisar", !mapaEn.includes("pieza-1"));
+check("sitemap-en.xml incluye piezas con traducción revisada", mapaEn.includes("<loc>https://www.sureconomics.com/en/noticias/pieza-3</loc>"));
+check("dentro de cada <url> solo etiquetas, sin texto suelto", !/<\/loc>[^<\s]/.test(completo) && !/<url>[^<\s]/.test(completo) && !/<\/loc>[^<\s]/.test(mapaEn));
 check("enIngles", enIngles("/") === "/en" && enIngles("/articulos?formato=noticias") === "/en/articulos?formato=noticias");
 
 // 3. El de noticias: solo 48 horas, y escapado.
@@ -75,6 +83,9 @@ await conFetch(async (url) => {
   check("200 con XML", res.code === 200 && res.headers["Content-Type"].startsWith("application/xml"));
   check("y las piezas de las tres", ["pieza-10", "pieza-20", "pieza-30"].every((s) => res.body.includes(s)));
   check("se cachea en el borde", /s-maxage=1800/.test(res.headers["Cache-Control"]));
+  const resEn = respuestaFalsa();
+  await handler({ query: { tipo: "en" } }, resEn);
+  check("handler tipo=en sirve sitemap-en.xml", resEn.code === 200 && resEn.body.includes("<loc>https://www.sureconomics.com/en</loc>"));
 });
 
 // 5. Si la API cae, 503 y no un mapa a medias.
@@ -93,10 +104,12 @@ await conFetch(async () => { throw new Error("ECONNREFUSED"); }, async () => {
   check("sección por formato: la misma tabla que la redirección",
     JSON.stringify(SECCION_DE) === JSON.stringify(SECCION_DE_FORMATO), JSON.stringify(SECCION_DE));
   const variadas = ["noticia", "articulo", "editorial", "entrevista", "informe", "podcast"].map((format, i) => ({
-    ...pieza(i, 1), format, en_ingles: i % 2 === 0,
+    ...pieza(i, 1), format, en_ingles: i % 2 === 0, traduccion_automatica: false,
   }));
   const mapa = mapaCompleto([...variadas, { ...pieza(9, 1), format: "otro" }]);
-  const locs = [...mapa.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+  const mapaIngles = mapaEnIngles([...variadas, { ...pieza(9, 1), format: "otro" }]);
+  const locs = [...mapa.matchAll(/<loc>([^<]+)<\/loc>/g), ...mapaIngles.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => m[1].replace(/&amp;/g, "&"));
   const caminos = locs.map((u) => new URL(u).pathname);
   check("ninguna con barra final (salvo la portada)", caminos.every((c) => c === "/" || !c.endsWith("/")),
     caminos.filter((c) => c !== "/" && c.endsWith("/")).join(" "));

@@ -163,10 +163,11 @@ salta("/en/articulos/?formato=noticias", 301, "/en/articulos?formato=noticias");
 salta("/en/", 301, "/en");
 salta("/cuenta/envios/12/editar/", 301, "/cuenta/envios/12/editar");
 salta("/resumen/2026-11-24/manana/", 301, "/resumen/2026-11-24/manana");
-// Las que ya redirigían con la barra siguen yendo directas a su destino: nada de cadenas.
-salta("/noticias/", 307, "/articulos?formato=noticias");
-salta("/en/podcast/", 307, "/en/audiovisual?ver=podcast");
+// Las que ya redirigían con la barra siguen yendo directas a su destino con 308 permanente.
+salta("/noticias/", 308, "/articulos?formato=noticias");
+salta("/en/podcast/", 308, "/en/audiovisual?ver=podcast");
 salta("/categoria/finanzas/", 308, "/explorar");
+sirve("/sitemap-en.xml", "/api/sitemap?tipo=en");
 sirve("/noticias/una-noticia/?utm_source=wa", "/api/pieza?seccion=noticias&slug=una-noticia&_barra=1&utm_source=wa");
 sirve("/en/informes/un-informe/", "/api/pieza?seccion=informes&slug=un-informe&lang=en&_barra=1");
 sirve("/Noticias/una-noticia/", "/api/pieza?seccion=Noticias&slug=una-noticia");
@@ -184,16 +185,26 @@ sirve("/Recetas/una/", "/api/pieza?seccion=Recetas&slug=una");
 
 // Las páginas fijas en inglés (`/en/informes`) salían con `lang="es"`, sin canónica ni
 // `hreflang`: ahora pasan por `api/pagina.js`. Las mismas que su lista `PAGINAS`.
-console.log("las páginas fijas en inglés, por su función; las españolas, como estaban");
+console.log("las páginas fijas en español e inglés, por su función (salvo /entorno, con tarjeta propia)");
 const { PAGINAS } = await import("./pagina.js");
 const reglaEn = config.rewrites.find((r) => r.destination === "/api/pagina?ruta=:ruta&lang=en");
+const reglaEs = config.rewrites.find((r) => r.destination === "/api/pagina?ruta=:ruta&lang=es");
 const enLaRegla = new Set((reglaEn?.source.match(/^\/en\/:ruta\(([^)]+)\)$/)?.[1] ?? "").split("|"));
-check("la regla de vercel.json y PAGINAS son la misma lista",
+const enLaReglaEs = new Set((reglaEs?.source.match(/^\/:ruta\(([^)]+)\)$/)?.[1] ?? "").split("|"));
+check("la regla de vercel.json (/en) y PAGINAS son la misma lista",
   enLaRegla.size === PAGINAS.size && [...PAGINAS].every((p) => enLaRegla.has(p)), [...enLaRegla].join(","));
+check("la regla de vercel.json (ES) cubre todas las fijas salvo entorno (que va antes a api/pieza)",
+  enLaReglaEs.size === PAGINAS.size - 1 && [...PAGINAS].every((p) => p === "entorno" || enLaReglaEs.has(p)), [...enLaReglaEs].join(","));
 for (const p of PAGINAS) {
   sirve(`/en/${p}`, `/api/pagina?ruta=${p}&lang=en`);
-  check(`/${p}: sigue en el archivo`, primerSalto(`/${p}`).sirve === "/app.html" || p === "entorno", JSON.stringify(primerSalto(`/${p}`)));
+  if (p === "entorno") {
+    sirve("/entorno", "/api/pieza?seccion=entorno");
+  } else {
+    sirve(`/${p}`, `/api/pagina?ruta=${p}&lang=es`);
+    sirve(`/${p}?_s=1`, `/app.html?_s=1`);
+  }
 }
+sirve("/articulos?formato=noticias", "/api/pagina?ruta=articulos&lang=es&formato=noticias");
 sirve("/en/articulos?formato=noticias", "/api/pagina?ruta=articulos&lang=en&formato=noticias");
 sirve("/en/informes?_s=1", "/app.html?_s=1");
 sirve("/en/cuenta/entrar", "/app.html");

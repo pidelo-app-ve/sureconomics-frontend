@@ -1,14 +1,46 @@
-# SurEconomics — qué pueden recorrer los buscadores.
+# SurEconomics — qué pueden recorrer los buscadores y los motores de IA.
 #
 # Todo el sitio público, sí. El panel de la redacción, no: no hay nada para un lector y
-# solo gastaría el presupuesto de rastreo. La cuenta del lector NO se bloquea aquí a
-# propósito: sus páginas llevan `noindex`, y si el buscador no pudiera entrar no vería
-# esa etiqueta y podría seguir mostrando la dirección (ya pasó con /cuenta/entrar).
+# solo gastaría el presupuesto de rastreo. La cuenta del lector y las traducciones /en/
+# sin revisar NO se bloquean aquí a propósito: llevan `noindex`, y si el rastreador no
+# pudiera entrar no leería esa etiqueta y las dejaría retenidas en el índice.
 
 User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /backoffice
 
+# Motores de respuesta e indexación IA (GEO): acceso explícito al contenido público.
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+Disallow: /backoffice
+
 Sitemap: https://www.sureconomics.com/sitemap.xml
+Sitemap: https://www.sureconomics.com/sitemap-en.xml
 Sitemap: https://www.sureconomics.com/sitemap-noticias.xml

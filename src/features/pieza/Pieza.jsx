@@ -142,7 +142,7 @@ BotonDeIdioma.propTypes = { pieza: PropTypes.shape({ tieneIngles: PropTypes.bool
 export const Pieza = () => {
   const { slug } = useParams();
   const { pathname } = useLocation();
-  const { t, lang } = useIdioma();
+  const { t, lang, ruta } = useIdioma();
   const { geoTop } = useTaxonomy();
   // La pieza y las relacionadas se guardan como las da la API y se convierten al pintar,
   // en el idioma de la página: React conserva esta vista al pasar de `/` a `/en`, y
@@ -225,23 +225,6 @@ export const Pieza = () => {
   // El título, la descripción y las señales para Google, en su idioma: ver `metaDeLaPieza`.
   useMetaPagina(metaDeLaPieza({ status: state.status, pieza, t }));
 
-  // La barra de direcciones también lleva la versión: quien copia el enlace de ahí para
-  // pegarlo en X comparte el mismo que el botón. `replaceState` y no `navigate`: sólo
-  // cambia lo que se ve y se copia, sin volver a pintar ni a pedir nada. La canónica
-  // de la página sigue sin el parámetro, así que para Google es la misma pieza.
-  useEffect(() => {
-    if (!pieza?.version) return;
-    const actual = new URL(window.location.href);
-    if (sinPrefijo(actual.pathname) !== rutaDePieza(pieza)) return;
-    if (actual.searchParams.get("v") === pieza.version) return;
-    actual.searchParams.set("v", pieza.version);
-    window.history.replaceState(
-      window.history.state,
-      "",
-      `${actual.pathname}${actual.search}${actual.hash}`
-    );
-  }, [pieza]);
-
   // Los huecos de esta pieza, declarados **antes** de los returns tempranos de abajo:
   // un hook no puede quedarse sin ejecutar en un render y sí en el siguiente.
   //
@@ -300,7 +283,7 @@ export const Pieza = () => {
   // titular encajonado en la mitad del ancho.
   const conPortada = pieza.formatoApi !== "entrevista" && (Boolean(pieza.imagenUrl) || tieneVideo(pieza));
   const minutos = SE_LEEN.has(pieza.formatoApi) ? minutosDeLectura(pieza.cuerpo) : null;
-  const enlaceCompartir = enlaceParaCompartir(canonica, pieza.version);
+  const enlaceCompartir = enlaceParaCompartir(pieza.enIngles ? ruta(canonica) : canonica);
   // La primera relacionada va en grande al final del texto; el lateral sigue con el resto.
   const [siguiente, ...otrasRelacionadas] = relacionadas;
   const masLeidasSinEsta = masLeidas.piezas.filter((p) => p.id !== pieza.id);

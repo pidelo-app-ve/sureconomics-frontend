@@ -11,6 +11,9 @@
  */
 const PARAMETROS_CANONICOS = ["formato"];
 
+/** Parámetros efímeros que no deben arrastrarse al cambiar de idioma en la interfaz. */
+const PARAMETROS_SIN_ARRASTRE = new Set(["v", "_s"]);
+
 export const consultaCanonica = (search) => {
   const recibida = new URLSearchParams(search || "");
   const canonica = new URLSearchParams();
@@ -19,6 +22,18 @@ export const consultaCanonica = (search) => {
     if (valor) canonica.set(clave, valor);
   }
   const texto = canonica.toString();
+  return texto ? `?${texto}` : "";
+};
+
+/**
+ * Conserva filtros útiles para el lector (`formato`, `ver`, `donde`, `tema`, `q`, `asunto`),
+ * pero limpia `?v=` y `?_s=` para que el cambio de idioma nunca propague enlaces sucios.
+ */
+export const consultaLimpiaDeNavegacion = (search) => {
+  if (!search) return "";
+  const limpia = new URLSearchParams(search);
+  for (const clave of PARAMETROS_SIN_ARRASTRE) limpia.delete(clave);
+  const texto = limpia.toString();
   return texto ? `?${texto}` : "";
 };
 

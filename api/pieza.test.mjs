@@ -93,8 +93,8 @@ await conFetch(fetchNormal(PIEZA), async () => {
   await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita" } }, res);
   const h = res.body;
   check("responde 200", res.code === 200);
-  check("el título es el de la pieza",
-    /<title>Concertación &quot;tripartita&quot; &amp; el salario real en Uruguay — SurEconomics<\/title>/.test(h),
+  check("el título es el de la pieza (sin sufijo de marca cuando pasaría de 65 car.)",
+    /<title>Concertación &quot;tripartita&quot; &amp; el salario real en Uruguay<\/title>/.test(h),
     (h.match(/<title>.*?<\/title>/) || [])[0]);
   check("og:title escapado",
     h.includes('property="og:title" content="Concertación &quot;tripartita&quot; &amp; el salario real en Uruguay"'));
@@ -558,7 +558,7 @@ await conFetch(fetchNormal(EN_INGLES), async () => {
   await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita", lang: "en" } }, res);
   const h = res.body;
   check("en: 200", res.code === 200, String(res.code));
-  check("en: titular en inglés", h.includes("<title>Tripartite &quot;agreement&quot; and real wages in Uruguay — SurEconomics</title>"));
+  check("en: titular en inglés (48 + 15 = 63 <= 65 car., conserva la marca)", h.includes("<title>Tripartite &quot;agreement&quot; and real wages in Uruguay — SurEconomics</title>"));
   check("en: descripción en inglés", h.includes('name="description" content="Wage councils closed with a real raise of 1.8%."'));
   check("en: documento en inglés", h.includes('<html lang="en">'));
   check("en: og:locale en inglés", h.includes('property="og:locale" content="en_US"'));
@@ -581,12 +581,25 @@ await conFetch(fetchNormal(EN_INGLES), async () => {
   check("es con inglés: también declara la versión inglesa",
     h.includes('hreflang="en" href="https://www.sureconomics.com/en/articulos/concertacion-tripartita"'));
 });
+await conFetch(fetchNormal({ ...EN_INGLES, traduccion_automatica: true }), async () => {
+  const resEn = respuestaFalsa();
+  await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita", lang: "en" } }, resEn);
+  const hEn = resEn.body;
+  check("en con traducción automática sin revisar: pinta el inglés pero con noindex",
+    hEn.includes('<html lang="en">') && hEn.includes("English body.") && hEn.includes('name="robots" content="noindex, follow"'));
+  check("en con traducción automática sin revisar: canónica autorreferente a /en y sin hreflang",
+    hEn.includes('rel="canonical" href="https://www.sureconomics.com/en/articulos/concertacion-tripartita"') && !hEn.includes("hreflang="));
+  const resEs = respuestaFalsa();
+  await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita" } }, resEs);
+  check("es con traducción automática sin revisar: se indexa y NO declara hreflang a /en",
+    !resEs.body.includes("noindex") && !resEs.body.includes("hreflang="));
+});
 await conFetch(fetchNormal({ ...PIEZA, format: "articulo", en_ingles: false, title_en: "Half done" }), async () => {
   const res = respuestaFalsa();
   await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita", lang: "en" } }, res);
   const h = res.body;
   check("en sin traducción: el original en español", h.includes('<html lang="es">') && h.includes("Concertación"));
-  check("en sin traducción: canónica al español", h.includes('rel="canonical" href="https://www.sureconomics.com/articulos/concertacion-tripartita"'));
+  check("en sin traducción: canónica autorreferente en /en (no mezcla noindex con canónica al español)", h.includes('rel="canonical" href="https://www.sureconomics.com/en/articulos/concertacion-tripartita"'));
   check("en sin traducción: noindex", h.includes('name="robots" content="noindex, follow"'));
   check("en sin traducción: sin hreflang", !h.includes("hreflang="));
 });
@@ -783,10 +796,18 @@ check("fotoDePortada: medidas raras no se ponen",
       res.headers["Cache-Control"] === "public, max-age=0, s-maxage=300");
   }
   {
-    // El enlace que circula por WhatsApp: con su consulta, que llega entera a la buena.
+    // El enlace que circula por WhatsApp con `?v=`: conserva `utm_source` y limpia `v` en un salto.
     const { res } = await pedir({ seccion: "editorial", slug: "bolsas-caen", utm_source: "whatsapp", v: "3" });
-    check("sección equivocada: conserva la consulta del lector",
-      res.location === "/noticias/bolsas-caen?utm_source=whatsapp&v=3", res.location);
+    check("sección equivocada con ?v=: conserva utm_source y limpia v",
+      res.location === "/noticias/bolsas-caen?utm_source=whatsapp", res.location);
+    const conV = (await pedir({ seccion: "noticias", slug: "bolsas-caen", v: "tq1r1b" })).res;
+    check("dirección con ?v=tq1r1b: 301 a la URL limpia sin parámetros",
+      conV.code === 301 && conV.location === "/noticias/bolsas-caen", `${conV.code} ${conV.location}`);
+    const xBot = respuestaFalsa();
+    const { impl } = api([NOTICIA]);
+    await conFetch(impl, () => handler({ query: { seccion: "noticias", slug: "bolsas-caen", v: "tq1r1b" }, headers: { "user-agent": "Twitterbot/1.0" } }, xBot));
+    check("Twitterbot con ?v= antiguo: responde 200 con tarjeta y canónica limpia",
+      xBot.code === 200 && canonicaDe(xBot.body) === "https://www.sureconomics.com/noticias/bolsas-caen");
   }
   {
     const { res } = await pedir({ seccion: "articulos", slug: "bolsas-caen", lang: "en", a: ["1", "2"] });
@@ -891,6 +912,16 @@ check("fotoDePortada: medidas raras no se ponen",
       duracionIso(3600) === "PT1H" && duracionIso(0) === undefined && duracionIso(null) === undefined);
   check("un enlace que solo menciona YouTube no se declara",
     videoParaGoogle({ ...conVideo, video_asset: { url: "https://otro.com/?a=https://www.youtube.com/watch?v=AbCdEfGhIj0" } }, imagen) === undefined);
+  const fichaInforme = fichaDeNoticia(
+    { ...CON_CUERPO, format: "informe", byline: "Óscar Doval" },
+    { url: "https://www.sureconomics.com/informes/perspectivas-2027", imagen }
+  );
+  check("informe usa Schema Report, vincula RendiGroup, perfil verificado y BreadcrumbList",
+    fichaInforme["@type"] === "Report" &&
+      fichaInforme.publisher.parentOrganization?.name === "RendiGroup" &&
+      fichaInforme.author.jobTitle === "Director General" &&
+      fichaInforme.author.sameAs?.includes("https://www.linkedin.com/in/oscardoval") &&
+      fichaInforme.mainEntityOfPage?.breadcrumb?.["@type"] === "BreadcrumbList");
 }
 
 console.log(fallos ? `\n  ${fallos} fallo(s)` : "\n  todo verde");

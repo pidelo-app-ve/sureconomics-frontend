@@ -112,9 +112,15 @@ export const versionParaCompartir = (iso) => {
   return Math.floor(ms / 1000).toString(36);
 };
 
-/** La ruta de la pieza con su versión, que es la que se comparte. */
-export const enlaceParaCompartir = (ruta, version) =>
-  version ? `${ruta}?v=${version}` : ruta;
+/**
+ * La ruta pública que se entrega a los botones de compartir: limpia, sin `?v=`.
+ *
+ * Antes añadía `?v=<edición_en_base36>` para forzar a X a releer su tarjeta, pero cada enlace
+ * compartido (y la barra del navegador) sembraba duplicados con parámetros que retenían
+ * centenares de URLs fuera del índice de Google. Las fotos con encuadre propio ya cambian
+ * de nombre de archivo (`-og-x-y.jpg`), por lo que la dirección de la pieza queda limpia.
+ */
+export const enlaceParaCompartir = (ruta) => ruta;
 
 /** El `style` de la foto de una pieza: su encuadre, si lo tiene. */
 export const estiloDeFoto = (pieza) => (pieza?.imagenFoco ? { objectPosition: pieza.imagenFoco } : undefined);
@@ -192,10 +198,12 @@ export const piezaFromApi = (row) => {
     // Lo que se está enseñando es la versión en inglés.
     enIngles: en,
     // La pieza tiene versión en inglés, se esté leyendo en el idioma que sea: es lo
-    // que decide el `hreflang` de las dos páginas y la marca «ES» de las tarjetas.
+    // que decide la marca «ES» de las tarjetas y el botón de cambio de idioma.
     tieneIngles: Boolean(row.en_ingles),
-    // La versión en inglés la escribió Claude y nadie la revisó: /en lo avisa.
+    // La versión en inglés la escribió Claude y nadie la revisó: /en lo avisa y no se indexa.
     traduccionAutomatica: Boolean(row.traduccion_automatica),
+    // Solo el inglés revisado por un editor entra en Google (`index, follow`, `hreflang` y `sitemap-en.xml`).
+    inglesRevisado: Boolean(row.en_ingles && !row.traduccion_automatica),
     temas: (row.topics ?? []).map(nombreTraducido),
     geos: (row.places ?? []).map(nombreTraducido),
     // The slugs of the principal tags. The names are what a reader sees; the slugs

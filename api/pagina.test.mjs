@@ -71,10 +71,17 @@ console.log("una sección en inglés dice que es inglés, y cuál es su versión
       h.includes('hreflang="en" href="https://www.sureconomics.com/en/informes"') &&
       h.includes('hreflang="x-default" href="https://www.sureconomics.com/informes"'));
   check("og:locale en_US, y uno solo", h.includes('content="en_US"') && cuenta(h, 'property="og:locale"') === 1);
-  check("la tarjeta en inglés", h.includes("<title>SurEconomics — Economics, markets and investing</title>"));
+  check("la tarjeta propia de informes en inglés", h.includes("<title>Economic Reports &amp; Research — SurEconomics</title>"));
   check("una sola og:image (sin el bloque genérico)", cuenta(h, 'property="og:image"') === 1);
   check("indexable: una sola etiqueta robots, la del shell", cuenta(h, 'name="robots"') === 1 && !h.includes("noindex"));
   check("guardada en el borde", /s-maxage=3600/.test(res.headers["Cache-Control"]));
+  const resEs = await pedir({ ruta: "informes", lang: "es" });
+  check("sección fija en español: lang es, canónica limpia, hreflang y título propio",
+    resEs.code === 200 &&
+      resEs.body.includes('<html lang="es">') &&
+      canonicaDe(resEs.body) === "https://www.sureconomics.com/informes" &&
+      resEs.body.includes('hreflang="en" href="https://www.sureconomics.com/en/informes"') &&
+      resEs.body.includes("<title>Informes y reportes económicos — SurEconomics</title>"));
 }
 {
   // El enlace que circula: solo `formato` cuenta para la canónica.

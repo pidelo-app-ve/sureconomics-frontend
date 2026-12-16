@@ -1,6 +1,6 @@
 # SurEconomics
 
-> Medio digital de economía, mercados e inversión en América Latina. Publica en español; la versión en inglés del sitio está en https://www.sureconomics.com/en, con las piezas que ya están traducidas.
+> Medio digital de economía, mercados e inversión en América Latina con foco en Venezuela, respaldado por la investigación económica de RendiGroup (https://rendigroup.com) bajo la dirección general de Óscar Doval. Publica en español; la versión curada en inglés está en https://www.sureconomics.com/en.
 
 Publica noticias, artículos de análisis con firma, editoriales de la casa, informes y reportes de investigación, entrevistas y podcast. Cada pieza tiene su propia dirección (https://www.sureconomics.com/noticias/…, /articulos/…, /editorial/…, /informes/…, /entrevistas/…, /podcast/…) y llega con su texto completo en el HTML. Los listados se dibujan en el navegador con JavaScript: para recorrer todo lo publicado, sirve mejor el mapa del sitio.
 
@@ -23,7 +23,8 @@ Publica noticias, artículos de análisis con firma, editoriales de la casa, inf
 
 ## Mapas
 
-- [Mapa del sitio](https://www.sureconomics.com/sitemap.xml): cada pieza publicada con su fecha de última edición, y las páginas fijas en los dos idiomas.
+- [Mapa del sitio (ES)](https://www.sureconomics.com/sitemap.xml): cada pieza publicada en español con su fecha de última edición y las páginas fijas.
+- [Mapa del sitio (EN)](https://www.sureconomics.com/sitemap-en.xml): páginas fijas en inglés y piezas estratégicas con traducción revisada.
 - [Mapa de noticias](https://www.sureconomics.com/sitemap-noticias.xml): lo publicado en las últimas 48 horas, en el formato de Google Noticias.
 
 ## Optional

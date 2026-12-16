@@ -58,6 +58,114 @@ export const PAGINAS = new Set([
 /** Lo que `vercel.json` añade a la consulta; lo demás es del lector. */
 const PARAMETROS_INTERNOS = ["ruta", "lang"];
 
+/** Metadatos específicos por sección fija, para que Google no vea el título de la portada repetido en 18 rutas. */
+export const META_POR_RUTA = {
+  es: {
+    informes: {
+      titulo: "Informes y reportes económicos — SurEconomics",
+      descripcion: "Informes sectoriales, investigaciones y análisis propios sobre economía, banca, energía y mercados en Venezuela y América Latina.",
+    },
+    articulos: {
+      titulo: "Artículos y análisis económico — SurEconomics",
+      descripcion: "Análisis profundo, guías y perspectivas sobre macroeconomía, tipo de cambio, inflación, empresas e inversión en Venezuela y la región.",
+    },
+    "articulos?formato=noticias": {
+      titulo: "Noticias de economía y mercados — SurEconomics",
+      descripcion: "Actualidad verificada sobre economía venezolana y latinoamericana: banca, energía, comercio, divisas y mercados financieros.",
+    },
+    "articulos?formato=editorial": {
+      titulo: "Editorial — SurEconomics",
+      descripcion: "La postura institucional y el análisis editorial de SurEconomics sobre la coyuntura económica de Venezuela y América Latina.",
+    },
+    educacion: {
+      titulo: "Educación financiera y cursos — SurEconomics",
+      descripcion: "Guías prácticas, formación y cursos de finanzas personales, inversión y economía aplicada para lectores y empresas.",
+    },
+    "quienes-somos": {
+      titulo: "Quiénes somos — SurEconomics",
+      descripcion: "Equipo directivo, redacción, política editorial y alianza de investigación de SurEconomics y Rendigroup.",
+    },
+    monedas: {
+      titulo: "Tipo de cambio y monedas de América Latina — SurEconomics",
+      descripcion: "Cotización oficial e historial del dólar frente al bolívar (BCV), peso colombiano, real brasileño, peso argentino y monedas de la región.",
+    },
+    audiovisual: {
+      titulo: "Entrevistas y podcast económicos — SurEconomics",
+      descripcion: "Conversaciones, entrevistas en video y episodios de podcast con economistas, empresarios y analistas de América Latina.",
+    },
+    resumen: {
+      titulo: "Resumen económico diario — SurEconomics",
+      descripcion: "Las claves económicas del día en Venezuela y América Latina, resumidas con cifras verificadas en tres ediciones diarias.",
+    },
+    explorar: {
+      titulo: "Explorar archivo económico — SurEconomics",
+      descripcion: "Buscador y archivo temático y geográfico de noticias, análisis e informes publicados por SurEconomics.",
+    },
+    entorno: {
+      titulo: "Entorno en Viñetas — SurEconomics",
+      descripcion: "El boletín semanal de SurEconomics: el entorno económico de la semana, contado en viñetas.",
+    },
+    suscribirse: {
+      titulo: "Suscribirse al boletín económico — SurEconomics",
+      descripcion: "Reciba cada semana el análisis económico y los indicadores clave de Venezuela y la región en su correo.",
+    },
+    consultoria: {
+      titulo: "Consultoría e inteligencia económica — SurEconomics",
+      descripcion: "Servicios de investigación económica, análisis sectorial y asesoría estratégica junto a Rendigroup.",
+    },
+    anunciate: {
+      titulo: "Publicidad y patrocinios — SurEconomics",
+      descripcion: "Formatos publicitarios y alianzas de marca para conectar con tomadores de decisión y audiencia financiera.",
+    },
+    contacto: {
+      titulo: "Contacto con la redacción — SurEconomics",
+      descripcion: "Canales de contacto editorial, prensa, alianzas institucionales y soporte de SurEconomics.",
+    },
+  },
+  en: {
+    informes: {
+      titulo: "Economic Reports & Research — SurEconomics",
+      descripcion: "Proprietary sector reports, data and economic research on Venezuela and Latin American markets by SurEconomics and Rendigroup.",
+    },
+    articulos: {
+      titulo: "Economic Analysis & Articles — SurEconomics",
+      descripcion: "In-depth analysis and explainers on macroeconomics, inflation, exchange rates, banking and energy in Venezuela and Latin America.",
+    },
+    "articulos?formato=noticias": {
+      titulo: "Latin America & Venezuela Economic News — SurEconomics",
+      descripcion: "Verified reporting on Venezuelan and Latin American economics, oil, sanctions, banking and financial markets.",
+    },
+    "articulos?formato=editorial": {
+      titulo: "Editorial — SurEconomics",
+      descripcion: "Institutional perspective and editorial commentary from SurEconomics on Venezuela and Latin America.",
+    },
+    educacion: {
+      titulo: "Financial Education & Courses — SurEconomics",
+      descripcion: "Practical guides and financial literacy courses on personal finance, investing and economics.",
+    },
+    "quienes-somos": {
+      titulo: "About Us — SurEconomics",
+      descripcion: "Editorial team, standards and research partnership behind SurEconomics and Rendigroup.",
+    },
+    monedas: {
+      titulo: "Latin American Currencies & Exchange Rates — SurEconomics",
+      descripcion: "Official central bank exchange rates and history for the Venezuelan bolívar (BCV) and major Latin American currencies.",
+    },
+    audiovisual: {
+      titulo: "Interviews & Economics Podcast — SurEconomics",
+      descripcion: "Video interviews and podcast episodes with leading economists and business voices across Latin America.",
+    },
+    resumen: {
+      titulo: "Daily Economic Briefing — SurEconomics",
+      descripcion: "Key economic developments and verified figures across Venezuela and Latin America, three times a day.",
+    },
+    explorar: {
+      titulo: "Explore Archive — SurEconomics",
+      descripcion: "Search SurEconomics coverage by economic pillar, format and country.",
+    },
+  },
+};
+
 /**
  * La página entera a partir del shell. `ruta` sin barras (`informes`); `consulta`, la del
  * lector (`?formato=noticias&utm_source=x`). Separada del `handler` para las pruebas.
@@ -67,10 +175,11 @@ export const armarPagina = (shell, { ruta, consulta = "", idioma = "en" }) => {
   const enEspanol = `${SITIO}/${ruta}${canonica}`;
   const enIngles = `${SITIO}/en/${ruta}${canonica}`;
   const filtro = esPaginaDeFiltro(`/${ruta}`, consulta);
-  const t = TEXTOS[idioma];
+  const clave = `${ruta}${canonica}`;
+  const propio = META_POR_RUTA[idioma]?.[clave] ?? META_POR_RUTA[idioma]?.[ruta] ?? TEXTOS[idioma];
   return inyectar(shell, {
-    titulo: t.titulo,
-    descripcion: t.descripcion,
+    titulo: propio.titulo,
+    descripcion: propio.descripcion,
     imagen: IMAGEN_DE_MARCA,
     url: idioma === "en" ? enIngles : enEspanol,
     tipo: "website",

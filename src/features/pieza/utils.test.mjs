@@ -145,8 +145,10 @@ describe("el título y la descripción", () => {
     assert.equal(meta.title, t("piezas.noEncontrada.meta.titulo", { marca: "SurEconomics" }));
   });
 
-  test("el meta título manda sobre el titular; si no hay, el titular", () => {
-    assert.match(metaDeLaPieza({ status: "success", pieza: pieza({ meta_title: "Para Google" }), t }).title, /^Para Google/);
+  test("el meta título manda sobre el titular; omite la marca si supera 65 caracteres", () => {
+    assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({ meta_title: "Para Google" }), t }).title, "Para Google — SurEconomics");
+    const largo = "El Banco Central de Venezuela ajusta el encaje legal bancario";
+    assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({ meta_title: largo }), t }).title, largo);
     assert.match(metaDeLaPieza({ status: "success", pieza: pieza({}), t }).title, /^El titular/);
   });
 
@@ -165,9 +167,10 @@ describe("el título y la descripción", () => {
     assert.equal(autor({ format: "editorial", byline: "Ana Pérez" }), "SurEconomics");
   });
 
-  test("sin inglés, `soloEspanol`; con inglés, no", () => {
+  test("sin inglés o con traducción automática sin revisar, `soloEspanol`; revisada, no", () => {
     assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({}), t }).soloEspanol, true);
-    assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({ en_ingles: true, title_en: "T" }), t }).soloEspanol, false);
+    assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({ en_ingles: true, traduccion_automatica: true, title_en: "T" }), t }).soloEspanol, true);
+    assert.equal(metaDeLaPieza({ status: "success", pieza: pieza({ en_ingles: true, traduccion_automatica: false, title_en: "T" }), t }).soloEspanol, false);
   });
 
   test("mientras carga (o con error) no hay título que poner", () => {
@@ -213,11 +216,21 @@ describe("las señales para Google de una pieza", () => {
     assert.deepEqual(doc.alternativas(), {});
   });
 
-  test("en /en sin traducción: noindex y la canónica al español", () => {
+  test("en /en sin traducción o sin revisar: noindex, canónica autorreferente en /en y sin hreflang", () => {
     const doc = head("/en/noticias/x", "en", metaDe({}));
     assert.equal(doc.meta("robots"), "noindex, follow");
-    assert.equal(doc.enlace("canonical"), `${SITIO}/noticias/x`);
+    assert.equal(doc.enlace("canonical"), `${SITIO}/en/noticias/x`);
+    assert.deepEqual(doc.alternativas(), {});
     assert.equal(doc.documentElement.lang, "en");
+
+    const autoEn = head("/en/noticias/x", "en", metaDe({ en_ingles: true, traduccion_automatica: true, title_en: "T" }));
+    assert.equal(autoEn.meta("robots"), "noindex, follow");
+    assert.equal(autoEn.enlace("canonical"), `${SITIO}/en/noticias/x`);
+    assert.deepEqual(autoEn.alternativas(), {});
+
+    const autoEs = head("/noticias/x", "es", metaDe({ en_ingles: true, traduccion_automatica: true, title_en: "T" }));
+    assert.match(autoEs.meta("robots"), /^index/);
+    assert.deepEqual(autoEs.alternativas(), {});
   });
 
   test("en /en con traducción: se indexa con su propia canónica", () => {

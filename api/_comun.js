@@ -19,6 +19,16 @@ import { fileURLToPath } from "node:url";
 
 export const SITIO = "https://www.sureconomics.com";
 
+/** Tope visual en Google móvil: si añadir ` — SurEconomics` supera 65 caracteres, va sin marca. */
+export const TOPE_TITULO_CON_MARCA = 65;
+
+export const tituloConMarca = (texto, marca = "SurEconomics") => {
+  const limpio = String(texto ?? "");
+  if (!limpio || limpio.includes(marca)) return limpio;
+  const compuesto = `${limpio} — ${marca}`;
+  return compuesto.length <= TOPE_TITULO_CON_MARCA ? compuesto : limpio;
+};
+
 export const API =
   process.env.VITE_API_URL ||
   process.env.API_BASE_URL ||
@@ -407,11 +417,7 @@ export const inyectar = (
   const tal = (texto) => () => texto;
   const conTitulo = sinGenerico.replace(
     /<title>[\s\S]*?<\/title>/i,
-    tal(
-      pestana.includes("SurEconomics")
-        ? `<title>${escapar(pestana)}</title>`
-        : `<title>${escapar(pestana)} — SurEconomics</title>`
-    )
+    tal(`<title>${escapar(tituloConMarca(pestana))}</title>`)
   );
   // El shell dice `<html lang="es">`; una página leída en inglés lo dice en inglés.
   const conIdioma =

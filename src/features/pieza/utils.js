@@ -68,6 +68,15 @@ export const estadoDelFallo = (err) =>
  *
  * `t` es el del idioma de la página (`useIdioma`).
  */
+export const TOPE_TITULO_CON_MARCA = 65;
+
+export const tituloDePestanaConMarca = (titulo, t, marca) => {
+  const base = String(titulo ?? "");
+  if (!base || base.includes(marca)) return base;
+  const conMarca = t("piezas.pieza.meta.titulo", { titulo: base, marca });
+  return conMarca.length <= TOPE_TITULO_CON_MARCA ? conMarca : base;
+};
+
 export const metaDeLaPieza = ({ status, pieza, t }) => {
   const marca = BRAND.name;
   return status === "missing"
@@ -75,10 +84,11 @@ export const metaDeLaPieza = ({ status, pieza, t }) => {
     : pieza
       ? {
           // El mismo título y la misma descripción que pone la función de Vercel antes
-          // de que cargue la página (`api/pieza.js`): si no, la pestaña cambiaba al cargar.
-          title: t("piezas.pieza.meta.titulo", { titulo: pieza.metaTitulo || pieza.titulo, marca }),
+          // de que cargue la página (`api/pieza.js`): si añadir la marca pasa de 65 car.,
+          // se omite para evitar el truncado en Google móvil.
+          title: tituloDePestanaConMarca(pieza.metaTitulo || pieza.titulo, t, marca),
           description: pieza.metaDescripcion || pieza.resumen || pieza.entrada || temaPrincipal(pieza) || marca,
-          soloEspanol: !pieza.tieneIngles,
+          soloEspanol: !pieza.inglesRevisado,
           tipo: "article",
           autor: pieza.formatoApi === "editorial" ? marca : pieza.autor || marca,
         }

@@ -108,47 +108,74 @@ export const enIngles = (ruta) => {
 };
 
 /**
- * Una página fija, con sus dos idiomas enlazados (`xhtml:link hreflang`): así Google sabe
- * que `/en/informes` es la versión en inglés de `/informes` y no una página duplicada.
- * Las piezas pasan por aquí solo cuando tienen versión en inglés (`en_ingles`: título y
- * cuerpo en inglés, la regla del servidor); las
- * demás van en español y sin alternativas.
+ * Solo una traducción revisada por un editor (`!traduccion_automatica`) se declara en los
+ * mapas del sitio y en `hreflang`. Las traducciones automáticas sin revisar salen en `/en`
+ * con `noindex, follow` (ver `api/pieza.js`), así que no deben listarse aquí.
  */
-const filaBilingue = (ruta, extra = "") => {
+export const esInglesRevisado = (pieza) => Boolean(pieza?.en_ingles && !pieza?.traduccion_automatica);
+
+const alternativasBilingues = (ruta) => {
   const es = `${SITIO}${ruta}`;
   const en = `${SITIO}${enIngles(ruta)}`;
-  const alternativas =
+  return (
     `<xhtml:link rel="alternate" hreflang="es" href="${xml(es)}"/>` +
     `<xhtml:link rel="alternate" hreflang="en" href="${xml(en)}"/>` +
-    `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(es)}"/>`;
-  return [
-    `  <url><loc>${xml(es)}</loc>${extra}${alternativas}</url>`,
-    `  <url><loc>${xml(en)}</loc>${extra}${alternativas}</url>`,
-  ];
+    `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(es)}"/>`
+  );
 };
 
-/** El mapa completo: páginas fijas en los dos idiomas y cada pieza con su última edición. */
-export const mapaCompleto = (piezas) => {
-  // Con la flecha y no `flatMap(filaBilingue)`: flatMap pasa también el índice, que
-  // entraba como `extra` y dejaba un «0», «1»… suelto dentro de cada <url>.
-  const filas = PAGINAS_FIJAS.flatMap((ruta) => filaBilingue(ruta));
-  for (const p of piezas) {
-    const loc = urlDe(p);
-    if (!loc) continue;
-    const fecha = p.updated_at || p.published_at;
-    const lastmod = fecha ? `<lastmod>${xml(new Date(fecha).toISOString())}</lastmod>` : "";
-    if (p.en_ingles) {
-      filas.push(...filaBilingue(loc.slice(SITIO.length), lastmod));
-      continue;
-    }
-    filas.push(`  <url><loc>${xml(loc)}</loc>${lastmod}</url>`);
-  }
-  return [
+const envolverUrlset = (filas) =>
+  [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...filas,
     "</urlset>",
   ].join("\n");
+
+/**
+ * `/sitemap.xml`: el mapa principal en español.
+ *
+ * Incluye las páginas fijas en español (enlazadas a su par `/en`) y todas las piezas
+ * publicadas en español. Solo declara `hreflang="en"` en las piezas cuya traducción fue
+ * revisada por un humano (`esInglesRevisado`); las automáticas sin revisar quedan fuera
+ * para no inflar la cola de rastreo de Google con cientos de `hreflang` en `noindex`.
+ */
+export const mapaCompleto = (piezas) => {
+  const filas = PAGINAS_FIJAS.map(
+    (ruta) => `  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${alternativasBilingues(ruta)}</url>`
+  );
+  for (const p of piezas) {
+    const loc = urlDe(p);
+    if (!loc) continue;
+    const fecha = p.updated_at || p.published_at;
+    const lastmod = fecha ? `<lastmod>${xml(new Date(fecha).toISOString())}</lastmod>` : "";
+    const alternativas = esInglesRevisado(p) ? alternativasBilingues(loc.slice(SITIO.length)) : "";
+    filas.push(`  <url><loc>${xml(loc)}</loc>${lastmod}${alternativas}</url>`);
+  }
+  return envolverUrlset(filas);
+};
+
+/**
+ * `/sitemap-en.xml`: el mapa exclusivo para contenido en inglés verificado.
+ *
+ * Incluye las páginas fijas `/en` (traducidas en los diccionarios del sitio) y únicamente
+ * las piezas con traducción revisada por un editor (`esInglesRevisado`).
+ */
+export const mapaEnIngles = (piezas) => {
+  const filas = PAGINAS_FIJAS.map(
+    (ruta) => `  <url><loc>${xml(`${SITIO}${enIngles(ruta)}`)}</loc>${alternativasBilingues(ruta)}</url>`
+  );
+  for (const p of piezas) {
+    if (!esInglesRevisado(p)) continue;
+    const locEs = urlDe(p);
+    if (!locEs) continue;
+    const ruta = locEs.slice(SITIO.length);
+    const locEn = `${SITIO}${enIngles(ruta)}`;
+    const fecha = p.updated_at || p.published_at;
+    const lastmod = fecha ? `<lastmod>${xml(new Date(fecha).toISOString())}</lastmod>` : "";
+    filas.push(`  <url><loc>${xml(locEn)}</loc>${lastmod}${alternativasBilingues(ruta)}</url>`);
+  }
+  return envolverUrlset(filas);
 };
 
 /** El mapa de Google Noticias: solo lo de las últimas 48 horas. */
@@ -176,7 +203,9 @@ export const mapaDeNoticias = (piezas, ahora = Date.now()) => {
 };
 
 export default async function handler(req, res) {
-  const noticias = (req.query?.tipo ?? "") === "noticias";
+  const tipo = req.query?.tipo ?? "";
+  const noticias = tipo === "noticias";
+  const ingles = tipo === "en";
   let piezas;
   try {
     piezas = await todasLasPiezas();
@@ -189,12 +218,13 @@ export default async function handler(req, res) {
     return;
   }
   res.setHeader("Content-Type", "application/xml; charset=utf-8");
-  // El de noticias cambia con cada publicación; el completo puede esperar un poco más.
+  // El de noticias cambia con cada publicación; los completos pueden esperar un poco más.
   res.setHeader(
     "Cache-Control",
     noticias
       ? "public, s-maxage=300, stale-while-revalidate=3600"
       : "public, s-maxage=1800, stale-while-revalidate=86400"
   );
-  res.status(200).send(noticias ? mapaDeNoticias(piezas) : mapaCompleto(piezas));
+  const xmlSalida = noticias ? mapaDeNoticias(piezas) : ingles ? mapaEnIngles(piezas) : mapaCompleto(piezas);
+  res.status(200).send(xmlSalida);
 }

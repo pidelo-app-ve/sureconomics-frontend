@@ -2,7 +2,7 @@
  * La consulta que entra en la canónica, y qué direcciones son un filtro (`noindex`).
  * `npm test`.
  */
-import { consultaCanonica, esPaginaDeFiltro } from "./canonica.js";
+import { consultaCanonica, consultaLimpiaDeNavegacion, esPaginaDeFiltro } from "./canonica.js";
 import { PAGINAS_FIJAS, SECCION_DE, enIngles, urlDe } from "../../api/sitemap.js";
 import { SITIO } from "./seo.js";
 
@@ -22,6 +22,9 @@ check("el formato sí, porque es otra sección", r === "?formato=noticias", r);
 r = consultaCanonica("?v=abc&formato=articulos&utm_source=x");
 check("el formato solo, aunque venga mezclado", r === "?formato=articulos", r);
 check("un formato vacío no entra", consultaCanonica("?formato=") === "");
+check("cambio de idioma limpia ?v= y ?_s= pero conserva filtros del lector",
+  consultaLimpiaDeNavegacion("?v=tq1r1b&_s=1") === "" &&
+  consultaLimpiaDeNavegacion("?ver=podcast&v=tq1r1b") === "?ver=podcast");
 
 // —— Qué dirección es un filtro (y sale con `noindex, follow` y sin canónica) ——
 console.log("\nfiltros: noindex");

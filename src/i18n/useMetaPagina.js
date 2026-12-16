@@ -13,9 +13,11 @@ import { useIdioma } from "./ProveedorIdioma";
  * - `<html lang>` y `og:locale` del idioma de la página;
  * - el `canonical` de esta versión y los `hreflang` de las dos (más `x-default`, que
  *   apunta al español, la casa);
- * - `soloEspanol`: para lo que todavía no existe en inglés (las piezas). En `/en` sale
- *   con `noindex` y el canonical apuntando al español, así Google no ve 500 páginas
- *   duplicadas con la interfaz traducida y el texto sin traducir.
+ * - `soloEspanol`: para lo que todavía no tiene versión inglesa revisada (piezas sin
+ *   traducción o con traducción automática sin revisar, y módulos educativos). En `/en`
+ *   sale con `noindex, follow`, sin `hreflang` y con canónica autorreferente a `/en/…`
+ *   (nunca apuntando al español mientras lleve `noindex`, para no mezclar dos señales
+ *   opuestas que contaminen la página española).
  *
  * - `noEncontrada`: la página es una 404 (o un 410). Lleva `noindex` y **ni canónica ni
  *   `hreflang`**: una dirección que no existe no puede decir cuál es «la buena».
@@ -78,7 +80,7 @@ export const senalesDeLaPagina = ({
     description,
     lang,
     noindex: sinIndice || sinVersionPropia,
-    canonicalUrl: noEncontrada || filtro ? null : sinVersionPropia ? enEspanol : propia,
+    canonicalUrl: noEncontrada || filtro ? null : propia,
     alternates: sinIndice || soloEspanol ? null : { es: enEspanol, en: enIngles, "x-default": enEspanol },
     tipo,
     autor,

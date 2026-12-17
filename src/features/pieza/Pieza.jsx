@@ -283,7 +283,9 @@ export const Pieza = () => {
   // titular encajonado en la mitad del ancho.
   const conPortada = pieza.formatoApi !== "entrevista" && (Boolean(pieza.imagenUrl) || tieneVideo(pieza));
   const minutos = SE_LEEN.has(pieza.formatoApi) ? minutosDeLectura(pieza.cuerpo) : null;
-  const enlaceCompartir = enlaceParaCompartir(pieza.enIngles ? ruta(canonica) : canonica);
+  // Se comparte la versión en inglés solo si es la que se lee y un humano la revisó: la
+  // traducción automática sin revisar lleva `noindex` y no conviene repartirla.
+  const enlaceCompartir = enlaceParaCompartir(pieza.enIngles && pieza.inglesRevisado ? ruta(canonica) : canonica);
   // La primera relacionada va en grande al final del texto; el lateral sigue con el resto.
   const [siguiente, ...otrasRelacionadas] = relacionadas;
   const masLeidasSinEsta = masLeidas.piezas.filter((p) => p.id !== pieza.id);

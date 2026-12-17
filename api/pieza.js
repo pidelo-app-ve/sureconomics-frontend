@@ -718,6 +718,12 @@ export default async function handler(req, res) {
   // Cached at the edge, so after the first visitor this is as fast as the static
   // file it replaced. `stale-while-revalidate` means a correction to a headline
   // shows up without anyone waiting for it.
-  res.setHeader("Cache-Control", "public, s-maxage=600, stale-while-revalidate=86400");
+  // Con `?v=` solo llega aquí Twitterbot (a los demás se les dio la 301). Esa respuesta no
+  // se guarda en el borde: la caché no distingue lectores, y si la guardara, un Googlebot
+  // que pidiera la misma dirección después recibiría la página con `?v=` y no la 301.
+  res.setHeader(
+    "Cache-Control",
+    query.v !== undefined ? "private, no-store" : "public, s-maxage=600, stale-while-revalidate=86400"
+  );
   res.status(200).send(html);
 }

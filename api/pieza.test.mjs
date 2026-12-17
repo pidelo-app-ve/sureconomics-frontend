@@ -808,6 +808,8 @@ check("fotoDePortada: medidas raras no se ponen",
     await conFetch(impl, () => handler({ query: { seccion: "noticias", slug: "bolsas-caen", v: "tq1r1b" }, headers: { "user-agent": "Twitterbot/1.0" } }, xBot));
     check("Twitterbot con ?v= antiguo: responde 200 con tarjeta y canónica limpia",
       xBot.code === 200 && canonicaDe(xBot.body) === "https://www.sureconomics.com/noticias/bolsas-caen");
+    check("Twitterbot con ?v=: su 200 no se guarda en el borde (si no, Googlebot lo heredaría sin la 301)",
+      xBot.headers["Cache-Control"] === "private, no-store", xBot.headers["Cache-Control"]);
   }
   {
     const { res } = await pedir({ seccion: "articulos", slug: "bolsas-caen", lang: "en", a: ["1", "2"] });

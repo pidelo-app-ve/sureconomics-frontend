@@ -58,7 +58,11 @@ export const PAGINAS = new Set([
 /** Lo que `vercel.json` añade a la consulta; lo demás es del lector. */
 const PARAMETROS_INTERNOS = ["ruta", "lang"];
 
-/** Metadatos específicos por sección fija, para que Google no vea el título de la portada repetido en 18 rutas. */
+/**
+ * Metadatos propios de cada página fija, para que Google no vea el título de la portada
+ * repetido. Los textos son los mismos de `src/i18n/<idioma>/*.json` (la página los pone al
+ * cargar); aquí van para quien no ejecuta JavaScript. Si cambian allí, cámbielos aquí.
+ */
 export const META_POR_RUTA = {
   es: {
     informes: {
@@ -101,10 +105,6 @@ export const META_POR_RUTA = {
       titulo: "Explorar archivo económico — SurEconomics",
       descripcion: "Buscador y archivo temático y geográfico de noticias, análisis e informes publicados por SurEconomics.",
     },
-    entorno: {
-      titulo: "Entorno en Viñetas — SurEconomics",
-      descripcion: "El boletín semanal de SurEconomics: el entorno económico de la semana, contado en viñetas.",
-    },
     suscribirse: {
       titulo: "Suscribirse al boletín económico — SurEconomics",
       descripcion: "Reciba cada semana el análisis económico y los indicadores clave de Venezuela y la región en su correo.",
@@ -120,6 +120,26 @@ export const META_POR_RUTA = {
     contacto: {
       titulo: "Contacto con la redacción — SurEconomics",
       descripcion: "Canales de contacto editorial, prensa, alianzas institucionales y soporte de SurEconomics.",
+    },
+    "clave": {
+      titulo: "La Clave: adivina la palabra del día — SurEconomics",
+      descripcion: "Una palabra escondida y seis intentos. Elige de qué va (economía, deportes, entretenimiento, Venezuela y más) y adivina la de hoy, la misma para todos.",
+    },
+    "juegos": {
+      titulo: "Juegos — SurEconomics",
+      descripcion: "Los juegos de SurEconomics: Vuela, guacamaya, un minuto de vuelo sobre Venezuela, y La Clave, la palabra del día. Un reto nuevo cada día, el mismo para todos.",
+    },
+    "lvbp": {
+      titulo: "LVBP: juegos de hoy, resultados y tabla de posiciones — SurEconomics",
+      descripcion: "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la Liga Venezolana de Béisbol Profesional.",
+    },
+    "pausa": {
+      titulo: "Un minuto de pausa: Vuela, guacamaya — SurEconomics",
+      descripcion: "Un juego de un minuto con siete vuelos sobre Venezuela, de Caracas a Canaima y un jefe que tira piedras. Cada día, el mismo vuelo para todos.",
+    },
+    "cookies": {
+      titulo: "Política de cookies — SurEconomics",
+      descripcion: "Qué guarda cada una de las cuatro cookies propias de SurEconomics, durante cuánto tiempo y cómo retirar el permiso en un clic.",
     },
   },
   en: {
@@ -162,6 +182,46 @@ export const META_POR_RUTA = {
     explorar: {
       titulo: "Explore Archive — SurEconomics",
       descripcion: "Search SurEconomics coverage by economic pillar, format and country.",
+    },
+    "entorno": {
+      titulo: "Entorno en Viñetas — SurEconomics",
+      descripcion: "SurEconomics' weekly newsletter: the week's economic landscape, told in vignettes. Free, every Monday.",
+    },
+    "suscribirse": {
+      titulo: "Subscription — SurEconomics",
+      descripcion: "Subscribe to SurEconomics: research, reports and newsletters with an executive read on Latin America.",
+    },
+    "consultoria": {
+      titulo: "Advisory — SurEconomics",
+      descripcion: "Research and institutional support for decisions in economics, finance and political scenarios.",
+    },
+    "anunciate": {
+      titulo: "Advertise here — SurEconomics",
+      descripcion: "SurEconomics ad formats: clear, measurable and non-intrusive. Eight ways to reach the people making economic decisions in Latin America.",
+    },
+    "contacto": {
+      titulo: "Contact — SurEconomics",
+      descripcion: "Write to the SurEconomics newsroom: inquiries, partnerships, advertising and research or advisory projects.",
+    },
+    "clave": {
+      titulo: "La Clave: guess the word of the day — SurEconomics",
+      descripcion: "A hidden word and six tries. Pick a topic (economy, sports, entertainment, Venezuela and more) and guess today's word, the same for everyone.",
+    },
+    "juegos": {
+      titulo: "Games — SurEconomics",
+      descripcion: "The SurEconomics games: Fly, macaw, a one-minute flight over Venezuela, and La Clave, the word of the day. A new challenge every day, the same for everyone.",
+    },
+    "lvbp": {
+      titulo: "LVBP: today's games, results and standings — SurEconomics",
+      descripcion: "Today's games, live scores and the standings of the Venezuelan Professional Baseball League.",
+    },
+    "pausa": {
+      titulo: "A one-minute break: Fly, macaw — SurEconomics",
+      descripcion: "A one-minute game with seven flights over Venezuela, from Caracas to Canaima, and a boss who throws stones. Every day, the same flight for everyone.",
+    },
+    "cookies": {
+      titulo: "Cookie policy — SurEconomics",
+      descripcion: "What each of SurEconomics' four first-party cookies stores, for how long, and how to withdraw your permission in one click.",
     },
   },
 };

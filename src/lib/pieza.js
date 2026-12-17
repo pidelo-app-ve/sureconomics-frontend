@@ -94,37 +94,10 @@ const varianteDe = (slug) => {
   return VARIANTES[total % VARIANTES.length];
 };
 
-/** Where a piece lives. */
-/**
- * El `?v=` que se añade a la dirección de una pieza al compartirla.
- *
- * X guarda la tarjeta de un enlace durante días -- también la fallida, sin imagen -- y
- * no ofrece forma de borrarla: la única salida es una dirección distinta. Esta la da
- * sola: la última edición en segundos, en base 36. Cambiar la foto o el título estrena
- * dirección y X la vuelve a leer, sin que nadie en la redacción tenga que saberlo.
- *
- * Tiene que dar lo mismo que `version_para_compartir` en `vista_previa.py` del
- * backend, que calienta esta misma dirección al publicar.
- */
-export const versionParaCompartir = (iso) => {
-  const ms = Date.parse(iso ?? "");
-  if (!Number.isFinite(ms) || ms <= 0) return null;
-  return Math.floor(ms / 1000).toString(36);
-};
-
-/**
- * La ruta pública que se entrega a los botones de compartir: limpia, sin `?v=`.
- *
- * Antes añadía `?v=<edición_en_base36>` para forzar a X a releer su tarjeta, pero cada enlace
- * compartido (y la barra del navegador) sembraba duplicados con parámetros que retenían
- * centenares de URLs fuera del índice de Google. Las fotos con encuadre propio ya cambian
- * de nombre de archivo (`-og-x-y.jpg`), por lo que la dirección de la pieza queda limpia.
- */
-export const enlaceParaCompartir = (ruta) => ruta;
-
 /** El `style` de la foto de una pieza: su encuadre, si lo tiene. */
 export const estiloDeFoto = (pieza) => (pieza?.imagenFoco ? { objectPosition: pieza.imagenFoco } : undefined);
 
+/** Where a piece lives. */
 export const rutaDePieza = (pieza) => {
   if (!pieza) return "/";
   const meta =
@@ -215,7 +188,6 @@ export const piezaFromApi = (row) => {
     geoSlugs: (row.places ?? []).map((p) => p.slug),
     fecha: fechaCorta(row.published_at),
     fechaIso: row.published_at ?? null,
-    version: versionParaCompartir(row.updated_at || row.published_at),
     // The byline the piece is published under, and nothing else.
     //
     // It deliberately does NOT fall back to `author.name`, which is the account

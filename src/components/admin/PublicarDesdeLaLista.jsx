@@ -1,11 +1,11 @@
 import PropTypes from "prop-types";
-import { lugarQueFaltaAlPublicar } from "./editorDePieza/derivadosDeLaPieza";
+import { loQueImpidePublicar } from "./editorDePieza/derivadosDeLaPieza";
 
 /**
  * «Publicar» y «Publicar ya» del listado de piezas (`AdminPostsList`), sin abrir el
- * editor. Sin lugar, la pieza no sale: el servidor no lo frena en esta puerta (es también
- * la del bot de Saúl), así que lo frena el panel, igual que en el editor
- * (`lugarQueFalta`). Dos veces: el botón se apaga con el porqué, y `publicarFila`
+ * editor. Sin lugar, o con un titular largo o en mayúsculas, la pieza no sale: lo frena el
+ * servidor (`piezas/reglas.py`) y, antes, el panel, igual que en el editor
+ * (`loQueImpidePublicar`). Dos veces: el botón se apaga con el porqué, y `publicarFila`
  * (`publicarFila.js`, aparte para que la prueba de pantalla del listado pueda cambiar el
  * botón por uno siempre encendido y siga usando esta) lo vuelve a mirar antes de llamar,
  * por si el botón llega encendido (una fila vieja).
@@ -13,7 +13,7 @@ import { lugarQueFaltaAlPublicar } from "./editorDePieza/derivadosDeLaPieza";
 
 /** El botón, igual en las tarjetas del teléfono y en la tabla; cambia la clase y la etiqueta. */
 export const BotonPublicarDeLaLista = ({ fila, busy, onPublicar, className, etiqueta }) => {
-  const aviso = lugarQueFaltaAlPublicar(fila);
+  const aviso = loQueImpidePublicar(fila);
   return (
     <button
       type="button"

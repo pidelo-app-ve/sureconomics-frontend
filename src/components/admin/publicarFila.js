@@ -1,16 +1,16 @@
 /**
- * Publicar una pieza desde el listado (`AdminPostsList`), sin abrir el editor. Sin lugar
- * no sale: el servidor no lo frena en esta puerta (es también la del bot de Saúl). El
- * botón, en `PublicarDesdeLaLista.jsx`.
+ * Publicar una pieza desde el listado (`AdminPostsList`), sin abrir el editor. Sin lugar,
+ * o con un titular largo o en mayúsculas, no sale (`loQueImpidePublicar`). El botón, en
+ * `PublicarDesdeLaLista.jsx`.
  */
-import { lugarQueFaltaAlPublicar } from "./editorDePieza/derivadosDeLaPieza";
+import { loQueImpidePublicar } from "./editorDePieza/derivadosDeLaPieza";
 
 /**
  * Publica una fila del listado. `d`: `publicar` (la API), `recargar`, `setActionId` y
- * `setActionFeedback` del listado. Sin lugar, dice por qué y no llama.
+ * `setActionFeedback` del listado. Si algo lo impide, dice por qué y no llama.
  */
 export const publicarFila = async (fila, d) => {
-  const aviso = lugarQueFaltaAlPublicar(fila);
+  const aviso = loQueImpidePublicar(fila);
   if (aviso) {
     d.setActionFeedback({ status: "error", message: "", error: new Error(aviso) });
     return;

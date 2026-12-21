@@ -1,8 +1,8 @@
 /**
  * El tema y el lugar de la pieza al aceptar una propuesta de un lector
  * (`AdminSubmissionDetail`): aceptarla la publica en ese momento, así que pide lo mismo
- * que publicar desde el editor. El tema lo exige también el servidor (`topic_required`);
- * el lugar solo el panel, porque el servidor no lo frena (ver `lugarQueFalta`). Lo que se
+ * que publicar desde el editor. El tema y el lugar los exige también el servidor
+ * (`topic_required`, `place_required`); aquí se piden antes (ver `lugarQueFalta`). Lo que se
  * pinta, en `ClasificacionAlAceptar.jsx`.
  */
 import { useEffect, useState } from "react";

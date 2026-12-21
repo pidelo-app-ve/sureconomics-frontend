@@ -422,7 +422,7 @@ export const AdminPostEditor = () => {
         faltas,
         chequeo,
         bloqueos,
-    } = estadoDeLaPieza({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups });
+    } = estadoDeLaPieza({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen: assets.image });
 
     const publicarEsPrincipal = canPublish && form.status === "draft" && !faltas.length;
     const ocupado = estaOcupado({ saveState, actionState, eliminando, colaboradorOcupado, preguntando });

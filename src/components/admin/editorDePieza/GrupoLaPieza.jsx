@@ -6,8 +6,33 @@ import { RichTextEditor } from "../../editor/RichTextEditor";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
 import { AvisoDelColaborador } from "./AvisoDelColaborador";
 import { recortar, textoPlano } from "./formulario";
+import { TITULAR_BUENO, TITULAR_MAX, largoDe, vaGritado } from "./titular";
 
 const { ancla } = recorridoEditor;
+
+/**
+ * La cuenta bajo el título, mientras se escribe: cuántos caracteres lleva y qué pasa con
+ * ellos. En rojo (`se-form-error`) solo lo que impide publicar; lo demás es un apunte.
+ */
+const CuentaDelTitulo = ({ titulo }) => {
+    const n = largoDe(titulo);
+    if (!n) return null;
+    const gritado = vaGritado(titulo);
+    const frena = gritado || n > TITULAR_MAX;
+    const texto = gritado
+        ? "Va en mayúsculas: en tipo oración (mayúscula solo al inicio, en nombres propios y en siglas)."
+        : n > TITULAR_MAX
+          ? `${n} caracteres: con más de ${TITULAR_MAX} no se puede publicar.`
+          : n > TITULAR_BUENO
+            ? `${n} caracteres: Google corta lo que pasa de ${TITULAR_BUENO}.`
+            : `${n} de ${TITULAR_BUENO} caracteres`;
+    return (
+        <span className={frena ? "se-form-error" : "se-admin-meta-hint"} role="status">
+            {texto}
+        </span>
+    );
+};
+CuentaDelTitulo.propTypes = { titulo: PropTypes.string.isRequired };
 
 /** «La pieza»: título, resumen, firma, fuentes y los campos propios del formato. */
 export const GrupoLaPieza = ({
@@ -42,6 +67,7 @@ export const GrupoLaPieza = ({
                 onChange={handleChange("title")}
                 required
             />
+            <CuentaDelTitulo titulo={form.title} />
         </label>
         </CampoMovil>
         {/* The same editor as the body: a summary is prose, and a

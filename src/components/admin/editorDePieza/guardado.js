@@ -8,6 +8,7 @@
 import { adminErrorMessage } from "../../../lib/adminErrorMessage";
 import { comparable, fechaDeCaracas, formToPayload, hastaDeCaracas, isoToDateTimeLocal, postToForm } from "./formulario";
 import { lugarQueFalta } from "./derivadosDeLaPieza";
+import { titularQueFalla } from "./titular";
 
 /**
  * Si lo que hay en el formulario es distinto de lo último que se cargó o guardó. Sin
@@ -181,13 +182,15 @@ const esOtraPieza = (d) => d.piezaAbierta.current !== d.numericPostId;
 const NADA = { status: "idle", message: "" };
 
 /**
- * Sin lugar, la pieza no sale (`lugarQueFalta`): si es el caso, lo dice y devuelve
- * `true`, y no se manda nada. Los botones ya están apagados; esto es para lo que llega
- * por otro lado, como un atajo de teclado (Ctrl+S con la pieza en «Programada»). El
- * servidor no lo comprueba en esta puerta, así que si se colara, la pieza saldría.
+ * Sin lugar, o con un titular largo o en mayúsculas, la pieza no sale (`lugarQueFalta`,
+ * `titularQueFalla`): si es el caso, lo dice y devuelve `true`, y no se manda nada. Los
+ * botones ya están apagados; esto es para lo que llega por otro lado, como un atajo de
+ * teclado (Ctrl+S con la pieza en «Programada»). El servidor también lo comprueba
+ * (`piezas/reglas.py`), pero aquí se dice sin esperar la respuesta.
  */
 const frenadaPorElLugar = (d, { publicar }) => {
-  const aviso = lugarQueFalta({ form: d.form, base: d.base, publicar });
+  const dato = { form: d.form, base: d.base, publicar };
+  const aviso = lugarQueFalta(dato) || titularQueFalla(dato);
   if (!aviso) return false;
   d.toastError(aviso, publicar || d.form.status === "published" ? "No se puede publicar" : "No se puede programar");
   return true;

@@ -109,19 +109,50 @@ describe("la lista «Antes de publicar»", () => {
     assert.equal(nivel(chequeo, "Video"), undefined);
   });
 
-  test("un título de más de 90 letras se avisa (se corta en las tarjetas), sin bloquear", () => {
-    const largo = "a".repeat(91);
-    const s = estado(lista({ title: largo }));
+  test("un título de 66 a 70 caracteres se avisa (Google lo corta), sin bloquear", () => {
+    const s = estado(lista({ title: "a".repeat(66) }));
     const fila = s.chequeo.find((c) => c.texto === "Título");
     assert.equal(fila.nivel, "conviene");
-    assert.match(fila.detalle, /91 letras/);
+    assert.match(fila.detalle, /66 caracteres: Google corta/);
     assert.deepEqual(s.faltas, []);
-    assert.equal(nivel(estado(lista({ title: "a".repeat(90) })).chequeo, "Título"), "bien");
+    assert.equal(s.bloqueos.publicar, null);
+    assert.equal(nivel(estado(lista({ title: "a".repeat(65) })).chequeo, "Título"), "bien");
+  });
+
+  test("con más de 70 caracteres o en mayúsculas, el título falta y «Publicar» se apaga", () => {
+    const largo = estado(lista({ title: "a".repeat(71) }));
+    assert.equal(nivel(largo.chequeo, "Título"), "falta");
+    assert.deepEqual(largo.faltas, ["titular de 70 caracteres o menos"]);
+    assert.match(largo.bloqueos.publicar, /71 caracteres/);
+    assert.equal(largo.bloqueos.guardar, null); // un borrador se guarda igual
+
+    const gritado = estado(lista({ title: "EL BANCO CENTRAL SUBE LA TASA DE INTERÉS" }));
+    assert.equal(nivel(gritado.chequeo, "Título"), "falta");
+    assert.deepEqual(gritado.faltas, ["titular sin mayúsculas"]);
+    assert.match(gritado.bloqueos.publicar, /mayúsculas/);
+  });
+
+  test("a una publicada vieja con el titular largo no se le frena el guardado, solo se le apunta", () => {
+    const vieja = lista({ status: "published", title: "a".repeat(91) });
+    const s = estadoDeLaPieza({ form: vieja, base: vieja, requiredMedia: "none", topics: TEMAS, placeGroups: LUGARES });
+    assert.equal(nivel(s.chequeo, "Título"), "conviene");
+    assert.deepEqual(s.faltas, []);
+    assert.equal(s.bloqueos.guardar, null);
+  });
+
+  test("una foto de menos de 1200 px se apunta, sin bloquear", () => {
+    const con = (imagen) =>
+      estadoDeLaPieza({ form: lista({ image_asset_id: 7 }), requiredMedia: "none", topics: TEMAS, placeGroups: LUGARES, imagen });
+    const chica = con({ width: 750 }).chequeo.find((c) => c.texto === "Foto");
+    assert.equal(chica.nivel, "conviene");
+    assert.match(chica.detalle, /750 px de ancho/);
+    assert.equal(nivel(con({ width: 1600 }).chequeo, "Foto"), "bien");
+    assert.equal(nivel(con(null).chequeo, "Foto"), "bien"); // sin medida, no se inventa
   });
 
   test("un título enorme se cuenta sin espacios de los bordes", () => {
     const fila = estado(lista({ title: `  ${"x".repeat(5000)}  ` })).chequeo.find((c) => c.texto === "Título");
-    assert.match(fila.detalle, / 5000 letras/);
+    assert.match(fila.detalle, / 5000 caracteres/);
   });
 
   test("las palabras y los minutos (a 200 por minuto)", () => {

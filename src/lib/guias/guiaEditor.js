@@ -84,7 +84,7 @@ export const PASOS_EDITOR = [
     puntos: [
       "Estado: borrador, programada o publicada, y si abre la portada.",
       "Guardado: dice si hay cambios sin guardar. Mientras tanto se guarda una copia en este equipo, por si se cierra la pestaña.",
-      "Antes de publicar: qué falta (con una equis), qué conviene añadir y qué está listo.",
+      "Antes de publicar: qué falta (con una equis), qué conviene añadir y qué está listo. Con el título de más de 70 caracteres o escrito en mayúsculas no se puede publicar.",
       "Ver en el sitio: abre la pieza publicada en otra pestaña.",
     ],
   },

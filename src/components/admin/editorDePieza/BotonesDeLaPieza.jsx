@@ -1,19 +1,22 @@
 import PropTypes from "prop-types";
 import { IconoOjo } from "../cuerpo/iconos";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
+import { AVISO_SIN_LUGAR } from "./derivadosDeLaPieza";
 
 const { ancla } = recorridoEditor;
 
 /**
- * En el teléfono, un solo aviso encima de los botones: el del lugar primero, con su
- * porqué, y detrás lo demás que falte. Antes salían dos líneas que decían «falta» del
+ * En el teléfono, un solo aviso encima de los botones: lo que frena (el lugar o el
+ * titular) primero, con su porqué, y detrás lo demás que falte. Antes salían dos líneas que decían «falta» del
  * lugar a la vez («Falta: tema, lugar» y «Falta el lugar: …»).
  */
 const avisoDelTelefono = (faltas, bloqueos) => {
-    const lugar = bloqueos.guardar || bloqueos.publicar;
-    const otras = lugar ? faltas.filter((f) => f !== "lugar") : faltas;
-    const resto = otras.length ? `${lugar ? "También falta" : "Falta"}: ${otras.join(", ")}` : "";
-    return [lugar, resto].filter(Boolean).join(" ");
+    const aviso = bloqueos.guardar || bloqueos.publicar;
+    // Lo que el aviso ya dice no se repite en la lista: el lugar, o el titular.
+    const yaDicho = (f) => (aviso === AVISO_SIN_LUGAR ? f === "lugar" : f.startsWith("titular"));
+    const otras = aviso ? faltas.filter((f) => !yaDicho(f)) : faltas;
+    const resto = otras.length ? `${aviso ? "También falta" : "Falta"}: ${otras.join(", ")}` : "";
+    return [aviso, resto].filter(Boolean).join(" ");
 };
 
 /**
@@ -21,7 +24,7 @@ const avisoDelTelefono = (faltas, bloqueos) => {
  * `ocupado` (`estaOcupado` de `guardado.js`) apaga todos los de acción a la vez: con
  * uno en marcha no se lanza otro que se cruce con él. `bloqueos` (de
  * `estadoDeLaPieza`) apaga «Guardar»/«Programar» o «Publicar» con su porqué, cuando la
- * pieza saldría sin lugar: el servidor no lo frena en esta puerta (ver `lugarQueFalta`).
+ * pieza saldría sin lugar o con un titular largo o en mayúsculas (ver `lugarQueFalta` y `titular.js`).
  */
 export const BotonesDeLaPieza = ({
     esMovil,

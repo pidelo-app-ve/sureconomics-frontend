@@ -16,7 +16,7 @@ import { recorridoContenido } from "../../lib/guias/guiaContenido";
 import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
 import { BotonPublicarDeLaLista } from "../../components/admin/PublicarDesdeLaLista";
 import { publicarFila } from "../../components/admin/publicarFila";
-import { lugarQueFaltaAlPublicar } from "../../components/admin/editorDePieza/derivadosDeLaPieza";
+import { etiquetaDeLoQueImpide } from "../../components/admin/editorDePieza/derivadosDeLaPieza";
 
 const { ancla } = recorridoContenido;
 
@@ -123,7 +123,7 @@ export const AdminPostsList = () => {
         return (slug) => byslug.get(slug) ?? slug ?? "—";
     }, [formats]);
 
-    // Sin lugar no se publica (`publicarFila`): el servidor no lo frena en esta puerta.
+    // Sin lugar, o con un titular largo o en mayúsculas, no se publica (`publicarFila`).
     const handlePublish = (fila) =>
         publicarFila(fila, { publicar: publishAdminPost, recargar: load, setActionId, setActionFeedback });
 
@@ -167,7 +167,7 @@ export const AdminPostsList = () => {
                 (row.format === "entrevista" && !row.video_asset_id && "sin video") ||
                 (row.format === "informe" && !row.document_asset_id && "sin documento") ||
                 (row.format === "podcast" && !row.audio_asset_id && "sin audio") ||
-                (status !== "published" && lugarQueFaltaAlPublicar(row) && "sin lugar"),
+                etiquetaDeLoQueImpide(row),
             estadoClase:
                 status === "published"
                     ? "se-status-pill--positive"

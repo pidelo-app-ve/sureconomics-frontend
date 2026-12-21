@@ -3,6 +3,16 @@
  * falta para publicar, el resumen del estado y la lista «Antes de publicar». Sin React.
  */
 import { destacadaHastaDe, fechaDeCaracas, palabras, textoPlano } from "./formulario";
+import {
+    FOTO_ANCHO_BUENO,
+    TITULAR_BUENO,
+    TITULAR_MAX,
+    etiquetaDelTitular,
+    largoDe,
+    titularQueFalla,
+    titularQueFallaAlPublicar,
+    vaGritado,
+} from "./titular";
 
 // Cómo va la versión en inglés. Sale en /en con título y cuerpo; con uno solo es una
 // traducción a medias, y la pieza sigue saliendo en español: se dice aquí, no se
@@ -40,10 +50,9 @@ const mismosLugares = (a, b) => JSON.stringify((a ?? []).map(String)) === JSON.s
  * `AVISO_SIN_LUGAR` si sí, `null` si no. Cualquier lugar vale: un país, una región, un
  * continente o «Mundo».
  *
- * Es la misma regla que el servidor aplica al tema (`_exigir_tema` en
- * `piezas/reglas.py`), con su misma excepción, pero aquí y solo aquí: el servidor no la
- * aplica al lugar en `/admin/posts` porque esa puerta es también la del bot de Saúl, que
- * no puede cambiar. Se pide al publicar, al programar y al quitarle los lugares a una que
+ * Es la misma regla que el servidor aplica al tema y, desde el 21-dic-2026, al lugar
+ * (`_exigir_tema` y `exigir_lugar` en `piezas/reglas.py`), con su misma excepción; aquí
+ * se dice antes de pulsar. Se pide al publicar, al programar y al quitarle los lugares a una que
  * ya está publicada; **no** al corregir una errata de una pieza vieja que se publicó sin
  * lugar, que sigue pudiendo guardarse (el editor se lo señala en «Antes de publicar»).
  *
@@ -69,8 +78,52 @@ export const lugarQueFalta = ({ form, base, publicar = false }) => {
 export const lugarQueFaltaAlPublicar = (pieza) =>
     (pieza?.places ?? pieza?.place_ids ?? []).length ? null : AVISO_SIN_LUGAR;
 
+/**
+ * Por qué no se puede publicar una fila del listado sin abrirla: el lugar primero y, si lo
+ * tiene, el titular (`titular.js`). `null` si puede salir. El servidor pide lo mismo
+ * (`piezas/reglas.py`); decirlo aquí ahorra el viaje y apaga el botón con su porqué.
+ */
+export const loQueImpidePublicar = (pieza) => lugarQueFaltaAlPublicar(pieza) || titularQueFallaAlPublicar(pieza);
+
+/** Lo mismo en dos palabras, para la etiqueta de la fila: «sin lugar», «titular largo»… o `null` (y `null` si ya salió). */
+export const etiquetaDeLoQueImpide = (pieza) =>
+    pieza?.status === "published" ? null : lugarQueFaltaAlPublicar(pieza) ? "sin lugar" : etiquetaDelTitular(pieza);
+
+/** La fila «Título» de «Antes de publicar». `frena`: el aviso de `titularQueFalla`, si lo hay. */
+const filaDelTitulo = (titulo, frena) => {
+    const n = largoDe(titulo);
+    if (!n) return { nivel: "falta", texto: "Título" };
+    if (vaGritado(titulo))
+        return {
+            nivel: frena ? "falta" : "conviene",
+            texto: "Título",
+            detalle: " Va en mayúsculas: escríbalo en tipo oración (mayúscula solo al inicio, en nombres propios y en siglas).",
+        };
+    if (n > TITULAR_MAX)
+        return {
+            nivel: frena ? "falta" : "conviene",
+            texto: "Título",
+            detalle: ` ${n} caracteres: con más de ${TITULAR_MAX} no se puede publicar. Google enseña ${TITULAR_BUENO}.`,
+        };
+    if (n > TITULAR_BUENO)
+        return { nivel: "conviene", texto: "Título", detalle: ` ${n} caracteres: Google corta lo que pasa de ${TITULAR_BUENO}.` };
+    return { nivel: "bien", texto: "Título", detalle: ` ${n} caracteres` };
+};
+
+/** La fila «Foto»: si no hay, conviene; si mide menos de lo que Google pide para enseñarla en grande, también. */
+const filaDeLaFoto = (tieneImagen, ancho) =>
+    !tieneImagen
+        ? { nivel: "conviene", texto: "Foto" }
+        : ancho && ancho < FOTO_ANCHO_BUENO
+          ? {
+                nivel: "conviene",
+                texto: "Foto",
+                detalle: ` Mide ${ancho} px de ancho: con menos de ${FOTO_ANCHO_BUENO}, Google no la enseña en grande.`,
+            }
+          : { nivel: "bien", texto: "Foto" };
+
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */
-export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups }) => {
+export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen }) => {
     /** Whether publishing would be refused for a missing file, said before trying. */
     const missingMedia =
         (requiredMedia === "video" && !form.video_asset_id) ||
@@ -112,8 +165,13 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
     const sinLugar = !(form.place_ids ?? []).length;
     // El texto solo se pide donde la pieza ES el texto: una entrevista o un podcast son su video o su audio.
     const sinTexto = requiredMedia === "none" && !nPalabras;
+    // El titular: lo que frena publicar (o guardar, si ya está en el sitio y se lo cambian).
+    const titulo = form.title.trim();
+    const yaSalio = form.status === "published" && base?.status === "published";
+    const titularFrena = titularQueFalla({ form, base, publicar: !yaSalio });
     const faltas = [
-        !form.title.trim() ? "título" : null,
+        !titulo ? "título" : null,
+        titularFrena ? (vaGritado(titulo) ? "titular sin mayúsculas" : `titular de ${TITULAR_MAX} caracteres o menos`) : null,
         sinTexto ? "texto" : null,
         sinTema ? "tema" : null,
         sinLugar ? "lugar" : null,
@@ -132,11 +190,7 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
     const minutosDeLectura = Math.max(1, Math.round(nPalabras / 200));
     const tieneImagen = Boolean(form.image_asset_id || legacyImage);
     const chequeo = [
-        !form.title.trim()
-            ? { nivel: "falta", texto: "Título" }
-            : form.title.trim().length > 90
-              ? { nivel: "conviene", texto: "Título", detalle: ` ${form.title.trim().length} letras: en las tarjetas se corta. Mejor menos de 90.` }
-              : { nivel: "bien", texto: "Título" },
+        filaDelTitulo(titulo, titularFrena),
         nPalabras
             ? { nivel: "bien", texto: "Texto", detalle: ` ${nPalabras} palabras · ${minutosDeLectura} min de lectura` }
             : { nivel: sinTexto ? "falta" : "conviene", texto: "Texto" },
@@ -152,7 +206,7 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
         sinLugar
             ? { nivel: "falta", texto: "Lugar", detalle: ` ${AVISO_SIN_LUGAR}` }
             : { nivel: "bien", texto: "Lugar", detalle: ` ${lugaresElegidos.join(", ")}` },
-        { nivel: tieneImagen ? "bien" : "conviene", texto: "Foto" },
+        filaDeLaFoto(tieneImagen, imagen?.width),
         { nivel: nFuentes ? "bien" : "conviene", texto: "Fuente" },
     ].filter(Boolean);
 
@@ -170,8 +224,8 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
         chequeo,
         // Lo que apaga «Guardar»/«Programar» y «Publicar», con su porqué (`BotonesDeLaPieza`).
         bloqueos: {
-            guardar: lugarQueFalta({ form, base }),
-            publicar: lugarQueFalta({ form, base, publicar: true }),
+            guardar: lugarQueFalta({ form, base }) || titularQueFalla({ form, base }),
+            publicar: lugarQueFalta({ form, base, publicar: true }) || titularQueFalla({ form, base, publicar: true }),
         },
     };
 };

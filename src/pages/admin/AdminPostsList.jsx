@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { deleteAdminPost, listAdminPosts, publishAdminPost } from "../../services/adminPostsService";
 import { listAdminFormats } from "../../services/adminTaxonomyService";
@@ -52,6 +53,30 @@ const principalTopic = (row) => row?.topics?.[0]?.name ?? null;
 
 const principalPlace = (row) => row?.places?.[0]?.name ?? null;
 
+/** Las casillas del panel de filtros: listas que se trabajan hasta vaciarlas. */
+const CasillasDeFiltro = ({ filters, setFilter }) => (
+    <>
+        <label className="se-admin-filters__check">
+            <input type="checkbox" checked={filters.unclassified} onChange={setFilter("unclassified")} />
+            <span>
+                Sin clasificar
+                <em>lo que quedó de la categorización vieja y todavía no tiene tema</em>
+            </span>
+        </label>
+        <label className="se-admin-filters__check">
+            <input type="checkbox" checked={filters.inglesSinRevisar} onChange={setFilter("inglesSinRevisar")} />
+            <span>
+                Inglés sin revisar
+                <em>traducciones automáticas que nadie ha leído: hasta revisarlas, Google no las enseña</em>
+            </span>
+        </label>
+    </>
+);
+CasillasDeFiltro.propTypes = {
+    filters: PropTypes.shape({ unclassified: PropTypes.bool, inglesSinRevisar: PropTypes.bool }).isRequired,
+    setFilter: PropTypes.func.isRequired,
+};
+
 export const AdminPostsList = () => {
     const { role } = useAuth();
     const canPublish = role === "publicador" || role === "admin";
@@ -62,6 +87,7 @@ export const AdminPostsList = () => {
         status: "",
         q: "",
         unclassified: false,
+        inglesSinRevisar: false,
         // Piezas de lectores cuya cuenta cambió de nombre o foto (ver el contador).
         firmaDesactualizada: false,
     });
@@ -113,7 +139,7 @@ export const AdminPostsList = () => {
     };
 
     const setFilter = (key) => (event) => {
-        const value = key === "unclassified" ? event.target.checked : event.target.value;
+        const value = event.target.type === "checkbox" ? event.target.checked : event.target.value;
         setPage(1);
         setFilters((prev) => ({ ...prev, [key]: value }));
     };
@@ -191,6 +217,7 @@ export const AdminPostsList = () => {
             filters.format ? formatName(filters.format) : null,
             filters.status ? NOMBRE_DE_ESTADO[filters.status] : null,
             filters.unclassified ? "sin clasificar" : null,
+            filters.inglesSinRevisar ? "inglés sin revisar" : null,
             filters.firmaDesactualizada ? "colaboradores con cambios" : null,
         ]
             .filter(Boolean)
@@ -247,19 +274,7 @@ export const AdminPostsList = () => {
                                     <option value="published">Publicado</option>
                                 </select>
                             </label>
-                            <label className="se-admin-filters__check">
-                                <input
-                                    type="checkbox"
-                                    checked={filters.unclassified}
-                                    onChange={setFilter("unclassified")}
-                                />
-                                <span>
-                                    Sin clasificar
-                                    <em>
-                                        lo que quedó de la categorización vieja y todavía no tiene tema
-                                    </em>
-                                </span>
-                            </label>
+                            <CasillasDeFiltro filters={filters} setFilter={setFilter} />
                         </CampoMovil>
                     </>
                 ) : (
@@ -285,19 +300,7 @@ export const AdminPostsList = () => {
                             </select>
                         </label>
                         {buscador}
-                        <label className="se-admin-filters__check">
-                            <input
-                                type="checkbox"
-                                checked={filters.unclassified}
-                                onChange={setFilter("unclassified")}
-                            />
-                            <span>
-                                Sin clasificar
-                                <em>
-                                    lo que quedó de la categorización vieja y todavía no tiene tema
-                                </em>
-                            </span>
-                        </label>
+                        <CasillasDeFiltro filters={filters} setFilter={setFilter} />
                     </>
                 )}
             </div>
@@ -360,14 +363,18 @@ export const AdminPostsList = () => {
                             ? "Ningún cambio pendiente"
                             : filters.unclassified
                               ? "Nada sin clasificar"
-                              : "Sin resultados"
+                              : filters.inglesSinRevisar
+                                ? "Nada sin revisar"
+                                : "Sin resultados"
                     }
                     description={
                         filters.firmaDesactualizada
                             ? "La firma de todas las piezas de colaboradores coincide con su cuenta."
                             : filters.unclassified
                               ? "Todas las piezas tienen al menos un tema."
-                              : "Ninguna pieza coincide con estos filtros."
+                              : filters.inglesSinRevisar
+                                ? "Todas las traducciones automáticas están revisadas."
+                                : "Ninguna pieza coincide con estos filtros."
                     }
                 />
             ) : null}

@@ -133,7 +133,7 @@ export const CampoEnIngles = ({
                 </span>
                 <span className="se-admin-meta-hint">
                     Mientras no se marque, la página en inglés avisa al lector de
-                    que es una traducción automática sin revisar.
+                    que es una traducción automática sin revisar, y Google no la enseña.
                 </span>
             </label>
         ) : null}

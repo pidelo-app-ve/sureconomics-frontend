@@ -7,7 +7,7 @@ import { corregirTitular } from "../api";
 
 /**
  * Corregir un titular a mano: el español y el inglés uno al lado del otro, con los
- * mismos topes que la redacción automática (90 caracteres el título, 280 el resumen).
+ * mismos topes que la redacción automática (70 caracteres el título desde el 21-dic-2026, 280 el resumen).
  *
  * Avisa si se cambia un idioma y no el otro, porque la web en inglés seguiría diciendo
  * lo anterior. Al guardar, el titular queda «editado a mano» y el sistema ya no lo
@@ -15,7 +15,7 @@ import { corregirTitular } from "../api";
  */
 
 const CAMPOS = [
-  { clave: "titulo", etiqueta: "Título", max: 90, filas: 0 },
+  { clave: "titulo", etiqueta: "Título", max: 70, filas: 0 },
   { clave: "resumen", etiqueta: "Resumen", max: 280, filas: 5 },
 ];
 

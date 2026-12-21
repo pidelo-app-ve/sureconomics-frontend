@@ -37,6 +37,27 @@ const estado = (form, opciones = {}) =>
   });
 const nivel = (chequeo, texto) => chequeo.find((c) => c.texto === texto)?.nivel;
 
+describe("la fila «Inglés» de «Antes de publicar»", () => {
+  const conIngles = (extra) => lista({ title_en: "Title", content_en: "<p>One two</p>", ...extra });
+  test("sin versión en inglés, no sale", () => {
+    assert.equal(nivel(estado(lista({ title_en: "", content_en: "" })).chequeo, "Inglés"), undefined);
+  });
+  test("traducción automática sin revisar: conviene revisarla, y dice que no sale en Google", () => {
+    const fila = estado(conIngles({ traduccion_automatica: true })).chequeo.find((c) => c.texto === "Inglés");
+    assert.equal(fila.nivel, "conviene");
+    assert.match(fila.detalle, /no sale en Google/);
+  });
+  test("revisada: bien", () => {
+    assert.equal(nivel(estado(conIngles({ traduccion_automatica: false })).chequeo, "Inglés"), "bien");
+  });
+  test("a medias: conviene, con el aviso de lo que falta", () => {
+    assert.equal(nivel(estado(conIngles({ content_en: "" })).chequeo, "Inglés"), "conviene");
+  });
+  test("no frena publicar", () => {
+    assert.deepEqual(estado(conIngles({ traduccion_automatica: true })).faltas, []);
+  });
+});
+
 describe("qué falta para publicar", () => {
   test("una pieza lista no tiene faltas", () => {
     assert.deepEqual(estado(lista()).faltas, []);

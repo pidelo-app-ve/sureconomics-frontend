@@ -21,6 +21,7 @@ export const PASOS_CONTENIDO = [
       "Buscar: por palabras del título o del resumen. Busca cuando deja de escribir, no con cada letra.",
       "Formato y estado: para ver, por ejemplo, solo los borradores de noticias.",
       "Sin clasificar: las piezas que todavía no tienen tema.",
+      "Inglés sin revisar: traducciones automáticas que nadie ha leído. Hasta que alguien las revise en el editor, Google no las enseña.",
     ],
   },
   {

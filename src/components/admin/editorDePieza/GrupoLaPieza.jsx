@@ -6,7 +6,7 @@ import { RichTextEditor } from "../../editor/RichTextEditor";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
 import { AvisoDelColaborador } from "./AvisoDelColaborador";
 import { recortar, textoPlano } from "./formulario";
-import { TITULAR_BUENO, TITULAR_MAX, largoDe, vaGritado } from "./titular";
+import { TITULAR_BUENO, TITULAR_MAX, aTipoOracion, largoDe, vaGritado } from "./titular";
 
 const { ancla } = recorridoEditor;
 
@@ -14,7 +14,7 @@ const { ancla } = recorridoEditor;
  * La cuenta bajo el título, mientras se escribe: cuántos caracteres lleva y qué pasa con
  * ellos. En rojo (`se-form-error`) solo lo que impide publicar; lo demás es un apunte.
  */
-const CuentaDelTitulo = ({ titulo }) => {
+const CuentaDelTitulo = ({ titulo, onTipoOracion }) => {
     const n = largoDe(titulo);
     if (!n) return null;
     const gritado = vaGritado(titulo);
@@ -29,10 +29,18 @@ const CuentaDelTitulo = ({ titulo }) => {
     return (
         <span className={frena ? "se-form-error" : "se-admin-meta-hint"} role="status">
             {texto}
+            {gritado && (
+                <>
+                    {" "}
+                    <button type="button" className="se-btn se-btn--secondary" onClick={onTipoOracion}>
+                        Pasar a tipo oración
+                    </button>
+                </>
+            )}
         </span>
     );
 };
-CuentaDelTitulo.propTypes = { titulo: PropTypes.string.isRequired };
+CuentaDelTitulo.propTypes = { titulo: PropTypes.string.isRequired, onTipoOracion: PropTypes.func.isRequired };
 
 /** «La pieza»: título, resumen, firma, fuentes y los campos propios del formato. */
 export const GrupoLaPieza = ({
@@ -67,7 +75,11 @@ export const GrupoLaPieza = ({
                 onChange={handleChange("title")}
                 required
             />
-            <CuentaDelTitulo titulo={form.title} />
+            {/* Los nombres propios, como los escribe el propio texto: hay que repasarlo igual. */}
+            <CuentaDelTitulo
+                titulo={form.title}
+                onTipoOracion={() => setForm((f) => ({ ...f, title: aTipoOracion(f.title, [f.excerpt, f.content]) }))}
+            />
         </label>
         </CampoMovil>
         {/* The same editor as the body: a summary is prose, and a

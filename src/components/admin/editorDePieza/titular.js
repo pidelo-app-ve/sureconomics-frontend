@@ -49,6 +49,31 @@ export const vaGritado = (texto) => {
     );
 };
 
+const enMinusculas = (p) => p === p.toLowerCase() && p !== p.toUpperCase();
+const empiezaEnMayuscula = (p) => enMayusculas(p.slice(0, 1));
+
+/**
+ * El titular en tipo oración si va gritado (si no, tal cual): lo que trae el motor de
+ * Saúl, arreglado con un toque. Es `a_tipo_oracion` de `estilo.py`: las siglas del
+ * glosario se quedan; las demás palabras, como las escribe el propio texto de la pieza
+ * (`referencias`: el resumen y el cuerpo, con o sin HTML), así «MADURO» pasa a «Maduro» y
+ * «PIB» se queda si el cuerpo lo escribe así. Lo que no sale en ningún sitio, en minúscula.
+ */
+export const aTipoOracion = (texto, referencias = []) => {
+    if (!vaGritado(texto)) return texto;
+    const plano = referencias.map((r) => String(r ?? "").replace(/<[^>]*>/g, " ")).join(" ");
+    const vistas = plano.match(PALABRA) ?? [];
+    const enMinuscula = new Set(vistas.filter(enMinusculas));
+    const comoSeEscribe = new Map();
+    for (const p of vistas) {
+        if (empiezaEnMayuscula(p) && !enMinuscula.has(p.toLowerCase())) comoSeEscribe.set(p.toLowerCase(), p);
+    }
+    const salida = String(texto).replace(PALABRA, (p) =>
+        !enMayusculas(p) || SIGLAS.has(p) ? p : (comoSeEscribe.get(p.toLowerCase()) ?? p.toLowerCase()),
+    );
+    return salida.replace(/\p{L}/u, (c) => c.toUpperCase());
+};
+
 const EN_EL_SITIO = new Set(["published", "scheduled"]);
 
 /**

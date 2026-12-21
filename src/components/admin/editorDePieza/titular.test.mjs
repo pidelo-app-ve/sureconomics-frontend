@@ -7,6 +7,7 @@ import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import {
   AVISO_TITULAR_GRITADO,
+  aTipoOracion,
   TITULAR_MAX,
   etiquetaDelTitular,
   largoDe,
@@ -101,5 +102,30 @@ describe("desde el listado", () => {
     assert.equal(etiquetaDelTitular({ status: "draft", title: GRITADO }), "titular en mayúsculas");
     assert.equal(etiquetaDelTitular({ status: "draft", title: LARGO }), "titular largo");
     assert.equal(etiquetaDelTitular({ status: "draft", title: BUENO }), null);
+  });
+});
+
+describe("aTipoOracion: el titular gritado, en tipo oración", () => {
+  test("los nombres propios, como los escribe el texto; las siglas del glosario se quedan", () => {
+    const cuerpo = "<p>Chevron opera en Venezuela con Petróleos de Venezuela (PDVSA).</p>";
+    assert.equal(
+      aTipoOracion("CHEVRON AMPLÍA SU LICENCIA EN VENEZUELA SEGÚN PDVSA", ["", cuerpo]),
+      "Chevron amplía su licencia en Venezuela según PDVSA",
+    );
+  });
+  test("lo que no sale en el texto, en minúscula; la primera letra, en mayúscula", () => {
+    assert.equal(aTipoOracion("EL BANCO CENTRAL SUBE LA TASA DE INTERÉS"), "El banco central sube la tasa de interés");
+  });
+  test("una palabra que el texto escribe en minúscula no se vuelve nombre propio", () => {
+    assert.equal(
+      aTipoOracion("GOBIERNO ANUNCIA NUEVO BONO", ["El Gobierno dijo que el gobierno pagará"]),
+      "Gobierno anuncia nuevo bono",
+    );
+  });
+  test("si no va gritado, no lo toca", () => {
+    assert.equal(aTipoOracion(BUENO, ["cualquier cosa"]), BUENO);
+  });
+  test("el resultado ya no va gritado: se puede publicar", () => {
+    assert.equal(vaGritado(aTipoOracion(GRITADO)), false);
   });
 });

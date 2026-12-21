@@ -122,6 +122,25 @@ const filaDeLaFoto = (tieneImagen, ancho) =>
             }
           : { nivel: "bien", texto: "Foto" };
 
+/**
+ * La fila «Inglés»: solo si la pieza tiene versión en inglés. Una traducción automática
+ * sin revisar sale en /en con `noindex` (Google no la enseña, playbook 2027, lámina 5):
+ * se dice aquí para que no se quede así por descuido. No frena publicar.
+ */
+const filaDelIngles = (form) => {
+    const ingles = estadoDelIngles(form);
+    if (!ingles.estado) return null;
+    if (ingles.aviso) return { nivel: "conviene", texto: "Inglés", detalle: ` ${ingles.aviso}` };
+    return form.traduccion_automatica
+        ? {
+              nivel: "conviene",
+              texto: "Inglés",
+              detalle:
+                  " Traducción automática sin revisar: no sale en Google hasta que alguien la lea y marque «Ya revisé la traducción automática».",
+          }
+        : { nivel: "bien", texto: "Inglés", detalle: " Revisada: sale en Google en /en." };
+};
+
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */
 export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen }) => {
     /** Whether publishing would be refused for a missing file, said before trying. */
@@ -208,6 +227,7 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
             : { nivel: "bien", texto: "Lugar", detalle: ` ${lugaresElegidos.join(", ")}` },
         filaDeLaFoto(tieneImagen, imagen?.width),
         { nivel: nFuentes ? "bien" : "conviene", texto: "Fuente" },
+        filaDelIngles(form),
     ].filter(Boolean);
 
     return {

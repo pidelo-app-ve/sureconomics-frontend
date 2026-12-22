@@ -3322,6 +3322,14 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
 
 .se-piece__share { margin-left: auto; }
 
+/* «Elaborado con asistencia de IA…», bajo la firma (`FirmaDeLaPieza`). */
+.se-piece__ia {
+  margin: 6px 0 0;
+  font-family: var(--se-font-label);
+  font-size: 0.75rem;
+  color: var(--color-slate-2);
+}
+
 .se-piece__lead {
   /* Con margen abajo: el primer parrafo del cuerpo no lleva margen de arriba y la
      entradilla del cuerpo se le pegaba. */

@@ -179,3 +179,17 @@ export const unpublishAdminPost = async (postId) =>
 export const deleteAdminPost = async (postId) =>
     adminRequest(`/admin/posts/${postId}`, { method: "DELETE" });
 
+
+/**
+ * Si la pieza la escribió la IA y quién la revisó (`/admin/revision`, en el backend
+ * `app/domains/revision`): `{con_ia, revisada, revisada_por, revisada_en, linea}`.
+ * @param {string|number} postId
+ */
+export const getRevisionDeIA = async (postId) => unwrapEntity(await adminRequest(`/admin/revision/piezas/${postId}`));
+
+/**
+ * «Revisé el texto»: quien tiene la sesión la da por leída. Devuelve el estado nuevo.
+ * @param {string|number} postId
+ */
+export const marcarRevisadaLaIA = async (postId) =>
+    unwrapEntity(await adminRequest(`/admin/revision/piezas/${postId}`, { method: "POST" }));

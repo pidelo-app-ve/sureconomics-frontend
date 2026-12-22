@@ -81,6 +81,12 @@ export { IMAGEN_DE_MARCA, esNuestroShell, inyectar };
  */
 export const SECCIONES_VIEJAS = { articulo: "articulos" };
 
+/** La línea de lo que escribió la IA: la misma que `piezas.pieza.conIa` de los diccionarios. */
+const LINEA_DE_IA = {
+  es: "Elaborado con asistencia de IA y revisado por Redacción SurEconomics.",
+  en: "Produced with AI assistance and reviewed by the SurEconomics newsroom.",
+};
+
 /**
  * Lo que `vercel.json` le añade a la consulta al mandar una pieza aquí. Al redirigir se
  * quita; lo demás (`utm_*`, `v`, …) es del lector y se conserva. `_barra=1`: la dirección
@@ -453,6 +459,9 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     entradilla ? `<p class="se-piece__lead se-piece__lead--head">${escapar(entradilla)}</p>` : "",
     `</div>${img ? `<div class="se-piece__head-media">${img}</div>` : ""}</header>`,
     `<p class="se-piece__meta">${en ? "By" : "Por"} ${escapar(firma)}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
+    // Lo que escribió la IA lo dice bajo la firma, como la página (`FirmaDeLaPieza`;
+    // playbook 2027, láminas 17 y 26). El servidor no la deja salir sin que alguien la lea.
+    pieza.con_ia ? `<p class="se-piece__ia">${en ? LINEA_DE_IA.en : LINEA_DE_IA.es}</p>` : "",
     // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
     `<div class="se-piece__body">${cuerpoConTallas(cuerpoSeguro(pieza.content))}</div>`,
     `</article></div></section></main>`,

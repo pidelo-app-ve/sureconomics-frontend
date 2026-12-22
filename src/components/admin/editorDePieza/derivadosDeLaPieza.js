@@ -141,8 +141,32 @@ const filaDelIngles = (form) => {
         : { nivel: "bien", texto: "Inglés", detalle: " Revisada: sale en Google en /en." };
 };
 
+/** Lo que se le dice a quien intenta publicar una pieza de la IA que nadie ha leído. */
+export const AVISO_IA_SIN_REVISAR = "La escribió la IA: léala y marque «Revisé el texto» antes de publicarla.";
+
+/**
+ * Si publicar (o guardar con estado de publicada o programada) lo frenaría la revisión de
+ * lo que escribió la IA: el aviso si sí, `null` si no. Es la regla del servidor
+ * (`exigir_revision` en `app/domains/revision`): solo la primera vez que sale; a la que
+ * ya salió no se le pide al corregir una errata. ``ia``: `{con_ia, revisada}` o `null`.
+ */
+export const iaQueFalla = ({ form, base, ia, publicar = false }) => {
+    if (!ia?.con_ia || ia.revisada) return null;
+    const sale = publicar || EN_EL_SITIO.has(form?.status);
+    const yaSalio = EN_EL_SITIO.has(base?.status);
+    return sale && !yaSalio ? AVISO_IA_SIN_REVISAR : null;
+};
+
+/** La fila «Revisión»: solo en lo que escribió la IA. */
+const filaDeLaRevision = (ia, yaSalio) =>
+    !ia?.con_ia
+        ? null
+        : ia.revisada
+          ? { nivel: "bien", texto: "Revisión", detalle: ` La escribió la IA y la revisó ${ia.revisada_por || "la redacción"}.` }
+          : { nivel: yaSalio ? "conviene" : "falta", texto: "Revisión", detalle: ` ${AVISO_IA_SIN_REVISAR}` };
+
 /** Lo que el editor enseña sobre la pieza: faltas, resumen del estado y la comprobación. */
-export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen }) => {
+export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen, ia }) => {
     /** Whether publishing would be refused for a missing file, said before trying. */
     const missingMedia =
         (requiredMedia === "video" && !form.video_asset_id) ||
@@ -203,6 +227,7 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
             : null,
         programada && !form.published_at ? "fecha" : null,
         faltaFechaDePortada ? "hasta cuándo abre la portada" : null,
+        iaQueFalla({ form, base, ia, publicar: !EN_EL_SITIO.has(base?.status) }) ? "revisar el texto de la IA" : null,
     ].filter(Boolean);
 
     // «Antes de publicar»: lo que bloquea, lo que conviene y lo que ya está, de un vistazo.
@@ -228,6 +253,7 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
         filaDeLaFoto(tieneImagen, imagen?.width),
         { nivel: nFuentes ? "bien" : "conviene", texto: "Fuente" },
         filaDelIngles(form),
+        filaDeLaRevision(ia, EN_EL_SITIO.has(base?.status)),
     ].filter(Boolean);
 
     return {
@@ -244,8 +270,11 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
         chequeo,
         // Lo que apaga «Guardar»/«Programar» y «Publicar», con su porqué (`BotonesDeLaPieza`).
         bloqueos: {
-            guardar: lugarQueFalta({ form, base }) || titularQueFalla({ form, base }),
-            publicar: lugarQueFalta({ form, base, publicar: true }) || titularQueFalla({ form, base, publicar: true }),
+            guardar: lugarQueFalta({ form, base }) || titularQueFalla({ form, base }) || iaQueFalla({ form, base, ia }),
+            publicar:
+                lugarQueFalta({ form, base, publicar: true }) ||
+                titularQueFalla({ form, base, publicar: true }) ||
+                iaQueFalla({ form, base, ia, publicar: true }),
         },
     };
 };

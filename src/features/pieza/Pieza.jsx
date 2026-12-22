@@ -13,7 +13,7 @@ import { BotonDeMarcador } from "./components/BotonDeMarcador";
 // del paquete de entrada.
 import { Media, PieceBody } from "./components/PieceBody";
 import { tieneVideo } from "../video";
-import { PieceByline } from "../../ui/PieceByline";
+import { FirmaDeLaPieza } from "./components/FirmaDeLaPieza";
 import { PieceTags } from "./components/PieceTags";
 import { PieceComments } from "./components/PieceComments";
 import { RelatedPieces } from "./components/RelatedPieces";
@@ -354,16 +354,7 @@ export const Pieza = () => {
             ) : null}
 
             <div className="se-piece__meta">
-              <PieceByline
-                autor={pieza.autor}
-                autorFoto={pieza.autorFoto}
-                autorFotoAncho={pieza.autorFotoAncho}
-                fecha={pieza.fecha}
-                fechaIso={pieza.fechaIso}
-                minutos={minutos}
-                unidad={pieza.unidad}
-                esEditorial={pieza.formatoApi === "editorial"}
-              />
+              <FirmaDeLaPieza pieza={pieza} minutos={minutos} />
               <div className="se-piece__acciones">
                 {/* La cotización de la moneda de la que habla la pieza, si la redacción
                     la puso: el dato del día al lado del titular, como en un diario

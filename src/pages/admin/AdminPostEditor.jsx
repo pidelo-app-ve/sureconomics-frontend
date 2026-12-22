@@ -33,12 +33,12 @@ import { rutaDePieza } from "../../lib/pieza";
 import { useBorradorLocal } from "../../hooks/useBorradorLocal";
 import { RecorridoVista } from "../../components/recorrido/RecorridoVista";
 import { recorridoEditor } from "../../lib/guias/guiaEditor";
-import { CabeceraDePagina } from "../../components/admin/CabeceraDePagina";
+import { CabeceraDelEditor } from "../../components/admin/editorDePieza/CabeceraDelEditor";
+import { CasillaDeRevision, useRevisionDeIA } from "../../components/admin/editorDePieza/RevisionDeIA";
 import {
     FORMAT_FIELDS,
     FORMATOS_SIN_PROGRAMAR,
     emptyForm,
-    fechaDeCaracas,
     formToPayload,
     horaCorta,
     idDeLaPieza,
@@ -137,6 +137,8 @@ export const AdminPostEditor = () => {
     // aplica aquí (ver `esOtraPieza` en `guardado.js`).
     const piezaAbierta = useRef(numericPostId);
     piezaAbierta.current = numericPostId;
+    // Lo que escribió la IA y quién lo leyó: la casilla «Revisé el texto» (`RevisionDeIA`).
+    const ia = useRevisionDeIA(numericPostId);
     // «Traducir con Claude» (en segundo plano; se deja si se abre otra pieza): ver `useTraduccionDePieza`.
     const { traductorDisponible, traduciendo, versionEn, revisadaAhora, setRevisadaAhora, traducir, seCreo } =
         useTraduccionDePieza({ form, setForm, confirm, toastSuccess, toastError, piezaId: numericPostId, apertura });
@@ -422,7 +424,7 @@ export const AdminPostEditor = () => {
         faltas,
         chequeo,
         bloqueos,
-    } = estadoDeLaPieza({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen: assets.image });
+    } = estadoDeLaPieza({ form, base, requiredMedia, canPublish, programada, legacyImage, topics, placeGroups, imagen: assets.image, ia: ia.estado });
 
     const publicarEsPrincipal = canPublish && form.status === "draft" && !faltas.length;
     const ocupado = estaOcupado({ saveState, actionState, eliminando, colaboradorOcupado, preguntando });
@@ -455,33 +457,7 @@ export const AdminPostEditor = () => {
 
     return (
         <main role="main" className={esMovil ? "se-editor-movil" : "se-editor-escritorio"}>
-            <CabeceraDePagina
-              titulo={
-                <>
-                  {/* "Crear"/"Editar" + the name works for every format;
-                      "nueva informe" would not. */}
-                  {isCreate
-                      ? currentFormat ? `Crear ${currentFormat.name.toLowerCase()}` : "Crear pieza"
-                      : `Editar ${currentFormat?.name?.toLowerCase() ?? "pieza"} #${postId}`}
-                </>
-              }
-              dato={
-                <>
-                  Estado:{" "}
-                  {form.status === "published"
-                      ? "publicado"
-                      : programada
-                        ? `programado para el ${fechaDeCaracas(form.published_at) || "…"} (hora de Caracas)`
-                        : "borrador"}
-                </>
-              }
-              acciones={
-                <Link to="/admin/posts" className="se-link">
-                    Volver al listado
-                </Link>
-              }
-              guia={recorridoEditor}
-            />
+            <CabeceraDelEditor isCreate={isCreate} currentFormat={currentFormat} postId={postId} form={form} programada={programada} />
 
             {recienPublicada && form.status === "published" && form.slug ? (
                 <PiezaPublicada
@@ -590,6 +566,8 @@ export const AdminPostEditor = () => {
                             faltas={faltas}
                         />
                     ) : null}
+
+                    <CasillaDeRevision {...ia} puedeMarcar={canPublish} />
 
                     {!esMovil ? <ListaDeComprobacion titulo="Antes de publicar" puntos={chequeo} /> : null}
 

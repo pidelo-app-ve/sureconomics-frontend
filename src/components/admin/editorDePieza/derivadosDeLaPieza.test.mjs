@@ -6,7 +6,7 @@
 import { test, describe } from "node:test";
 import assert from "node:assert/strict";
 import { emptyForm } from "./formulario.js";
-import { AVISO_SIN_LUGAR, estadoDeLaPieza, estadoDelIngles, lugarQueFalta } from "./derivadosDeLaPieza.js";
+import { AVISO_IA_SIN_REVISAR, AVISO_SIN_LUGAR, estadoDeLaPieza, estadoDelIngles, lugarQueFalta } from "./derivadosDeLaPieza.js";
 
 const TEMAS = [{ id: 1, name: "Economía" }, { id: 2, name: "Petróleo" }];
 const LUGARES = [
@@ -55,6 +55,32 @@ describe("la fila «Inglés» de «Antes de publicar»", () => {
   });
   test("no frena publicar", () => {
     assert.deepEqual(estado(conIngles({ traduccion_automatica: true })).faltas, []);
+  });
+});
+
+describe("lo que escribió la IA: «Revisé el texto»", () => {
+  const SIN = { con_ia: true, revisada: false };
+  test("un borrador de la IA sin revisar no se publica, y lo dice", () => {
+    const s = estado(lista(), { ia: SIN });
+    assert.ok(s.faltas.includes("revisar el texto de la IA"));
+    assert.equal(nivel(s.chequeo, "Revisión"), "falta");
+    assert.equal(s.bloqueos.publicar, AVISO_IA_SIN_REVISAR);
+    assert.equal(s.bloqueos.guardar, null); // guardar el borrador sí
+  });
+  test("revisada: bien, con quién", () => {
+    const s = estado(lista(), { ia: { con_ia: true, revisada: true, revisada_por: "Ana" } });
+    assert.equal(nivel(s.chequeo, "Revisión"), "bien");
+    assert.match(s.chequeo.find((c) => c.texto === "Revisión").detalle, /Ana/);
+    assert.equal(s.bloqueos.publicar, null);
+  });
+  test("la que ya salió se corrige sin pedir la casilla", () => {
+    const s = estado(lista({ status: "published" }), { ia: SIN, base: { status: "published", title: "Titular" } });
+    assert.equal(s.bloqueos.guardar, null);
+    assert.equal(nivel(s.chequeo, "Revisión"), "conviene");
+  });
+  test("lo que escribió una persona no lleva fila", () => {
+    assert.equal(nivel(estado(lista(), { ia: { con_ia: false } }).chequeo, "Revisión"), undefined);
+    assert.equal(nivel(estado(lista()).chequeo, "Revisión"), undefined);
   });
 });
 

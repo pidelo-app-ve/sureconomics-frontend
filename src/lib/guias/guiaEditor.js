@@ -79,6 +79,14 @@ export const PASOS_EDITOR = [
       "programan: se publican cuando pasan.",
   },
   {
+    clave: "revision-ia",
+    titulo: "Texto escrito por la IA",
+    texto:
+      "Sale solo en las piezas que escribió la IA (las del motor de noticias y las redactadas desde un aviso). " +
+      "Léala entera, con sus cifras, nombres y citas, y marque «Revisé el texto»: sin eso no se puede publicar. " +
+      "Bajo la firma saldrá «Elaborado con asistencia de IA y revisado por Redacción SurEconomics».",
+  },
+  {
     clave: "estado",
     titulo: "Cómo va",
     puntos: [

@@ -594,6 +594,17 @@ await conFetch(fetchNormal({ ...EN_INGLES, traduccion_automatica: true }), async
   check("es con traducción automática sin revisar: se indexa y NO declara hreflang a /en",
     !resEs.body.includes("noindex") && !resEs.body.includes("hreflang="));
 });
+await conFetch(fetchNormal({ ...PIEZA, format: "articulo", con_ia: true }), async () => {
+  const res = respuestaFalsa();
+  await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita" } }, res);
+  check("la que escribió la IA lo dice bajo la firma, en el HTML del servidor",
+    res.body.includes('<p class="se-piece__ia">Elaborado con asistencia de IA y revisado por Redacción SurEconomics.</p>'));
+});
+await conFetch(fetchNormal({ ...PIEZA, format: "articulo" }), async () => {
+  const res = respuestaFalsa();
+  await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita" } }, res);
+  check("la que escribió una persona no lleva la línea de IA", !res.body.includes("se-piece__ia"));
+});
 await conFetch(fetchNormal({ ...PIEZA, format: "articulo", en_ingles: false, title_en: "Half done" }), async () => {
   const res = respuestaFalsa();
   await handler({ query: { seccion: "articulos", slug: "concertacion-tripartita", lang: "en" } }, res);

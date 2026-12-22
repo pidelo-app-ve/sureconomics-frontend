@@ -177,6 +177,8 @@ export const piezaFromApi = (row) => {
     traduccionAutomatica: Boolean(row.traduccion_automatica),
     // Solo el inglés revisado por un editor entra en Google (`index, follow`, `hreflang` y `sitemap-en.xml`).
     inglesRevisado: Boolean(row.en_ingles && !row.traduccion_automatica),
+    // La escribió la IA y la revisó una persona (`app/domains/revision`): la firma lo dice.
+    conIa: Boolean(row.con_ia),
     temas: (row.topics ?? []).map(nombreTraducido),
     geos: (row.places ?? []).map(nombreTraducido),
     // The slugs of the principal tags. The names are what a reader sees; the slugs

@@ -1,0 +1,67 @@
+/* La consulta privada (`ConsultaPrivada.jsx`): aparte del sitio, sin su marca. Neutra,
+   legible y hecha para el teléfono: opciones grandes, una pregunta por pantalla. */
+.cp {
+  --cp-fondo: #f6f7f9;
+  --cp-tarjeta: #ffffff;
+  --cp-texto: #1d232b;
+  --cp-suave: #5b6573;
+  --cp-borde: #d7dce3;
+  --cp-acento: #1f4e79;
+  --cp-acento-suave: #e8eef5;
+  --cp-error: #a4262c;
+  box-sizing: border-box;
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 32px max(16px, env(safe-area-inset-left, 0px)) 48px max(16px, env(safe-area-inset-right, 0px));
+  background: var(--cp-fondo);
+  color: var(--cp-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+body:has(.cp) { background: #f6f7f9; }
+.cp *, .cp *::before, .cp *::after { box-sizing: border-box; }
+.cp-titulo { font-size: 1.45rem; line-height: 1.25; margin: 0 0 16px; text-wrap: balance; }
+.cp-pregunta { font-size: 1.15rem; line-height: 1.35; margin: 4px 0 18px; text-wrap: balance; }
+.cp-texto { margin: 0 0 20px; color: var(--cp-texto); }
+.cp-nota { margin: 0 0 6px; color: var(--cp-suave); font-size: 0.85rem; }
+.cp-error { color: var(--cp-error); margin: 12px 0 0; }
+.cp-consentimiento {
+  display: flex; gap: 12px; align-items: flex-start; margin: 0 0 24px; padding: 14px 16px;
+  background: var(--cp-tarjeta); border: 1px solid var(--cp-borde); border-radius: 10px; cursor: pointer;
+}
+.cp-consentimiento input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--cp-acento); }
+.cp-campo { margin: 0 0 22px; }
+.cp-campo__etiqueta { font-weight: 600; margin: 0 0 10px; }
+.cp-lista {
+  width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: inherit;
+  background: var(--cp-tarjeta); border: 1px solid var(--cp-borde); border-radius: 10px;
+}
+.cp-opciones { display: grid; gap: 10px; }
+.cp-opcion {
+  display: flex; gap: 12px; align-items: flex-start; min-height: 48px; padding: 12px 14px; cursor: pointer;
+  background: var(--cp-tarjeta); border: 1px solid var(--cp-borde); border-radius: 10px;
+}
+.cp-opcion input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--cp-acento); }
+.cp-opcion--elegida { border-color: var(--cp-acento); background: var(--cp-acento-suave); }
+.cp-matriz { display: grid; gap: 14px; }
+.cp-matriz__fila { margin: 0; padding: 12px 14px; border: 1px solid var(--cp-borde); border-radius: 10px; background: var(--cp-tarjeta); }
+.cp-matriz__texto { padding: 0; font-weight: 600; margin-bottom: 10px; }
+.cp-matriz__opciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.cp-chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; cursor: pointer;
+  border: 1px solid var(--cp-borde); border-radius: 999px; font-size: 0.92rem;
+}
+.cp-chip input { position: absolute; opacity: 0; pointer-events: none; }
+.cp-chip--elegido { border-color: var(--cp-acento); background: var(--cp-acento); color: #fff; }
+.cp-chip:focus-within { outline: 2px solid var(--cp-acento); outline-offset: 2px; }
+.cp-botones { display: flex; gap: 12px; margin-top: 8px; }
+.cp-boton {
+  flex: 1; min-height: 50px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer;
+  color: #fff; background: var(--cp-acento); border: 0; border-radius: 10px;
+}
+.cp-boton:disabled { opacity: 0.45; cursor: not-allowed; }
+.cp-boton--secundario { flex: 0 0 auto; color: var(--cp-acento); background: transparent; border: 1px solid var(--cp-acento); }
+.cp-avance { height: 6px; margin: 0 0 12px; background: var(--cp-borde); border-radius: 999px; overflow: hidden; }
+.cp-avance__barra { height: 100%; background: var(--cp-acento); transition: width 0.25s ease; }

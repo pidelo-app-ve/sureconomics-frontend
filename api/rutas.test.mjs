@@ -209,6 +209,10 @@ sirve("/en/articulos?formato=noticias", "/api/pagina?ruta=articulos&lang=en&form
 sirve("/en/informes?_s=1", "/app.html?_s=1");
 sirve("/en/cuenta/entrar", "/app.html");
 sirve("/en/ultima-hora", "/app.html");
+// La consulta privada: solo con una clave de verdad, y solo en español.
+sirve("/consulta/k7QmZp2xV9aB", "/app.html");
+check("/consulta sin clave no existe", primerSalto("/consulta/x").sirve === "/api/no-encontrada");
+check("/en/consulta no existe", primerSalto("/en/consulta/k7QmZp2xV9aB").sirve.startsWith("/api/no-encontrada"));
 check("/entorno sigue con su tarjeta (api/pieza)", primerSalto("/entorno").sirve === "/api/pieza?seccion=entorno");
 
 if (fallos) {

@@ -99,6 +99,7 @@ export const MENU_DEL_PANEL = [
       { to: "/admin/topics", nombre: "Temas", permiso: "todos", palabras: "clasificación categorías" },
       { to: "/admin/places", nombre: "Lugares", permiso: "todos", palabras: "países regiones" },
       { to: "/admin/staff", nombre: "Personal", permiso: "admin", palabras: "equipo roles cuentas del panel" },
+      { to: "/admin/consultas", nombre: "Consultas", permiso: "admin", palabras: "encuesta cuestionario privado rendigroup vivienda respuestas descargar excel csv" },
       { to: "/admin/perfil", nombre: "Mi perfil", permiso: "todos", palabras: "contraseña nombre correo" },
     ],
   },

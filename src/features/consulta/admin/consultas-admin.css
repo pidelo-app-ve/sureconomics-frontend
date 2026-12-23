@@ -1,0 +1,20 @@
+/* La página «Consultas» del panel (`AdminConsultas.jsx`). */
+.cpa-enlace { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.cpa-enlace .se-form-control { flex: 1 1 320px; min-width: 0; font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.cpa-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 16px 0; }
+.cpa-cifras div { padding: 10px 12px; border: 1px solid var(--color-hairline, #d7dce3); border-radius: 8px; }
+.cpa-cifras dt { font-size: 0.8rem; color: var(--color-slate-2, #5b6573); }
+.cpa-cifras dd { margin: 2px 0 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cpa-descargas { display: flex; flex-wrap: wrap; gap: 8px; }
+.cpa-resumen { display: grid; gap: 20px; margin-top: 12px; }
+.cpa-pregunta__texto { margin: 0 0 8px; }
+.cpa-opciones { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cpa-opcion { display: grid; grid-template-columns: minmax(0, 2fr) minmax(80px, 1fr) auto; gap: 10px; align-items: center; font-size: 0.9rem; }
+.cpa-opcion__texto { min-width: 0; }
+.cpa-opcion__barra { height: 8px; background: var(--color-hairline, #e3e7ec); border-radius: 999px; overflow: hidden; }
+.cpa-opcion__barra span { display: block; height: 100%; background: var(--color-ink, #1f4e79); }
+.cpa-opcion__cifra { font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 640px) {
+  .cpa-opcion { grid-template-columns: 1fr auto; }
+  .cpa-opcion__barra { grid-column: 1 / -1; grid-row: 2; }
+}

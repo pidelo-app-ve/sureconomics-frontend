@@ -156,7 +156,17 @@ export const rutasPublicas = (lang) => [
 ];
 
 export const router = createBrowserRouter([
-    { path: "/", element: <ProveedorIdioma lang="es" />, errorElement: <RouteError />, children: rutasPublicas("es") },
+    {
+        path: "/",
+        element: <ProveedorIdioma lang="es" />,
+        errorElement: <RouteError />,
+        children: [
+            ...rutasPublicas("es"),
+            // Las consultas privadas de RendiGroup: aparte del sitio (sin `Layout`, sin su
+            // marca), solo en español y solo con el enlace. Ver `features/consulta`.
+            { path: "consulta/:clave", lazy: pagina(() => import("./features/consulta/ConsultaPrivada"), "ConsultaPrivada"), errorElement: <RouteError /> },
+        ],
+    },
     {
         path: "/en",
         element: <ProveedorIdioma lang="en" />,
@@ -212,6 +222,7 @@ export const router = createBrowserRouter([
                     { path: "educacion", lazy: pagina(() => import("./pages/admin/AdminEducacion"), "AdminEducacion", { zonas: ["cuenta"] }) },
                     { path: "publicidad", lazy: pagina(() => import("./features/publicidad/admin/AdminPublicidad"), "AdminPublicidad") },
                     { path: "analitica", lazy: pagina(() => import("./features/analitica/admin/AdminAnalitica"), "AdminAnalitica") },
+                    { path: "consultas", lazy: pagina(() => import("./features/consulta/admin/AdminConsultas"), "AdminConsultas") },
                     { path: "comments", lazy: pagina(() => import("./pages/admin/AdminCommentsList"), "AdminCommentsList") },
                     { path: "analista", lazy: pagina(() => import("./features/juegos/admin/AdminAnalista"), "AdminAnalista") },
                     // El catálogo de La Clave: las palabras de las que sale la del día.

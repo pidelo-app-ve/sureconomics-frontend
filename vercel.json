@@ -261,6 +261,10 @@
             "destination": "/app.html"
         },
         {
+            "source": "/consulta/:clave([A-Za-z0-9_-]{8,80})",
+            "destination": "/app.html"
+        },
+        {
             "source": "/en/:seccion([A-Za-z]*[A-Z][A-Za-z]*)/:slug{/}?",
             "destination": "/api/pieza?seccion=:seccion&slug=:slug&lang=en"
         },
@@ -278,6 +282,23 @@
         }
     ],
     "headers": [
+        {
+            "source": "/consulta/(.*)",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex, nofollow"
+                },
+                {
+                    "key": "Referrer-Policy",
+                    "value": "no-referrer"
+                },
+                {
+                    "key": "Cache-Control",
+                    "value": "no-store"
+                }
+            ]
+        },
         {
             "source": "/fuentes/(.*)",
             "headers": [

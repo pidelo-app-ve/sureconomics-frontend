@@ -19,6 +19,10 @@ import { userPublicRequest } from "../lib/userApi";
  * …y después del envío, `humano.reiniciar()`: cada token vale una sola vez.
  * ```
  *
+ * **`humano.control` va en un sitio que no se desmonte** entre `activar` y el envío: el
+ * control vive en ese `<div>`. En un formulario por pasos, fuera de los pasos (en la
+ * consulta privada iba dentro de la bienvenida, y al pasar a las preguntas se perdía).
+ *
  * ## Las decisiones
  *
  * - **El script de Cloudflare se carga al tocar el formulario** (`activar`, en el
@@ -106,7 +110,9 @@ export const useVerificacionHumana = () => {
             },
           });
         } catch {
-          // Sin el script no hay token; el servidor decidirá (y dirá) qué pasa.
+          // Sin el script no hay token. Que el próximo intento lo vuelva a pedir: pudo ser
+          // la conexión.
+          arranque.current = null;
         }
         return true;
       })();
@@ -122,6 +128,7 @@ export const useVerificacionHumana = () => {
     const activo = await activar();
     if (!activo) return "";
     if (token.current) return token.current;
+    if (widget.current == null) return null; // no se pudo pintar: no hay nada que esperar
     return new Promise((resolve) => {
       const reloj = window.setTimeout(() => {
         esperando.current = esperando.current.filter((r) => r !== listo);

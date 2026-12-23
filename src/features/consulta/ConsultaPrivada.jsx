@@ -25,8 +25,20 @@ const sinIndexar = () => {
   return () => meta.remove();
 };
 
-const Pantalla = ({ children }) => <main className="cp">{children}</main>;
-Pantalla.propTypes = { children: PropTypes.node };
+/**
+ * El marco de todas las pantallas. El control anti-bots (`control`) tiene aquí su sitio
+ * fijo, entre el contenido y los botones, y se pasa **siempre**: si cambiara de sitio o
+ * faltara en alguna pantalla, React lo desmontaría y al enviar no habría permiso (pasó el
+ * 23-dic-2026: iba dentro de la bienvenida y casi nadie podía enviar).
+ */
+const Pantalla = ({ control, barra = null, children }) => (
+  <main className="cp">
+    {children}
+    {control}
+    {barra}
+  </main>
+);
+Pantalla.propTypes = { control: PropTypes.node.isRequired, barra: PropTypes.node, children: PropTypes.node };
 
 const Avance = ({ paso, total }) => (
   <div className="cp-avance" role="progressbar" aria-valuemin={1} aria-valuemax={total} aria-valuenow={paso + 1}
@@ -67,37 +79,53 @@ export const ConsultaPrivada = () => {
     window.scrollTo({ top: 0, behavior: quieto ? "auto" : "smooth" });
   };
   const siguiente = async () => {
-    if (!final) return ir(paso + 1, "adelante");
-    const token = await humano.pedirToken();
-    await enviar(r, token);
-    humano.reiniciar();
+    if (final) await enviar(r, humano);
+    else ir(paso + 1, "adelante");
   };
+  const { control } = humano;
 
-  if (estado === "cargando") return <Pantalla><Cargando /></Pantalla>;
+  if (estado === "cargando") return <Pantalla control={control}><Cargando /></Pantalla>;
   if (estado === "no_existe") {
-    return <Pantalla><Cierre conMarca={false} titulo="Esta consulta no está disponible" texto="El enlace no existe o la consulta ya cerró." /></Pantalla>;
+    return <Pantalla control={control}><Cierre conMarca={false} titulo="Esta consulta no está disponible" texto="El enlace no existe o la consulta ya cerró." /></Pantalla>;
   }
   if (estado === "ya") {
-    return <Pantalla><Cierre titulo="Ya respondió esta consulta" texto="Su respuesta ya llegó desde este dispositivo. Gracias por participar." /></Pantalla>;
+    return <Pantalla control={control}><Cierre titulo="Ya respondió esta consulta" texto="Su respuesta ya llegó desde este dispositivo. Gracias por participar." /></Pantalla>;
   }
   if (estado === "gracias" || estado === "fuera") {
     return (
-      <Pantalla>
+      <Pantalla control={control}>
         <Cierre celebra={estado === "gracias"} titulo={estado === "fuera" ? "Gracias por su interés" : "¡Muchas gracias!"} texto={estado === "fuera" ? definicion.fuera_de_marco : definicion.gracias} />
       </Pantalla>
     );
   }
   if (estado === "inicio") {
     return (
-      <Pantalla>
+      <Pantalla control={control}>
         <Bienvenida definicion={definicion} acepta={acepta} setAcepta={setAcepta} onFoco={humano.activar}
           onComenzar={() => { humano.activar(); setEstado("preguntas"); }} />
-        {humano.control}
       </Pantalla>
     );
   }
+  const barra = (
+    <div className="cp-barra">
+      {!lista && empezada ? (
+        <p className="cp-falta" role="status">
+          Falta responder algo en esta pantalla para seguir.
+        </p>
+      ) : null}
+      {paso > 0 ? (
+        <button type="button" className="cp-boton cp-boton--suave" onClick={() => ir(paso - 1, "atras")} aria-label="Pregunta anterior">
+          <Icono nombre="atras" />
+        </button>
+      ) : null}
+      <button type="button" className="cp-boton cp-boton--ancho" disabled={!lista || estado === "enviando"} onClick={siguiente}>
+        {estado === "enviando" ? "Enviando…" : final ? "Enviar respuestas" : "Siguiente"}
+        {estado === "enviando" ? null : <Icono nombre="adelante" />}
+      </button>
+    </div>
+  );
   return (
-    <Pantalla>
+    <Pantalla control={control} barra={barra}>
       <Avance paso={paso} total={preguntas.length} />
       <section key={actual.id} className={`cp-pantalla cp-pantalla--${sentido}`}>
         <h1 className="cp-pregunta">{actual.titulo}</h1>
@@ -106,23 +134,6 @@ export const ConsultaPrivada = () => {
         ))}
         {error ? <p className="cp-error" role="alert">{error}</p> : null}
       </section>
-      <div className="cp-barra">
-        {!lista && empezada ? (
-          <p className="cp-falta" role="status">
-            Falta responder algo en esta pantalla para seguir.
-          </p>
-        ) : null}
-        {paso > 0 ? (
-          <button type="button" className="cp-boton cp-boton--suave" onClick={() => ir(paso - 1, "atras")} aria-label="Pregunta anterior">
-            <Icono nombre="atras" />
-          </button>
-        ) : null}
-        <button type="button" className="cp-boton cp-boton--ancho" disabled={!lista || estado === "enviando"} onClick={siguiente}>
-          {estado === "enviando" ? "Enviando…" : final ? "Enviar respuestas" : "Siguiente"}
-          {estado === "enviando" ? null : <Icono nombre="adelante" />}
-        </button>
-      </div>
-      {humano.control}
     </Pantalla>
   );
 };

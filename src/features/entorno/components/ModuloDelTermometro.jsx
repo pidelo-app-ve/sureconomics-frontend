@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { Enlace } from "../../../components/Enlace";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
-import { ROTULOS, RUTA, RUTA_TASA, bajadaDelDia, cifra, nombreDeArea, rutaDeArea, titularDelDia } from "../frases";
+import { ROTULOS, RUTA, RUTA_TASA, bajadaDelDia, cifra, nombreDeArea, nombreDeBanda, rutaDeArea, titularDelDia } from "../frases";
 import { CurvaPublica } from "./CurvaPublica";
 import { Regla, ReglaChica } from "./Regla";
 import "./moduloDelTermometro.css";
@@ -36,8 +36,8 @@ export const ModuloDelTermometro = ({ resumen, historia }) => {
             {areas.map((a) => (
               <li key={a.id}>
                 <Enlace to={rutaDeArea(a.id)}>
-                  <span>{nombreDeArea(a.id, lang)}</span>
-                  <ReglaChica valor={a.valor} semaforo={semaforo} />
+                  <span>{nombreDeArea(a.id, lang)}<small>{nombreDeBanda(a.banda, lang)}</small></span>
+                  <ReglaChica valor={a.valor} banda={a.banda} semaforo={semaforo} />
                   <span className="se-termo-modulo__valor">{cifra(a.valor, lang)}</span>
                 </Enlace>
               </li>

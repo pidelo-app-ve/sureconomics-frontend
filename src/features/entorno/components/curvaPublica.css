@@ -70,12 +70,15 @@
 
 .se-curva__linea {
   fill: none;
-  stroke: var(--color-ink);
-  stroke-width: 2;
+  stroke: var(--trazo, var(--marca-rojo));
+  stroke-width: 2.5;
   stroke-linejoin: round;
 }
 
-.se-curva__hoy { fill: var(--marca-rojo); }
+/* Lo que hay bajo la curva, con su mismo color muy claro. */
+.se-curva__relleno { fill: var(--trazo, var(--marca-rojo)); fill-opacity: 0.13; }
+
+.se-curva__hoy { fill: var(--nivel, var(--marca-rojo)); }
 
 .se-curva__hito {
   fill: var(--color-paper);
@@ -106,6 +109,16 @@
 }
 
 .se-curva__globo:empty { padding: 0; }
+
+.se-curva__globo-nivel::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--nivel-claro);
+}
 
 .se-curva__globo strong {
   font-family: var(--cifras);

@@ -13,6 +13,7 @@
  * - **En inglés**: `noindex` y sin `hreflang`. Los nombres de los asuntos están en español.
  * - **Una dirección inventada** (`/termometro/x`): la 404 del sitio.
  */
+import { nivelDe } from "../src/features/entorno/basico.js";
 import {
   AREAS,
   AVISO,
@@ -98,7 +99,7 @@ const p = (texto, clase = "") => (texto ? `<p${clase ? ` class="${clase}"` : ""}
 
 const regla = (valor, banda, lang) =>
   `<p class="se-previo__numero">${e(cifra(valor, lang))}</p>` +
-  `<div class="se-previo__regla" role="img" aria-label="${e(ROTULOS[lang].regla(cifra(valor, lang), nombreDeBanda(banda, lang)))}"><span style="width:${Number(valor).toFixed(1)}%"></span></div>`;
+  `<div class="se-previo__regla" data-nivel="${nivelDe(banda)}" role="img" aria-label="${e(ROTULOS[lang].regla(cifra(valor, lang), nombreDeBanda(banda, lang)))}"><span style="width:${Number(valor).toFixed(1)}%"></span></div>`;
 
 const cierres = (serie, columnas, lang) => {
   const r = ROTULOS[lang];
@@ -214,7 +215,7 @@ const ESTILO =
   ".se-previo h1,.se-previo h2,.se-previo__frase,.se-previo__numero{font-family:Newsreader,Georgia,serif}" +
   ".se-previo h1{margin:0;font-size:clamp(2.25rem,1.5rem + 3vw,4rem);line-height:1.02}.se-previo__fecha{border-top:3px double;padding-top:6px;font-style:italic}" +
   ".se-previo__numero{margin:0;font-size:5rem;font-weight:600;line-height:1}.se-previo__numero small{font-size:1rem}" +
-  ".se-previo__regla{height:20px;padding:3px 0;border:1px solid}.se-previo__regla span{display:block;height:100%;background:#b9532a}" +
+  ".se-previo__regla{height:20px;padding:3px 0;border:1px solid}.se-previo__regla span{display:block;height:100%;background:var(--nivel,#b9532a)}" +
   ".se-previo__noticia{max-width:24ch;margin:1.5rem 0 .75rem;font-size:clamp(1.75rem,1.3rem + 1.9vw,2.75rem);line-height:1.08}.se-previo__frase{max-width:62ch;font-size:1.25rem;line-height:1.4}.se-previo__bloque{margin-top:3rem;border-top:2px solid}" +
   ".se-previo table{border-collapse:collapse}.se-previo td,.se-previo th{padding:.4rem 1.5rem .4rem 0;text-align:left}</style>";
 

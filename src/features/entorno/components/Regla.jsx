@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
-import { ROTULOS, cifra, nombreDeBanda, tramosDeBandas } from "../frases";
+import { nivelDe } from "../basico";
+import { ROTULOS, bandaDe, cifra, nombreDeBanda, tramosDeBandas } from "../frases";
+import "../niveles.css";
 import "./regla.css";
 
 const DECENAS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
@@ -10,7 +12,7 @@ const CERCA = 10;
 
 /**
  * El termómetro, acostado: una regla graduada de 0 a 100 con la columna llena hasta el
- * valor y el número encima de la punta. Debajo, las bandas en su sitio. Con `antes`, la
+ * valor, del color de su nivel, y el número encima de la punta. Debajo, los niveles en su sitio. Con `antes`, la
  * marca de hace un año, y la columna sube (o baja) desde ella al llegar.
  */
 export const Regla = ({ valor, banda, semaforo, antes }) => {
@@ -19,7 +21,8 @@ export const Regla = ({ valor, banda, semaforo, antes }) => {
   return (
     <div
       className={`se-regla${antes === null ? "" : " se-regla--llega"}`}
-      style={{ "--valor": valor, "--antes": antes ?? 0 }}
+      data-nivel={nivelDe(banda)}
+      style={{ "--valor": valor, "--antes": antes ?? 0, "--nivel-antes": antes === null ? undefined : `var(--nivel-${nivelDe(bandaDe(antes, semaforo))})` }}
       role="img"
       aria-label={ROTULOS[lang].regla(cifra(valor, lang), nombreDeBanda(banda, lang))}
     >
@@ -40,7 +43,7 @@ export const Regla = ({ valor, banda, semaforo, antes }) => {
       </div>
       <div className="se-regla__bandas">
         {tramosDeBandas(semaforo).map((b) => (
-          <span key={b.banda} className={b.banda === banda ? "se-regla__banda--hoy" : undefined} style={{ width: `${b.hasta - b.desde}%` }}>
+          <span key={b.banda} data-nivel={nivelDe(b.banda)} className={b.banda === banda ? "se-regla__banda--hoy" : undefined} style={{ width: `${b.hasta - b.desde}%` }}>
             {nombreDeBanda(b.banda, lang)}
           </span>
         ))}
@@ -57,10 +60,10 @@ Regla.propTypes = {
 };
 Regla.defaultProps = { antes: null };
 
-/** La misma escala en una línea, para las filas: llena hasta el valor y con un corte donde
- *  empieza cada nivel. */
-export const ReglaChica = ({ valor, semaforo }) => (
-  <span className="se-regla-chica" style={{ "--valor": valor }} aria-hidden="true">
+/** La misma escala en una línea, para las filas: llena hasta el valor, del color de su nivel, y
+ *  con un corte donde empieza cada uno. */
+export const ReglaChica = ({ valor, banda, semaforo }) => (
+  <span className="se-regla-chica" data-nivel={nivelDe(banda)} style={{ "--valor": valor }} aria-hidden="true">
     <span className="se-regla-chica__columna" />
     {semaforo.slice(1).map((b) => <span key={b.desde} className="se-regla-chica__corte" style={{ left: `${b.desde}%` }} />)}
   </span>
@@ -68,5 +71,6 @@ export const ReglaChica = ({ valor, semaforo }) => (
 
 ReglaChica.propTypes = {
   valor: PropTypes.number.isRequired,
+  banda: PropTypes.string.isRequired,
   semaforo: PropTypes.arrayOf(PropTypes.shape({ desde: PropTypes.number })).isRequired,
 };

@@ -18,13 +18,13 @@
         "inicioTitulo": "What is on this page",
         "inicioTexto": "How Venezuela stands today for investment, summed up in one number, and why.",
         "reglaTitulo": "Today's number",
-        "reglaTexto": "It goes from 0 to 100. The fuller the bar, the more favorable the country. A mark shows what it read a year ago, and below are the five levels, with today's in bold.",
+        "reglaTexto": "It goes from 0 to 100. The fuller the bar, the more favorable the country. A mark shows what it read a year ago, and below are the five levels, with today's in bold. The bar takes the color of its level: red if things are bad, copper if neutral and green if they are good.",
         "fraseTitulo": "What it means",
         "fraseTexto": "The headline of the day: where the number stands against its own history, how long it has been at its level and how much it has changed.",
         "tasaTitulo": "The Risk Rate",
         "tasaTexto": "The extra return investors ask for here compared with a stable country. Unlike the Thermometer, higher is worse.",
         "historiaTitulo": "The history since 2019",
-        "historiaTexto": "Tap the curve, or move the mouse over it, to read each week. The dotted lines show where each level begins.",
+        "historiaTexto": "Tap the curve, or move the mouse over it, to read each week. The dotted lines show where each level begins, and the curve changes color when it moves from one to another.",
         "historiaTramos": "Since 2019 / Last year: changes how much time is shown.",
         "historiaHitos": "The numbered circles: the most important events. Tap one to see what it is, or find it in the list below.",
         "areasTitulo": "The six areas",
@@ -57,7 +57,7 @@
         "historiaTitulo": "Its history",
         "historiaTexto": "How it has changed since 2019. Move your finger or mouse to read each week.",
         "lecturasTitulo": "Where it comes from",
-        "lecturasTexto": "The readings that are combined and the adjustments, added up in view: each bar starts where the previous one ends."
+        "lecturasTexto": "The readings that are combined and the adjustments, added up in view: each bar starts where the previous one ends. Of the adjustments, red raises the rate and green lowers it."
       },
       "metodo": {
         "inicioTitulo": "What is on this page",
@@ -67,7 +67,7 @@
         "pesosTitulo": "How much each thing weighs",
         "pesosTexto": "The six areas and the parts of each one, with their weight.",
         "nivelesTitulo": "The five levels",
-        "nivelesTexto": "The values each one covers.",
+        "nivelesTexto": "The values each one covers and the color it is drawn in.",
         "limitesTitulo": "What it does not say",
         "limitesTexto": "Worth reading before using the number to decide anything."
       }

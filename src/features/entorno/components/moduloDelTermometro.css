@@ -29,11 +29,12 @@
   grid-template-columns: 7.5rem minmax(0, 1fr) 3.25rem;
   gap: 1rem;
   align-items: center;
-  min-height: 44px;
+  min-height: 56px;
   color: inherit;
   text-decoration: none;
 }
 
+.se-termo-modulo__areas small { display: block; font-size: 0.8125rem; line-height: 1.3; color: var(--color-slate); }
 .se-termo-modulo__areas a:hover > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
 .se-termo-modulo__areas a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .se-termo-modulo__valor { font-family: var(--cifras); font-size: 0.9375rem; font-weight: 600; text-align: right; }

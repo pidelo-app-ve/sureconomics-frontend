@@ -62,7 +62,7 @@ const Historia = ({ historia, semaforo }) => {
           <p className="se-termo__nota">{r.hitosNota}</p>
           <ListaDeHitos hitos={hitos} />
         </div>
-        <CierresDeAnio serie={historia.serie} columnas={[["valor", r.termometro], ["tasa", r.tasa]]} />
+        <CierresDeAnio serie={historia.serie} columnas={[["valor", r.termometro], ["tasa", r.tasa]]} semaforo={semaforo} />
       </div>
     </section>
   );

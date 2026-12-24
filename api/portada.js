@@ -484,7 +484,7 @@ export const franjaEnHtml = (resumen, idioma = "es") => {
   const d = datosDeFranja(resumen, idioma);
   if (!d) return "";
   return [
-    `<a class="se-franja" href="${idioma === "en" ? "/en" : ""}${RUTA_DEL_TERMOMETRO}" tabindex="-1">`,
+    `<a class="se-franja" href="${idioma === "en" ? "/en" : ""}${RUTA_DEL_TERMOMETRO}" tabindex="-1" data-nivel="${d.nivel}">`,
     `<span class="se-franja__que"><span class="se-franja__nombre">${escapar(d.nombre)}</span>`,
     `<span class="se-franja__entrada">${escapar(d.entrada)}</span></span>`,
     `<span class="se-franja__numero">${escapar(d.numero)}</span>`,

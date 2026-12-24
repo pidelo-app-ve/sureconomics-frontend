@@ -3,6 +3,7 @@ import { Enlace } from "../../../components/Enlace";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { RUTA, datosDeFranja } from "../basico";
 import { resumenYa } from "../resumenDePortada";
+import "../niveles.css";
 import "./franjaDelTermometro.css";
 
 /**
@@ -19,7 +20,7 @@ export const FranjaDelTermometro = () => {
   const d = datosDeFranja(resumen, lang);
   if (!d) return null;
   return (
-    <Enlace className="se-franja" to={RUTA}>
+    <Enlace className="se-franja" to={RUTA} data-nivel={d.nivel}>
       <span className="se-franja__que">
         <span className="se-franja__nombre">{d.nombre}</span>
         <span className="se-franja__entrada">{d.entrada}</span>

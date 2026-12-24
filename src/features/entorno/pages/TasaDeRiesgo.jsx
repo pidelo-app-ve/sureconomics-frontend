@@ -9,6 +9,13 @@ import { ROTULOS, cifra, conSigno, cuentaDeTasa, fraseDeTasa, titularDeTasa } fr
 
 const { ancla } = recorridoTermometroTasa;
 
+/** De qué color va cada barra: las lecturas, el total, y los ajustes según suban o bajen la tasa. */
+const claseDeBarra = ({ clave, aporte }) => {
+  if (aporte === null) return " se-termo__suma-barra--nada";
+  if (clave !== "entorno" && clave !== "moneda") return "";
+  return aporte < 0 ? " se-termo__suma-barra--resta" : " se-termo__suma-barra--sube";
+};
+
 /** La tasa sumada a la vista: cada barra empieza donde acaba la anterior. */
 const CuentaDeTasa = ({ d }) => {
   const { lang } = useIdioma();
@@ -20,7 +27,7 @@ const CuentaDeTasa = ({ d }) => {
         <li key={f.clave} className={`se-termo__fila se-termo__fila--suma${f.clave === "total" ? " se-termo__fila--total" : ""}`}>
           <span className="se-termo__fila-nombre">{f.nombre}{f.que ? <small>{f.que}</small> : null}</span>
           <span
-            className={`se-termo__suma-barra${f.aporte === null ? " se-termo__suma-barra--nada" : f.aporte < 0 ? " se-termo__suma-barra--resta" : ""}`}
+            className={`se-termo__suma-barra${claseDeBarra(f)}`}
             style={{ "--desde": f.desde / tope, "--hasta": f.hasta / tope }}
             aria-hidden="true"
           />

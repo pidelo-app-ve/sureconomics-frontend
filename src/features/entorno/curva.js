@@ -62,8 +62,8 @@ export const MARGEN_DE_CURVA = { arriba: 12, derecha: 12, abajo: 26, izquierda: 
  * - `series`: `[{ clave, valores }]`, alineadas con `fechas`;
  * - `banda`: `{ bajo, alto }` (dos listas), un relleno entre dos líneas (el rango de la tasa);
  * - `referencias`: valores que el eje tiene que alcanzar aunque la curva no llegue a ellos.
- * Devuelve las escalas (`x`, `y`), el eje, los trazos SVG de cada serie, el relleno de la
- * banda y qué índice queda bajo un punto (`indiceEn`).
+ * Devuelve las escalas (`x`, `y`), el eje, los trazos SVG de cada serie (`d`, la línea;
+ * `relleno`, lo que queda entre ella y el pie), el relleno de la banda y qué índice queda bajo un punto (`indiceEn`).
  */
 export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, margen = MARGEN_DE_CURVA, incluirCero = false, referencias = [] }) => {
   const todos = [...series.flatMap((s) => s.valores), ...(banda ? [...banda.bajo, ...banda.alto] : [])];
@@ -74,13 +74,27 @@ export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, marge
   const y = (v) => margen.arriba + util.alto - ((v - eje.min) / (eje.max - eje.min)) * util.alto;
   const punto = (i, v) => `${r1(x(i))},${r1(y(v))}`;
   const trazo = (valores) => tramos(valores).map((t) => t.map((i, k) => `${k ? "L" : "M"}${punto(i, valores[i])}`).join("")).join("");
+  const pie = r1(y(eje.min));
+  const bajo = (valores) =>
+    tramos(valores).map((t) => `M${t.map((i) => punto(i, valores[i])).join("L")}L${r1(x(t[t.length - 1]))},${pie}L${r1(x(t[0]))},${pie}Z`).join("");
   const relleno = banda
     ? tramos(banda.bajo.map((v, i) => (esNumero(v) && esNumero(banda.alto[i]) ? v : null)))
         .map((t) => `M${t.map((i) => punto(i, banda.alto[i])).join("L")}L${[...t].reverse().map((i) => punto(i, banda.bajo[i])).join("L")}Z`)
         .join("")
     : null;
   const indiceEn = (px) => (n > 1 ? Math.min(n - 1, Math.max(0, Math.round(((px - margen.izquierda) / util.ancho) * (n - 1)))) : 0);
-  return { eje, x, y, util, margen, trazos: series.map((s) => ({ clave: s.clave, d: trazo(s.valores) })), relleno, indiceEn };
+  return { eje, x, y, util, margen, trazos: series.map((s) => ({ clave: s.clave, d: trazo(s.valores), relleno: bajo(s.valores) })), relleno, indiceEn };
+};
+
+/**
+ * Qué parte del eje ocupa cada nivel, de 0 (el pie) a 1 (arriba), para pintar la curva del
+ * color del nivel por el que pasa: `[{ banda, desde, hasta }]`, solo los que se ven.
+ */
+export const paradasDeNivel = (semaforo, eje) => {
+  const parte = (v) => Math.min(1, Math.max(0, (v - eje.min) / (eje.max - eje.min)));
+  return semaforo
+    .map((b, k) => ({ banda: b.banda, desde: parte(b.desde), hasta: k + 1 < semaforo.length ? parte(semaforo[k + 1].desde) : 1 }))
+    .filter((b) => b.hasta > b.desde);
 };
 
 /**

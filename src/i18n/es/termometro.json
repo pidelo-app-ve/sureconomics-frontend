@@ -18,13 +18,13 @@
         "inicioTitulo": "Qué hay en esta página",
         "inicioTexto": "Cómo está Venezuela hoy para invertir, resumido en un número, y por qué está así.",
         "reglaTitulo": "El número de hoy",
-        "reglaTexto": "Va de 0 a 100. Cuanto más llena está la barra, más favorable está el país. Una marca señala cuánto marcaba hace un año, y debajo están los cinco niveles, con el de hoy en negrita.",
+        "reglaTexto": "Va de 0 a 100. Cuanto más llena está la barra, más favorable está el país. Una marca señala cuánto marcaba hace un año, y debajo están los cinco niveles, con el de hoy en negrita. La barra toma el color de su nivel: rojo si va mal, cobre en neutral y verde si va bien.",
         "fraseTitulo": "Lo que quiere decir",
         "fraseTexto": "El titular del día: dónde está el número frente a su propia historia, desde cuándo está en su nivel y cuánto cambió.",
         "tasaTitulo": "La Tasa de Riesgo",
         "tasaTexto": "Cuánto rendimiento de más pide quien invierte aquí frente a un país estable. Al revés que el Termómetro, aquí más alto es peor.",
         "historiaTitulo": "La historia desde 2019",
-        "historiaTexto": "Toque la curva, o pase el ratón por ella, para leer cada semana. Las líneas de puntos dicen dónde empieza cada nivel.",
+        "historiaTexto": "Toque la curva, o pase el ratón por ella, para leer cada semana. Las líneas de puntos dicen dónde empieza cada nivel, y la curva cambia de color al pasar de uno a otro.",
         "historiaTramos": "Desde 2019 / Último año: cambia cuánto tiempo se ve.",
         "historiaHitos": "Los círculos con número: los hechos más importantes. Toque uno para ver cuál es, o búsquelo en la lista de abajo.",
         "areasTitulo": "Las seis áreas",
@@ -57,7 +57,7 @@
         "historiaTitulo": "Su historia",
         "historiaTexto": "Cómo ha cambiado desde 2019. Pase el dedo o el ratón para leer cada semana.",
         "lecturasTitulo": "De dónde sale",
-        "lecturasTexto": "Las lecturas que se combinan y los ajustes, sumados a la vista: cada barra empieza donde acaba la anterior."
+        "lecturasTexto": "Las lecturas que se combinan y los ajustes, sumados a la vista: cada barra empieza donde acaba la anterior. De los ajustes, en rojo lo que sube la tasa y en verde lo que la baja."
       },
       "metodo": {
         "inicioTitulo": "Qué hay en esta página",
@@ -67,7 +67,7 @@
         "pesosTitulo": "Cuánto pesa cada cosa",
         "pesosTexto": "Las seis áreas y las partes de cada una, con su peso.",
         "nivelesTitulo": "Los cinco niveles",
-        "nivelesTexto": "Entre qué valores va cada uno.",
+        "nivelesTexto": "Entre qué valores va cada uno y con qué color se pinta.",
         "limitesTitulo": "Lo que no dice",
         "limitesTexto": "Conviene leerlo antes de usar el número para decidir algo."
       }

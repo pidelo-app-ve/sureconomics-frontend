@@ -30,13 +30,13 @@ const conReact = async (ruta, respuesta, generada = new Date()) => {
   }
 };
 
-/** Las etiquetas con sus clases, la dirección, el valor y los textos, en orden. */
+/** Las etiquetas con sus clases, la dirección, el valor, el nivel y los textos, en orden. */
 const forma = (html) => {
   const desde = html.indexOf('<a class="se-franja"');
   if (desde === -1) return [];
   const trozo = html.slice(desde, html.indexOf("</a>", desde)).replace(/<!-- -->/g, "");
   return [...trozo.matchAll(/<(\/?[a-z]+)([^>]*)>|([^<]+)/g)].map((m) =>
-    m[3] ?? [m[1], ...["class", "href", "style"].map((a) => new RegExp(`${a}="([^"]*)"`).exec(m[2])?.[1] ?? "")].join("|")
+    m[3] ?? [m[1], ...["class", "href", "style", "data-nivel"].map((a) => new RegExp(`${a}="([^"]*)"`).exec(m[2])?.[1] ?? "")].join("|")
   );
 };
 

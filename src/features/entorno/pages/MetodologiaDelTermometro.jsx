@@ -2,6 +2,7 @@ import { Enlace } from "../../../components/Enlace";
 import { BotonGuia, RecorridoVista } from "../../../components/recorrido/RecorridoVista";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { recorridoTermometroMetodo } from "../../../lib/guias/guiaTermometro";
+import { nivelDe } from "../basico";
 import { Marco } from "../components/Marco";
 import { LIMITES, META, ROTULOS, nombreDeArea, nombreDeBanda, pasosDelMetodo, porciento, rutaDeArea, tramosDeBandas } from "../frases";
 
@@ -47,7 +48,7 @@ export const MetodologiaDelTermometro = () => {
                 <h2>{r.niveles}</h2>
                 <ul className="se-termo__lista">
                   {tramosDeBandas(d.semaforo).map((b) => (
-                    <li key={b.banda}>{nombreDeBanda(b.banda, lang)} <span className="se-termo__nota">{b.desde}–{b.hasta}</span></li>
+                    <li key={b.banda}><span className="se-termo__muestra" data-nivel={nivelDe(b.banda)} aria-hidden="true" />{nombreDeBanda(b.banda, lang)} <span className="se-termo__nota">{b.desde}–{b.hasta}</span></li>
                   ))}
                 </ul>
               </section>

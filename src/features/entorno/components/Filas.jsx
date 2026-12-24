@@ -1,7 +1,8 @@
 import PropTypes from "prop-types";
 import { Enlace } from "../../../components/Enlace";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
-import { AREAS, ROTULOS, cifra, cierresPorAnio, conSigno, cuentaDelTotal, fechaDe, nombreDeArea, nombreDeBanda, rutaDeArea } from "../frases";
+import { nivelDe } from "../basico";
+import { AREAS, ROTULOS, bandaDe, cifra, cierresPorAnio, conSigno, cuentaDelTotal, fechaDe, nombreDeArea, nombreDeBanda, rutaDeArea } from "../frases";
 import { ReglaChica } from "./Regla";
 
 /** Un cambio, con su signo y su color; «0,0» va en gris. */
@@ -33,7 +34,7 @@ export const FilasDeAreas = ({ resumen }) => {
             <li key={a.id}>
               <Enlace to={rutaDeArea(a.id)} className="se-termo__fila">
                 <span className="se-termo__fila-nombre">{nombreDeArea(a.id, lang)}</span>
-                <ReglaChica valor={a.valor} semaforo={semaforo} />
+                <ReglaChica valor={a.valor} banda={a.banda} semaforo={semaforo} />
                 <span className="se-termo__fila-valor">{cifra(a.valor, lang)}</span>
                 <span className="se-termo__fila-banda">{nombreDeBanda(a.banda, lang)}</span>
                 <span className="se-termo__fila-cambio">
@@ -48,7 +49,7 @@ export const FilasDeAreas = ({ resumen }) => {
         {cuentaDelTotal(resumen, lang).map((f) => (
           <li key={f.clave} className={`se-termo__fila se-termo__fila--${f.clave}`}>
             <span className="se-termo__fila-nombre">{f.nombre}<small>{f.nota}</small></span>
-            <ReglaChica valor={f.valor} semaforo={semaforo} />
+            <ReglaChica valor={f.valor} banda={f.banda} semaforo={semaforo} />
             <span className="se-termo__fila-valor">{cifra(f.valor, lang)}</span>
             <span className="se-termo__fila-banda">{nombreDeBanda(f.banda, lang)}</span>
           </li>
@@ -96,8 +97,9 @@ export const ListaDeHitos = ({ hitos }) => {
 };
 ListaDeHitos.propTypes = { hitos: PropTypes.arrayOf(PropTypes.object).isRequired };
 
-/** Cómo cerró cada año; `columnas`: `[[clave, título]]` de la serie. */
-export const CierresDeAnio = ({ serie, columnas }) => {
+/** Cómo cerró cada año; `columnas`: `[[clave, título]]` de la serie. Con `semaforo`, el valor
+ *  lleva al lado el color de su nivel. */
+export const CierresDeAnio = ({ serie, columnas, semaforo }) => {
   const { lang } = useIdioma();
   const r = ROTULOS[lang];
   return (
@@ -113,7 +115,12 @@ export const CierresDeAnio = ({ serie, columnas }) => {
         {cierresPorAnio(serie).map((p, k) => (
           <tr key={p.anio}>
             <th scope="row">{p.anio}{k === 0 ? ` (${r.hoy})` : ""}</th>
-            {columnas.map(([clave]) => <td key={clave}>{cifra(p[clave], lang)}</td>)}
+            {columnas.map(([clave]) => (
+              <td key={clave}>
+                {semaforo && clave === "valor" ? <span className="se-termo__muestra" data-nivel={nivelDe(bandaDe(p.valor, semaforo))} aria-hidden="true" /> : null}
+                {cifra(p[clave], lang)}
+              </td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -123,4 +130,6 @@ export const CierresDeAnio = ({ serie, columnas }) => {
 CierresDeAnio.propTypes = {
   serie: PropTypes.arrayOf(PropTypes.object).isRequired,
   columnas: PropTypes.arrayOf(PropTypes.arrayOf(PropTypes.string)).isRequired,
+  semaforo: PropTypes.array,
 };
+CierresDeAnio.defaultProps = { semaforo: null };

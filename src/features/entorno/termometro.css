@@ -142,9 +142,9 @@ a.se-termo__fila:hover .se-termo__fila-nombre { text-decoration: underline; }
 .se-termo__cuenta { border-top: 2px solid var(--color-ink); }
 .se-termo__cuenta > li.se-termo__fila--total { border-top: 1px solid var(--color-ink); }
 .se-termo__fila--total .se-termo__fila-valor { font-size: 1.375rem; }
-.se-termo__fila--total .se-regla-chica__columna { background: var(--marca-rojo); }
 
-/* La tasa sumada: cada barra empieza donde acabó la anterior; lo que resta, en hueco. */
+/* La tasa sumada: cada barra empieza donde acabó la anterior; en cobre lo
+   que ponen las lecturas; en rojo lo que la sube y en verde lo que la baja (más tasa es peor). */
 .se-termo__fila--suma { grid-template-columns: minmax(12rem, 1.2fr) minmax(8rem, 1.4fr) 11rem 4.5rem; }
 .se-termo__suma > li.se-termo__fila--total { border-top: 2px solid var(--color-ink); }
 .se-termo__suma-dato { font-size: 0.875rem; color: var(--color-slate); }
@@ -154,13 +154,13 @@ a.se-termo__fila:hover .se-termo__fila-nombre { text-decoration: underline; }
   height: 14px;
   margin-left: calc(var(--desde) * 100%);
   width: calc((var(--hasta) - var(--desde)) * 100%);
-  border: 1px solid var(--color-ink);
-  background: var(--color-ink);
+  background: var(--marca-rojo);
 }
 
-.se-termo__suma-barra--resta { background: none; }
+.se-termo__suma-barra--sube { background: var(--nivel-desfavorable); }
+.se-termo__suma-barra--resta { background: var(--nivel-favorable); }
 .se-termo__suma-barra--nada { visibility: hidden; }
-.se-termo__fila--total .se-termo__suma-barra { border-color: var(--marca-rojo); background: var(--marca-rojo); }
+.se-termo__fila--total .se-termo__suma-barra { background: var(--color-ink); }
 
 .se-termo__fila-nombre { font-family: var(--titular); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
 .se-termo__fila-nombre small { display: block; font-family: var(--se-font-ui); font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-slate); }
@@ -216,14 +216,17 @@ a.se-termo__fila:hover .se-termo__fila-nombre { text-decoration: underline; }
 .se-termo__empuja-lado--bajan { grid-area: 1 / 1; text-align: right; }
 .se-termo__empuja-lado--suben > h3, .se-termo__empuja-lado--suben li { padding-left: 1.25rem; }
 .se-termo__empuja-lado--bajan > h3, .se-termo__empuja-lado--bajan li { padding-right: 1.25rem; }
-.se-termo__empuja-barra { display: block; box-sizing: border-box; height: 10px; width: calc(var(--fuerza) * 100% + 1.25rem); margin-bottom: 0.4rem; background: var(--color-ink); }
+.se-termo__empuja-barra { display: block; box-sizing: border-box; height: 10px; width: calc(var(--fuerza) * 100% + 1.25rem); margin-bottom: 0.4rem; background: var(--nivel-favorable); }
 .se-termo__empuja-lado--suben .se-termo__empuja-barra { margin-left: -1.25rem; }
-.se-termo__empuja-lado--bajan .se-termo__empuja-barra { margin-left: auto; margin-right: -1.25rem; border: 1px solid var(--color-ink); background: none; }
+.se-termo__empuja-lado--bajan .se-termo__empuja-barra { margin-left: auto; margin-right: -1.25rem; background: var(--nivel-desfavorable); }
 
 .se-termo__otras { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 0.75rem; border-top: 1px solid var(--color-ink); }
 .se-termo__otras h2 { margin: 0; font-size: 1.0625rem; }
 .se-termo__otras ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 0; padding: 0; list-style: none; }
 .se-termo__otras a { display: inline-block; padding: 0.6rem 0; font-family: var(--titular); font-size: 1.25rem; font-weight: 600; }
+
+/* El color de un nivel junto a su cifra o su nombre. */
+.se-termo__muestra { display: inline-block; width: 10px; height: 10px; margin-right: 0.5rem; background: var(--nivel); }
 
 .se-termo__cierres { width: 100%; border-collapse: collapse; }
 .se-termo__cierres caption { margin-bottom: 0.5rem; font-size: 1.0625rem; font-weight: 700; text-align: left; }

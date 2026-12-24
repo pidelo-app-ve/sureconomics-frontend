@@ -12,6 +12,10 @@ export const RUTA = "/termometro";
 const BANDAS_EN = { Crítico: "Critical", Desfavorable: "Unfavorable", Neutral: "Neutral", Favorable: "Favorable", "Muy favorable": "Very favorable" };
 export const nombreDeBanda = (banda, lang = "es") => (lang === "en" ? BANDAS_EN[banda] ?? banda : banda) ?? "";
 
+/** El nombre de cada nivel en las hojas de estilo (`data-nivel`, con sus colores en `niveles.css`). */
+const NIVELES = { Crítico: "critico", Desfavorable: "desfavorable", Neutral: "neutral", Favorable: "favorable", "Muy favorable": "muy-favorable" };
+export const nivelDe = (banda) => NIVELES[banda];
+
 /** 48.94 → «48,9»; un cero no lleva signo y el menos es el de verdad. */
 export const cifra = (n, lang = "es", dec = 1) => {
   if (!esNumero(n)) return "—";
@@ -50,6 +54,7 @@ export const datosDeFranja = (resumen, lang = "es") => {
     valor: Number(resumen.general.valor.toFixed(1)),
     numero,
     banda,
+    nivel: nivelDe(resumen.general.banda),
     leido: `${NOMBRE[lang]}: ${numero} ${f.de}, ${banda}`,
     cambio: delAnio === null ? "" : `${conSigno(delAnio, lang)} ${f.anio}`,
     tasa: esNumero(resumen.tasa?.valor) ? { nombre: f.tasa, numero: cifra(resumen.tasa.valor, lang), puntos: f.puntos } : null,

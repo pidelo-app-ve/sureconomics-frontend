@@ -3,7 +3,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { AREAS, META, SUBPAGINAS, areaPorSlug, bajadaDelDia, cambiosDelDia, cierresPorAnio, contrasteDeArea, cuentaDeTasa, cuentaDelTotal, fraseDeArea, fraseDeTasa, fraseDelDia, hitosEnSerie, metaDe, preguntas, titularDeTasa, titularDelDia, tramosDeBandas } from "./frases.js";
-import { subirMarcas } from "./curva.js";
+import { nivelDe } from "./basico.js";
+import { paradasDeNivel, subirMarcas } from "./curva.js";
 
 const grabada = (n) => JSON.parse(readFileSync(new URL(`../../pruebas/respuestas/entorno/publico-${n}.json`, import.meta.url), "utf8")).respuesta.data;
 const DATOS = { portada: grabada("resumen"), tasa: grabada("tasa"), metodologia: grabada("metodologia"), POL: grabada("area-pol") };
@@ -127,4 +128,21 @@ test("las marcas de la curva no se pisan", () => {
   sitios.forEach((p, i) => sitios.slice(i + 1).forEach((q) => assert.ok(Math.hypot(p.x - q.x, p.y - q.y) >= 21)));
   assert.equal(suben[0], 0);
   assert.equal(suben[3], 0);
+});
+
+test("cada nivel del método tiene su color, y la curva cambia donde empieza cada uno", () => {
+  const { semaforo } = DATOS.portada;
+  const hoja = readFileSync(new URL("./niveles.css", import.meta.url), "utf8");
+  for (const { banda } of semaforo) {
+    assert.ok(hoja.includes(`[data-nivel="${nivelDe(banda)}"]`), banda);
+    assert.ok(hoja.includes(`--nivel-${nivelDe(banda)}:`), banda);
+  }
+  const enParte = paradasDeNivel(semaforo, { min: 20, max: 60 });
+  assert.deepEqual(enParte.map((p) => [p.banda, p.desde, p.hasta]), [
+    ["Crítico", 0, 0.25],
+    ["Desfavorable", 0.25, 0.625],
+    ["Neutral", 0.625, 0.9],
+    ["Favorable", 0.9, 1],
+  ]);
+  assert.deepEqual(paradasDeNivel(semaforo, { min: 0, max: 100 }).at(-1), { banda: "Muy favorable", desde: 0.71, hasta: 1 });
 });

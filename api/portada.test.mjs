@@ -311,7 +311,7 @@ console.log("el Termómetro, junto a la fecha");
   });
   const si = await servir(() => ({ ok: true, status: 200, json: async () => RESUMEN }));
   check("va en la fecha, encima de la foto", si.indexOf('class="se-plana__fecha"') < si.indexOf('class="se-franja"') && si.indexOf('class="se-franja"') < si.indexOf("se-plana__rejilla"));
-  check("con el número y su enlace, fuera del tabulador", /<a class="se-franja" href="\/termometro" tabindex="-1">[\s\S]*?48,9/.test(si));
+  check("con el número, su nivel y su enlace, fuera del tabulador", /<a class="se-franja" href="\/termometro" tabindex="-1" data-nivel="neutral">[\s\S]*?48,9/.test(si));
   check("y sus datos, para que React pinte la misma", bloque(si, "se-termometro-portada")?.lectura === "/termometro/resumen" && bloque(si, "se-termometro-portada").respuesta.data.general);
   const en = await servir(() => ({ ok: true, status: 200, json: async () => RESUMEN }), { lang: "en" });
   check("en inglés, en inglés", /href="\/en\/termometro"[\s\S]*?Venezuela Thermometer[\s\S]*?48\.9/.test(en));

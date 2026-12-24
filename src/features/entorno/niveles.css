@@ -1,0 +1,21 @@
+/* Los colores de los niveles del Termómetro: rojo si va mal, cobre en neutral y verde si va
+   bien. Un elemento con `data-nivel` (`nivelDe`, en `basico.js`) da a lo que lleva dentro
+   `--nivel`, para el papel, y `--nivel-claro`, para el verde de la cabecera y la tinta.
+
+   Medidos el 24-dic-2026: sobre papel pasan de 4:1 y sobre la cabecera de 4,5:1. El rojo es
+   carmesí y oscuro para no confundirse con el cobre, y el verde es más claro que él, para
+   quien no distingue rojo y verde. Nunca van solos: al lado está la cifra o el nivel escrito. */
+
+:root {
+  --nivel-critico: #70091d;
+  --nivel-desfavorable: #ab1030;
+  --nivel-neutral: var(--marca-rojo);
+  --nivel-favorable: #25854a;
+  --nivel-muy-favorable: #0a5530;
+}
+
+[data-nivel="critico"] { --nivel: var(--nivel-critico); --nivel-claro: #ff5468; }
+[data-nivel="desfavorable"] { --nivel: var(--nivel-desfavorable); --nivel-claro: #ff7d8c; }
+[data-nivel="neutral"] { --nivel: var(--nivel-neutral); --nivel-claro: #d98a6d; }
+[data-nivel="favorable"] { --nivel: var(--nivel-favorable); --nivel-claro: #7fdca3; }
+[data-nivel="muy-favorable"] { --nivel: var(--nivel-muy-favorable); --nivel-claro: #b4f0c9; }

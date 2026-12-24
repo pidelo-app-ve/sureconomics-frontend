@@ -1,5 +1,5 @@
 /* La franja del Termómetro, junto a la fecha de la portada: donde un diario pone el tiempo.
-   Papel y tinta; el cobre, solo en la columna. Su alto no depende de los datos: la pinta
+   Papel y tinta; el color del nivel, solo en la columna. Su alto no depende de los datos: la pinta
    antes el HTML del servidor y React la releva en el mismo sitio. */
 
 .se-franja {
@@ -77,7 +77,7 @@
   box-sizing: border-box;
   height: 9px;
   border: 1px solid var(--color-ink);
-  background: linear-gradient(var(--marca-rojo), var(--marca-rojo)) 0 0 / calc(var(--valor) * 1%) 100% no-repeat;
+  background: linear-gradient(var(--nivel, var(--marca-rojo)), var(--nivel, var(--marca-rojo))) 0 0 / calc(var(--valor) * 1%) 100% no-repeat;
 }
 
 .se-franja__tasa {
@@ -134,8 +134,8 @@
 
 /* El sitio del módulo de más abajo mientras llega (`TermometroEnPortada`). Aquí porque esta
    hoja ya está cargada cuando hace falta, y la suya no. */
-.se-termo-hueco { min-height: 1076px; }
+.se-termo-hueco { min-height: 1160px; }
 
 @media (min-width: 900px) {
-  .se-termo-hueco { min-height: 780px; }
+  .se-termo-hueco { min-height: 785px; }
 }

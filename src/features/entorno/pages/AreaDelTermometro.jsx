@@ -38,7 +38,7 @@ export const AreaDelTermometro = () => {
                 {d.componentes.map((c) => (
                   <li key={c.id} className="se-termo__fila se-termo__fila--componente">
                     <span className="se-termo__fila-nombre">{c.nombre}<small>{c.que_mide}</small></span>
-                    <ReglaChica valor={c.valor} semaforo={d.semaforo} />
+                    <ReglaChica valor={c.valor} banda={c.banda} semaforo={d.semaforo} />
                     <span className="se-termo__fila-valor">{cifra(c.valor, lang)}</span>
                     <span className="se-termo__fila-banda">{nombreDeBanda(c.banda, lang)}</span>
                   </li>
@@ -49,7 +49,7 @@ export const AreaDelTermometro = () => {
               <h2>{r.historia}</h2>
               <div className="se-termo__dos se-termo__dos--ancha">
                 <CurvaPublica serie={d.serie} etiqueta={nombreDeArea(d.area.id, lang)} semaforo={d.semaforo} />
-                <CierresDeAnio serie={d.serie} columnas={[["valor", nombreDeArea(d.area.id, lang)]]} />
+                <CierresDeAnio serie={d.serie} columnas={[["valor", nombreDeArea(d.area.id, lang)]]} semaforo={d.semaforo} />
               </div>
             </section>
             <div className="se-termo__bloque se-termo__dos">

@@ -300,6 +300,8 @@ export const PASOS_DATOS = [
       "Se traen solos dos veces al día: no hay que hacer nada.",
       "Traer ahora: para no esperar. Tarda un minuto como mucho y la página se pone al día sola. Solo lo pulsa el Admin.",
       "Si una fuente no contesta, sale un aviso con su nombre. Las demás siguen, y esa se vuelve a intentar sola.",
+      "La brecha con el dólar paralelo, la inflación y la producción petrolera también llegan solas. Si dos fuentes se contradicen o la cifra es muy rara, no entra: sale el aviso y se carga a mano.",
+      "En esas cifras, lo que cargue una persona manda: la fuente automática no lo cambia.",
       "Tabla en pruebas: la lista de indicadores es una propuesta que aún tienen que aprobar quienes diseñaron el método.",
     ],
   },

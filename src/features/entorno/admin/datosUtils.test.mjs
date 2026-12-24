@@ -66,6 +66,8 @@ test("las series que fallaron salen con lo que contestó la fuente", () => {
     { serie: "a:b", error: "no contestó" },
   ]);
   assert.deepEqual(seriesCaidas(null), []);
+  const brecha = { series: { "brecha:paralelo": { ok: false, error: "las referencias no se parecen" } } };
+  assert.equal(seriesCaidas(brecha)[0].serie, "Brecha con el dólar paralelo");
 });
 
 test("el formulario de un dato a mano se valida antes de mandarlo", () => {

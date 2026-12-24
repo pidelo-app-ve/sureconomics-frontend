@@ -65,11 +65,20 @@ export const destinoDe = (i) => {
   return partes.join(" · ");
 };
 
+/** Cómo se llama en el panel cada serie que lleva una cuenta detrás; las demás salen con su código. */
+const NOMBRES_DE_SERIE = {
+  "brecha:paralelo": "Brecha con el dólar paralelo",
+  "inflacion_ve:mensual": "Inflación mensual de Venezuela",
+  "inflacion_ve:12m": "Inflación de Venezuela en 12 meses",
+  "eia_vs_12m:copr_ve": "Producción petrolera",
+  "fred_12m:CPIAUCNS": "Inflación de EE. UU. en 12 meses",
+};
+
 /** Cuántas series fallaron la última vez, con su nombre y lo que contestó la fuente. */
 export const seriesCaidas = (estado) =>
   Object.entries(estado?.series ?? {})
     .filter(([, s]) => s && s.ok === false)
-    .map(([serie, s]) => ({ serie, error: s.error || "no contestó" }));
+    .map(([serie, s]) => ({ serie: NOMBRES_DE_SERIE[serie] ?? serie, error: s.error || "no contestó" }));
 
 /** El formulario de cargar un dato a mano, vacío: el día en que se supo, hoy. */
 export const formularioDeDato = (hoy) => ({ valor: "", fecha_dato: "", fecha_publicacion: hoy, url: "", nota: "" });

@@ -235,6 +235,8 @@ export const ESTILOS_DE_FECHA = {
   diaMesLargo: { day: "numeric", month: "long" },
   /** `1 ago, 9:21` / `Aug 1, 9:21 AM`. */
   conHora: { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" },
+  /** `ago 2026` / `Aug 2026`: los ejes de las curvas. */
+  mesAnio: { month: "short", year: "numeric" },
   /** `9:21` / `9:21 AM`. */
   hora: { hour: "numeric", minute: "2-digit" },
 };

@@ -32,5 +32,6 @@ registrarZonas({
   monedas: zona(() => import("./es/monedas.json"), () => import("./en/monedas.json")),
   paginas: zona(() => import("./es/paginas.json"), () => import("./en/paginas.json")),
   resumen: zona(() => import("./es/resumen.json"), () => import("./en/resumen.json")),
+  termometro: zona(() => import("./es/termometro.json"), () => import("./en/termometro.json")),
   titulares: zona(() => import("./es/titulares.json"), () => import("./en/titulares.json")),
 });

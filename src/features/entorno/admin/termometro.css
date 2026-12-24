@@ -848,3 +848,15 @@
   .se-ent-tiempo__rango::-webkit-slider-thumb,
   .is-pendiente { transition: none; }
 }
+
+/* Si el lector lo ve, y el botón que lo cambia. */
+.se-ent-sitio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.se-ent-sitio p { margin: 0; }
+.se-ent-sitio__acciones { display: flex; align-items: center; gap: 1rem; }

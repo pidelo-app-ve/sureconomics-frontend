@@ -22,6 +22,7 @@ const delDia = (zona) => (p) => grabada(`entorno/${zona}${DIAS_GRABADOS.includes
 const abrir = async () => {
   servidor.contestar("GET", `${RAIZ}/resumen`, delDia("resumen"));
   servidor.contestar("GET", `${RAIZ}/tasa`, delDia("tasa"));
+  servidor.contestar("GET", `${RAIZ}/publico`, { success: true, data: { visible: false, por: null, cuando: null } });
   servidor.contestar("GET", `${RAIZ}/historia`, grabada("entorno/historia-areas.json"));
   servidor.contestar("GET", `${RAIZ}/tasa/historia`, grabada("entorno/tasa-historia.json"));
   servidor.contestar("GET", `${RAIZ}/metodologia`, grabada("entorno/metodologia.json"));

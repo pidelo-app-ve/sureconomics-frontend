@@ -29,6 +29,8 @@ test("la noticia que abre la portada con video lleva su ▶, y al pulsarlo suena
   ]) {
     servidor.contestar("GET", ruta, grabada(`${archivo}.json`));
   }
+  // El Termómetro, sin publicar: el resumen llega vacío y la portada no lo pinta.
+  servidor.contestar("GET", "/datos/termometro/resumen", { success: true });
   servidor.contestar("GET", "/datos/posts", piezas);
   // La franja de la LVBP baja tras la foto de la apertura: fuera de temporada, sin juegos.
   servidor.contestar("GET", "/datos/lvbp/hoy", { success: true, data: { dias: { hoy: [] } } });

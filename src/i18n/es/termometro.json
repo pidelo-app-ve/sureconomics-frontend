@@ -1,0 +1,75 @@
+{
+  "termometro": {
+    "fallo": "No se pudo cargar el Termómetro.",
+    "noDisponible": "El Termómetro no está disponible ahora",
+    "noDisponibleTexto": "Vuelva a intentarlo más tarde.",
+    "noExiste": "Esta página no existe",
+    "noExisteTexto": "Las seis áreas del Termómetro están en su página principal.",
+    "curva": {
+      "periodo": "Periodo de la curva",
+      "todo": "Desde 2019",
+      "anio": "Último año",
+      "etiqueta": "{que}: curva del {desde} al {hasta}. Use las flechas para leer cada semana."
+    },
+    "guia": {
+      "aquiTitulo": "Vuelva a ver esta guía",
+      "aquiTexto": "Este botón la repite cuando quiera.",
+      "portada": {
+        "inicioTitulo": "Qué hay en esta página",
+        "inicioTexto": "Cómo está Venezuela hoy para invertir, resumido en un número, y por qué está así.",
+        "reglaTitulo": "El número de hoy",
+        "reglaTexto": "Va de 0 a 100. Cuanto más llena está la barra, más favorable está el país. Debajo están los cinco niveles, con el de hoy en negrita.",
+        "fraseTitulo": "Lo que quiere decir",
+        "fraseTexto": "El número explicado en palabras, con el área que mejor está, la más débil y lo que cambió en una semana.",
+        "tasaTitulo": "La Tasa de Riesgo",
+        "tasaTexto": "Cuánto rendimiento de más pide quien invierte aquí frente a un país estable. Al revés que el Termómetro, aquí más alto es peor.",
+        "historiaTitulo": "La historia desde 2019",
+        "historiaTexto": "Pase el dedo o el ratón por la curva para leer cada semana.",
+        "historiaTramos": "Desde 2019 / Último año: cambia cuánto tiempo se ve.",
+        "historiaHitos": "Los círculos con número: los hechos que más movieron el Termómetro. La lista de abajo dice cuáles son.",
+        "areasTitulo": "Las seis áreas",
+        "areasTexto": "Cada una tiene su propio valor de 0 a 100. Pulse una para ver qué la mueve y sus últimas noticias.",
+        "empujaTitulo": "Qué mueve el número",
+        "empujaTexto": "Los asuntos que hoy más lo suben y los que más lo bajan, en orden de peso.",
+        "preguntasTitulo": "Preguntas frecuentes",
+        "preguntasTexto": "De dónde sale el número, cada cuánto cambia y para qué no sirve."
+      },
+      "area": {
+        "inicioTitulo": "Qué hay en esta página",
+        "inicioTexto": "Una de las seis áreas del Termómetro, por dentro.",
+        "reglaTitulo": "El valor del área",
+        "reglaTexto": "De 0 a 100, con la misma escala que el número general.",
+        "componentesTitulo": "De qué se compone",
+        "componentesTexto": "Las partes del área, cada una con su valor. Así se ve cuál la sostiene y cuál la frena.",
+        "historiaTitulo": "Su historia",
+        "historiaTexto": "Cómo ha cambiado esta área desde 2019. Pase el dedo o el ratón para leer cada semana.",
+        "asuntosTitulo": "Los asuntos que más pesan",
+        "asuntosTexto": "Los hechos que hoy más mueven el área y hacia dónde la llevan.",
+        "noticiasTitulo": "Las últimas noticias",
+        "noticiasTexto": "Las publicaciones más recientes que el Termómetro leyó en esta área. Cada enlace abre el medio que la publicó."
+      },
+      "tasa": {
+        "inicioTitulo": "Qué hay en esta página",
+        "inicioTexto": "Cuánto rendimiento de más exige invertir en Venezuela y de dónde sale esa cifra.",
+        "cifraTitulo": "La tasa de hoy",
+        "cifraTexto": "En puntos porcentuales. Más alta quiere decir más riesgo.",
+        "historiaTitulo": "Su historia",
+        "historiaTexto": "Cómo ha cambiado desde 2019. Pase el dedo o el ratón para leer cada semana.",
+        "lecturasTitulo": "De dónde sale",
+        "lecturasTexto": "Las lecturas que se combinan, con su valor y cuánto pesa hoy cada una."
+      },
+      "metodo": {
+        "inicioTitulo": "Qué hay en esta página",
+        "inicioTexto": "Cómo se llega al número, sin fórmulas.",
+        "pasosTitulo": "El cálculo, paso a paso",
+        "pasosTexto": "Desde que se lee una noticia hasta que cambia el número.",
+        "pesosTitulo": "Cuánto pesa cada cosa",
+        "pesosTexto": "Las seis áreas y las partes de cada una, con su peso.",
+        "nivelesTitulo": "Los cinco niveles",
+        "nivelesTexto": "Entre qué valores va cada uno.",
+        "limitesTitulo": "Lo que no dice",
+        "limitesTexto": "Conviene leerlo antes de usar el número para decidir algo."
+      }
+    }
+  }
+}

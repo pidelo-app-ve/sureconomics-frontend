@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { useId } from "react";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
 import { MODOS_DE_COMPARAR } from "../comparar";
-import { dentroDelPeriodo, diasDelPeriodo, fechaCorta, fechaLarga } from "../utils";
+import { dentroDelPeriodo, diasDelPeriodo, fechaCorta, fechaLarga, hitosQueCaben, rotulosDelPeriodo } from "../utils";
 import { IconoPausa, IconoReproducir } from "./Iconos";
 import { SelectorDeFecha } from "./SelectorDeFecha";
 
@@ -10,7 +10,7 @@ const en = (i, n) => `${n > 1 ? (i / (n - 1)) * 100 : 50}%`;
 
 /**
  * El deslizador de todo el periodo con «Reproducir»: arrastrarlo (o las flechas del
- * teclado) cambia el día al instante. Debajo, el primero de cada mes y una marca por hito;
+ * teclado) cambia el día al instante. Debajo, el primero de cada mes (o cada año) y una marca por hito;
  * con la comparación activa, la otra fecha y el tramo entre las dos.
  */
 const Deslizador = ({ tiempo, periodo, hitos }) => {
@@ -18,7 +18,6 @@ const Deslizador = ({ tiempo, periodo, hitos }) => {
   const n = dias.length;
   const i = Math.max(0, dias.indexOf(tiempo.vista));
   const j = tiempo.comparada ? dias.indexOf(tiempo.comparada) : -1;
-  const meses = dias.map((f, k) => ({ f, k })).filter(({ f, k }) => k === 0 || f.endsWith("-01"));
   return (
     <div className="se-ent-tiempo__pista" style={{ "--ent-pos": en(i, n) }}>
       {j >= 0 ? <span className="se-ent-tiempo__tramo" style={{ left: en(Math.min(i, j), n), width: `${(Math.abs(i - j) / Math.max(1, n - 1)) * 100}%` }} aria-hidden="true" /> : null}
@@ -38,13 +37,13 @@ const Deslizador = ({ tiempo, periodo, hitos }) => {
         }}
       />
       <div className="se-ent-tiempo__marcas" aria-hidden="true">
-        {(hitos ?? []).map((h) => {
+        {hitosQueCaben(hitos, periodo).map((h) => {
           const k = dias.indexOf(h.fecha);
           return k >= 0 ? <span key={`${h.fecha}|${h.asunto?.slug}`} className="se-ent-tiempo__hito" style={{ left: en(k, n) }} /> : null;
         })}
-        {meses.map(({ f, k }) => (
-          <span key={f} className="se-ent-tiempo__mes" style={{ left: en(k, n) }}>
-            {fechaCorta(f)}
+        {rotulosDelPeriodo(dias).map((m) => (
+          <span key={m.i} className="se-ent-tiempo__mes" style={{ left: en(m.i, n) }}>
+            {m.texto}
           </span>
         ))}
       </div>

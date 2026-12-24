@@ -17,6 +17,13 @@ export const PASOS_ENTORNO = [
       "tiempo, los dos números, las seis áreas, lo que cambió, la curva y la tasa por dentro.",
   },
   {
+    clave: "en-el-sitio",
+    titulo: "Si se ve en el sitio",
+    texto:
+      "Dice si los lectores ven el Termómetro: su módulo en la portada y sus páginas (/termometro). Solo un Admin puede " +
+      "publicarlo u ocultarlo.",
+  },
+  {
     clave: "tiempo",
     titulo: "Moverse por el tiempo",
     texto:
@@ -24,7 +31,7 @@ export const PASOS_ENTORNO = [
       "detalle (un área abierta, la tasa por dentro) llega en cuanto se suelta.",
     puntos: [
       "Reproducir: pasa por todos los días, del primero al último, para ver cómo se movió todo. Se para sola al final.",
-      "Las rayitas cobrizas bajo la barra: los días con un hito, un hecho grande.",
+      "Las rayitas cobrizas bajo la barra: los días con un hito, un hecho grande. Con años de historia, solo los mayores.",
       "Con el teclado: las flechas mueven un día; Inicio y Fin, al primero y al último.",
     ],
   },
@@ -135,7 +142,7 @@ export const PASOS_ENTORNO = [
     titulo: "La curva",
     puntos: [
       "Línea oscura: el número general día a día; la gris, de fondo, es la lectura propia.",
-      "Rombos: los hitos, los hechos más grandes. Debajo están en lista y cada uno abre su ficha.",
+      "Rombos: los hitos, los hechos más grandes. Si son muchos, se dibujan los mayores. Debajo están todos en lista y cada uno abre su ficha.",
       "Curva de: cambia a la curva de un área.",
       "Al tocar un punto: la página pasa a ese día.",
     ],
@@ -164,8 +171,7 @@ export const PASOS_ENTORNO = [
     clave: "aviso",
     titulo: "El aviso del pie",
     texto:
-      "Va en todas las páginas del termómetro: es una estimación y no una recomendación de inversión. Mientras sea " +
-      "vista previa, recuerda además que los datos son de prueba.",
+      "Va en todas las páginas del termómetro: es una estimación y no una recomendación de inversión.",
   },
   {
     clave: "guia",

@@ -1,0 +1,75 @@
+{
+  "termometro": {
+    "fallo": "The Thermometer could not be loaded.",
+    "noDisponible": "The Thermometer is not available right now",
+    "noDisponibleTexto": "Please try again later.",
+    "noExiste": "This page does not exist",
+    "noExisteTexto": "The six areas of the Thermometer are on its main page.",
+    "curva": {
+      "periodo": "Chart period",
+      "todo": "Since 2019",
+      "anio": "Last year",
+      "etiqueta": "{que}: chart from {desde} to {hasta}. Use the arrow keys to read each week."
+    },
+    "guia": {
+      "aquiTitulo": "See this guide again",
+      "aquiTexto": "This button repeats it whenever you want.",
+      "portada": {
+        "inicioTitulo": "What is on this page",
+        "inicioTexto": "How Venezuela stands today for investment, summed up in one number, and why.",
+        "reglaTitulo": "Today's number",
+        "reglaTexto": "It goes from 0 to 100. The fuller the bar, the more favorable the country. Below are the five levels, with today's in bold.",
+        "fraseTitulo": "What it means",
+        "fraseTexto": "The number in words, with the strongest area, the weakest one and what changed in a week.",
+        "tasaTitulo": "The Risk Rate",
+        "tasaTexto": "The extra return investors ask for here compared with a stable country. Unlike the Thermometer, higher is worse.",
+        "historiaTitulo": "The history since 2019",
+        "historiaTexto": "Move your finger or mouse along the line to read each week.",
+        "historiaTramos": "Since 2019 / Last year: changes how much time is shown.",
+        "historiaHitos": "The numbered circles: the events that moved the Thermometer most. The list below says which they are.",
+        "areasTitulo": "The six areas",
+        "areasTexto": "Each has its own value from 0 to 100. Select one to see what moves it and its latest news.",
+        "empujaTitulo": "What moves the number",
+        "empujaTexto": "The issues that push it up and down the most today, in order of weight.",
+        "preguntasTitulo": "Frequently asked questions",
+        "preguntasTexto": "Where the number comes from, how often it changes and what it is not for."
+      },
+      "area": {
+        "inicioTitulo": "What is on this page",
+        "inicioTexto": "One of the Thermometer's six areas, from the inside.",
+        "reglaTitulo": "The area's value",
+        "reglaTexto": "From 0 to 100, on the same scale as the overall number.",
+        "componentesTitulo": "What it is made of",
+        "componentesTexto": "The parts of the area, each with its value. They show which one holds it up and which one holds it back.",
+        "historiaTitulo": "Its history",
+        "historiaTexto": "How this area has changed since 2019. Move your finger or mouse to read each week.",
+        "asuntosTitulo": "The issues that weigh most",
+        "asuntosTexto": "The events that move the area most today, and in which direction.",
+        "noticiasTitulo": "The latest news",
+        "noticiasTexto": "The most recent stories the Thermometer read in this area. Each link opens the outlet that published it."
+      },
+      "tasa": {
+        "inicioTitulo": "What is on this page",
+        "inicioTexto": "The extra return that investing in Venezuela demands, and where that figure comes from.",
+        "cifraTitulo": "Today's rate",
+        "cifraTexto": "In percentage points. Higher means more risk.",
+        "historiaTitulo": "Its history",
+        "historiaTexto": "How it has changed since 2019. Move your finger or mouse to read each week.",
+        "lecturasTitulo": "Where it comes from",
+        "lecturasTexto": "The readings that are combined, with their value and how much each one weighs today."
+      },
+      "metodo": {
+        "inicioTitulo": "What is on this page",
+        "inicioTexto": "How the number is reached, without formulas.",
+        "pasosTitulo": "The calculation, step by step",
+        "pasosTexto": "From the moment a story is read until the number changes.",
+        "pesosTitulo": "How much each thing weighs",
+        "pesosTexto": "The six areas and the parts of each one, with their weight.",
+        "nivelesTitulo": "The five levels",
+        "nivelesTexto": "The values each one covers.",
+        "limitesTitulo": "What it does not say",
+        "limitesTexto": "Worth reading before using the number to decide anything."
+      }
+    }
+  }
+}

@@ -1,0 +1,248 @@
+/* Las páginas de /termometro: la hoja de un diario, con filetes en vez de cajas. */
+
+.se-termo__miga {
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+}
+
+.se-termo a { color: inherit; text-underline-offset: 3px; }
+.se-termo a:hover { color: var(--color-accent); }
+.se-termo a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.se-termo__titular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.se-termo__titular h1 {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.se-termo__entrada {
+  max-width: 60ch;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--color-slate);
+}
+
+.se-termo__fecha {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  padding-top: 6px;
+  border-top: 3px double var(--color-ink);
+  font-family: var(--titular);
+  font-style: italic;
+  font-size: 1rem;
+}
+
+.se-termo__espera { min-height: 80vh; }
+
+.se-termo__hoy {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.se-termo__frase {
+  max-width: 46ch;
+  margin: clamp(1.25rem, 2vw, 1.75rem) 0 0.75rem;
+  font-family: var(--titular);
+  font-size: clamp(1.3125rem, 1.1rem + 0.9vw, 1.75rem);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+
+.se-termo__hoy .se-termo__frase,
+.se-termo__cifra .se-termo__frase { margin-top: 0; }
+
+.se-termo__nota { font-size: 0.875rem; line-height: 1.45; color: var(--color-slate); }
+p.se-termo__nota { margin: 0 0 0.75rem; }
+
+.se-termo__tasa {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-ink);
+}
+
+.se-termo__tasa h2 { margin: 0; font-size: 1.375rem; }
+.se-termo__tasa > p:not(.se-termo__nota) { margin: 0.25rem 0; }
+.se-termo__tasa strong { font-family: var(--titular); font-size: 2.5rem; font-weight: 600; line-height: 1.1; }
+
+.se-termo__bloque {
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.se-termo__bloque h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.se-termo__bloque h3 { margin: 0 0 0.5rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.se-termo__texto { max-width: 65ch; margin: 1.25rem 0 0.75rem; line-height: 1.55; }
+
+.se-termo__dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.se-termo__dos--ancha { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.se-curva + .se-termo__dos { margin-top: 2rem; }
+
+/* —— Filas —— */
+
+.se-termo__filas,
+.se-termo__lista,
+.se-termo__hitos,
+.se-termo__pasos,
+.se-termo__pesos ul { margin: 0; padding: 0; list-style: none; }
+
+.se-termo__filas > li { border-top: 1px solid var(--color-hairline); }
+.se-termo__filas > li:first-child { border-top: 0; }
+
+.se-termo__fila {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1.1fr) minmax(8rem, 2fr) 4.5rem 8rem 11rem;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  padding: 0.9rem 0;
+}
+
+a.se-termo__fila { text-decoration: none; }
+a.se-termo__fila:hover .se-termo__fila-nombre { text-decoration: underline; }
+
+.se-termo__fila--componente { grid-template-columns: minmax(12rem, 1.6fr) minmax(8rem, 1.4fr) 4.5rem 8rem; }
+.se-termo__fila--lectura { grid-template-columns: minmax(0, 1fr) 7.5rem 4rem; }
+.se-termo__fila-valor small { font-family: var(--texto, inherit); font-size: 0.875rem; font-weight: 400; white-space: nowrap; color: var(--color-slate); }
+
+.se-termo__fila-nombre { font-family: var(--titular); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.se-termo__fila-nombre small { display: block; font-family: var(--se-font-ui); font-size: 0.875rem; font-weight: 400; line-height: 1.4; color: var(--color-slate); }
+.se-termo__fila-valor { font-family: var(--cifras); font-size: 1.125rem; font-weight: 600; text-align: right; }
+.se-termo__fila-banda { font-size: 0.9375rem; }
+.se-termo__fila-cambio { font-size: 0.8125rem; text-align: right; color: var(--color-slate); }
+
+.se-termo__cambio { font-family: var(--cifras); font-size: 0.875rem; font-weight: 600; }
+.se-termo__cambio--sube { color: var(--color-green); }
+.se-termo__cambio--baja { color: var(--color-red); }
+
+.se-termo__lista li { padding: 0.65rem 0; border-top: 1px solid var(--color-hairline); line-height: 1.4; }
+.se-termo__lista li:first-child { border-top: 0; }
+.se-termo__lista .se-termo__nota { display: block; }
+.se-termo__lista a { text-decoration: none; }
+.se-termo__lista a:hover { text-decoration: underline; }
+
+/* —— Los hitos, con el mismo número que en la curva —— */
+
+.se-termo__hitos { columns: 2; column-gap: 2.5rem; counter-reset: hito; }
+
+.se-termo__hitos li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 2.1rem;
+  break-inside: avoid;
+  counter-increment: hito;
+}
+
+.se-termo__hitos li::before {
+  content: counter(hito);
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+  font-family: var(--cifras);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.se-termo__hito-nombre { display: block; line-height: 1.35; }
+.se-termo__hito-dato { font-size: 0.8125rem; color: var(--color-slate); }
+
+.se-termo__cierres { width: 100%; border-collapse: collapse; }
+.se-termo__cierres caption { margin-bottom: 0.5rem; font-size: 1.0625rem; font-weight: 700; text-align: left; }
+.se-termo__cierres th, .se-termo__cierres td { padding: 0.45rem 0; border-top: 1px solid var(--color-hairline); text-align: right; }
+.se-termo__cierres thead th { border-top: 0; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; vertical-align: bottom; color: var(--color-slate); }
+.se-termo__cierres th:first-child { padding-right: 0.75rem; text-align: left; }
+.se-termo__cierres td { font-family: var(--cifras); font-size: 0.9375rem; }
+.se-termo__cierres tbody th { font-size: 0.9375rem; font-weight: 500; }
+
+.se-termo__preguntas { columns: 2; column-gap: clamp(2rem, 4vw, 4rem); }
+.se-termo__preguntas > div { margin-bottom: 1.5rem; break-inside: avoid; }
+.se-termo__preguntas p, .se-termo__pasos p { max-width: 65ch; margin: 0; line-height: 1.55; }
+
+/* —— La tasa y la metodología —— */
+
+.se-termo__cifra {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.se-termo__numero { margin: 0; font-family: var(--titular); font-size: clamp(4rem, 3rem + 5vw, 7rem); font-weight: 600; letter-spacing: -0.03em; line-height: 0.9; }
+.se-termo__numero span { display: block; margin-top: 0.75rem; font-family: var(--se-font-ui); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+
+.se-termo__pasos { counter-reset: paso; }
+.se-termo__pasos li { display: grid; grid-template-columns: 2.5rem minmax(0, 18rem) minmax(0, 1fr); gap: 0.25rem 1rem; padding: 1rem 0; border-top: 1px solid var(--color-hairline); counter-increment: paso; }
+.se-termo__pasos li:first-child { border-top: 0; }
+.se-termo__pasos li::before { content: counter(paso); font-family: var(--titular); font-size: 1.5rem; font-weight: 600; line-height: 1.1; }
+
+.se-termo__pesos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 3rem); }
+.se-termo__pesos h3, .se-termo__pesos li { display: flex; justify-content: space-between; gap: 1rem; }
+.se-termo__pesos li { padding: 0.4rem 0; border-top: 1px solid var(--color-hairline); font-size: 0.9375rem; line-height: 1.35; }
+.se-termo__pesos h3 span, .se-termo__pesos li span { flex-shrink: 0; font-family: var(--cifras); font-size: 0.875rem; }
+
+.se-termo__pie {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.se-termo__pie p { margin: 0; color: var(--color-slate); }
+
+@media (max-width: 899px) {
+  .se-termo__hoy,
+  .se-termo__dos,
+  .se-termo__dos--ancha,
+  .se-termo__cifra { grid-template-columns: minmax(0, 1fr); }
+  .se-termo__pesos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .se-termo__preguntas { columns: 1; }
+
+  /* En el teléfono cada fila son dos renglones: el nombre y la cifra; la regla y la banda. */
+  .se-termo__fila,
+  .se-termo__fila--componente { grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 1rem; }
+  .se-termo__fila .se-regla-chica { grid-row: 2; grid-column: 1 / -1; }
+  .se-termo__fila-banda { grid-row: 3; font-size: 0.875rem; }
+  .se-termo__fila-cambio { grid-row: 3; }
+  .se-termo__fila--lectura { grid-template-columns: minmax(0, 1fr) auto; }
+  .se-termo__fila--lectura .se-termo__fila-cambio { grid-row: 2; grid-column: 2; }
+}
+
+@media (max-width: 599px) {
+  .se-termo__hitos { columns: 1; }
+  .se-termo__pesos { grid-template-columns: minmax(0, 1fr); }
+  .se-termo__pasos li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .se-termo__pasos p { grid-column: 2; }
+}

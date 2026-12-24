@@ -11,6 +11,11 @@
  * al pintar, siempre a un decimal salvo que se diga otra cosa.
  */
 
+import { esNumero, marcasDeAnio } from "../curva.js";
+
+// La geometría de las curvas y `esNumero` los comparten el panel y las páginas públicas.
+export { MARGEN_DE_CURVA, ejeDe, esNumero, prepararCurva } from "../curva.js";
+
 /* ─── Números ──────────────────────────────────────────────────────────────── */
 
 const MENOS = "−";
@@ -24,7 +29,6 @@ const formato = (dec) => {
   return formatos.get(dec);
 };
 
-export const esNumero = (x) => typeof x === "number" && Number.isFinite(x);
 
 /** 43.54 → «43,5»; −0.2 → «−0,2» (con el signo menos de verdad); sin dato → «—». */
 export const numero = (x, dec = 1) => {
@@ -338,39 +342,6 @@ export const insumosDeLaTasa = (insumos) => {
 
 /* ─── Curvas ───────────────────────────────────────────────────────────────── */
 
-/** Un paso redondo para el eje (1, 2, 2,5 o 5 por una potencia de diez). */
-const pasoRedondo = (rango, cuantas) => {
-  const bruto = rango / cuantas;
-  const mag = 10 ** Math.floor(Math.log10(bruto));
-  const n = bruto / mag;
-  if (n <= 1) return mag;
-  if (n <= 2) return 2 * mag;
-  if (n <= 2.5) return 2.5 * mag;
-  return n <= 5 ? 5 * mag : 10 * mag;
-};
-
-/** El eje de unos valores: `{ min, max, marcas }` con topes y marcas redondos. Los `null` no cuentan. */
-export const ejeDe = (valores, { cuantas = 4, incluirCero = false } = {}) => {
-  const vs = valores.filter(esNumero);
-  if (!vs.length) return { min: 0, max: 1, marcas: [0, 1] };
-  let bajo = Math.min(...vs);
-  let alto = Math.max(...vs);
-  if (incluirCero) {
-    bajo = Math.min(bajo, 0);
-    alto = Math.max(alto, 0);
-  }
-  if (alto - bajo < 1e-9) {
-    bajo -= 1;
-    alto += 1;
-  }
-  const paso = pasoRedondo(alto - bajo, cuantas);
-  const min = Math.floor(bajo / paso) * paso;
-  const max = Math.ceil(alto / paso) * paso;
-  const marcas = [];
-  for (let k = 0; min + k * paso <= max + paso / 1e6; k += 1) marcas.push(Number((min + k * paso).toPrecision(12)));
-  return { min, max, marcas };
-};
-
 /**
  * Qué fechas se rotulan bajo la curva: el 1 y el 15 de cada mes; si son demasiadas
  * (más de `tope`), solo el 1, y si aún sobran, un mes de cada tantos.
@@ -384,50 +355,6 @@ export const marcasDeFecha = (fechas, tope = 7) => {
   let salto = Math.ceil(primeros.length / tope);
   if (salto > 1) salto = Math.ceil(primeros.length / Math.max(2, Math.floor((tope * 2) / 3)));
   return primeros.filter((_, k) => k % salto === 0).map(({ f, i }) => ({ i, texto: fechaCorta(f, salto > 1) }));
-};
-
-const r1 = (v) => Math.round(v * 10) / 10;
-
-/** Los tramos seguidos con dato de una serie (un `null` corta la línea). */
-const tramos = (valores) => {
-  const out = [];
-  let actual = [];
-  valores.forEach((v, i) => {
-    if (esNumero(v)) actual.push(i);
-    else if (actual.length) {
-      out.push(actual);
-      actual = [];
-    }
-  });
-  if (actual.length) out.push(actual);
-  return out;
-};
-
-export const MARGEN_DE_CURVA = { arriba: 12, derecha: 12, abajo: 26, izquierda: 40 };
-
-/**
- * Todo lo que hace falta para dibujar una curva en `ancho` × `alto` píxeles:
- * - `series`: `[{ clave, valores }]`, alineadas con `fechas`;
- * - `banda`: `{ bajo, alto }` (dos listas), un relleno entre dos líneas (el rango de la tasa).
- * Devuelve las escalas (`x`, `y`), el eje, los trazos SVG de cada serie, el relleno de la
- * banda y qué índice queda bajo un punto (`indiceEn`).
- */
-export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, margen = MARGEN_DE_CURVA, incluirCero = false }) => {
-  const todos = [...series.flatMap((s) => s.valores), ...(banda ? [...banda.bajo, ...banda.alto] : [])];
-  const eje = ejeDe(todos, { incluirCero });
-  const util = { ancho: Math.max(1, ancho - margen.izquierda - margen.derecha), alto: Math.max(1, alto - margen.arriba - margen.abajo) };
-  const n = fechas.length;
-  const x = (i) => margen.izquierda + (n > 1 ? (i / (n - 1)) * util.ancho : util.ancho / 2);
-  const y = (v) => margen.arriba + util.alto - ((v - eje.min) / (eje.max - eje.min)) * util.alto;
-  const punto = (i, v) => `${r1(x(i))},${r1(y(v))}`;
-  const trazo = (valores) => tramos(valores).map((t) => t.map((i, k) => `${k ? "L" : "M"}${punto(i, valores[i])}`).join("")).join("");
-  const relleno = banda
-    ? tramos(banda.bajo.map((v, i) => (esNumero(v) && esNumero(banda.alto[i]) ? v : null)))
-        .map((t) => `M${t.map((i) => punto(i, banda.alto[i])).join("L")}L${[...t].reverse().map((i) => punto(i, banda.bajo[i])).join("L")}Z`)
-        .join("")
-    : null;
-  const indiceEn = (px) => (n > 1 ? Math.min(n - 1, Math.max(0, Math.round(((px - margen.izquierda) / util.ancho) * (n - 1)))) : 0);
-  return { eje, x, y, util, margen, trazos: series.map((s) => ({ clave: s.clave, d: trazo(s.valores) })), relleno, indiceEn };
 };
 
 /**
@@ -446,6 +373,33 @@ export const franjasDelSemaforo = (semaforo, eje) =>
   tramosDelSemaforo(semaforo)
     .map((t) => ({ ...t, desde: Math.max(eje.min, t.desde), hasta: Math.min(eje.max, t.hasta) }))
     .filter((f) => f.hasta > f.desde);
+
+/** Hasta cuántos días con hito se marcan en un dibujo antes de que se pisen. */
+const HITOS_QUE_CABEN = 24;
+
+/**
+ * Los hitos que se marcan en la curva y en la barra del tiempo. Si son pocos, todos; con
+ * años de historia (cientos), los de más puntos que no se pisen entre sí. La lista de
+ * debajo de la curva los tiene todos.
+ */
+export const hitosQueCaben = (hitos, periodo, cuantos = HITOS_QUE_CABEN) => {
+  const todos = hitos ?? [];
+  if (!periodo || new Set(todos.map((h) => h.fecha)).size <= cuantos) return todos;
+  const dia = (f) => Date.parse(f) / 864e5;
+  const separacion = (dia(periodo.hasta) - dia(periodo.desde)) / (cuantos * 1.5);
+  const elegidos = [];
+  for (const h of [...todos].sort((a, b) => Math.abs(b.puntos ?? 0) - Math.abs(a.puntos ?? 0) || (a.fecha < b.fecha ? 1 : -1))) {
+    if (elegidos.length === cuantos) break;
+    if (elegidos.every((x) => Math.abs(dia(x.fecha) - dia(h.fecha)) >= separacion)) elegidos.push(h);
+  }
+  return elegidos.sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+};
+
+/** Los rótulos de la barra del tiempo: el primero de cada mes o, si el periodo pasa del año, cada año. */
+export const rotulosDelPeriodo = (dias) =>
+  dias.length > 400
+    ? marcasDeAnio(dias, 12)
+    : dias.map((f, i) => ({ f, i })).filter(({ f, i }) => i === 0 || f.endsWith("-01")).map(({ f, i }) => ({ i, texto: fechaCorta(f) }));
 
 /** Los hitos sobre la curva: dónde cae cada uno (un rombo por día aunque haya varios). */
 export const hitosEnCurva = (hitos, fechas, valores) => {

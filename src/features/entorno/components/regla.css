@@ -1,0 +1,107 @@
+/* El termómetro de /termometro y de la portada: una regla graduada, en tinta. */
+
+.se-regla {
+  container-type: inline-size;
+  position: relative;
+  padding-top: clamp(4.25rem, 3rem + 5vw, 6.75rem);
+}
+
+/* El número, sobre la punta de la columna. Los topes son para que no se salga por los
+   lados en un 3 o en un 98. */
+.se-regla__numero {
+  position: absolute;
+  top: 0;
+  left: clamp(1.3em, calc(var(--valor) * 1%), calc(100% - 1.3em));
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--titular);
+  font-size: clamp(3.5rem, 2.4rem + 4.6vw, 6rem);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.se-regla__tubo {
+  height: clamp(18px, 1.6vw, 24px);
+  padding: 3px 0;
+  border: 1px solid var(--color-ink);
+}
+
+.se-regla__columna {
+  display: block;
+  width: calc(var(--valor) * 1%);
+  height: 100%;
+  background: var(--color-ink);
+}
+
+/* Una marca cada 2 y una larga cada 10, como en un termómetro de pared. */
+.se-regla__graduacion {
+  height: 12px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) right 0 top 0 / 1px 100% no-repeat,
+    repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 10%) 0 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(to right, var(--color-slate) 0 1px, transparent 1px 2%) 0 0 / 100% 6px no-repeat;
+}
+
+.se-regla__decenas {
+  position: relative;
+  height: 1.4rem;
+  font-family: var(--cifras);
+  font-size: 0.75rem;
+  color: var(--color-slate);
+}
+
+.se-regla__decenas span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.se-regla__decenas span:first-child { transform: none; }
+.se-regla__decenas span:last-child { transform: translateX(-100%); }
+
+.se-regla__bandas {
+  display: flex;
+  margin-top: 4px;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--color-slate);
+}
+
+.se-regla__bandas span {
+  box-sizing: border-box;
+  padding: 6px 6px 0 0;
+  border-top: 1px solid var(--color-hairline-dark);
+}
+
+.se-regla__bandas span + span { padding-left: 6px; }
+
+.se-regla__bandas .se-regla__banda--hoy {
+  border-top: 3px solid var(--color-ink);
+  padding-top: 4px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+/* En una regla estrecha los cinco nombres se pisan: quedan el de hoy y los de los extremos
+   (sin el de al lado del de hoy). El lector de pantalla ya oye el nivel en la etiqueta. */
+@container (max-width: 520px) {
+  .se-regla__decenas span:nth-child(even) { display: none; }
+  .se-regla__bandas span { white-space: nowrap; }
+  .se-regla__bandas span:not(.se-regla__banda--hoy, :first-child, :last-child),
+  .se-regla__bandas .se-regla__banda--hoy + span { font-size: 0; }
+}
+
+.se-regla-chica {
+  display: block;
+  height: 9px;
+  border-bottom: 1px solid var(--color-ink);
+  background: repeating-linear-gradient(to right, var(--color-hairline-dark) 0 1px, transparent 1px 25%) 0 0 / 100% 100% no-repeat;
+}
+
+.se-regla-chica > span {
+  display: block;
+  width: calc(var(--valor) * 1%);
+  height: 100%;
+  background: var(--color-ink);
+}

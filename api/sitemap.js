@@ -18,6 +18,8 @@
  * cien veces no le pide cien listados a Render.
  */
 
+import { RUTA, SUBPAGINAS } from "../src/features/entorno/frases.js";
+
 const API =
   process.env.VITE_API_URL ||
   process.env.API_BASE_URL ||
@@ -140,10 +142,17 @@ const envolverUrlset = (filas) =>
  * revisada por un humano (`esInglesRevisado`); las automáticas sin revisar quedan fuera
  * para no inflar la cola de rastreo de Google con cientos de `hreflang` en `noindex`.
  */
-export const mapaCompleto = (piezas) => {
+export const mapaCompleto = (piezas, termometro = null) => {
   const filas = PAGINAS_FIJAS.map(
     (ruta) => `  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${alternativasBilingues(ruta)}</url>`
   );
+  // El Termómetro, solo si está publicado, y solo en español: en inglés va sin índice.
+  if (termometro) {
+    const lastmod = `<lastmod>${xml(termometro)}</lastmod>`;
+    for (const ruta of [RUTA, ...SUBPAGINAS.map((s) => `${RUTA}/${s}`)]) {
+      filas.push(`  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${lastmod}</url>`);
+    }
+  }
   for (const p of piezas) {
     const loc = urlDe(p);
     if (!loc) continue;
@@ -178,6 +187,16 @@ export const mapaEnIngles = (piezas) => {
   return envolverUrlset(filas);
 };
 
+/** Cuándo se calculó por última vez el Termómetro, o nulo si no está publicado (o no contesta). */
+export const fechaDelTermometro = async () => {
+  try {
+    const respuesta = await conDeadline(`${API}/termometro/resumen`, LIMITE_MS);
+    return respuesta.ok ? (await respuesta.json())?.data?.actualizado ?? null : null;
+  } catch {
+    return null;
+  }
+};
+
 /** El mapa de Google Noticias: solo lo de las últimas 48 horas. */
 export const mapaDeNoticias = (piezas, ahora = Date.now()) => {
   const recientes = piezas.filter((p) => {
@@ -207,8 +226,9 @@ export default async function handler(req, res) {
   const noticias = tipo === "noticias";
   const ingles = tipo === "en";
   let piezas;
+  let termometro;
   try {
-    piezas = await todasLasPiezas();
+    [piezas, termometro] = await Promise.all([todasLasPiezas(), noticias || ingles ? null : fechaDelTermometro()]);
   } catch {
     // Mejor «inténtalo luego» que un mapa a medias: uno incompleto le diría al buscador
     // que las piezas que faltan ya no existen.
@@ -225,6 +245,6 @@ export default async function handler(req, res) {
       ? "public, s-maxage=300, stale-while-revalidate=3600"
       : "public, s-maxage=1800, stale-while-revalidate=86400"
   );
-  const xmlSalida = noticias ? mapaDeNoticias(piezas) : ingles ? mapaEnIngles(piezas) : mapaCompleto(piezas);
+  const xmlSalida = noticias ? mapaDeNoticias(piezas) : ingles ? mapaEnIngles(piezas) : mapaCompleto(piezas, termometro);
   res.status(200).send(xmlSalida);
 }

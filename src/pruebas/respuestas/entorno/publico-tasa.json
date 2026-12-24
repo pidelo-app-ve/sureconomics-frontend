@@ -1,0 +1,143 @@
+{
+  "_origen": "GET /termometro/tasa, del ensayo con la historia 2019-2026 (24-dic-2026). La serie y las noticias, recortadas.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-24T13:17:07.534664+00:00",
+      "ajuste_entorno": -1.5873027030852391,
+      "ajuste_moneda": -0.975,
+      "base": 30.586363636363636,
+      "cambio_7d": 0.09475209453573541,
+      "fecha": "2026-12-24",
+      "lecturas": {
+        "financiamiento_local": null,
+        "fundamentos": 26.66,
+        "inversores": 23.77,
+        "mercado": 44.73
+      },
+      "metodo_version": "1.3",
+      "pesos_efectivos": {
+        "financiamiento_local": 0,
+        "fundamentos": 0.5454545454545455,
+        "inversores": 0.2045454545454545,
+        "mercado": 0.25
+      },
+      "rango": [
+        21.20769729691476,
+        42.16769729691476
+      ],
+      "rendimiento_minimo_usd": 37.27406093327839,
+      "serie": [
+        {
+          "fecha": "2019-01-03",
+          "maximo": 58.04,
+          "minimo": 58.04,
+          "valor": 58.04
+        },
+        {
+          "fecha": "2019-01-10",
+          "maximo": 58.48,
+          "minimo": 58.48,
+          "valor": 58.48
+        },
+        {
+          "fecha": "2019-01-17",
+          "maximo": 58.47,
+          "minimo": 58.47,
+          "valor": 58.47
+        },
+        {
+          "fecha": "2019-12-26",
+          "maximo": 130.03,
+          "minimo": 20.12,
+          "valor": 47.6
+        },
+        {
+          "fecha": "2020-12-31",
+          "maximo": 249.66,
+          "minimo": 16.03,
+          "valor": 74.48
+        },
+        {
+          "fecha": "2021-12-30",
+          "maximo": 319.09,
+          "minimo": 18.67,
+          "valor": 94.21
+        },
+        {
+          "fecha": "2022-12-29",
+          "maximo": 462.42,
+          "minimo": 24.11,
+          "valor": 134.0
+        },
+        {
+          "fecha": "2023-12-28",
+          "maximo": 360.83,
+          "minimo": 21.54,
+          "valor": 107.26
+        },
+        {
+          "fecha": "2024-12-26",
+          "maximo": 232.82,
+          "minimo": 26.32,
+          "valor": 78.13
+        },
+        {
+          "fecha": "2025-12-25",
+          "maximo": 167.09,
+          "minimo": 26.37,
+          "valor": 61.57
+        },
+        {
+          "fecha": "2026-11-05",
+          "maximo": 40.08,
+          "minimo": 19.12,
+          "valor": 25.94
+        },
+        {
+          "fecha": "2026-11-12",
+          "maximo": 40.12,
+          "minimo": 19.16,
+          "valor": 25.98
+        },
+        {
+          "fecha": "2026-11-19",
+          "maximo": 40.14,
+          "minimo": 19.18,
+          "valor": 25.99
+        },
+        {
+          "fecha": "2026-11-26",
+          "maximo": 40.22,
+          "minimo": 19.26,
+          "valor": 26.08
+        },
+        {
+          "fecha": "2026-12-03",
+          "maximo": 41.9,
+          "minimo": 20.94,
+          "valor": 27.75
+        },
+        {
+          "fecha": "2026-12-10",
+          "maximo": 41.98,
+          "minimo": 21.02,
+          "valor": 27.84
+        },
+        {
+          "fecha": "2026-12-17",
+          "maximo": 42.07,
+          "minimo": 21.11,
+          "valor": 27.93
+        },
+        {
+          "fecha": "2026-12-24",
+          "maximo": 42.17,
+          "minimo": 21.21,
+          "valor": 28.02
+        }
+      ],
+      "tasa": 28.024060933278395
+    },
+    "success": true
+  }
+}

@@ -74,3 +74,11 @@ export const pedirDatos = () => mandar("/datos/traer", "POST", {});
 
 /** Carga a mano una lectura de un indicador; si ya había una de esa fecha, la corrige. */
 export const cargarDato = (indicadorId, cuerpo) => mandar(`/datos/${encodeURIComponent(indicadorId)}/lecturas`, "POST", cuerpo);
+
+// —— Lo que ve el lector ——
+
+/** Si el Termómetro se ve en el sitio, y quién lo cambió por última vez. */
+export const getPublico = () => pedir("/publico");
+
+/** Lo enseña o lo esconde en el sitio (solo el Admin). Devuelve el estado nuevo. */
+export const cambiarPublico = (visible) => mandar("/publico", "PUT", { visible });

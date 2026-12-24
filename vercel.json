@@ -101,6 +101,14 @@
             "destination": "https://sureconomics-backend.onrender.com/juegos/clave/:que"
         },
         {
+            "source": "/datos/termometro/:que(resumen|historia|tasa|metodologia)",
+            "destination": "https://sureconomics-backend.onrender.com/termometro/:que"
+        },
+        {
+            "source": "/datos/termometro/areas/:area([a-z]+)",
+            "destination": "https://sureconomics-backend.onrender.com/termometro/areas/:area"
+        },
+        {
             "source": "/datos/equipo/fotos",
             "destination": "https://sureconomics-backend.onrender.com/equipo/fotos"
         },
@@ -177,6 +185,62 @@
             "destination": "/api/pieza?seccion=resumen&fecha=:fecha&edicion=:edicion"
         },
         {
+            "source": "/en/termometro/:pagina",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/en/termometro/:pagina",
+            "destination": "/api/termometro?pagina=:pagina&lang=en"
+        },
+        {
+            "source": "/en/termometro",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/en/termometro",
+            "destination": "/api/termometro?lang=en"
+        },
+        {
+            "source": "/termometro/:pagina",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/termometro/:pagina",
+            "destination": "/api/termometro?pagina=:pagina"
+        },
+        {
+            "source": "/termometro",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/termometro",
+            "destination": "/api/termometro"
+        },
+        {
             "source": "/sitemap.xml",
             "destination": "/api/sitemap"
         },
@@ -249,11 +313,11 @@
             "destination": "/app.html"
         },
         {
-            "source": "/((?:en/)?(?:entorno|el-analista|suscribirse|boletin/baja|quienes-somos|articulos|informes|audiovisual|explorar|educacion|educacion/pago/volver|anunciate|consultoria|contacto|cookies|juegos|pausa|clave|lvbp|monedas|ultima-hora|resumen|backoffice|cuenta|cuenta/(?:entrar|registro|verificar-email|solicitar-codigo|recuperar|perfil|lo-mio|marcadores|temas|envios|envios/nuevo))/?)",
+            "source": "/((?:en/)?(?:entorno|el-analista|suscribirse|boletin/baja|quienes-somos|articulos|informes|audiovisual|explorar|educacion|educacion/pago/volver|anunciate|consultoria|contacto|cookies|juegos|pausa|clave|lvbp|monedas|termometro|ultima-hora|resumen|backoffice|cuenta|cuenta/(?:entrar|registro|verificar-email|solicitar-codigo|recuperar|perfil|lo-mio|marcadores|temas|envios|envios/nuevo))/?)",
             "destination": "/app.html"
         },
         {
-            "source": "/((?!.*\\.[A-Za-z0-9]{1,8}$)(?:en/)?(?:(?:noticias|articulos|editorial|entrevistas|informes|podcast|articulo|categoria|educacion|resumen)/[^/]+|(?:educacion|resumen)/[^/]+/[^/]+|cuenta/envios/[^/]+(?:/editar)?)/?)",
+            "source": "/((?!.*\\.[A-Za-z0-9]{1,8}$)(?:en/)?(?:(?:noticias|articulos|editorial|entrevistas|informes|podcast|articulo|categoria|educacion|resumen|termometro)/[^/]+|(?:educacion|resumen)/[^/]+/[^/]+|cuenta/envios/[^/]+(?:/editar)?)/?)",
             "destination": "/app.html"
         },
         {

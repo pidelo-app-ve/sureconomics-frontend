@@ -1,0 +1,276 @@
+{
+  "_origen": "GET /termometro/areas/pol, del ensayo con la historia 2019-2026 (24-dic-2026). La serie y las noticias, recortadas.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-24T13:17:07.534664+00:00",
+      "area": {
+        "banda": "Favorable",
+        "color": "verde_claro",
+        "confianza": "alta",
+        "id": "POL",
+        "nombre": "Político",
+        "peso": 0.25,
+        "tendencia": {
+          "cambio_7d": -0.2551073843659637,
+          "flecha": "estable"
+        },
+        "valor": 62.53235706865927
+      },
+      "asuntos": [
+        {
+          "aporte": 3.4033636399268943,
+          "estado": "vigente",
+          "nombre": "Restablecimiento de relaciones con EE. UU.",
+          "slug": "restablecimiento-de-relaciones-con-ee-uu",
+          "ultima_fecha": "2026-09-23"
+        },
+        {
+          "aporte": 3.3607900001743767,
+          "estado": "vigente",
+          "nombre": "Regreso del Reino Unido a la representación con embajador",
+          "slug": "regreso-del-reino-unido-a-la-representacion-con-embajador",
+          "ultima_fecha": "2026-09-15"
+        },
+        {
+          "aporte": 3.087581339191732,
+          "estado": "vigente",
+          "nombre": "Licencia general de la OFAC al petróleo venezolano",
+          "slug": "licencia-general-de-la-ofac-al-petroleo-venezolano",
+          "ultima_fecha": "2026-09-28"
+        },
+        {
+          "aporte": -3.000380588095471,
+          "estado": "vigente",
+          "nombre": "Congelamiento de activos del gobierno de Maduro en EEUU",
+          "slug": "congelamiento-de-activos-del-gobierno-de-maduro-en-eeuu",
+          "ultima_fecha": "2020-08-21"
+        },
+        {
+          "aporte": 2.8702864035024485,
+          "estado": "vigente",
+          "nombre": "Restablecimiento de relaciones consulares con Israel",
+          "slug": "restablecimiento-de-relaciones-consulares-con-israel",
+          "ultima_fecha": "2026-08-11"
+        },
+        {
+          "aporte": 2.805825844944186,
+          "estado": "vigente",
+          "nombre": "Acuerdo de cooperación militar con EE. UU.",
+          "slug": "acuerdo-de-cooperacion-militar-con-ee-uu",
+          "ultima_fecha": "2026-11-18"
+        },
+        {
+          "aporte": 2.699755376697495,
+          "estado": "vigente",
+          "nombre": "Acuerdo petrolero entre EE. UU. y Venezuela de agosto de 2026",
+          "slug": "acuerdo-petrolero-entre-ee-uu-y-venezuela-de-agosto-de-2026",
+          "ultima_fecha": "2026-10-27"
+        },
+        {
+          "aporte": -2.674039134243271,
+          "estado": "vigente",
+          "nombre": "Ruptura con países latinoamericanos tras la elección",
+          "slug": "ruptura-con-paises-latinoamericanos-tras-la-eleccion",
+          "ultima_fecha": "2025-01-31"
+        },
+        {
+          "aporte": -2.556971039463736,
+          "estado": "vigente",
+          "nombre": "Cierre de la embajada y consulados de Venezuela en Ecuador",
+          "slug": "cierre-de-la-embajada-y-consulados-de-venezuela-en-ecuador",
+          "ultima_fecha": "2024-04-16"
+        },
+        {
+          "aporte": 2.476839558402892,
+          "estado": "vigente",
+          "nombre": "Licencia de EE. UU. para operar con el BCV y la banca pública",
+          "slug": "levantamiento-de-sanciones-al-bcv-y-a-la-banca-publica",
+          "ultima_fecha": "2026-04-15"
+        },
+        {
+          "aporte": 2.4707587579457115,
+          "estado": "vigente",
+          "nombre": "Plan con EE. UU. para reconstruir el sistema eléctrico",
+          "slug": "plan-con-ee-uu-para-reconstruir-el-sistema-electrico",
+          "ultima_fecha": "2026-09-02"
+        },
+        {
+          "aporte": 2.3847025078582913,
+          "estado": "vigente",
+          "nombre": "Licencia de la OFAC al oro venezolano",
+          "slug": "licencia-de-la-ofac-al-oro-venezolano",
+          "ultima_fecha": "2026-03-07"
+        }
+      ],
+      "componentes": [
+        {
+          "banda": "Neutral",
+          "id": "POL.estabilidad_del_gobierno",
+          "nombre": "Estabilidad del gobierno",
+          "peso": 0.3,
+          "que_mide": "Capacidad del gobierno de sostenerse y ejecutar: negociaciones, acuerdos, cambios de autoridades",
+          "valor": 53.92154437196855
+        },
+        {
+          "banda": "Muy favorable",
+          "id": "POL.relaciones_internacionales_y_s",
+          "nombre": "Relaciones internacionales y sanciones",
+          "peso": 0.3,
+          "que_mide": "Sanciones, licencias, relaciones diplomáticas",
+          "valor": 99.4069380660208
+        },
+        {
+          "banda": "Desfavorable",
+          "id": "POL.institucionalidad_y_calidad_de",
+          "nombre": "Institucionalidad y calidad democrática",
+          "peso": 0.25,
+          "que_mide": "Se mide con el índice propio de institucionalidad",
+          "valor": 37.2620213957737
+        },
+        {
+          "banda": "Neutral",
+          "id": "POL.conflicto_interno",
+          "nombre": "Conflicto interno",
+          "peso": 0.15,
+          "que_mide": "Protestas con demandas políticas y violencia política",
+          "valor": 48.12204658879364
+        }
+      ],
+      "fecha": "2026-12-24",
+      "metodo_version": "1.3",
+      "publicaciones": [
+        {
+          "fecha": "2026-11-30",
+          "fuente": "Crónica Uno",
+          "titulo": "Por riesgos en su salud presos militares de Ramo Verde cesan huelga de hambre",
+          "url": "https://cronica.uno/por-riesgos-en-su-salud-presos-militares-de-ramo-verde-cesan-huelga-de-hambre/"
+        },
+        {
+          "fecha": "2026-11-29",
+          "fuente": "Efecto Cocuyo",
+          "titulo": "María Corina Machado felicita a Feijóo y a Abascal por la victoria en las elecciones españolas",
+          "url": "https://efectococuyo.com/internacionales/maria-corina-machado-felicita-a-feijoo-y-a-abascal-por-la-victoria-en-las-elecciones-espanolas/"
+        },
+        {
+          "fecha": "2026-11-27",
+          "fuente": "La Patilla",
+          "titulo": "Un mes después del regreso de María Corina Machado, el tablero político de Venezuela no es el mismo",
+          "url": "https://lapatilla.com/2026/11/27/un-mes-despues-del-regreso-de-maria-corina-machado-el-tablero-politico-de-venezuela-no-es-el-mismo/"
+        },
+        {
+          "fecha": "2026-11-27",
+          "fuente": "El Estímulo",
+          "titulo": "La AN buscará derogar la Ley Simón Bolívar: «Cumplió su cometido»",
+          "url": "https://elestimulo.com/venezuela/2026-11-27/ley-simon-bolivar-asamblea/"
+        }
+      ],
+      "semaforo": [
+        {
+          "banda": "Crítico",
+          "color": "rojo",
+          "desde": 0,
+          "hasta": 29
+        },
+        {
+          "banda": "Desfavorable",
+          "color": "naranja",
+          "desde": 30,
+          "hasta": 44
+        },
+        {
+          "banda": "Neutral",
+          "color": "amarillo",
+          "desde": 45,
+          "hasta": 55
+        },
+        {
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "desde": 56,
+          "hasta": 70
+        },
+        {
+          "banda": "Muy favorable",
+          "color": "verde",
+          "desde": 71,
+          "hasta": 100
+        }
+      ],
+      "serie": [
+        {
+          "fecha": "2019-01-03",
+          "valor": 48.14
+        },
+        {
+          "fecha": "2019-01-10",
+          "valor": 36.79
+        },
+        {
+          "fecha": "2019-01-17",
+          "valor": 34.73
+        },
+        {
+          "fecha": "2019-12-26",
+          "valor": 23.53
+        },
+        {
+          "fecha": "2020-12-31",
+          "valor": 22.97
+        },
+        {
+          "fecha": "2021-12-30",
+          "valor": 27.11
+        },
+        {
+          "fecha": "2022-12-29",
+          "valor": 32.6
+        },
+        {
+          "fecha": "2023-12-28",
+          "valor": 58.21
+        },
+        {
+          "fecha": "2024-12-26",
+          "valor": 30.93
+        },
+        {
+          "fecha": "2025-12-25",
+          "valor": 27.17
+        },
+        {
+          "fecha": "2026-11-05",
+          "valor": 63.3
+        },
+        {
+          "fecha": "2026-11-12",
+          "valor": 63.02
+        },
+        {
+          "fecha": "2026-11-19",
+          "valor": 64.03
+        },
+        {
+          "fecha": "2026-11-26",
+          "valor": 63.68
+        },
+        {
+          "fecha": "2026-12-03",
+          "valor": 63.36
+        },
+        {
+          "fecha": "2026-12-10",
+          "valor": 63.06
+        },
+        {
+          "fecha": "2026-12-17",
+          "valor": 62.79
+        },
+        {
+          "fecha": "2026-12-24",
+          "valor": 62.53
+        }
+      ]
+    },
+    "success": true
+  }
+}

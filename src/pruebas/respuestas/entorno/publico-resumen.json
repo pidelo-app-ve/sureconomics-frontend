@@ -1,0 +1,294 @@
+{
+  "_origen": "GET /termometro/resumen, del ensayo con la historia 2019-2026 (24-dic-2026). La serie y las noticias, recortadas.",
+  "respuesta": {
+    "data": {
+      "actualizado": "2026-12-24T13:17:07.534664+00:00",
+      "ancla_riesgo_pais": {
+        "peso": 0.25,
+        "valor": 24.509890745465892
+      },
+      "areas": [
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 4.632701859443831,
+              "nombre": "Reestructuración de la deuda externa",
+              "slug": "reestructuracion-de-la-deuda-externa"
+            },
+            {
+              "aporte": 3.3030805965882646,
+              "nombre": "Reanudación de relaciones con el FMI y el Banco Mundial",
+              "slug": "reanudacion-de-relaciones-con-el-fmi-y-el-banco-mundial"
+            },
+            {
+              "aporte": 2.5002596030154267,
+              "nombre": "Mesas de cambio bancarias del BCV",
+              "slug": "mesas-de-cambio-bancarias-del-bcv"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "id": "ECO",
+          "nombre": "Económico",
+          "peso": 0.3,
+          "tendencia": {
+            "cambio_7d": -0.07133670440370565,
+            "flecha": "estable"
+          },
+          "valor": 66.03275605951579
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 3.4033636399268943,
+              "nombre": "Restablecimiento de relaciones con EE. UU.",
+              "slug": "restablecimiento-de-relaciones-con-ee-uu"
+            },
+            {
+              "aporte": 3.3607900001743767,
+              "nombre": "Regreso del Reino Unido a la representación con embajador",
+              "slug": "regreso-del-reino-unido-a-la-representacion-con-embajador"
+            },
+            {
+              "aporte": 3.087581339191732,
+              "nombre": "Licencia general de la OFAC al petróleo venezolano",
+              "slug": "licencia-general-de-la-ofac-al-petroleo-venezolano"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "id": "POL",
+          "nombre": "Político",
+          "peso": 0.25,
+          "tendencia": {
+            "cambio_7d": -0.2551073843659637,
+            "flecha": "estable"
+          },
+          "valor": 62.53235706865927
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 3.373036843841148,
+              "nombre": "Reforma de la Ley del Sistema y Servicio Eléctrico",
+              "slug": "reforma-de-la-ley-del-sistema-y-servicio-electrico"
+            },
+            {
+              "aporte": 3.0261058701364907,
+              "nombre": "Ley de Zonas Económicas Especiales",
+              "slug": "ley-de-zonas-economicas-especiales"
+            },
+            {
+              "aporte": 2.738942045284645,
+              "nombre": "Reforma de la Ley de Hidrocarburos",
+              "slug": "reforma-de-la-ley-de-hidrocarburos"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "id": "LEG",
+          "nombre": "Legal",
+          "peso": 0.2,
+          "tendencia": {
+            "cambio_7d": -0.03157474950302941,
+            "flecha": "estable"
+          },
+          "valor": 46.09861236664016
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": -0.650536122180851,
+              "nombre": "Terremotos del 24 de junio de 2026",
+              "slug": "terremotos-del-24-de-junio-de-2026"
+            },
+            {
+              "aporte": -0.45713012032667827,
+              "nombre": "Paro nacional de trabajadores",
+              "slug": "paro-nacional-de-trabajadores"
+            },
+            {
+              "aporte": -0.22856506016333913,
+              "nombre": "Racionamiento y ahorro eléctrico",
+              "slug": "racionamiento-y-ahorro-electrico"
+            }
+          ],
+          "banda": "Neutral",
+          "color": "amarillo",
+          "id": "SOC",
+          "nombre": "Social",
+          "peso": 0.15,
+          "tendencia": {
+            "cambio_7d": 0.18696341786702675,
+            "flecha": "estable"
+          },
+          "valor": 48.22345199870177
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": 2.395346522518703,
+              "nombre": "Culminación de la central hidroeléctrica Tocoma",
+              "slug": "culminacion-de-la-central-hidroelectrica-tocoma"
+            },
+            {
+              "aporte": 1.5001947419602546,
+              "nombre": "Eliminación de límites a transferencias dentro de un mismo banco",
+              "slug": "eliminacion-de-limites-a-transferencias-dentro-de-un-mismo-banco"
+            },
+            {
+              "aporte": 1.0472941228206267,
+              "nombre": "Desbloqueo de medios digitales",
+              "slug": "desbloqueo-de-medios-digitales"
+            }
+          ],
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "id": "TEC",
+          "nombre": "Tecnológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": -0.11105478754689102,
+            "flecha": "estable"
+          },
+          "valor": 57.793034135563346
+        },
+        {
+          "asuntos_principales": [
+            {
+              "aporte": -1.0420338509570723,
+              "nombre": "Incendio en la refinería de Amuay",
+              "slug": "incendio-en-la-refineria-de-amuay"
+            },
+            {
+              "aporte": -0.9758041832712765,
+              "nombre": "Terremotos del 24 de junio de 2026",
+              "slug": "terremotos-del-24-de-junio-de-2026"
+            },
+            {
+              "aporte": -0.9391334902312062,
+              "nombre": "Incendio en el Centro Operativo Bare de Petropiar",
+              "slug": "incendio-en-el-centro-operativo-bare-de-petropiar"
+            }
+          ],
+          "banda": "Desfavorable",
+          "color": "naranja",
+          "id": "ECL",
+          "nombre": "Ecológico",
+          "peso": 0.05,
+          "tendencia": {
+            "cambio_7d": 0.4669438230435148,
+            "flecha": "estable"
+          },
+          "valor": 44.43746166331696
+        }
+      ],
+      "empuja": {
+        "bajan": [
+          {
+            "area": "POL",
+            "nombre": "Ley contra el apoyo al bloqueo naval"
+          },
+          {
+            "area": "POL",
+            "nombre": "Congelamiento de activos del gobierno de Maduro en EEUU"
+          },
+          {
+            "area": "POL",
+            "nombre": "Ley contra las ONG"
+          },
+          {
+            "area": "POL",
+            "nombre": "Ley Simón Bolívar contra quienes apoyen sanciones"
+          },
+          {
+            "area": "POL",
+            "nombre": "Ruptura con países latinoamericanos tras la elección"
+          }
+        ],
+        "suben": [
+          {
+            "area": "POL",
+            "nombre": "Restablecimiento de relaciones con EE. UU."
+          },
+          {
+            "area": "POL",
+            "nombre": "Regreso del Reino Unido a la representación con embajador"
+          },
+          {
+            "area": "POL",
+            "nombre": "Licencia general de la OFAC al petróleo venezolano"
+          },
+          {
+            "area": "POL",
+            "nombre": "Restablecimiento de relaciones consulares con Israel"
+          },
+          {
+            "area": "POL",
+            "nombre": "Acuerdo de cooperación militar con EE. UU."
+          }
+        ]
+      },
+      "fecha": "2026-12-24",
+      "general": {
+        "banda": "Neutral",
+        "color": "amarillo",
+        "incertidumbre": 8.23810400410879,
+        "incertidumbre_nivel": "baja",
+        "tendencia": {
+          "cambio_7d": -0.034240382143750026,
+          "flecha": "estable"
+        },
+        "valor": 48.88323354743912
+      },
+      "lectura_propia": 57.007681148096864,
+      "metodo_version": "1.3",
+      "periodo": {
+        "desde": "2019-01-01",
+        "hasta": "2026-12-24"
+      },
+      "semaforo": [
+        {
+          "banda": "Crítico",
+          "color": "rojo",
+          "desde": 0,
+          "hasta": 29
+        },
+        {
+          "banda": "Desfavorable",
+          "color": "naranja",
+          "desde": 30,
+          "hasta": 44
+        },
+        {
+          "banda": "Neutral",
+          "color": "amarillo",
+          "desde": 45,
+          "hasta": 55
+        },
+        {
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "desde": 56,
+          "hasta": 70
+        },
+        {
+          "banda": "Muy favorable",
+          "color": "verde",
+          "desde": 71,
+          "hasta": 100
+        }
+      ],
+      "tasa": {
+        "cambio_7d": 0.09475209453573541,
+        "rango": [
+          21.20769729691476,
+          42.16769729691476
+        ],
+        "rendimiento_minimo_usd": 37.27406093327839,
+        "valor": 28.024060933278395
+      }
+    },
+    "success": true
+  }
+}

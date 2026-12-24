@@ -117,6 +117,12 @@ export const rutasPublicas = (lang) => [
             { path: "lvbp", lazy: pagina(() => import("./pages/Lvbp"), "Lvbp", { zonas: ["lvbp"], lang }) },
             // Las monedas de la región: cuánto vale un dólar en cada una, según su banco central.
             { path: "monedas", lazy: pagina(() => import("./features/monedas/Monedas"), "Monedas", { zonas: ["monedas"], lang }) },
+            // El Termómetro de Venezuela: el número de hoy, la tasa, cómo se calcula y una página
+            // por área. Llegan ya escritas en el HTML (`api/termometro.js`).
+            { path: "termometro", lazy: pagina(() => import("./features/entorno/pages/TermometroPortada"), "TermometroPortada", { zonas: ["termometro"], lang }) },
+            { path: "termometro/tasa-de-riesgo", lazy: pagina(() => import("./features/entorno/pages/TasaDeRiesgo"), "TasaDeRiesgo", { zonas: ["termometro"], lang }) },
+            { path: "termometro/metodologia", lazy: pagina(() => import("./features/entorno/pages/MetodologiaDelTermometro"), "MetodologiaDelTermometro", { zonas: ["termometro"], lang }) },
+            { path: "termometro/:area", lazy: pagina(() => import("./features/entorno/pages/AreaDelTermometro"), "AreaDelTermometro", { zonas: ["termometro"], lang }) },
             // Los titulares en caliente: título, resumen y su fuente, cada 10 minutos.
             { path: "ultima-hora", lazy: pagina(() => import("./features/titulares/UltimaHora"), "UltimaHora", { zonas: ["titulares"], lang }) },
             // El resumen diario, en tres ediciones: la última, las de un día o una (adonde

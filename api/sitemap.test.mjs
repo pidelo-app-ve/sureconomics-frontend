@@ -59,6 +59,8 @@ check("sitemap-en.xml incluye piezas con traducción revisada", mapaEn.includes(
 check("dentro de cada <url> solo etiquetas, sin texto suelto", !/<\/loc>[^<\s]/.test(completo) && !/<url>[^<\s]/.test(completo) && !/<\/loc>[^<\s]/.test(mapaEn));
 check("enIngles", enIngles("/") === "/en" && enIngles("/articulos?formato=noticias") === "/en/articulos?formato=noticias");
 
+check("sin publicar, el Termómetro no está en el mapa", !completo.includes("/termometro") && !mapaEn.includes("/termometro"));
+
 // 3. El de noticias: solo 48 horas, y escapado.
 const noticias = mapaDeNoticias(piezas, AHORA);
 check("noticias: solo las de 48 h", noticias.includes("pieza-1") && noticias.includes("pieza-2") && !noticias.includes("pieza-3"));
@@ -72,7 +74,9 @@ const conFetch = async (impl, fn) => {
   try { return await fn(); } finally { globalThis.fetch = previo; }
 };
 const pedidas = [];
+const TERMOMETRO = { ok: true, status: 200, json: async () => ({ data: { actualizado: "2026-12-24T13:17:07+00:00" } }) };
 await conFetch(async (url) => {
+  if (String(url).endsWith("/termometro/resumen")) return TERMOMETRO;
   pedidas.push(String(url));
   const n = Number(new URL(url).searchParams.get("page"));
   return { ok: true, status: 200, json: async () => ({ meta: { pages: 3 }, data: [pieza(n * 10, 1)] }) };
@@ -81,6 +85,10 @@ await conFetch(async (url) => {
   await handler({ query: {} }, res);
   check("pide las tres páginas", pedidas.length === 3, pedidas.map((u) => new URL(u).searchParams.get("page")).join(","));
   check("200 con XML", res.code === 200 && res.headers["Content-Type"].startsWith("application/xml"));
+  check("con el Termómetro publicado, sus nueve páginas en español y con su fecha",
+    (res.body.match(/\/termometro/g) ?? []).length === 9 &&
+      res.body.includes("<loc>https://www.sureconomics.com/termometro</loc><lastmod>2026-12-24T13:17:07+00:00</lastmod>") &&
+      res.body.includes("/termometro/tasa-de-riesgo<") && !res.body.includes("/en/termometro"));
   check("y las piezas de las tres", ["pieza-10", "pieza-20", "pieza-30"].every((s) => res.body.includes(s)));
   check("se cachea en el borde", /s-maxage=1800/.test(res.headers["Cache-Control"]));
   const resEn = respuestaFalsa();

@@ -53,6 +53,7 @@ const LECTURAS_PUBLICAS = [
   /^\/resumen\/(ultimo|\d{4}-\d{2}-\d{2}(\/[^/]+)?)$/,
   /^\/juegos\/clave\/[^/]+$/,
   /^\/equipo(\/fotos)?$/,
+  /^\/termometro\/(resumen|historia|tasa|metodologia|areas\/[a-z]+)$/,
 ];
 
 /**

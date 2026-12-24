@@ -4,7 +4,7 @@ import { ErrorState, LoadingState } from "../../../../ui";
 import { adminErrorMessage } from "../../../../lib/adminErrorMessage";
 import { ancla } from "../../../../lib/guias/guiaEntorno";
 import { useDecimales } from "../decimales";
-import { bandaDe, curvaDeHistoria, esNumero, fechaCorta, historiaDeUnArea, nombreDeTipo, numero } from "../utils";
+import { bandaDe, curvaDeHistoria, esNumero, fechaCorta, historiaDeUnArea, hitosQueCaben, nombreDeTipo, numero } from "../utils";
 import { BotonDeAsunto, LeyendaDeRelaciones, Relacion, TipoDeHecho } from "./BotonDeAsunto";
 import { Curva } from "./Curva";
 import { METODO } from "./Protagonistas";
@@ -63,6 +63,8 @@ export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, compara
   const nombreDe = (id) => areas.find((a) => a.id === id)?.nombre ?? id;
   const historia = curva ? historiaDeUnArea(pedido.datos, curva) : pedido.datos;
   const datos = historia ? curvaDeHistoria(historia) : null;
+  const periodo = datos?.fechas.length ? { desde: datos.fechas[0], hasta: datos.fechas[datos.fechas.length - 1] } : null;
+  const marcados = datos ? new Set(hitosQueCaben(historia.hitos, periodo).map((h) => h.fecha)) : null;
   const titulo = curva ? `Curva de ${nombreDe(curva)}` : "Curva del número general";
   const describir = (i) => {
     const valor = datos.series[datos.series.length - 1].valores[i];
@@ -109,7 +111,7 @@ export const Historia = ({ pedido, areas, curva, onCurva, metodo, fecha, compara
             fechas={datos.fechas}
             series={datos.series}
             franjas={semaforo}
-            hitos={datos.hitos}
+            hitos={datos.hitos.filter((h) => marcados.has(h.fecha))}
             fechaElegida={fecha}
             fechaComparada={comparada}
             onElegir={onFecha}

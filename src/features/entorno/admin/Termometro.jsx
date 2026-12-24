@@ -13,6 +13,7 @@ import { useTermometro } from "./useTermometro";
 import { Areas } from "./components/Areas";
 import { BarraDelTiempo } from "./components/BarraDelTiempo";
 import { DetalleDeArea } from "./components/DetalleDeArea";
+import { EnElSitio } from "./components/EnElSitio";
 import { FichaDeAsunto } from "./components/FichaDeAsunto";
 import { Herramientas } from "./components/Herramientas";
 import { Historia } from "./components/Historia";
@@ -24,8 +25,8 @@ import "./termometro-detalle.css";
 
 const TITULO = "Vista previa";
 const EXPLICA =
-  "El Termómetro de Venezuela y la Tasa de Riesgo tal como los calcula el sistema, día a día. Solo lo ve el equipo " +
-  "mientras se prepara para el público.";
+  "El Termómetro de Venezuela y la Tasa de Riesgo tal como los calcula el sistema, día a día, con todo el detalle que " +
+  "el lector no ve.";
 
 /** Al pie, en todos los casos (también cargando o sin datos). */
 const AvisoAlPie = () => (
@@ -33,8 +34,6 @@ const AvisoAlPie = () => (
     <p>
       <strong>Estimación con fines informativos. No constituye una recomendación de inversión.</strong>
     </p>
-    {/* Mientras la fase 1 trabaje con los hechos del kit; se quita cuando lleguen los datos de verdad. */}
-    <p>Vista previa con datos de prueba del prototipo (septiembre a noviembre de 2026), todavía sin verificar.</p>
   </footer>
 );
 
@@ -97,7 +96,7 @@ const ElDia = ({ t }) => {
 ElDia.propTypes = { t: PropTypes.object.isRequired };
 
 /** La página con datos: lo pide todo `useTermometro` y aquí solo se ordena. */
-const VistaDelTermometro = () => {
+const VistaDelTermometro = ({ esAdmin }) => {
   const t = useTermometro();
   const [decimales, setDecimales] = useState(1);
   const { resumen, metodo, periodo, tiempo, areas } = t;
@@ -119,6 +118,7 @@ const VistaDelTermometro = () => {
         <Arranque resumen={resumen} />
       ) : (
         <>
+          <EnElSitio esAdmin={esAdmin} />
           <BarraDelTiempo tiempo={tiempo} periodo={periodo} hitos={t.historia.datos?.hitos} />
           {fallido ? <DiaFallido resumen={resumen} fecha={tiempo.vista} onUltimo={irAlUltimo} /> : <ElDia t={t} />}
           <Historia
@@ -154,10 +154,12 @@ const VistaDelTermometro = () => {
   );
 };
 
+VistaDelTermometro.propTypes = { esAdmin: PropTypes.bool.isRequired };
+
 /**
  * «Vista previa» (grupo «Termómetro» del panel): el termómetro y la Tasa de Riesgo que calcula el backend
- * (`/admin/entorno/...`, fase 1 del `PLAN-TERMOMETRO.md`), para seguirlos antes de
- * hacerlos públicos. De arriba abajo: la barra del tiempo (deslizador, «Reproducir», fecha
+ * (`/admin/entorno/...`, fase 1 del `PLAN-TERMOMETRO.md`), para seguirlos por
+ * dentro. De arriba abajo: si se ve en el sitio, la barra del tiempo (deslizador, «Reproducir», fecha
  * y «Comparar con»), los dos números, las seis áreas con su mini curva (que se abren ahí
  * mismo), lo que cambió entre las dos fechas, la curva con sus hitos, la tasa por dentro y
  * el aviso; cada asunto abre su ficha.
@@ -170,7 +172,7 @@ export const Termometro = () => {
   return (
     <main role="main" className="se-ent">
       {esEditor(role) ? (
-        <VistaDelTermometro />
+        <VistaDelTermometro esAdmin={role === "admin"} />
       ) : (
         <>
           <CabeceraDePagina titulo={TITULO} explica={EXPLICA} guia={recorridoEntorno} />

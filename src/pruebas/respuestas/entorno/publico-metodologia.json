@@ -1,0 +1,247 @@
+{
+  "_origen": "GET /termometro/metodologia, del ensayo con la historia 2019-2026 (24-dic-2026). La serie y las noticias, recortadas.",
+  "respuesta": {
+    "data": {
+      "ancla_peso": 0.25,
+      "areas": [
+        {
+          "componentes": [
+            {
+              "nombre": "Precios",
+              "peso": 0.2,
+              "que_mide": "Inflación y costo de la canasta básica"
+            },
+            {
+              "nombre": "Tipo de cambio",
+              "peso": 0.2,
+              "que_mide": "Estabilidad del bolívar y distancia entre el dólar oficial y el paralelo"
+            },
+            {
+              "nombre": "Actividad y petróleo",
+              "peso": 0.25,
+              "que_mide": "Producción petrolera y actividad de las empresas"
+            },
+            {
+              "nombre": "Finanzas públicas y deuda",
+              "peso": 0.15,
+              "que_mide": "Deuda, impagos, reestructuración, riesgo país, recaudación"
+            },
+            {
+              "nombre": "Sistema financiero y crédito",
+              "peso": 0.1,
+              "que_mide": "Crédito bancario, encaje legal, mercado de valores"
+            },
+            {
+              "nombre": "Comercio exterior e inversión",
+              "peso": 0.1,
+              "que_mide": "Inversiones y divisas que llegan o se van, comercio con el exterior"
+            }
+          ],
+          "id": "ECO",
+          "nombre": "Económico",
+          "peso": 0.3
+        },
+        {
+          "componentes": [
+            {
+              "nombre": "Estabilidad del gobierno",
+              "peso": 0.3,
+              "que_mide": "Capacidad del gobierno de sostenerse y ejecutar: negociaciones, acuerdos, cambios de autoridades"
+            },
+            {
+              "nombre": "Relaciones internacionales y sanciones",
+              "peso": 0.3,
+              "que_mide": "Sanciones, licencias, relaciones diplomáticas"
+            },
+            {
+              "nombre": "Institucionalidad y calidad democrática",
+              "peso": 0.25,
+              "que_mide": "Se mide con el índice propio de institucionalidad"
+            },
+            {
+              "nombre": "Conflicto interno",
+              "peso": 0.15,
+              "que_mide": "Protestas con demandas políticas y violencia política"
+            }
+          ],
+          "id": "POL",
+          "nombre": "Político",
+          "peso": 0.25
+        },
+        {
+          "componentes": [
+            {
+              "nombre": "Seguridad jurídica y propiedad",
+              "peso": 0.35,
+              "que_mide": "Respeto a contratos y propiedad: sentencias, expropiaciones, fallos sobre activos"
+            },
+            {
+              "nombre": "Marco tributario",
+              "peso": 0.25,
+              "que_mide": "Impuestos nuevos o eliminados, fiscalizaciones"
+            },
+            {
+              "nombre": "Regulación de la actividad económica",
+              "peso": 0.25,
+              "que_mide": "Leyes y trámites para operar e invertir"
+            },
+            {
+              "nombre": "Normas laborales",
+              "peso": 0.15,
+              "que_mide": "Costo y rigidez de contratar"
+            }
+          ],
+          "id": "LEG",
+          "nombre": "Legal",
+          "peso": 0.2
+        },
+        {
+          "componentes": [
+            {
+              "nombre": "Servicios públicos",
+              "peso": 0.25,
+              "que_mide": "Electricidad, agua, combustible y gas. Incluye los datos de protestas por fallas de servicios del Observatorio Venezolano de Conflictividad Social"
+            },
+            {
+              "nombre": "Empleo e ingresos",
+              "peso": 0.15,
+              "que_mide": "Empleo, pobreza y salario. Para no repetir lo que ya mide el área Económica, aquí no entra la inflación: solo empleo, pobreza y medidas salariales"
+            },
+            {
+              "nombre": "Salud",
+              "peso": 0.12,
+              "que_mide": "Hospitales, medicinas y epidemias"
+            },
+            {
+              "nombre": "Seguridad ciudadana",
+              "peso": 0.12,
+              "que_mide": "Delito y violencia común"
+            },
+            {
+              "nombre": "Educación",
+              "peso": 0.1,
+              "que_mide": "Funcionamiento del sistema educativo: inicio de clases, paros, salarios docentes, deserción"
+            },
+            {
+              "nombre": "Migración",
+              "peso": 0.1,
+              "que_mide": "Salida y retorno de venezolanos"
+            },
+            {
+              "nombre": "Vivienda",
+              "peso": 0.08,
+              "que_mide": "Acceso a vivienda, reconstrucción, damnificados"
+            },
+            {
+              "nombre": "Conflictividad social",
+              "peso": 0.08,
+              "que_mide": "Protestas por servicios o salarios y huelgas, sin demanda política"
+            }
+          ],
+          "id": "SOC",
+          "nombre": "Social",
+          "peso": 0.15
+        },
+        {
+          "componentes": [
+            {
+              "nombre": "Conectividad y telecomunicaciones",
+              "peso": 0.3,
+              "que_mide": "Calidad y caídas de internet y telefonía"
+            },
+            {
+              "nombre": "Infraestructura",
+              "peso": 0.3,
+              "que_mide": "Capacidad instalada, pública y privada, para producir: uso de la capacidad industrial, plantas que abren o cierran, energía disponible para producir"
+            },
+            {
+              "nombre": "Pagos digitales y fintech",
+              "peso": 0.2,
+              "que_mide": "Medios de pago digitales y su regulación"
+            },
+            {
+              "nombre": "Libertad digital",
+              "peso": 0.2,
+              "que_mide": "Bloqueos y censura en internet"
+            }
+          ],
+          "id": "TEC",
+          "nombre": "Tecnológico",
+          "peso": 0.05
+        },
+        {
+          "componentes": [
+            {
+              "nombre": "Clima y desastres",
+              "peso": 0.4,
+              "que_mide": "Lluvias, sequías, sismos y desastres naturales"
+            },
+            {
+              "nombre": "Energía y ambiente",
+              "peso": 0.35,
+              "que_mide": "Derrames, quema de gas, incidentes en refinerías"
+            },
+            {
+              "nombre": "Minería y recursos",
+              "peso": 0.25,
+              "que_mide": "Minería ilegal y explotación de recursos naturales"
+            }
+          ],
+          "id": "ECL",
+          "nombre": "Ecológico",
+          "peso": 0.05
+        }
+      ],
+      "duraciones": {
+        "corta": {
+          "minimo": 0.0,
+          "vida_media_dias": 14
+        },
+        "larga": {
+          "minimo": 0.5,
+          "vida_media_dias": 180
+        },
+        "media": {
+          "minimo": 0.0,
+          "vida_media_dias": 60
+        }
+      },
+      "metodo_version": "1.3",
+      "semaforo": [
+        {
+          "banda": "Crítico",
+          "color": "rojo",
+          "desde": 0,
+          "hasta": 29
+        },
+        {
+          "banda": "Desfavorable",
+          "color": "naranja",
+          "desde": 30,
+          "hasta": 44
+        },
+        {
+          "banda": "Neutral",
+          "color": "amarillo",
+          "desde": 45,
+          "hasta": 55
+        },
+        {
+          "banda": "Favorable",
+          "color": "verde_claro",
+          "desde": 56,
+          "hasta": 70
+        },
+        {
+          "banda": "Muy favorable",
+          "color": "verde",
+          "desde": 71,
+          "hasta": 100
+        }
+      ],
+      "tendencia_dias": 7,
+      "vigente_desde": "2026-12-04"
+    },
+    "success": true
+  }
+}

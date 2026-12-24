@@ -1,3 +1,4 @@
+import PropTypes from "prop-types";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { useNavegar } from "../../components/Enlace";
@@ -23,6 +24,7 @@ import { CargarMas } from "../../components/comun/CargarMas";
 import { useMasLeidas } from "../../hooks/useMasLeidas";
 import { usePieces } from "../../hooks/usePieces";
 import { pedirCotizaciones } from "../monedas";
+import { TermometroEnPortada } from "../entorno";
 import { precargarTitulares } from "../titulares";
 import { useTaxonomy } from "../../hooks/useTaxonomy";
 import { trasLaFoto } from "../../lib/trasLaFoto";
@@ -138,6 +140,20 @@ const CONTINUACION = {
   podcast: (items) => <PodcastGrid items={items} />,
   alpunto: (items) => <AudiovisualGrid items={items} />,
 };
+
+/**
+ * Entre la primera plana y las noticias: la fila del anunciante y el Termómetro de
+ * Venezuela, producto de la casa. Con filtros, el Termómetro no sale: no es contenido que
+ * se filtre.
+ */
+const TrasLaApertura = ({ filtrada }) => (
+  <>
+    <FilaDeAnuncio espacio={ESPACIOS.PORTADA_APERTURA} />
+    {filtrada ? null : <TermometroEnPortada />}
+  </>
+);
+
+TrasLaApertura.propTypes = { filtrada: PropTypes.bool.isRequired };
 
 /** El hueco de cuyo ciclo salen los anuncios de las tandas de cada sección. */
 const espacioDeTanda = (formatoApi) =>
@@ -445,7 +461,7 @@ export const Home = () => {
 
       {/* El banner de debajo de la principal: lo primero que se ve al bajar, en el
           teléfono y en escritorio. Sin campaña, la fila no se pinta. */}
-      {cargando ? null : <FilaDeAnuncio espacio={ESPACIOS.PORTADA_APERTURA} />}
+      {cargando ? null : <TrasLaApertura filtrada={isFiltered} />}
 
       {/* Si no hay bloque de noticias, «En la calle», el béisbol y los juegos van aquí,
           bajo la primera plana; si lo hay, van detrás de él. Con filtros, «En la calle»

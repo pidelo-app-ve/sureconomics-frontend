@@ -30,6 +30,8 @@ test("con la lista que manda la API, la primera plana abre con la noticia más r
   ]) {
     servidor.contestar("GET", ruta, grabada(`${archivo}.json`));
   }
+  servidor.contestar("GET", "/datos/termometro/resumen", grabada("entorno/publico-resumen.json"));
+  servidor.contestar("GET", "/datos/lvbp/hoy", { success: true, data: { dias: { hoy: [] } } });
   pintar(createElement(Home), { ruta: "/", sitio: true });
 
   const masReciente = piezas.data.find((p) => p.format === "noticia").title;
@@ -41,5 +43,8 @@ test("con la lista que manda la API, la primera plana abre con la noticia más r
   assert.equal(pantalla.queryByText(traducir("es", "portada.inicio.noSePudoCargar")), null);
   assert.equal(pantalla.queryByText(traducir("es", "portada.inicio.cargando")), null);
   assert.deepEqual(servidor.a("/datos/posts").map((p) => p.consulta), [{ page: "1", limit: "100" }]);
+  // El Termómetro, publicado, sale bajo la primera plana y lleva a su página.
+  const termometro = (await pantalla.findByRole("heading", { name: "Termómetro de Venezuela" })).closest("section");
+  assert.ok(termometro.querySelector('a[href="/termometro"]'));
   assert.deepEqual(servidor.sinRespuesta, []);
 });

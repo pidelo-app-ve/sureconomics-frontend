@@ -294,6 +294,37 @@ console.log("Última hora, dentro del HTML");
   }
 }
 
+// —— 1c. El Termómetro, junto a la fecha ——
+console.log("el Termómetro, junto a la fecha");
+{
+  const RESUMEN = JSON.parse(readFileSync(new URL("../src/pruebas/respuestas/entorno/publico-resumen.json", import.meta.url), "utf8")).respuesta;
+  const con = (respuesta) => fetchCon({
+    api: async (url) =>
+      String(url) === "https://www.sureconomics.com/datos/termometro/resumen"
+        ? respuesta()
+        : { ok: true, status: 200, json: async () => ({ data: MUCHAS, meta: { total: MUCHAS.length, pages: 1 } }) },
+  });
+  const servir = (respuesta, query = {}) => conFetch(con(respuesta), async () => {
+    const res = respuestaFalsa();
+    await handler({ query }, res);
+    return res.body;
+  });
+  const si = await servir(() => ({ ok: true, status: 200, json: async () => RESUMEN }));
+  check("va en la fecha, encima de la foto", si.indexOf('class="se-plana__fecha"') < si.indexOf('class="se-franja"') && si.indexOf('class="se-franja"') < si.indexOf("se-plana__rejilla"));
+  check("con el número y su enlace, fuera del tabulador", /<a class="se-franja" href="\/termometro" tabindex="-1">[\s\S]*?48,9/.test(si));
+  check("y sus datos, para que React pinte la misma", bloque(si, "se-termometro-portada")?.lectura === "/termometro/resumen" && bloque(si, "se-termometro-portada").respuesta.data.general);
+  const en = await servir(() => ({ ok: true, status: 200, json: async () => RESUMEN }), { lang: "en" });
+  check("en inglés, en inglés", /href="\/en\/termometro"[\s\S]*?Venezuela Thermometer[\s\S]*?48\.9/.test(en));
+  for (const [nombre, respuesta] of [
+    ["sin publicar", () => ({ ok: true, status: 200, json: async () => ({ success: true }) })],
+    ["si no contesta", () => { throw new Error("timeout"); }],
+    ["si contesta 502", () => ({ ok: false, status: 502, json: async () => ({}) })],
+  ]) {
+    const no = await servir(respuesta);
+    check(`${nombre}: la portada sale igual, sin rastro de él`, bloque(no)?.respuesta && !/se-franja|se-termometro-portada/.test(no));
+  }
+}
+
 // —— 2. La API caída ——
 console.log("la API caída");
 for (const [nombre, api, motivo] of [

@@ -31,6 +31,7 @@ test("con la lista que manda la API, la primera plana abre con la noticia más r
     servidor.contestar("GET", ruta, grabada(`${archivo}.json`));
   }
   servidor.contestar("GET", "/datos/termometro/resumen", grabada("entorno/publico-resumen.json"));
+  servidor.contestar("GET", "/datos/termometro/historia", grabada("entorno/publico-historia.json"));
   servidor.contestar("GET", "/datos/lvbp/hoy", { success: true, data: { dias: { hoy: [] } } });
   pintar(createElement(Home), { ruta: "/", sitio: true });
 

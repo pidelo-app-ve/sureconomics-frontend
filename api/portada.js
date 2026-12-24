@@ -97,12 +97,15 @@ import { ANCHOS_DE_TARJETA, imagenAncho, imagenSrcSet, posicionDeFoco } from "..
 import { textoLlano as resumenDeTarjeta } from "../src/lib/textoLlano.js";
 import {
   ID_DE_LA_PORTADA,
+  ID_DEL_TERMOMETRO_EN_PORTADA,
   ID_DE_ULTIMA_HORA,
   LISTADO_DE_LA_PORTADA,
+  RESUMEN_DEL_TERMOMETRO,
   RUTA_DEL_QUIOSCO,
   VIGENCIA_EN_EL_HTML_MS,
   ultimaHoraDeLaPortada,
 } from "../src/api/quiosco.js";
+import { RUTA as RUTA_DEL_TERMOMETRO, datosDeFranja } from "../src/features/entorno/basico.js";
 import {
   FORMAT_NAME,
   IMAGEN_DE_MARCA,
@@ -128,8 +131,11 @@ import {
  */
 export const DATOS_URL = process.env.PORTADA_DATOS_URL || `${SITIO}${RUTA_DEL_QUIOSCO}${LISTADO_DE_LA_PORTADA}`;
 
-/** Y los de Última hora, en el idioma de la página, también del quiosco (ver `leerUltimaHora`). */
+/** Y los de Última hora, en el idioma de la página, también del quiosco (ver `leerDelQuiosco`). */
 export const ultimaHoraUrl = (idioma) => `${SITIO}${RUTA_DEL_QUIOSCO}${ultimaHoraDeLaPortada(idioma)}`;
+
+/** El resumen del Termómetro; vacío si no está publicado. */
+const TERMOMETRO_URL = `${SITIO}${RUTA_DEL_QUIOSCO}${RESUMEN_DEL_TERMOMETRO}`;
 
 /**
  * Lo más que puede durar la petición de Última hora; pasado esto se corta, para no dejarla
@@ -470,6 +476,31 @@ export const ultimaHoraEnHtml = ({ items = [], recientes = [], idioma = "es", ah
 };
 
 /**
+ * El Termómetro junto a la fecha, tal como lo pinta React (`FranjaDelTermometro`), o nada si
+ * no está publicado o no llegó a tiempo: va encima de la foto, y si solo lo pintara React la
+ * empujaría al montar. `resumen`, el de `/termometro/resumen`.
+ */
+export const franjaEnHtml = (resumen, idioma = "es") => {
+  const d = datosDeFranja(resumen, idioma);
+  if (!d) return "";
+  return [
+    `<a class="se-franja" href="${idioma === "en" ? "/en" : ""}${RUTA_DEL_TERMOMETRO}" tabindex="-1">`,
+    `<span class="se-franja__que"><span class="se-franja__nombre">${escapar(d.nombre)}</span>`,
+    `<span class="se-franja__entrada">${escapar(d.entrada)}</span></span>`,
+    `<span class="se-franja__numero">${escapar(d.numero)}</span>`,
+    `<span class="se-franja__escala"><span class="se-franja__nivel"><strong>${escapar(d.banda)}</strong>`,
+    d.cambio ? `<span>${escapar(d.cambio)}</span>` : "",
+    `</span><span class="se-franja__tubo" style="--valor:${d.valor}" aria-hidden="true"><span></span></span></span>`,
+    d.tasa
+      ? `<span class="se-franja__tasa"><span class="se-franja__tasa-nombre">${escapar(d.tasa.nombre)}</span>` +
+        `<span class="se-franja__tasa-numero">${escapar(d.tasa.numero)}</span>` +
+        `<span class="se-franja__tasa-puntos">${escapar(d.tasa.puntos)}</span></span>`
+      : "",
+    `</a>`,
+  ].join("");
+};
+
+/**
  * La apertura a la vista, antes de que llegue el JavaScript (plan del 23-nov-2026, A-0): la
  * foto, que es lo que Google mide como LCP en el teléfono, el titular y la entradilla, y
  * encima Última hora (que en el teléfono va antes que ella).
@@ -488,9 +519,9 @@ export const ultimaHoraEnHtml = ({ items = [], recientes = [], idioma = "es", ah
  *
  * Nada si la apertura no abre con foto (sin foto, o con un short): ahí React la pinta
  * como antes. `fila` es la de la API; `ultimaHora`, los titulares (`items`) y las filas
- * que no están arriba (`recientes`), para la columna.
+ * que no están arriba (`recientes`), para la columna; `termometro`, su resumen, o nulo.
  */
-export const aperturaEnHtml = (fila, { idioma = "es", ahora = Date.now(), ultimaHora = {} } = {}) => {
+export const aperturaEnHtml = (fila, { idioma = "es", ahora = Date.now(), ultimaHora = {}, termometro = null } = {}) => {
   const pieza = paraLaApertura(fila);
   const titular = titularDe(fila, idioma);
   if (!titular || !precargaDeLaApertura(pieza)) return "";
@@ -511,7 +542,9 @@ export const aperturaEnHtml = (fila, { idioma = "es", ahora = Date.now(), ultima
     `<div class="se-ticker se-ticker--hueco"></div>`,
     `<div class="se-header"><div class="se-container se-header__inner"></div></div>`,
     `<div class="se-contenido"><div class="se-blog se-portada"><div class="se-plana">`,
-    `<div class="se-container"><p class="se-plana__fecha"><time>${escapar(fechaDeEdicion(ahora, idioma))}</time></p></div>`,
+    `<div class="se-container se-plana__mancheta"><p class="se-plana__fecha"><time>${escapar(fechaDeEdicion(ahora, idioma))}</time></p>`,
+    franjaEnHtml(termometro, idioma),
+    `</div>`,
     `<div class="se-container se-plana__rejilla">`,
     ultimaHoraEnHtml({ ...ultimaHora, idioma, ahora }),
     `<div class="se-plana__centro"><div class="se-plana__principal">`,
@@ -613,18 +646,19 @@ const leerTitulares = async () => {
 };
 
 /**
- * Los titulares de Última hora (la respuesta entera del quiosco), o nulo si no llegaron a
- * tiempo o no traen la lista. Van al HTML para que la columna de Última hora salga con
+ * Una respuesta entera del quiosco, o nulo si no llegó a tiempo o no trae datos. Los
+ * titulares de Última hora van al HTML para que la columna de Última hora salga con
  * ellos desde el primer pintado: si llegaran después, la columna cambiaría de alto y, en el
  * teléfono, empujaría la apertura (medido: CLS de 0,021 con los datos dentro del HTML y los
  * titulares por detrás). Sin ellos, la página los pide al llegar, como antes.
+ * El resumen del Termómetro, por lo mismo: su franja va encima de la apertura.
  */
-const leerUltimaHora = async (idioma) => {
+const leerDelQuiosco = async (url) => {
   try {
-    const respuesta = await conDeadline(ultimaHoraUrl(idioma), LIMITE_ULTIMA_HORA_MS);
+    const respuesta = await conDeadline(url, LIMITE_ULTIMA_HORA_MS);
     if (!respuesta.ok) return null;
     const cuerpo = await respuesta.json();
-    return Array.isArray(cuerpo?.data?.items) ? cuerpo : null;
+    return cuerpo?.data ? cuerpo : null;
   } catch {
     return null;
   }
@@ -655,11 +689,12 @@ export const recientesDeLaPortada = (filas, plana) => {
  * La página entera a partir del shell y las filas (o sin filas). Separada del `handler`
  * para las pruebas. `respuesta`: lo que contestó el quiosco, entero, de donde salen las
  * filas; sin ella (o sin filas) la página no lleva bloques de datos y pide como siempre.
- * `ultimaHora`: la respuesta de los titulares de Última hora (`leerUltimaHora`), o nula.
+ * `ultimaHora`: la respuesta de los titulares de Última hora (`leerDelQuiosco`), o nula;
+ * `termometro`: la del resumen del Termómetro, o nula.
  */
 export const armarPortada = (
   shell,
-  { filas = [], respuesta = null, ultimaHora = null, idioma = "es", ahora = Date.now() } = {}
+  { filas = [], respuesta = null, ultimaHora = null, termometro = null, idioma = "es", ahora = Date.now() } = {}
 ) => {
   const t = TEXTOS[idioma];
   const url = idioma === "en" ? URL_EN : URL_ES;
@@ -720,12 +755,13 @@ export const armarPortada = (
     // La lista recortada (para buscadores y lectores de pantalla) y, a la vista, la apertura.
     html: todos.length
       ? portadaEnHtml({ plana: planaHtml, secciones: seccionesHtml, idioma }) +
-        (principal ? aperturaEnHtml(porId.get(plana.principal.id), { idioma, ahora, ultimaHora: columna }) : "")
+        (principal ? aperturaEnHtml(porId.get(plana.principal.id), { idioma, ahora, ultimaHora: columna, termometro: termometro?.data }) : "")
       : null,
     cola:
       respuesta && validas.length
         ? bloqueDeDatos(ID_DE_LA_PORTADA, LISTADO_DE_LA_PORTADA, respuesta, ahora) +
-          (ultimaHora ? bloqueDeDatos(ID_DE_ULTIMA_HORA, ultimaHoraDeLaPortada(idioma), ultimaHora, ahora) : "")
+          (Array.isArray(ultimaHora?.data?.items) ? bloqueDeDatos(ID_DE_ULTIMA_HORA, ultimaHoraDeLaPortada(idioma), ultimaHora, ahora) : "") +
+          (termometro?.data?.general ? bloqueDeDatos(ID_DEL_TERMOMETRO_EN_PORTADA, RESUMEN_DEL_TERMOMETRO, termometro, ahora) : "")
         : "",
   });
 };
@@ -758,9 +794,10 @@ export default async function handler(req, res) {
   const idioma = req.query?.lang === "en" ? "en" : "es";
   const rutaPropia = idioma === "en" ? "/en" : "/";
 
-  // Última hora se pide a la vez que la portada, pero no la retrasa más que
-  // `MARGEN_ULTIMA_HORA_MS` (ver abajo); si no llega, la página sale sin ella y la pide al llegar.
-  const pidiendoUltimaHora = leerUltimaHora(idioma);
+  // Última hora y el Termómetro se piden a la vez que la portada, pero no la retrasan más que
+  // `MARGEN_ULTIMA_HORA_MS`; lo que no llega, la página sale sin ello y lo pide al llegar.
+  const pidiendoUltimaHora = leerDelQuiosco(ultimaHoraUrl(idioma));
+  const pidiendoTermometro = leerDelQuiosco(TERMOMETRO_URL);
   const [{ shell, fuente }, datos] = await Promise.all([leerShell(), leerTitulares()]);
   res.setHeader("X-Shell", fuente);
 
@@ -794,8 +831,10 @@ export default async function handler(req, res) {
     return;
   }
 
-  const ultimaHora = await comoMucho(pidiendoUltimaHora, MARGEN_ULTIMA_HORA_MS);
+  const [ultimaHora, termometro] = await Promise.all(
+    [pidiendoUltimaHora, pidiendoTermometro].map((p) => comoMucho(p, MARGEN_ULTIMA_HORA_MS))
+  );
   res.setHeader("Cache-Control", CACHE_PORTADA);
   res.setHeader("X-Pieza-Meta", "portada");
-  res.status(200).send(armarPortada(shell, { filas: datos.filas, respuesta: datos.respuesta, ultimaHora, idioma }));
+  res.status(200).send(armarPortada(shell, { filas: datos.filas, respuesta: datos.respuesta, ultimaHora, termometro, idioma }));
 }

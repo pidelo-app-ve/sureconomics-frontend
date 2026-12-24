@@ -108,6 +108,15 @@ export const ultimaHoraDeLaPortada = (lang) => `/headlines?lang=${lang}&limit=40
 export const ID_DE_ULTIMA_HORA = "se-ultima-hora";
 
 /**
+ * El resumen del Termómetro, que la portada enseña junto a la fecha, encima de la foto:
+ * también viene en el HTML, para que la franja esté desde el primer pintado o no esté.
+ */
+export const RESUMEN_DEL_TERMOMETRO = "/termometro/resumen";
+
+/** Dónde viaja dentro del HTML de la portada. */
+export const ID_DEL_TERMOMETRO_EN_PORTADA = "se-termometro-portada";
+
+/**
  * Hasta cuándo es nuevo lo que trae el HTML. El borde guarda la portada medio minuto, y la
  * sigue sirviendo mientras la renueva hasta completar esto mismo (`CACHE_PORTADA`, en
  * `api/portada.js`, sale de aquí); pero si la función fallara, sirve la de antes hasta un día

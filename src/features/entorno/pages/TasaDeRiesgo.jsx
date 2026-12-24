@@ -1,12 +1,37 @@
+import PropTypes from "prop-types";
 import { BotonGuia, RecorridoVista } from "../../../components/recorrido/RecorridoVista";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { recorridoTermometroTasa } from "../../../lib/guias/guiaTermometro";
 import { CurvaPublica } from "../components/CurvaPublica";
 import { CierresDeAnio } from "../components/Filas";
 import { Marco } from "../components/Marco";
-import { LECTURAS_DE_TASA, ROTULOS, cifra, conSigno, fraseDeTasa, porciento } from "../frases";
+import { ROTULOS, cifra, conSigno, cuentaDeTasa, fraseDeTasa, titularDeTasa } from "../frases";
 
 const { ancla } = recorridoTermometroTasa;
+
+/** La tasa sumada a la vista: cada barra empieza donde acaba la anterior. */
+const CuentaDeTasa = ({ d }) => {
+  const { lang } = useIdioma();
+  const filas = cuentaDeTasa(d, lang);
+  const tope = Math.max(...filas.map((f) => f.hasta));
+  return (
+    <ul className="se-termo__filas se-termo__suma">
+      {filas.map((f) => (
+        <li key={f.clave} className={`se-termo__fila se-termo__fila--suma${f.clave === "total" ? " se-termo__fila--total" : ""}`}>
+          <span className="se-termo__fila-nombre">{f.nombre}{f.que ? <small>{f.que}</small> : null}</span>
+          <span
+            className={`se-termo__suma-barra${f.aporte === null ? " se-termo__suma-barra--nada" : f.aporte < 0 ? " se-termo__suma-barra--resta" : ""}`}
+            style={{ "--desde": f.desde / tope, "--hasta": f.hasta / tope }}
+            aria-hidden="true"
+          />
+          <span className="se-termo__suma-dato">{f.dato}</span>
+          <span className="se-termo__fila-valor">{f.aporte === null ? "" : f.clave === "total" ? cifra(f.aporte, lang) : conSigno(f.aporte, lang)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+};
+CuentaDeTasa.propTypes = { d: PropTypes.object.isRequired };
 
 /** `/termometro/tasa-de-riesgo`: la tasa de hoy, de qué lecturas sale y su curva. */
 export const TasaDeRiesgo = () => {
@@ -25,7 +50,8 @@ export const TasaDeRiesgo = () => {
             <div className="se-termo__cifra" {...ancla("cifra")}>
               <p className="se-termo__numero">{cifra(d.tasa, lang)} <span>{r.puntos}</span></p>
               <div>
-                <p className="se-termo__frase">{fraseDeTasa(d, lang)}</p>
+                <h2 className="se-termo__noticia">{titularDeTasa(d, lang)}</h2>
+                <p className="se-termo__bajada">{fraseDeTasa(d, lang)}</p>
                 <p className="se-termo__nota">{r.rango(cifra(d.rango[0], lang), cifra(d.rango[1], lang))}</p>
               </div>
             </div>
@@ -39,27 +65,7 @@ export const TasaDeRiesgo = () => {
             <section className="se-termo__bloque" {...ancla("lecturas")}>
               <h2>{r.lecturas}</h2>
               <p className="se-termo__texto">{r.lecturasTexto}</p>
-              <ul className="se-termo__filas">
-                {LECTURAS_DE_TASA.map((l) => {
-                  const hay = typeof d.lecturas[l.clave] === "number";
-                  return (
-                    <li key={l.clave} className="se-termo__fila se-termo__fila--lectura">
-                      <span className="se-termo__fila-nombre">{l[lang][0]}<small>{l[lang][1]}</small></span>
-                      <span className="se-termo__fila-valor">{hay ? cifra(d.lecturas[l.clave], lang) : <small>{r.sinLectura}</small>}</span>
-                      <span className="se-termo__fila-cambio">{hay ? porciento(d.pesos_efectivos[l.clave], lang) : ""}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="se-termo__texto">{r.ajustes}</p>
-              <ul className="se-termo__filas">
-                {[[r.ajusteEntorno, d.ajuste_entorno], [r.ajusteMoneda, d.ajuste_moneda]].map(([nombre, n]) => (
-                  <li key={nombre} className="se-termo__fila se-termo__fila--lectura">
-                    <span className="se-termo__fila-nombre">{nombre}</span>
-                    <span className="se-termo__fila-valor">{conSigno(n, lang)}</span>
-                  </li>
-                ))}
-              </ul>
+              <CuentaDeTasa d={d} />
             </section>
           </>
         )}

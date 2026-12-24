@@ -135,10 +135,32 @@
 /* —— Las cabeceras de columna: un filete de tinta y el nombre —— */
 /* La fecha de la edición: una línea en la serif, bajo la cabecera, sobre un filete
    doble como el de un diario. */
-.se-plana__fecha {
-  margin: 0 0 clamp(14px, 1.6vw, 22px);
-  padding-bottom: 8px;
+/* La fecha y, si está publicado, el Termómetro: uno sobre otro en el teléfono y en una
+   línea en ancho. El doble filete lo lleva una caja vacía, para que mida lo del texto. */
+.se-plana__mancheta {
+  display: grid;
+  row-gap: 10px;
+  margin-bottom: clamp(14px, 1.6vw, 22px);
+}
+
+.se-plana__mancheta::after {
+  content: "";
   border-bottom: 3px double var(--color-ink);
+  margin-top: -2px;
+}
+
+@media (min-width: 960px) {
+  .se-plana__mancheta {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(20px, 2.4vw, 40px);
+    align-items: center;
+  }
+
+  .se-plana__mancheta::after { grid-column: 1 / -1; }
+}
+
+.se-plana__fecha {
+  margin: 0;
   font-family: var(--titular);
   font-size: 0.9375rem;
   font-style: italic;

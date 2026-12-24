@@ -18,21 +18,22 @@
         "inicioTitulo": "Qué hay en esta página",
         "inicioTexto": "Cómo está Venezuela hoy para invertir, resumido en un número, y por qué está así.",
         "reglaTitulo": "El número de hoy",
-        "reglaTexto": "Va de 0 a 100. Cuanto más llena está la barra, más favorable está el país. Debajo están los cinco niveles, con el de hoy en negrita.",
+        "reglaTexto": "Va de 0 a 100. Cuanto más llena está la barra, más favorable está el país. Una marca señala cuánto marcaba hace un año, y debajo están los cinco niveles, con el de hoy en negrita.",
         "fraseTitulo": "Lo que quiere decir",
-        "fraseTexto": "El número explicado en palabras, con el área que mejor está, la más débil y lo que cambió en una semana.",
+        "fraseTexto": "El titular del día: dónde está el número frente a su propia historia, desde cuándo está en su nivel y cuánto cambió.",
         "tasaTitulo": "La Tasa de Riesgo",
         "tasaTexto": "Cuánto rendimiento de más pide quien invierte aquí frente a un país estable. Al revés que el Termómetro, aquí más alto es peor.",
         "historiaTitulo": "La historia desde 2019",
-        "historiaTexto": "Pase el dedo o el ratón por la curva para leer cada semana.",
+        "historiaTexto": "Toque la curva, o pase el ratón por ella, para leer cada semana. Las líneas de puntos dicen dónde empieza cada nivel.",
         "historiaTramos": "Desde 2019 / Último año: cambia cuánto tiempo se ve.",
-        "historiaHitos": "Los círculos con número: los hechos que más movieron el Termómetro. La lista de abajo dice cuáles son.",
+        "historiaHitos": "Los círculos con número: los hechos más importantes. Toque uno para ver cuál es, o búsquelo en la lista de abajo.",
         "areasTitulo": "Las seis áreas",
         "areasTexto": "Cada una tiene su propio valor de 0 a 100. Pulse una para ver qué la mueve y sus últimas noticias.",
         "empujaTitulo": "Qué mueve el número",
-        "empujaTexto": "Los asuntos que hoy más lo suben y los que más lo bajan, en orden de peso.",
+        "empujaTexto": "Los asuntos que hoy más lo suben y los que más lo bajan. Cuanto más larga la barra, más pesa.",
         "preguntasTitulo": "Preguntas frecuentes",
-        "preguntasTexto": "De dónde sale el número, cada cuánto cambia y para qué no sirve."
+        "preguntasTexto": "De dónde sale el número, cada cuánto cambia y para qué no sirve.",
+        "areasCuenta": "La cuenta de abajo: las seis áreas juntas y el riesgo país, con lo que pesa cada parte, dan el número de hoy."
       },
       "area": {
         "inicioTitulo": "Qué hay en esta página",
@@ -56,7 +57,7 @@
         "historiaTitulo": "Su historia",
         "historiaTexto": "Cómo ha cambiado desde 2019. Pase el dedo o el ratón para leer cada semana.",
         "lecturasTitulo": "De dónde sale",
-        "lecturasTexto": "Las lecturas que se combinan, con su valor y cuánto pesa hoy cada una."
+        "lecturasTexto": "Las lecturas que se combinan y los ajustes, sumados a la vista: cada barra empieza donde acaba la anterior."
       },
       "metodo": {
         "inicioTitulo": "Qué hay en esta página",

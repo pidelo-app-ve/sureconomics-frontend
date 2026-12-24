@@ -5,20 +5,30 @@ import "./regla.css";
 
 const DECENAS = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
+/** A menos de esto del número de hoy, la marca de hace un año quedaría debajo de él. */
+const CERCA = 10;
+
 /**
  * El termómetro, acostado: una regla graduada de 0 a 100 con la columna llena hasta el
- * valor y el número encima de la punta. Debajo, las bandas en su sitio.
+ * valor y el número encima de la punta. Debajo, las bandas en su sitio. Con `antes`, la
+ * marca de hace un año, y la columna sube (o baja) desde ella al llegar.
  */
-export const Regla = ({ valor, banda, semaforo }) => {
+export const Regla = ({ valor, banda, semaforo, antes }) => {
   const { lang } = useIdioma();
+  const conMarca = antes !== null && Math.abs(valor - antes) >= CERCA;
   return (
     <div
-      className="se-regla"
-      style={{ "--valor": valor }}
+      className={`se-regla${antes === null ? "" : " se-regla--llega"}`}
+      style={{ "--valor": valor, "--antes": antes ?? 0 }}
       role="img"
       aria-label={ROTULOS[lang].regla(cifra(valor, lang), nombreDeBanda(banda, lang))}
     >
       <p className="se-regla__numero">{cifra(valor, lang)}</p>
+      {conMarca ? (
+        <p className={`se-regla__antes se-regla__antes--${antes < valor ? "izquierda" : "derecha"}`}>
+          {ROTULOS[lang].haceUnAnio} <strong>{cifra(antes, lang)}</strong>
+        </p>
+      ) : null}
       <div className="se-regla__tubo">
         <span className="se-regla__columna" />
       </div>
@@ -43,13 +53,20 @@ Regla.propTypes = {
   valor: PropTypes.number.isRequired,
   banda: PropTypes.string.isRequired,
   semaforo: PropTypes.arrayOf(PropTypes.shape({ banda: PropTypes.string, desde: PropTypes.number, hasta: PropTypes.number })).isRequired,
+  antes: PropTypes.number,
 };
+Regla.defaultProps = { antes: null };
 
-/** La misma escala en una línea, para las filas: una raya de 0 a 100 llena hasta el valor. */
-export const ReglaChica = ({ valor }) => (
+/** La misma escala en una línea, para las filas: llena hasta el valor y con un corte donde
+ *  empieza cada nivel. */
+export const ReglaChica = ({ valor, semaforo }) => (
   <span className="se-regla-chica" style={{ "--valor": valor }} aria-hidden="true">
-    <span />
+    <span className="se-regla-chica__columna" />
+    {semaforo.slice(1).map((b) => <span key={b.desde} className="se-regla-chica__corte" style={{ left: `${b.desde}%` }} />)}
   </span>
 );
 
-ReglaChica.propTypes = { valor: PropTypes.number.isRequired };
+ReglaChica.propTypes = {
+  valor: PropTypes.number.isRequired,
+  semaforo: PropTypes.arrayOf(PropTypes.shape({ desde: PropTypes.number })).isRequired,
+};

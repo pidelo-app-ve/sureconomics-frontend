@@ -1,0 +1,141 @@
+/* La franja del Termómetro, junto a la fecha de la portada: donde un diario pone el tiempo.
+   Papel y tinta; el cobre, solo en la columna. Su alto no depende de los datos: la pinta
+   antes el HTML del servidor y React la releva en el mismo sitio. */
+
+.se-franja {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "que numero"
+    "escala escala"
+    "tasa tasa";
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 4px;
+  min-height: 44px;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.se-franja__que { grid-area: que; min-width: 0; }
+
+.se-franja__nombre {
+  display: block;
+  font-family: var(--titular);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.se-franja__entrada {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-slate);
+}
+
+.se-franja__numero {
+  grid-area: numero;
+  font-family: var(--titular);
+  font-size: 2.5rem;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.se-franja__escala {
+  grid-area: escala;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.se-franja__nivel {
+  display: flex;
+  flex: none;
+  gap: 0.6em;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-slate);
+}
+
+.se-franja__nivel strong { color: var(--color-ink); }
+
+/* La regla: el tubo lleno hasta el valor y una marca cada diez. */
+.se-franja__tubo {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 14px;
+  background:
+    repeating-linear-gradient(to right, var(--color-ink) 0 1px, transparent 1px 10%) 0 100% / 100% 5px no-repeat,
+    linear-gradient(var(--color-ink), var(--color-ink)) 100% 100% / 1px 5px no-repeat;
+}
+
+.se-franja__tubo > span {
+  display: block;
+  box-sizing: border-box;
+  height: 9px;
+  border: 1px solid var(--color-ink);
+  background: linear-gradient(var(--marca-rojo), var(--marca-rojo)) 0 0 / calc(var(--valor) * 1%) 100% no-repeat;
+}
+
+.se-franja__tasa {
+  grid-area: tasa;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: var(--color-slate);
+}
+
+.se-franja__tasa-numero {
+  margin: 0 0.35em;
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-ink);
+}
+
+.se-franja:hover .se-franja__nombre {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.se-franja:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* En ancho, una sola línea: nombre | número | nivel y regla | tasa. */
+@media (min-width: 960px) {
+  .se-franja {
+    grid-template-columns: auto auto minmax(160px, 1fr) auto;
+    grid-template-areas: "que numero escala tasa";
+    column-gap: clamp(16px, 1.8vw, 28px);
+  }
+
+  .se-franja__escala { flex-direction: column; align-items: stretch; gap: 2px; }
+  .se-franja__nivel { justify-content: space-between; }
+  .se-franja__tubo { flex: none; }
+
+  .se-franja__tasa {
+    padding-left: clamp(16px, 1.8vw, 28px);
+    border-left: 1px solid var(--color-hairline);
+  }
+
+  .se-franja__tasa-nombre { display: block; }
+
+  .se-franja__tasa-numero {
+    margin-left: 0;
+    font-family: var(--titular);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+}
+
+/* El sitio del módulo de más abajo mientras llega (`TermometroEnPortada`). Aquí porque esta
+   hoja ya está cargada cuando hace falta, y la suya no. */
+.se-termo-hueco { min-height: 1076px; }
+
+@media (min-width: 900px) {
+  .se-termo-hueco { min-height: 780px; }
+}

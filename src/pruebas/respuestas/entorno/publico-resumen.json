@@ -183,49 +183,86 @@
           "valor": 44.43746166331696
         }
       ],
+      "comparacion": {
+        "anio": {
+          "areas": {
+            "ECL": 49.3,
+            "ECO": 42.8,
+            "LEG": 36.89,
+            "POL": 26.78,
+            "SOC": 48.78,
+            "TEC": 54.66
+          },
+          "fecha": "2025-12-24",
+          "tasa": 61.6,
+          "valor": 32.99
+        },
+        "maximo": {
+          "fecha": "2026-11-14",
+          "valor": 49.08
+        },
+        "minimo": {
+          "fecha": "2020-12-18",
+          "valor": 29.73
+        },
+        "nivel": {
+          "desde": "2026-06-28",
+          "estrena": false
+        }
+      },
       "empuja": {
         "bajan": [
           {
             "area": "POL",
+            "fuerza": 0.957,
             "nombre": "Ley contra el apoyo al bloqueo naval"
           },
           {
             "area": "POL",
+            "fuerza": 0.882,
             "nombre": "Congelamiento de activos del gobierno de Maduro en EEUU"
           },
           {
-            "area": "POL",
-            "nombre": "Ley contra las ONG"
+            "area": "LEG",
+            "fuerza": 0.576,
+            "nombre": "Monopolio estatal del reciclaje"
           },
           {
-            "area": "POL",
-            "nombre": "Ley Simón Bolívar contra quienes apoyen sanciones"
+            "area": "LEG",
+            "fuerza": 0.401,
+            "nombre": "Fallo de EEUU a favor de Crystallex sobre activos de Citgo"
           },
           {
-            "area": "POL",
-            "nombre": "Ruptura con países latinoamericanos tras la elección"
+            "area": "ECO",
+            "fuerza": 0.282,
+            "nombre": "Orden de bajar precios a Farmatodo"
           }
         ],
         "suben": [
           {
             "area": "POL",
+            "fuerza": 1.0,
             "nombre": "Restablecimiento de relaciones con EE. UU."
           },
           {
             "area": "POL",
+            "fuerza": 0.987,
             "nombre": "Regreso del Reino Unido a la representación con embajador"
           },
           {
-            "area": "POL",
-            "nombre": "Licencia general de la OFAC al petróleo venezolano"
+            "area": "ECO",
+            "fuerza": 0.817,
+            "nombre": "Reestructuración de la deuda externa"
           },
           {
-            "area": "POL",
-            "nombre": "Restablecimiento de relaciones consulares con Israel"
+            "area": "LEG",
+            "fuerza": 0.661,
+            "nombre": "Reforma de la Ley del Sistema y Servicio Eléctrico"
           },
           {
-            "area": "POL",
-            "nombre": "Acuerdo de cooperación militar con EE. UU."
+            "area": "ECO",
+            "fuerza": 0.657,
+            "nombre": "Contrato de Cliper Group para reactivar el campo Pedernales"
           }
         ]
       },

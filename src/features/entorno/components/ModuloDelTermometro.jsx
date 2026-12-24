@@ -1,15 +1,20 @@
 import PropTypes from "prop-types";
 import { Enlace } from "../../../components/Enlace";
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
-import { ROTULOS, RUTA, RUTA_TASA, cifra, fechaDe, fraseDelDia, nombreDeArea, rutaDeArea } from "../frases";
+import { ROTULOS, RUTA, RUTA_TASA, bajadaDelDia, cifra, nombreDeArea, rutaDeArea, titularDelDia } from "../frases";
+import { CurvaPublica } from "./CurvaPublica";
 import { Regla, ReglaChica } from "./Regla";
 import "./moduloDelTermometro.css";
 
-/** El módulo de la portada: la regla de hoy, lo que quiere decir, la tasa y las seis áreas. */
-export const ModuloDelTermometro = ({ resumen }) => {
+/**
+ * El módulo de la portada: el titular del día, la curva desde 2019, las seis áreas y la
+ * tasa. El número ya va arriba, junto a la fecha; aquí, su historia. Sin la curva (si su
+ * lectura falló), la regla de hoy.
+ */
+export const ModuloDelTermometro = ({ resumen, historia }) => {
   const { lang } = useIdioma();
   const r = ROTULOS[lang];
-  const { general, tasa, areas, semaforo, fecha } = resumen;
+  const { general, tasa, areas, semaforo } = resumen;
   return (
     <section className="se-section se-format se-termo-modulo" aria-label={r.termometro}>
       <div className="se-container">
@@ -19,35 +24,38 @@ export const ModuloDelTermometro = ({ resumen }) => {
         </div>
         <div className="se-termo-modulo__cuerpo">
           <div>
-            <Regla valor={general.valor} banda={general.banda} semaforo={semaforo} />
-            <p className="se-termo-modulo__frase">{fraseDelDia(resumen, lang)}</p>
+            <h3 className="se-termo-modulo__noticia"><Enlace to={RUTA}>{titularDelDia(resumen, lang)}</Enlace></h3>
+            <p className="se-termo-modulo__bajada">{bajadaDelDia(resumen, lang)}</p>
+            {historia ? (
+              <CurvaPublica serie={historia.serie} etiqueta={r.termometro} semaforo={semaforo} />
+            ) : (
+              <Regla valor={general.valor} banda={general.banda} semaforo={semaforo} />
+            )}
           </div>
-          <div>
-            <ul className="se-termo-modulo__areas">
-              {areas.map((a) => (
-                <li key={a.id}>
-                  <Enlace to={rutaDeArea(a.id)}>
-                    <span>{nombreDeArea(a.id, lang)}</span>
-                    <ReglaChica valor={a.valor} />
-                    <span className="se-termo-modulo__valor">{cifra(a.valor, lang)}</span>
-                  </Enlace>
-                </li>
-              ))}
-              {tasa ? (
-                <li className="se-termo-modulo__tasa">
-                  <Enlace to={RUTA_TASA}>
-                    <span>{r.tasa}</span>
-                    <span className="se-termo-modulo__valor">{cifra(tasa.valor, lang)} {r.puntos}</span>
-                  </Enlace>
-                </li>
-              ) : null}
-            </ul>
-            <p className="se-termo-modulo__fecha"><time dateTime={fecha}>{fechaDe(fecha, lang)}</time></p>
-          </div>
+          <ul className="se-termo-modulo__areas">
+            {areas.map((a) => (
+              <li key={a.id}>
+                <Enlace to={rutaDeArea(a.id)}>
+                  <span>{nombreDeArea(a.id, lang)}</span>
+                  <ReglaChica valor={a.valor} semaforo={semaforo} />
+                  <span className="se-termo-modulo__valor">{cifra(a.valor, lang)}</span>
+                </Enlace>
+              </li>
+            ))}
+            {tasa ? (
+              <li className="se-termo-modulo__tasa">
+                <Enlace to={RUTA_TASA}>
+                  <span>{r.tasa}</span>
+                  <span className="se-termo-modulo__valor">{cifra(tasa.valor, lang)} {r.puntos}</span>
+                </Enlace>
+              </li>
+            ) : null}
+          </ul>
         </div>
       </div>
     </section>
   );
 };
 
-ModuloDelTermometro.propTypes = { resumen: PropTypes.object.isRequired };
+ModuloDelTermometro.propTypes = { resumen: PropTypes.object.isRequired, historia: PropTypes.object };
+ModuloDelTermometro.defaultProps = { historia: null };

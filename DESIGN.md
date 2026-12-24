@@ -181,7 +181,7 @@ Papel y tinta con un solo tono profundo de marca y un rojo cobrizo de acento; el
 - **Verde Cardin** (`verde-cardin`): el tono de la casa. Fondo plano de la cabecera, del bloque del boletín y del pie; texto de la firma de la editorial del día, del estado activo de la barra inferior, del hover de la pastilla de Última hora y de los enlaces «Ver todas» al pasar el ratón; anillo de foco del módulo plegable y de la barra inferior. Su velo al 8 % rellena la foto que aún no carga, y al 16 % es el color de selección de texto.
 
 ### Secondary
-- **Rojo Cattail** (`rojo-cattail`): el acento cobrizo de la marca. Relleno del botón primario (Registrarse, Únase al boletín), insignia PDF de los informes, hora de cada titular de Última hora y números grandes de «Lo más leído». **Rojo Cattail hondo** (`rojo-cattail-hondo`) es su hover.
+- **Rojo Cattail** (`rojo-cattail`): el acento cobrizo de la marca. Relleno del botón primario (Registrarse, Únase al boletín), insignia PDF de los informes, hora de cada titular de Última hora y números grandes de «Lo más leído». También es el líquido del Termómetro de Venezuela (regla, franja de la portada, icono de la cabecera y punto de hoy en la curva): solo para el número general, nunca para un área. **Rojo Cattail hondo** (`rojo-cattail-hondo`) es su hover.
 
 ### Tertiary
 - **Subida** (`subida`) y **Bajada** (`bajada`): variación positiva y negativa en la tabla de monedas y en la cinta de mercados; además, el punto vivo de Última hora usa la subida. Nunca rellenan superficies ni tiñen titulares.

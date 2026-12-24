@@ -1,28 +1,40 @@
 import { useEffect, useState } from "react";
+import { useIdioma } from "../../../i18n/ProveedorIdioma";
+import { cargarZonas } from "../../../i18n/motor";
 import { trasLaFoto } from "../../../lib/trasLaFoto";
-import { getResumen } from "../api";
+import { getHistoria } from "../api";
+import { pedirResumen, resumenYa } from "../resumenDePortada";
 
 /**
- * El Termómetro en la portada del sitio. Aquí solo se pregunta si está publicado: sus datos
- * esperan a la foto de la apertura y su código baja después, solo si hay qué enseñar. Va
- * debajo de la primera plana, así que al llegar no mueve lo que se está leyendo. Apagado en
- * el panel, o si algo falla, no se pinta nada.
+ * El módulo del Termómetro en la portada del sitio. Aquí solo se pregunta si está publicado:
+ * su historia y su código esperan a la foto de la apertura y bajan solo si hay qué enseñar.
+ * Si ya se sabe que lo hay (el resumen vino en el HTML), se le guarda el sitio mientras
+ * llega: sin eso, a quien ya estaba leyendo más abajo se le movía la página. Apagado en el
+ * panel, o si algo falla, no se pinta nada.
  */
 export const TermometroEnPortada = () => {
+  const { lang } = useIdioma();
   const [listo, setListo] = useState(null);
+  const [seEspera, setSeEspera] = useState(() => Boolean(resumenYa()));
   useEffect(() => {
     let vivo = true;
-    trasLaFoto()
-      .then(() => (vivo ? getResumen() : null))
-      .then(async (resumen) => {
-        if (!resumen) return;
-        const { ModuloDelTermometro } = await import("./ModuloDelTermometro");
-        if (vivo) setListo({ Modulo: ModuloDelTermometro, resumen });
-      })
-      .catch(() => {});
+    const cargar = async () => {
+      await trasLaFoto();
+      const resumen = vivo ? await pedirResumen() : null;
+      if (!resumen) return;
+      const [[{ ModuloDelTermometro }], historia] = await Promise.all([
+        Promise.all([import("./ModuloDelTermometro"), cargarZonas(lang, ["termometro"])]),
+        getHistoria().catch(() => null),
+      ]);
+      if (vivo) setListo({ Modulo: ModuloDelTermometro, resumen, historia });
+    };
+    cargar()
+      .catch(() => {})
+      .finally(() => vivo && setSeEspera(false));
     return () => {
       vivo = false;
     };
-  }, []);
-  return listo ? <listo.Modulo resumen={listo.resumen} /> : null;
+  }, [lang]);
+  if (listo) return <listo.Modulo resumen={listo.resumen} historia={listo.historia} />;
+  return seEspera ? <div className="se-termo-hueco" aria-hidden="true" /> : null;
 };

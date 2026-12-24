@@ -16,10 +16,13 @@ export const getResumen = async () => {
   return resumen?.general ? resumen : null;
 };
 
+/** La curva desde 2019, para el módulo de la portada. */
+export const getHistoria = () => pedir("historia");
+
 /** Lo que necesita cada página: `portada`, `tasa`, `metodologia` o el id de un área. */
 export const pedirPagina = async (pagina) => {
   if (pagina === "portada") {
-    const [resumen, historia] = await Promise.all([getResumen(), pedir("historia")]);
+    const [resumen, historia] = await Promise.all([getResumen(), getHistoria()]);
     // Se apagó entre una respuesta y la otra: como si no existiera, no una página a medias.
     if (!resumen) throw Object.assign(new Error("termometro-apagado"), { status: 404 });
     return { resumen, historia };

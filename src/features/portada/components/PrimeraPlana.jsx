@@ -23,6 +23,7 @@ import { fotoPrincipalLista, trasLaFoto } from "../../../lib/trasLaFoto";
 import { SIZES_PRINCIPAL } from "../../../lib/apertura";
 import { quitarPrecargas } from "../../../lib/precargarApertura";
 import { ESPACIOS, EspacioPublicitario } from "../../publicidad";
+import { FranjaDelTermometro } from "../../entorno";
 import "./primeraPlana.css";
 
 /**
@@ -209,11 +210,13 @@ export const PrimeraPlana = ({ principal, secundarias, fijada = false, editorial
       <h2 id="plana-titulo" className="se-sr-only">
         {fijada ? t("portada.apertura.apertura") : t("portada.apertura.loMasReciente")}
       </h2>
-      {/* La fecha de la edición, como la lleva un diario bajo la cabecera. */}
-      <div className="se-container">
+      {/* La fecha de la edición, como la lleva un diario bajo la cabecera, y a su lado el
+          Termómetro, donde el diario pone el tiempo. Lo mismo pinta `api/portada.js`. */}
+      <div className="se-container se-plana__mancheta">
         <p className="se-plana__fecha">
           <time dateTime={hoyIso}>{formatearFecha(hoyIso, "larga", lang, { weekday: "long" })}</time>
         </p>
+        <FranjaDelTermometro />
       </div>
       <div className="se-container se-plana__rejilla">
         <UltimaHoraColumna recientes={recientes} />

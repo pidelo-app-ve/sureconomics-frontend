@@ -9,8 +9,11 @@
  *
  * Ningún número del método va escrito: todos llegan del servidor. Sin React ni red.
  */
-import { formatearFecha, formatearNumero } from "../../i18n/motor.js";
+import { formatearFecha } from "../../i18n/motor.js";
+import { NOMBRE, RUTA, cambioDelAnio, cifra, conSigno, nombreDeBanda } from "./basico.js";
 import { esNumero } from "./curva.js";
+
+export { RUTA, cambioDelAnio, cifra, conSigno, nombreDeBanda };
 
 export const AREAS = [
   { id: "ECO", que: { es: "Los precios, el dólar, el petróleo, la deuda, el crédito y el comercio.", en: "Prices, the dollar, oil, debt, credit and trade." }, slug: "economico", es: "Económico", en: "Economic", enFrase: { es: "la economía", en: "the economy" }, titulo: { es: "Entorno económico de Venezuela hoy", en: "Venezuela's economic environment today" } },
@@ -21,7 +24,6 @@ export const AREAS = [
   { id: "ECL", que: { es: "Los derrames, los incendios, el clima y las normas ambientales.", en: "Spills, fires, the weather and environmental rules." }, slug: "ecologico", es: "Ecológico", en: "Environmental", enFrase: { es: "lo ambiental", en: "the natural environment" }, titulo: { es: "Entorno ecológico de Venezuela hoy", en: "Venezuela's natural environment today" } },
 ];
 
-export const RUTA = "/termometro";
 export const RUTA_TASA = `${RUTA}/tasa-de-riesgo`;
 export const RUTA_METODO = `${RUTA}/metodologia`;
 export const rutaDeArea = (id) => `${RUTA}/${areaPorId(id)?.slug ?? ""}`;
@@ -33,19 +35,7 @@ export const nombreDeArea = (id, lang = "es") => areaPorId(id)?.[lang] ?? id;
 /** Las subpáginas (lo que sigue a `/termometro/`), para las rutas y el mapa del sitio. */
 export const SUBPAGINAS = [...AREAS.map((a) => a.slug), "tasa-de-riesgo", "metodologia"];
 
-const BANDAS_EN = { Crítico: "Critical", Desfavorable: "Unfavorable", Neutral: "Neutral", Favorable: "Favorable", "Muy favorable": "Very favorable" };
-export const nombreDeBanda = (banda, lang = "es") => (lang === "en" ? BANDAS_EN[banda] ?? banda : banda) ?? "";
-
 /* —— Cifras y fechas —— */
-
-/** 48.94 → «48,9»; un cero no lleva signo y el menos es el de verdad. */
-export const cifra = (n, lang = "es", dec = 1) => {
-  if (!esNumero(n)) return "—";
-  const redondo = Number(n.toFixed(dec)) || 0;
-  return formatearNumero(redondo, lang, { minimumFractionDigits: dec, maximumFractionDigits: dec }).replace("-", "−");
-};
-
-export const conSigno = (n, lang = "es", dec = 1) => (esNumero(n) && Number(n.toFixed(dec)) > 0 ? `+${cifra(n, lang, dec)}` : cifra(n, lang, dec));
 
 /** Un peso en tanto por uno: 0.25 → «25 %». */
 export const porciento = (n, lang = "es") => (esNumero(n) ? `${cifra(n * 100, lang, 0)}${lang === "en" ? "" : "\u00a0"}%` : "—");
@@ -67,8 +57,11 @@ export const fraseDeTendencia = (tendencia, lang = "es") => {
   return lang === "en" ? `${palabra}: ${cambio} points in a week` : `${palabra}: ${cambio} puntos en una semana`;
 };
 
+/** Lo que menos pesa no se nombra como lo mejor ni lo peor del día: apenas mueve el número. */
+const PESO_PARA_NOMBRAR = 0.1;
+
 const extremos = (areas) => {
-  const orden = [...areas].filter((a) => esNumero(a.valor)).sort((a, b) => b.valor - a.valor);
+  const orden = areas.filter((a) => esNumero(a.valor) && !(a.peso < PESO_PARA_NOMBRAR)).sort((a, b) => b.valor - a.valor);
   return orden.length > 1 ? [orden[0], orden[orden.length - 1]] : null;
 };
 
@@ -87,6 +80,93 @@ export const fraseDelDia = (resumen, lang = "es") => {
   return pareja
     ? `${primera} Lo mejor parado es ${areaPorId(pareja[0].id).enFrase.es} (${cifra(pareja[0].valor)}); lo más débil, ${areaPorId(pareja[1].id).enFrase.es} (${cifra(pareja[1].valor)}).`
     : primera;
+};
+
+const mayuscula = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Si hoy está en su techo o en su suelo de toda la serie, o a menos de un punto; si no, "". */
+const frenteALaSerie = ({ general, comparacion, periodo }, lang) => {
+  if (!comparacion) return "";
+  const desde = periodo.desde.slice(0, 4);
+  const aTecho = comparacion.maximo.valor - general.valor;
+  const aSuelo = general.valor - comparacion.minimo.valor;
+  const [falta, punto] = aTecho <= aSuelo ? [aTecho, { es: "más alto", en: "highest" }] : [aSuelo, { es: "más bajo", en: "lowest" }];
+  if (falta >= 1) return "";
+  if (lang === "en") return `${falta < 0.05 ? "At" : "Near"} its ${punto.en} point since ${desde}`;
+  return `${falta < 0.05 ? "En" : "Cerca de"} su punto ${punto.es} desde ${desde}`;
+};
+
+const frenteAlAnio = (resumen, lang) => {
+  const d = cambioDelAnio(resumen);
+  if (d === null) return "";
+  const n = cifra(Math.abs(d), lang);
+  if (lang === "en") return Math.abs(d) < 0.5 ? "about the same as a year ago" : `${n} points ${d > 0 ? "higher" : "lower"} than a year ago`;
+  return Math.abs(d) < 0.5 ? "casi igual que hace un año" : `${n} puntos ${d > 0 ? "más" : "menos"} que hace un año`;
+};
+
+/** El titular del día, por reglas: dónde está frente a su historia y cuánto cambió en un año. */
+export const titularDelDia = (resumen, lang = "es") => {
+  const serie = frenteALaSerie(resumen, lang);
+  const anio = frenteAlAnio(resumen, lang);
+  if (serie && anio) return `${serie}: ${anio}`;
+  if (serie || anio) return mayuscula(serie || anio);
+  const banda = nombreDeBanda(resumen.general.banda, lang).toLowerCase();
+  return lang === "en" ? `A ${banda} environment for investment` : `Un entorno ${banda} para invertir`;
+};
+
+/** La bajada: el nivel, desde cuándo, y las dos puntas entre las áreas que pesan. */
+export const bajadaDelDia = (resumen, lang = "es") => {
+  const banda = nombreDeBanda(resumen.general.banda, lang).toLowerCase();
+  const nivel = resumen.comparacion?.nivel;
+  const pareja = extremos(resumen.areas);
+  if (lang === "en") {
+    const desde = nivel ? ` since ${fechaDe(nivel.desde, "en")}${nivel.estrena ? ", a level it had not reached before in the series" : ""}` : "";
+    const puntas = pareja ? ` The strongest area is ${areaPorId(pareja[0].id).enFrase.en} (${cifra(pareja[0].valor, "en")}); the weakest, ${areaPorId(pareja[1].id).enFrase.en} (${cifra(pareja[1].valor, "en")}).` : "";
+    return `The environment for investment has been ${banda}${desde}.${puntas}`;
+  }
+  const desde = nivel ? ` desde el ${fechaDe(nivel.desde)}${nivel.estrena ? ", un nivel que no había tocado antes en toda la serie" : ""}` : "";
+  const puntas = pareja ? ` Lo mejor parado es ${areaPorId(pareja[0].id).enFrase.es} (${cifra(pareja[0].valor)}); lo más débil, ${areaPorId(pareja[1].id).enFrase.es} (${cifra(pareja[1].valor)}).` : "";
+  return `El entorno para invertir es ${banda}${desde}.${puntas}`;
+};
+
+/** Los cambios que van junto al número: `[[rótulo, cambio]]`. */
+export const cambiosDelDia = (resumen, lang = "es") => {
+  const r = ROTULOS[lang];
+  const minimo = resumen.comparacion?.minimo;
+  return [
+    [r.enUnaSemana, resumen.general.tendencia?.cambio_7d],
+    [r.enUnAnio, cambioDelAnio(resumen)],
+    minimo ? [r.desdeElMinimo(minimo.fecha.slice(0, 4)), resumen.general.valor - minimo.valor] : [],
+  ].filter(([, n]) => esNumero(n));
+};
+
+/** El nivel de un valor, como lo pone el servidor: por su redondeo a entero. */
+export const bandaDe = (valor, semaforo) => {
+  const v = Math.round(valor);
+  return semaforo.find((b) => b.desde <= v && v <= b.hasta)?.banda ?? "";
+};
+
+/** La cuenta que cierra las áreas: juntas, el riesgo país y el total, con lo que pesa cada parte. */
+export const cuentaDelTotal = (resumen, lang = "es") => {
+  const { ancla_riesgo_pais: ancla, lectura_propia: propia, general, semaforo } = resumen;
+  if (!esNumero(ancla?.valor) || !esNumero(propia)) return [];
+  const r = ROTULOS[lang];
+  const fila = (clave, nombre, nota, valor) => ({ clave, nombre, nota, valor, banda: bandaDe(valor, semaforo) });
+  return [
+    fila("areas", r.juntas, r.pesan(porciento(1 - ancla.peso, lang)), propia),
+    fila("riesgo", r.riesgoPais, `${r.riesgoPaisQue} ${r.pesa(porciento(ancla.peso, lang))}`, ancla.valor),
+    fila("total", NOMBRE[lang], r.sumaDeLasDos, general.valor),
+  ];
+};
+
+/** Lo que sostiene un área y lo que la frena: su componente más alto y el más bajo. */
+export const contrasteDeArea = (datos, lang = "es") => {
+  const orden = datos.componentes.filter((c) => esNumero(c.valor)).sort((a, b) => b.valor - a.valor);
+  if (orden.length < 2) return "";
+  const [alto, bajo] = [orden[0], orden[orden.length - 1]];
+  return lang === "en"
+    ? `What holds it up most: ${alto.nombre} (${cifra(alto.valor, "en")}). What holds it back most: ${bajo.nombre} (${cifra(bajo.valor, "en")}).`
+    : `Lo que más la sostiene: ${alto.nombre} (${cifra(alto.valor)}). Lo que más la frena: ${bajo.nombre} (${cifra(bajo.valor)}).`;
 };
 
 export const fraseDeArea = (datos, lang = "es") => {
@@ -111,11 +191,18 @@ export const cierresPorAnio = (serie) => {
   return [...porAnio].map(([anio, p]) => ({ anio, ...p })).reverse();
 };
 
-/** Dónde cae cada hito en la serie semanal (el primer punto desde su fecha), con su número. */
+/** Cuántas semanas después de un hecho se mira cómo quedó el número. */
+const SEMANAS_DESPUES = 8;
+
+/**
+ * Dónde cae cada hito en la serie semanal (el primer punto desde su fecha), con su número y
+ * lo que marcaba la semana anterior y ocho semanas después (nulo si la serie no llega).
+ */
 export const hitosEnSerie = (hitos, serie) =>
   hitos.map((h, k) => {
-    const i = serie.findIndex((p) => p.fecha >= h.fecha);
-    return { ...h, n: k + 1, i: i === -1 ? serie.length - 1 : i };
+    const donde = serie.findIndex((p) => p.fecha >= h.fecha);
+    const i = donde === -1 ? serie.length - 1 : donde;
+    return { ...h, n: k + 1, i, antes: serie[i - 1]?.valor ?? null, despues: serie[i + SEMANAS_DESPUES]?.valor ?? null };
   });
 
 /** Los tramos del semáforo sin huecos: cada banda llega hasta donde empieza la siguiente. */
@@ -129,6 +216,45 @@ export const LECTURAS_DE_TASA = [
   { clave: "financiamiento_local", es: ["Financiamiento local", "Lo que pagan las empresas que se financian en dólares dentro del país."], en: ["Local financing", "What companies pay to borrow in dollars inside the country."] },
   { clave: "inversores", es: ["Inversores", "Lo que dicen pedir quienes ya invierten o estudian invertir aquí."], en: ["Investors", "What those who invest, or are considering it, say they ask for."] },
 ];
+
+/**
+ * La tasa, sumada a la vista: lo que pone cada lectura (su valor por su peso) y lo que quitan
+ * o añaden los ajustes. `desde` y `hasta` son los extremos de su barra; la última fila, el total.
+ */
+export const cuentaDeTasa = (d, lang = "es") => {
+  const r = ROTULOS[lang];
+  let va = 0;
+  const sumar = (fila, aporte) => {
+    const antes = va;
+    va += aporte ?? 0;
+    return { ...fila, aporte, desde: Math.min(antes, va), hasta: Math.max(antes, va) };
+  };
+  const filas = LECTURAS_DE_TASA.map((l) => {
+    const n = d.lecturas[l.clave];
+    const peso = d.pesos_efectivos[l.clave];
+    const hay = esNumero(n);
+    return sumar({ clave: l.clave, nombre: l[lang][0], que: l[lang][1], dato: hay ? r.lecturaPorPeso(cifra(n, lang), porciento(peso, lang)) : r.sinLectura }, hay ? n * peso : null);
+  });
+  filas.push(sumar({ clave: "entorno", nombre: r.ajusteEntorno, que: r.ajusteEntornoQue, dato: "" }, d.ajuste_entorno));
+  filas.push(sumar({ clave: "moneda", nombre: r.ajusteMoneda, que: r.ajusteMonedaQue, dato: "" }, d.ajuste_moneda));
+  filas.push({ clave: "total", nombre: r.tasa, que: "", dato: "", aporte: d.tasa, desde: 0, hasta: d.tasa });
+  return filas;
+};
+
+/** Cuánto ha cambiado una serie semanal en un año, o nulo si no llega. */
+const EN_UN_ANIO = 52;
+export const cambioDeSerie = (serie) => {
+  const antes = serie[serie.length - 1 - EN_UN_ANIO]?.valor;
+  return esNumero(antes) ? serie[serie.length - 1].valor - antes : null;
+};
+
+export const titularDeTasa = (d, lang = "es") => {
+  const c = cambioDeSerie(d.serie);
+  if (c === null) return "";
+  const n = cifra(Math.abs(c), lang);
+  if (lang === "en") return `${n} points ${c > 0 ? "higher" : "lower"} than a year ago`;
+  return `${n} puntos ${c > 0 ? "más" : "menos"} que hace un año`;
+};
 
 /* —— Títulos y descripciones —— */
 
@@ -201,6 +327,7 @@ export const preguntas = (resumen, lang = "es") => {
   const propia = porciento(1 - resumen.ancla_riesgo_pais.peso, lang);
   return lang === "en"
     ? [
+        ["How is Venezuela for investment today?", fraseDelDia(resumen, "en")],
         ["What is the Venezuela Thermometer?", "A number from 0 to 100 that sums up how favorable the country is for investment. Near 0 the environment is critical; near 100, very favorable. It brings together six areas: economic, political, legal, social, technological and environmental."],
         ["Where does the number come from?", `From news and data. Every story is read with the help of artificial intelligence to see whether it reports an event that changes things, such as a law, a sanction or an agreement, and doubtful cases go to a person. Figures such as inflation, the exchange-rate gap and oil output are added. That reading counts for ${propia}; the other ${ancla} is country risk.`],
         ["How often does it change?", "It is calculated every day. An event counts fully when it happens and loses strength over time, unless there is news about it."],
@@ -208,6 +335,7 @@ export const preguntas = (resumen, lang = "es") => {
         ["Is this investment advice?", "No. It is an estimate for information purposes: it helps you read the country, not decide on a specific investment."],
       ]
     : [
+        ["¿Cómo está Venezuela hoy para invertir?", fraseDelDia(resumen, "es")],
         ["¿Qué es el Termómetro de Venezuela?", "Un número de 0 a 100 que resume qué tan favorable está el país para invertir. Cerca de 0 el entorno es crítico; cerca de 100, muy favorable. Reúne seis áreas: económica, política, legal, social, tecnológica y ecológica."],
         ["¿De dónde sale el número?", `De las noticias y de los datos. Cada noticia se lee con ayuda de inteligencia artificial para ver si cuenta un hecho que cambia las cosas, como una ley, una sanción o un acuerdo, y lo dudoso lo revisa una persona. A eso se suman cifras como la inflación, la brecha cambiaria o la producción petrolera. Esa lectura pesa el ${propia}; el otro ${ancla} es el riesgo país.`],
         ["¿Cada cuánto cambia?", "Se calcula todos los días. Un hecho pesa entero cuando ocurre y pierde fuerza con el tiempo, salvo que haya novedades sobre él."],
@@ -220,7 +348,7 @@ export const preguntas = (resumen, lang = "es") => {
 
 export const ROTULOS = {
   es: {
-    termometro: "Termómetro de Venezuela",
+    termometro: NOMBRE.es,
     entrada: "Qué tan favorable está el país para invertir, de 0 a 100. Se calcula cada día con noticias y datos.",
     tasa: "Tasa de Riesgo Venezuela",
     tasaEntrada: "Cuánto rendimiento de más exige invertir en Venezuela frente a un país estable, en puntos porcentuales.",
@@ -228,7 +356,7 @@ export const ROTULOS = {
     puntos: "puntos",
     verTasa: "Ver la tasa por dentro",
     historia: "Cómo ha cambiado desde 2019",
-    hitos: "Los hechos que más lo movieron",
+    hitos: "Los hechos más importantes",
     cierres: "Cómo cerró cada año",
     anio: "Año",
     hoy: "hoy",
@@ -241,10 +369,12 @@ export const ROTULOS = {
     asuntos: "Los asuntos que más pesan",
     noticias: "Últimas noticias del área",
     lecturas: "De dónde sale la tasa",
-    lecturasTexto: "La tasa combina hasta cuatro lecturas. Cuando falta una, su peso se reparte entre las demás.",
-    ajustes: "Después se ajusta por el entorno del Termómetro y por el riesgo de la moneda:",
+    lecturasTexto: "La tasa combina hasta cuatro lecturas. Cuando falta una, su peso se reparte entre las demás. Después se ajusta por el entorno y por la moneda.",
+    lecturaPorPeso: (n, p) => `${n}, pesa el ${p}`,
     ajusteEntorno: "Ajuste por el entorno",
+    ajusteEntornoQue: "Según lo que marca el Termómetro.",
     ajusteMoneda: "Ajuste por la moneda",
+    ajusteMonedaQue: "Según el riesgo de la moneda.",
     sinLectura: "Sin dato hoy",
     rango: (a, b) => `No es una cifra exacta: hoy el rango razonable va de ${a} a ${b} puntos.`,
     niveles: "Qué significa cada nivel",
@@ -253,12 +383,25 @@ export const ROTULOS = {
     limites: "Lo que el Termómetro no dice",
     regla: (n, banda) => `${n} de 100: ${banda}`,
     enUnaSemana: "en una semana",
+    enUnAnio: "en un año",
+    desdeElMinimo: (anio) => `desde su mínimo, en ${anio}`,
+    haceUnAnio: "Hace un año",
+    juntas: "Las seis áreas juntas",
+    pesan: (p) => `Pesan el ${p} del número.`,
+    pesa: (p) => `Pesa el ${p}.`,
+    riesgoPais: "Riesgo país",
+    riesgoPaisQue: "Lo que opina el mercado de bonos.",
+    sumaDeLasDos: "La suma de las dos partes, cada una con su peso.",
+    otrasAreas: "Otras áreas",
+    fuerza: "Cuanto más larga la barra, más pesa. Como mucho, dos asuntos de cada área.",
+    hitosNota: "Con cada hecho, lo que marcaba el Termómetro justo antes y ocho semanas después.",
+    antesYDespues: (a, b) => `de ${a} a ${b}`,
     ver: "Ver el Termómetro",
     sube: "Sube",
     baja: "Baja",
   },
   en: {
-    termometro: "Venezuela Thermometer",
+    termometro: NOMBRE.en,
     entrada: "How favorable the country is for investment, from 0 to 100. Calculated every day from news and data.",
     tasa: "Venezuela Risk Rate",
     tasaEntrada: "The extra return that investing in Venezuela demands compared with a stable country, in percentage points.",
@@ -266,7 +409,7 @@ export const ROTULOS = {
     puntos: "points",
     verTasa: "See what is inside the rate",
     historia: "How it has changed since 2019",
-    hitos: "The events that moved it most",
+    hitos: "The most important events",
     cierres: "How each year closed",
     anio: "Year",
     hoy: "today",
@@ -279,10 +422,12 @@ export const ROTULOS = {
     asuntos: "The issues that weigh most",
     noticias: "Latest news in this area",
     lecturas: "Where the rate comes from",
-    lecturasTexto: "The rate combines up to four readings. When one is missing, its weight is shared among the others.",
-    ajustes: "It is then adjusted for the Thermometer's environment and for currency risk:",
+    lecturasTexto: "The rate combines up to four readings. When one is missing, its weight is shared among the others. It is then adjusted for the environment and the currency.",
+    lecturaPorPeso: (n, p) => `${n}, weighs ${p}`,
     ajusteEntorno: "Environment adjustment",
+    ajusteEntornoQue: "Based on the Thermometer's reading.",
     ajusteMoneda: "Currency adjustment",
+    ajusteMonedaQue: "Based on currency risk.",
     sinLectura: "No data today",
     rango: (a, b) => `It is not an exact figure: today the reasonable range goes from ${a} to ${b} points.`,
     niveles: "What each level means",
@@ -291,6 +436,19 @@ export const ROTULOS = {
     limites: "What the Thermometer does not say",
     regla: (n, banda) => `${n} out of 100: ${banda}`,
     enUnaSemana: "in a week",
+    enUnAnio: "in a year",
+    desdeElMinimo: (anio) => `since its low, in ${anio}`,
+    haceUnAnio: "A year ago",
+    juntas: "The six areas together",
+    pesan: (p) => `They weigh ${p} of the number.`,
+    pesa: (p) => `It weighs ${p}.`,
+    riesgoPais: "Country risk",
+    riesgoPaisQue: "What the bond market thinks.",
+    sumaDeLasDos: "The sum of both parts, each with its weight.",
+    otrasAreas: "Other areas",
+    fuerza: "The longer the bar, the more it weighs. Two issues per area at most.",
+    hitosNota: "Next to each event, what the Thermometer read just before and eight weeks later.",
+    antesYDespues: (a, b) => `from ${a} to ${b}`,
     ver: "See the Thermometer",
     sube: "Up",
     baja: "Down",

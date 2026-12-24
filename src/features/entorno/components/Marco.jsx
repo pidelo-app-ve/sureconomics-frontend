@@ -17,12 +17,12 @@ const Cabecera = ({ titulo, entrada, fecha, guia, enPortada }) => {
           <Enlace to={RUTA}>{ROTULOS[lang].termometro}</Enlace>
         </p>
       )}
-      <div className="se-termo__titular">
-        <h1>{titulo}</h1>
+      <h1>{titulo}</h1>
+      <p className="se-termo__entrada">{entrada}</p>
+      <div className="se-termo__fecha">
+        <p>{fecha ? <time dateTime={fecha}>{fechaDe(fecha, lang)}</time> : "\u00a0"}</p>
         {guia}
       </div>
-      <p className="se-termo__entrada">{entrada}</p>
-      <p className="se-termo__fecha">{fecha ? <time dateTime={fecha}>{fechaDe(fecha, lang)}</time> : "\u00a0"}</p>
     </header>
   );
 };

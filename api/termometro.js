@@ -16,7 +16,6 @@
 import {
   AREAS,
   AVISO,
-  LECTURAS_DE_TASA,
   LIMITES,
   META,
   ROTULOS,
@@ -24,14 +23,20 @@ import {
   RUTA_METODO,
   RUTA_TASA,
   areaPorSlug,
+  bajadaDelDia,
+  cambioDelAnio,
+  cambiosDelDia,
   cierresPorAnio,
   cifra,
   conSigno,
+  contrasteDeArea,
+  cuentaDeTasa,
+  cuentaDelTotal,
   fechaDe,
   fraseDeArea,
   fraseDeTasa,
   fraseDeTendencia,
-  fraseDelDia,
+  hitosEnSerie,
   metaDe,
   nombreDeArea,
   nombreDeBanda,
@@ -39,6 +44,8 @@ import {
   porciento,
   preguntas,
   rutaDeArea,
+  titularDeTasa,
+  titularDelDia,
   tramosDeBandas,
 } from "../src/features/entorno/frases.js";
 import { LIMITE_MS, SIN_META, SITIO, conDeadline, consultaDelLector, escapar, esNuestroShell, inyectar, jsonEnScript, leerShell } from "./_comun.js";
@@ -107,19 +114,26 @@ const cierres = (serie, columnas, lang) => {
 const CUERPOS = {
   portada: ({ resumen: d, historia: h }, lang) => {
     const r = ROTULOS[lang];
+    const hace = d.comparacion?.anio?.areas;
     const empuja = (titulo, xs) => `<h3>${e(titulo)}</h3>${lista(xs.map((x) => `${e(x.nombre)} (${e(nombreDeArea(x.area, lang))})`))}`;
     return [
       regla(d.general.valor, d.general.banda, lang),
-      p(fraseDelDia(d, lang), "se-previo__frase"),
-      p(fraseDeTendencia(d.general.tendencia, lang)),
+      cambioDelAnio(d) === null ? "" : p(`${r.haceUnAnio}: ${cifra(d.comparacion.anio.valor, lang)}`),
+      `<h2 class="se-previo__noticia">${e(titularDelDia(d, lang))}</h2>`,
+      p(bajadaDelDia(d, lang), "se-previo__frase"),
+      lista(cambiosDelDia(d, lang).map(([rotulo, n]) => e(`${conSigno(n, lang)} ${rotulo}`))),
       d.tasa ? bloque(r.tasa, `<p><strong>${e(cifra(d.tasa.valor, lang))}</strong> ${e(r.puntos)}</p>${p(r.tasaEntrada)}<p>${enlace(RUTA_TASA, r.verTasa, lang)}</p>`) : "",
       bloque(
+        r.areas,
+        lista(d.areas.map((a) => `${enlace(rutaDeArea(a.id), nombreDeArea(a.id, lang), lang)}: ${e(cifra(a.valor, lang))}, ${e(nombreDeBanda(a.banda, lang))}${hace ? ` (${e(conSigno(a.valor - hace[a.id], lang))} ${e(r.enUnAnio)})` : ""}`)) +
+          lista(cuentaDelTotal(d, lang).map((f) => `<strong>${e(f.nombre)}</strong>: ${e(cifra(f.valor, lang))}, ${e(nombreDeBanda(f.banda, lang))}. ${e(f.nota)}`))
+      ),
+      bloque(
         r.historia,
-        `<h3>${e(r.hitos)}</h3><ol>${h.hitos.map((x) => `<li>${e(x.nombre)}, <time datetime="${e(x.fecha)}">${e(fechaDe(x.fecha, lang, "corta"))}</time> · ${e(x.sube ? r.sube : r.baja)}</li>`).join("")}</ol>` +
+        `<h3>${e(r.hitos)}</h3>${p(r.hitosNota)}<ol>${hitosEnSerie(h.hitos, h.serie).map((x) => `<li>${e(x.nombre)}, <time datetime="${e(x.fecha)}">${e(fechaDe(x.fecha, lang, "corta"))}</time>${x.antes !== null && x.despues !== null ? `, ${e(r.antesYDespues(cifra(x.antes, lang), cifra(x.despues, lang)))}` : ""}</li>`).join("")}</ol>` +
           cierres(h.serie, [["valor", r.termometro], ["tasa", r.tasa]], lang)
       ),
-      bloque(r.areas, lista(d.areas.map((a) => `${enlace(rutaDeArea(a.id), nombreDeArea(a.id, lang), lang)}: ${e(cifra(a.valor, lang))}, ${e(nombreDeBanda(a.banda, lang))}`))),
-      bloque(r.empuja, empuja(r.suben, d.empuja.suben) + empuja(r.bajan, d.empuja.bajan)),
+      bloque(r.empuja, p(r.fuerza) + empuja(r.suben, d.empuja.suben) + empuja(r.bajan, d.empuja.bajan)),
       bloque(r.preguntas, preguntas(d, lang).map(([q, a]) => `<h3>${e(q)}</h3>${p(a)}`).join("")),
     ].join("");
   },
@@ -127,6 +141,7 @@ const CUERPOS = {
     const r = ROTULOS[lang];
     return [
       `<p class="se-previo__numero">${e(cifra(d.tasa, lang))} <small>${e(r.puntos)}</small></p>`,
+      `<h2 class="se-previo__noticia">${e(titularDeTasa(d, lang))}</h2>`,
       p(fraseDeTasa(d, lang), "se-previo__frase"),
       p(r.rango(cifra(d.rango[0], lang), cifra(d.rango[1], lang))),
       bloque(r.historia, cierres(d.serie, [["valor", r.tasa]], lang)),
@@ -134,14 +149,11 @@ const CUERPOS = {
         r.lecturas,
         p(r.lecturasTexto) +
           lista(
-            LECTURAS_DE_TASA.map((l) => {
-              const n = d.lecturas[l.clave];
-              const valor = typeof n === "number" ? `${cifra(n, lang)} (${porciento(d.pesos_efectivos[l.clave], lang)})` : r.sinLectura;
-              return `<strong>${e(l[lang][0])}</strong>: ${e(valor)}. ${e(l[lang][1])}`;
+            cuentaDeTasa(d, lang).map((f) => {
+              const aporte = f.aporte === null ? "" : f.clave === "total" ? cifra(f.aporte, lang) : conSigno(f.aporte, lang);
+              return `<strong>${e(f.nombre)}</strong>: ${e([aporte, f.dato].filter(Boolean).join(" · "))}. ${e(f.que)}`;
             })
-          ) +
-          p(r.ajustes) +
-          lista([`${e(r.ajusteEntorno)}: ${e(conSigno(d.ajuste_entorno, lang))}`, `${e(r.ajusteMoneda)}: ${e(conSigno(d.ajuste_moneda, lang))}`])
+          )
       ),
     ].join("");
   },
@@ -164,8 +176,8 @@ const CUERPOS = {
     const nombre = nombreDeArea(d.area.id, lang);
     return [
       regla(d.area.valor, d.area.banda, lang),
-      p(fraseDeArea(d, lang), "se-previo__frase"),
-      p(fraseDeTendencia(d.area.tendencia, lang)),
+      p(contrasteDeArea(d, lang), "se-previo__frase"),
+      p(`${fraseDeArea(d, lang)} ${fraseDeTendencia(d.area.tendencia, lang)}.`),
       bloque(r.componentes, lista(d.componentes.map((c) => `<strong>${e(c.nombre)}</strong>: ${e(cifra(c.valor, lang))}, ${e(nombreDeBanda(c.banda, lang))}. ${e(c.que_mide)}`))),
       bloque(r.historia, cierres(d.serie, [["valor", nombre]], lang)),
       bloque(r.asuntos, lista(d.asuntos.map((x) => `${e(x.nombre)} (${e(x.aporte > 0 ? r.sube : r.baja)})`))),
@@ -179,6 +191,7 @@ const CUERPOS = {
           )
         )
       ),
+      bloque(r.otrasAreas, lista(AREAS.filter((a) => a.id !== d.area.id).map((a) => enlace(rutaDeArea(a.id), a[lang], lang)))),
     ].join("");
   },
 };
@@ -201,8 +214,8 @@ const ESTILO =
   ".se-previo h1,.se-previo h2,.se-previo__frase,.se-previo__numero{font-family:Newsreader,Georgia,serif}" +
   ".se-previo h1{margin:0;font-size:clamp(2.25rem,1.5rem + 3vw,4rem);line-height:1.02}.se-previo__fecha{border-top:3px double;padding-top:6px;font-style:italic}" +
   ".se-previo__numero{margin:0;font-size:5rem;font-weight:600;line-height:1}.se-previo__numero small{font-size:1rem}" +
-  ".se-previo__regla{height:20px;padding:3px 0;border:1px solid}.se-previo__regla span{display:block;height:100%;background:#111827}" +
-  ".se-previo__frase{max-width:46ch;font-size:1.5rem;line-height:1.32}.se-previo__bloque{margin-top:3rem;border-top:2px solid}" +
+  ".se-previo__regla{height:20px;padding:3px 0;border:1px solid}.se-previo__regla span{display:block;height:100%;background:#b9532a}" +
+  ".se-previo__noticia{max-width:24ch;margin:1.5rem 0 .75rem;font-size:clamp(1.75rem,1.3rem + 1.9vw,2.75rem);line-height:1.08}.se-previo__frase{max-width:62ch;font-size:1.25rem;line-height:1.4}.se-previo__bloque{margin-top:3rem;border-top:2px solid}" +
   ".se-previo table{border-collapse:collapse}.se-previo td,.se-previo th{padding:.4rem 1.5rem .4rem 0;text-align:left}</style>";
 
 export const contenidoEnHtml = (pagina, datos, lang = "es") => {

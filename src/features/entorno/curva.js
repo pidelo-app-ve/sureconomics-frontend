@@ -60,13 +60,14 @@ export const MARGEN_DE_CURVA = { arriba: 12, derecha: 12, abajo: 26, izquierda: 
 /**
  * Todo lo que hace falta para dibujar una curva en `ancho` × `alto` píxeles:
  * - `series`: `[{ clave, valores }]`, alineadas con `fechas`;
- * - `banda`: `{ bajo, alto }` (dos listas), un relleno entre dos líneas (el rango de la tasa).
+ * - `banda`: `{ bajo, alto }` (dos listas), un relleno entre dos líneas (el rango de la tasa);
+ * - `referencias`: valores que el eje tiene que alcanzar aunque la curva no llegue a ellos.
  * Devuelve las escalas (`x`, `y`), el eje, los trazos SVG de cada serie, el relleno de la
  * banda y qué índice queda bajo un punto (`indiceEn`).
  */
-export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, margen = MARGEN_DE_CURVA, incluirCero = false }) => {
+export const prepararCurva = ({ fechas, series, banda = null, ancho, alto, margen = MARGEN_DE_CURVA, incluirCero = false, referencias = [] }) => {
   const todos = [...series.flatMap((s) => s.valores), ...(banda ? [...banda.bajo, ...banda.alto] : [])];
-  const eje = ejeDe(todos, { incluirCero });
+  const eje = ejeDe([...todos, ...referencias], { incluirCero });
   const util = { ancho: Math.max(1, ancho - margen.izquierda - margen.derecha), alto: Math.max(1, alto - margen.arriba - margen.abajo) };
   const n = fechas.length;
   const x = (i) => margen.izquierda + (n > 1 ? (i / (n - 1)) * util.ancho : util.ancho / 2);
@@ -94,4 +95,18 @@ export const marcasDeAnio = (fechas, tope = 8) => {
   });
   const salto = Math.max(1, Math.ceil(primeros.length / Math.max(1, tope)));
   return primeros.filter((_, k) => k % salto === 0);
+};
+
+/**
+ * Cuánto sube cada marca redonda (en píxeles) para no pisar a las de antes: `puntos` son
+ * `[{ x, y }]` de izquierda a derecha y `diametro`, lo que tiene que haber entre centros.
+ */
+export const subirMarcas = (puntos, diametro) => {
+  const puestas = [];
+  return puntos.map(({ x, y }) => {
+    let sube = 0;
+    while (puestas.some((p) => Math.hypot(p.x - x, p.y - (y - sube)) < diametro)) sube += 2;
+    puestas.push({ x, y: y - sube });
+    return sube;
+  });
 };

@@ -18,21 +18,22 @@
         "inicioTitulo": "What is on this page",
         "inicioTexto": "How Venezuela stands today for investment, summed up in one number, and why.",
         "reglaTitulo": "Today's number",
-        "reglaTexto": "It goes from 0 to 100. The fuller the bar, the more favorable the country. Below are the five levels, with today's in bold.",
+        "reglaTexto": "It goes from 0 to 100. The fuller the bar, the more favorable the country. A mark shows what it read a year ago, and below are the five levels, with today's in bold.",
         "fraseTitulo": "What it means",
-        "fraseTexto": "The number in words, with the strongest area, the weakest one and what changed in a week.",
+        "fraseTexto": "The headline of the day: where the number stands against its own history, how long it has been at its level and how much it has changed.",
         "tasaTitulo": "The Risk Rate",
         "tasaTexto": "The extra return investors ask for here compared with a stable country. Unlike the Thermometer, higher is worse.",
         "historiaTitulo": "The history since 2019",
-        "historiaTexto": "Move your finger or mouse along the line to read each week.",
+        "historiaTexto": "Tap the curve, or move the mouse over it, to read each week. The dotted lines show where each level begins.",
         "historiaTramos": "Since 2019 / Last year: changes how much time is shown.",
-        "historiaHitos": "The numbered circles: the events that moved the Thermometer most. The list below says which they are.",
+        "historiaHitos": "The numbered circles: the most important events. Tap one to see what it is, or find it in the list below.",
         "areasTitulo": "The six areas",
-        "areasTexto": "Each has its own value from 0 to 100. Select one to see what moves it and its latest news.",
+        "areasTexto": "Each one has its own value from 0 to 100. Select one to see what moves it and its latest news.",
         "empujaTitulo": "What moves the number",
-        "empujaTexto": "The issues that push it up and down the most today, in order of weight.",
+        "empujaTexto": "The issues that push it up the most today and those that pull it down the most. The longer the bar, the more it weighs.",
         "preguntasTitulo": "Frequently asked questions",
-        "preguntasTexto": "Where the number comes from, how often it changes and what it is not for."
+        "preguntasTexto": "Where the number comes from, how often it changes and what it is not for.",
+        "areasCuenta": "The sum below: the six areas together and country risk, with the weight of each part, give today's number."
       },
       "area": {
         "inicioTitulo": "What is on this page",
@@ -56,7 +57,7 @@
         "historiaTitulo": "Its history",
         "historiaTexto": "How it has changed since 2019. Move your finger or mouse to read each week.",
         "lecturasTitulo": "Where it comes from",
-        "lecturasTexto": "The readings that are combined, with their value and how much each one weighs today."
+        "lecturasTexto": "The readings that are combined and the adjustments, added up in view: each bar starts where the previous one ends."
       },
       "metodo": {
         "inicioTitulo": "What is on this page",

@@ -3,10 +3,10 @@ import { BotonGuia, RecorridoVista } from "../../../components/recorrido/Recorri
 import { useIdioma } from "../../../i18n/ProveedorIdioma";
 import { recorridoTermometroArea } from "../../../lib/guias/guiaTermometro";
 import { CurvaPublica } from "../components/CurvaPublica";
-import { CierresDeAnio } from "../components/Filas";
+import { CierresDeAnio, OtrasAreas } from "../components/Filas";
 import { Marco, PaginaInexistente } from "../components/Marco";
 import { Regla, ReglaChica } from "../components/Regla";
-import { ROTULOS, areaPorSlug, cifra, fechaDe, fraseDeArea, fraseDeTendencia, nombreDeArea, nombreDeBanda } from "../frases";
+import { ROTULOS, areaPorSlug, cifra, contrasteDeArea, fechaDe, fraseDeArea, fraseDeTendencia, nombreDeArea, nombreDeBanda } from "../frases";
 
 const { ancla } = recorridoTermometroArea;
 
@@ -30,15 +30,15 @@ export const AreaDelTermometro = () => {
             <div {...ancla("regla")}>
               <Regla valor={d.area.valor} banda={d.area.banda} semaforo={d.semaforo} />
             </div>
-            <p className="se-termo__frase">{fraseDeArea(d, lang)}</p>
-            <p className="se-termo__nota">{fraseDeTendencia(d.area.tendencia, lang)}</p>
+            <p className="se-termo__frase">{contrasteDeArea(d, lang)}</p>
+            <p className="se-termo__nota">{fraseDeArea(d, lang)} {fraseDeTendencia(d.area.tendencia, lang)}.</p>
             <section className="se-termo__bloque" {...ancla("componentes")}>
               <h2>{r.componentes}</h2>
               <ul className="se-termo__filas">
                 {d.componentes.map((c) => (
                   <li key={c.id} className="se-termo__fila se-termo__fila--componente">
                     <span className="se-termo__fila-nombre">{c.nombre}<small>{c.que_mide}</small></span>
-                    <ReglaChica valor={c.valor} />
+                    <ReglaChica valor={c.valor} semaforo={d.semaforo} />
                     <span className="se-termo__fila-valor">{cifra(c.valor, lang)}</span>
                     <span className="se-termo__fila-banda">{nombreDeBanda(c.banda, lang)}</span>
                   </li>
@@ -48,7 +48,7 @@ export const AreaDelTermometro = () => {
             <section className="se-termo__bloque" {...ancla("historia")}>
               <h2>{r.historia}</h2>
               <div className="se-termo__dos se-termo__dos--ancha">
-                <CurvaPublica serie={d.serie} etiqueta={nombreDeArea(d.area.id, lang)} />
+                <CurvaPublica serie={d.serie} etiqueta={nombreDeArea(d.area.id, lang)} semaforo={d.semaforo} />
                 <CierresDeAnio serie={d.serie} columnas={[["valor", nombreDeArea(d.area.id, lang)]]} />
               </div>
             </section>
@@ -73,6 +73,7 @@ export const AreaDelTermometro = () => {
                 </ul>
               </section>
             </div>
+            <OtrasAreas actual={d.area.id} />
           </>
         )}
       </Marco>

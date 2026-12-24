@@ -1,4 +1,5 @@
-/* El termómetro de /termometro y de la portada: una regla graduada, en tinta. */
+/* El termómetro de /termometro: una regla graduada en tinta, con la columna en el cobrizo de
+   la marca, como el líquido de un termómetro de vidrio. */
 
 .se-regla {
   container-type: inline-size;
@@ -32,7 +33,40 @@
   display: block;
   width: calc(var(--valor) * 1%);
   height: 100%;
-  background: var(--color-ink);
+  background: var(--marca-rojo);
+}
+
+/* Al llegar, la columna va de donde estaba hace un año a donde está hoy. */
+@media (prefers-reduced-motion: no-preference) {
+  .se-regla--llega .se-regla__columna { animation: se-regla-llega 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+@keyframes se-regla-llega {
+  from { width: calc(var(--antes) * 1%); }
+}
+
+/* Hace un año: su cifra sobre el tubo, pegada a su marca por el lado contrario al número. */
+.se-regla__antes {
+  position: absolute;
+  top: clamp(4.25rem, 3rem + 5vw, 6.75rem);
+  left: calc(var(--antes) * 1%);
+  margin: 0;
+  padding: 0 7px 5px;
+  border-left: 1px solid var(--color-ink);
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  color: var(--color-slate);
+  transform: translateY(-100%);
+}
+
+.se-regla__antes strong { display: block; font-size: 1rem; color: var(--color-ink); }
+
+.se-regla__antes--izquierda {
+  right: auto;
+  border-right: 1px solid var(--color-ink);
+  border-left: 0;
+  text-align: right;
+  transform: translate(-100%, -100%);
 }
 
 /* Una marca cada 2 y una larga cada 10, como en un termómetro de pared. */
@@ -84,8 +118,12 @@
 }
 
 /* En una regla estrecha los cinco nombres se pisan: quedan el de hoy y los de los extremos
-   (sin el de al lado del de hoy). El lector de pantalla ya oye el nivel en la etiqueta. */
+   (sin el de al lado del de hoy); los tramos siguen a la vista. El lector de pantalla ya oye
+   el nivel en la etiqueta, y los cinco están en la metodología. */
 @container (max-width: 520px) {
+  /* Aquí el número llega casi hasta la marca: sin su raya, y un poco más allá. */
+  .se-regla__antes--izquierda { border-right-color: transparent; transform: translate(calc(-100% - 4px), -100%); }
+  .se-regla__antes--derecha { border-left-color: transparent; transform: translate(4px, -100%); }
   .se-regla__decenas span:nth-child(even) { display: none; }
   .se-regla__bandas span { white-space: nowrap; }
   .se-regla__bandas span:not(.se-regla__banda--hoy, :first-child, :last-child),
@@ -93,15 +131,24 @@
 }
 
 .se-regla-chica {
+  position: relative;
   display: block;
-  height: 9px;
+  height: 10px;
   border-bottom: 1px solid var(--color-ink);
-  background: repeating-linear-gradient(to right, var(--color-hairline-dark) 0 1px, transparent 1px 25%) 0 0 / 100% 100% no-repeat;
 }
 
-.se-regla-chica > span {
+.se-regla-chica__columna {
   display: block;
   width: calc(var(--valor) * 1%);
   height: 100%;
   background: var(--color-ink);
+}
+
+/* Dónde empieza cada nivel: un corte que asoma por debajo de la línea. */
+.se-regla-chica__corte {
+  position: absolute;
+  bottom: -5px;
+  width: 1px;
+  height: 5px;
+  background: var(--color-slate);
 }

@@ -1256,11 +1256,13 @@
 
   .se-header__inner {
     display: grid;
-    /* Cuatro columnas: marca, navegacion, hora, botones. Eran tres, y al entrar el
-       reloj como cuarto hijo el grid le abria una segunda fila implicita: ENTRAR y
-       REGISTRARSE caian por debajo de la barra verde. Un hijo mas en un grid no se
-       coloca solo. */
-    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    /* La marca, la navegacion (que se lleva lo que sobra) y, detras, una columna por cada
+       hijo que haya: el Termometro (si esta publicado), los botones y el reloj (desde 1500).
+       Por columnas y no con cuatro fijas: un hijo de mas abria una segunda fila, y ENTRAR
+       y REGISTRARSE caian por debajo de la barra verde. */
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-auto-columns: auto;
     align-items: center;
     flex-wrap: nowrap;
     gap: clamp(0.35rem, 1vw, 0.9rem);

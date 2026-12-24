@@ -63,6 +63,7 @@ check("200 y guardada en el borde", p.code === 200 && /s-maxage=600/.test(p.head
 check("un solo h1, con su nombre", p.body.split("<h1").length === 2 && p.body.includes("<h1>Termómetro de Venezuela</h1>"));
 check("las cifras del día, en el HTML", p.body.includes("48,9") && p.body.includes("28,0"));
 check("los doce hechos y las seis áreas, enlazadas", (p.body.match(/<ol>[\s\S]*?<\/ol>/)[0].match(/<li>/g) ?? []).length === 12 && AREAS.every((a) => p.body.includes(`href="/termometro/${a.slug}"`)));
+check("la noticia del día y la cuenta, también para quien no ejecuta JavaScript", p.body.includes("15,9 puntos más que hace un año") && p.body.includes("Riesgo país</strong>: 24,5"));
 check("canónica propia e indexable", canonicaDe(p.body) === "https://www.sureconomics.com/termometro" && !/noindex/.test(p.body));
 const grafo = fichaDe(p.body)["@graph"];
 check("ficha: página, migas y conjunto de datos", ["WebPage", "BreadcrumbList", "Dataset"].every((t) => grafo.some((g) => g["@type"] === t)));

@@ -8,6 +8,7 @@ import { BRAND, BRAND_PUBLIC_LOGO } from "../brand/publicBrandLogos";
 import { Relojes, RelojesEnLista } from "./Relojes";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { useUserAuth } from "../features/cuenta";
+import { TermometroEnCabecera } from "../features/entorno";
 import { prefiereQuieto } from "../lib/movimiento";
 
 const MENU_ID = "se-header-menu";
@@ -436,6 +437,8 @@ export const Navbar = () => {
             ))}
           </ul>
         </nav>
+        {/* Uno solo para los dos anchos: en el teléfono queda junto a la lupa. */}
+        <TermometroEnCabecera />
         <div className="se-header__actions se-header__actions--desktop">
           {/* Antes de los botones de cuenta y con o sin sesión: es contenido, no
               cuenta, y quien entra a ver una entrevista no tiene por qué haber
@@ -492,9 +495,7 @@ export const Navbar = () => {
               </Enlace>
             </div>
           )}
-          {/* Dentro del grupo de botones y no suelto en la fila: así comparte su hueco
-              pequeño (0,375 rem) y no el de 24 px entre bloques, que a 1440 empujaba el
-              reloj a una segunda línea. */}
+          {/* Dentro del grupo de botones: comparte su hueco pequeño y no el de los bloques. */}
           <CambioDeIdioma className="se-header__idioma--barra" />
         </div>
 

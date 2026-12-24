@@ -14,6 +14,8 @@ const { AreaDelTermometro } = await import("./pages/AreaDelTermometro.jsx");
 const { TasaDeRiesgo } = await import("./pages/TasaDeRiesgo.jsx");
 const { MetodologiaDelTermometro } = await import("./pages/MetodologiaDelTermometro.jsx");
 const { ModuloDelTermometro } = await import("./components/ModuloDelTermometro.jsx");
+const { TermometroEnCabecera } = await import("./components/TermometroEnCabecera.jsx");
+const { olvidarResumen } = await import("./resumenDePortada.js");
 const { EnElSitio } = await import("./admin/components/EnElSitio.jsx");
 
 await cargarZonas("es", ["termometro"]);
@@ -78,6 +80,24 @@ test("el módulo de la portada lleva a la página", () => {
   pintar(createElement(ModuloDelTermometro, { resumen: datos.data ?? datos.respuesta.data }), { ruta: "/", sitio: true });
   assert.ok(document.querySelector('a[href="/termometro"]'));
   assert.ok(pantalla.getByText("66,0"));
+  assert.ok(pantalla.getByRole("heading", { name: /15,9 puntos más que hace un año/ }));
+});
+
+test("el termómetro de la cabecera: lleno hasta el número, y nada si no está publicado", async () => {
+  olvidarResumen();
+  contestar();
+  const { unmount } = pintar(createElement(TermometroEnCabecera), { ruta: "/noticias", sitio: true });
+  const enlace = await pantalla.findByRole("link", { name: "Termómetro de Venezuela: 48,9 de 100, Neutral" }, { timeout: 4000 });
+  assert.equal(enlace.getAttribute("href"), "/termometro");
+  const nivel = enlace.querySelector("rect");
+  assert.ok(Math.abs(Number(nivel.getAttribute("y")) - (19 - 15 * 0.489)) < 0.01, "el líquido llega al 48,9 % del tubo");
+  unmount();
+  olvidarResumen();
+  servidor.contestar("GET", "/datos/termometro/resumen", { success: true });
+  const antes = servidor.a("/datos/termometro/resumen").length;
+  pintar(createElement(TermometroEnCabecera), { ruta: "/noticias", sitio: true });
+  await waitFor(() => assert.ok(servidor.a("/datos/termometro/resumen").length > antes), { timeout: 4000 });
+  assert.equal(document.querySelector(".se-termo-cab"), null);
 });
 
 test("el panel: el Admin lo publica tras confirmar; los demás solo ven el estado", async () => {

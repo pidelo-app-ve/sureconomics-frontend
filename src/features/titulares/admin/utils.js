@@ -111,7 +111,8 @@ export { lineaDePaginas, trozoDeLista } from "../../../lib/listasDelPanel.js";
 export const ESTADOS_DE_FUENTE = {
   todas: { texto: "Todos", pasa: () => true },
   nuevas: { texto: "Nuevos, sin activar", pasa: (f) => f.nueva },
-  silenciadas: { texto: "Silenciados", pasa: (f) => f.silenciada && !f.nueva },
+  silenciadas: { texto: "Silenciados", pasa: (f) => f.silenciada && !f.nueva && !f.solo_termometro },
+  termometro: { texto: "Solo para el Termómetro", pasa: (f) => f.solo_termometro },
   cuentan: { texto: "Que cuentan", pasa: (f) => !f.silenciada },
 };
 

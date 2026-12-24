@@ -87,10 +87,15 @@ const MODO = {
   },
 };
 
+const PIE_DE_LOS_FILTROS =
+  "Un medio nuevo llega silenciado: sus notas no cuentan hasta que alguien lo revisa y lo activa. Van los primeros. " +
+  "Los que dicen «Solo para el Termómetro» no cuentan aquí a propósito: alimentan el Termómetro de Venezuela.";
+
 const nivelValido = (n) => (NIVEL[n] ? n : 3);
 
 const estadoDe = (f) => {
   if (f.nueva) return <span className="se-tit-marca se-tit-marca--nueva">Nuevo, sin activar</span>;
+  if (f.solo_termometro) return "Solo para el Termómetro";
   if (f.silenciada) return `Silenciado${f.silenciada_por ? ` por ${f.silenciada_por}` : ""}`;
   return "Cuenta";
 };
@@ -136,7 +141,7 @@ export const FuentesDeTitulares = ({ fuentes, onCambio, anclaje, verNuevas = 0 }
   }, []);
 
   // Silenciados a mano; los nuevos, que también lo están, se cuentan aparte.
-  const silenciadas = fuentes.filter((f) => f.silenciada && !f.nueva).length;
+  const silenciadas = fuentes.filter((f) => f.silenciada && !f.nueva && !f.solo_termometro).length;
   const nuevas = fuentes.filter((f) => f.nueva).length;
   // Las nuevas, arriba: son las que piden que alguien haga algo. El resto, en el orden
   // del servidor. Cambiar un filtro vuelve a la página 1; una página que ya no existe
@@ -257,7 +262,7 @@ export const FuentesDeTitulares = ({ fuentes, onCambio, anclaje, verNuevas = 0 }
                 placeholder="Nombre del medio" maxLength={80} />
             </label>
             <span className="se-admin-meta-hint">
-              Un medio nuevo llega silenciado: sus notas no cuentan hasta que alguien lo revisa y lo activa. Van los primeros.
+              {PIE_DE_LOS_FILTROS}
             </span>
           </div>
           {visibles.length ? (
@@ -290,8 +295,8 @@ export const FuentesDeTitulares = ({ fuentes, onCambio, anclaje, verNuevas = 0 }
                       <td className="se-admin-table__actions">
                         {f.silenciada ? (
                           <button type="button" className={`se-btn ${f.nueva ? "se-btn--primary" : "se-btn--secondary"}`}
-                            disabled={ocupado} onClick={() => abrirVentana(f, f.nueva ? "activar" : "reactivar")}>
-                            {f.nueva ? "Activar…" : "Reactivar…"}
+                            disabled={ocupado} onClick={() => abrirVentana(f, f.nueva || f.solo_termometro ? "activar" : "reactivar")}>
+                            {f.nueva || f.solo_termometro ? "Activar…" : "Reactivar…"}
                           </button>
                         ) : (
                           <>
@@ -415,6 +420,7 @@ FuentesDeTitulares.propTypes = {
       notas_24h: PropTypes.number,
       silenciada: PropTypes.bool,
       nueva: PropTypes.bool,
+      solo_termometro: PropTypes.bool,
       silenciada_por: PropTypes.string,
     }),
   ).isRequired,

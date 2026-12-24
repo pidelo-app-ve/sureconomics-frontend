@@ -57,12 +57,13 @@ Fallos.propTypes = { sinLeer: PropTypes.number.isRequired, ultimoError: PropType
 
 /**
  * Arriba de «Lectura de noticias»: si la lectura automática está encendida y si entran
- * también los titulares de Última hora (los dos botones, solo para el Admin: gastan), si
+ * también los titulares de Última hora y las noticias de los medios que Última hora no
+ * publicó (los tres botones, solo para el Admin: gastan), si
  * la IA puede leer, lo gastado en el mes, las cuentas de lo leído y lo que falló.
- * `ocupado` dice qué botón está trabajando: «activa», «titulares» o «reintentar».
+ * `ocupado` dice qué botón está trabajando: «activa», «titulares», «medios» o «reintentar».
  */
-export const EstadoDeLectura = ({ estado, esAdmin, ocupado, onEncender, onTitulares, onReintentar }) => {
-  const { activa, titulares, ia, publicaciones, hechos, asuntos, origenes, por_vuelta: porVuelta, ultima_lectura: ultima } = estado;
+export const EstadoDeLectura = ({ estado, esAdmin, ocupado, onEncender, onTitulares, onMedios, onReintentar }) => {
+  const { activa, titulares, medios, ia, publicaciones, hechos, asuntos, origenes, por_vuelta: porVuelta, ultima_lectura: ultima } = estado;
   return (
     <section className="se-ent-bloque se-lec-estado" aria-label="Estado de la lectura" {...ancla("estado")}>
       <Interruptor encendido={activa} ocupado={ocupado === "activa"} encender="Encender la lectura" apagar="Apagar la lectura" onCambiar={esAdmin ? onEncender : undefined}>
@@ -88,6 +89,18 @@ export const EstadoDeLectura = ({ estado, esAdmin, ocupado, onEncender, onTitula
           </p>
         </Interruptor>
       </div>
+      {typeof medios === "boolean" && (
+        <div className="se-lec-titulares" {...ancla("medios")}>
+          <Interruptor encendido={medios} ocupado={ocupado === "medios"} encender="Sumar los medios" apagar="Dejar de sumarlos" onCambiar={esAdmin ? onMedios : undefined}>
+            <p className="se-lec-titulares__nombre">Noticias de los medios: {medios ? "entran" : "no entran"}</p>
+            <p className="se-ent-dato">
+              {medios
+                ? "Lo que cuentan varios medios sobre Venezuela entra aunque Última hora no lo publique, con un tope al día. Al dejar de sumarlo, lo que no se haya leído sale de la cola."
+                : "El termómetro solo ve lo que publica el sitio y lo que sale en Última hora. Cuentan solo con la lectura encendida."}
+            </p>
+          </Interruptor>
+        </div>
+      )}
       <dl className="se-lec-cuentas">
         <Cuenta valor={publicaciones.pendiente} nombre="Por leer" />
         <Cuenta valor={publicaciones.clasificada + publicaciones.ajena} nombre="Leídas" />
@@ -99,8 +112,8 @@ export const EstadoDeLectura = ({ estado, esAdmin, ocupado, onEncender, onTitula
       <p className="se-ent-dato se-lec-gasto">
         Gasto de la lectura este mes: <strong className="se-ent-num">{gastoLegible(ia)}</strong>
         {ia.modelo ? ` · modelo ${ia.modelo}` : ""}
-        {origenes ? ` · han entrado ${numero(origenes.sitio, 0)} del sitio y ${numero(origenes.titulares, 0)} de Última hora` : ""}
-        {publicaciones.repetida > 0 ? ` · ${numero(publicaciones.repetida, 0)} ${publicaciones.repetida === 1 ? "titular repetido" : "titulares repetidos"}, que no se leen: ya los cuenta una noticia del sitio` : ""}
+        {origenes ? ` · han entrado ${numero(origenes.sitio, 0)} del sitio, ${numero(origenes.titulares, 0)} de Última hora y ${numero(origenes.medios ?? 0, 0)} de los medios` : ""}
+        {publicaciones.repetida > 0 ? ` · ${numero(publicaciones.repetida, 0)} ${publicaciones.repetida === 1 ? "publicación repetida" : "publicaciones repetidas"}, que no se leen: otra ya cuenta lo mismo` : ""}
       </p>
       <Fallos sinLeer={publicaciones.error} ultimoError={estado.ultimo_error} ocupado={ocupado === "reintentar"} onReintentar={esAdmin ? onReintentar : undefined} />
     </section>
@@ -111,6 +124,7 @@ EstadoDeLectura.propTypes = {
   estado: PropTypes.shape({
     activa: PropTypes.bool.isRequired,
     titulares: PropTypes.bool,
+    medios: PropTypes.bool,
     por_vuelta: PropTypes.number,
     ultima_lectura: PropTypes.string,
     ultimo_error: PropTypes.string,
@@ -124,5 +138,6 @@ EstadoDeLectura.propTypes = {
   ocupado: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   onEncender: PropTypes.func.isRequired,
   onTitulares: PropTypes.func.isRequired,
+  onMedios: PropTypes.func.isRequired,
   onReintentar: PropTypes.func.isRequired,
 };

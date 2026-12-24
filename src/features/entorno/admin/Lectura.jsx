@@ -55,7 +55,7 @@ const VistaDeLaLectura = ({ esAdmin }) => {
 
   return (
     <>
-      <EstadoDeLectura estado={datos.estado} esAdmin={esAdmin} ocupado={l.ocupado} onEncender={l.encender} onTitulares={l.sumarTitulares} onReintentar={l.reintentar} />
+      <EstadoDeLectura estado={datos.estado} esAdmin={esAdmin} ocupado={l.ocupado} onEncender={l.encender} onTitulares={l.sumarTitulares} onMedios={l.sumarMedios} onReintentar={l.reintentar} />
       {l.aviso && (
         <p className={`se-lec-aviso se-lec-aviso--${l.aviso.tipo}`} role={l.aviso.tipo === "error" ? "alert" : "status"}>
           {l.aviso.texto}

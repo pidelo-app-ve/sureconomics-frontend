@@ -219,6 +219,15 @@ export const PASOS_LECTURA = [
       "medios pasan a ser fuentes de esa noticia.",
   },
   {
+    clave: "medios",
+    titulo: "Las noticias de los medios",
+    texto:
+      "Última hora solo publica una parte de lo que pasa. Con este botón entra también lo que cuentan varios medios " +
+      "sobre Venezuela aunque Última hora no lo haya sacado: hace falta que lo den dos medios distintos, o una fuente " +
+      "directa como la OFAC o Foro Penal. Los medios del Estado cuentan como uno solo. Entran unos pocos hechos al día, " +
+      "primero los que más medios cuentan, para cuidar el gasto. Lo que ya contó el sitio o Última hora no se repite.",
+  },
+  {
     clave: "vistas",
     titulo: "Qué quiere ver",
     texto: "Cada pestaña enseña un grupo de noticias leídas, con cuántas tiene.",

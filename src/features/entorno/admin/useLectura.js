@@ -115,6 +115,20 @@ export const useLectura = (activo) => {
     [decidir],
   );
 
+  const sumarMedios = useCallback(
+    (medios) =>
+      decidir(
+        "medios",
+        () => encenderLectura({ medios }),
+        (e) =>
+          medios
+            ? `Noticias de los medios sumadas: ${e.publicaciones.pendiente} publicación(es) por leer en total.` +
+              (e.activa ? "" : " Empezarán a entrar cuando se encienda la lectura.")
+            : "Las noticias de los medios ya no entran; las que esperaban sin leer salieron de la cola.",
+      ),
+    [decidir],
+  );
+
   const reintentar = useCallback(
     () => decidir("reintentar", reintentarLectura, (e) => `De vuelta a la cola: ${e.publicaciones.pendiente} noticia(s) por leer.`),
     [decidir],
@@ -134,6 +148,7 @@ export const useLectura = (activo) => {
     descartar,
     encender,
     sumarTitulares,
+    sumarMedios,
     reintentar,
     quitarAviso: () => setAviso(null),
   };

@@ -110,11 +110,17 @@ export const ConsultaPrivada = () => {
     <div className="cp-barra">
       {!lista && empezada ? (
         <p className="cp-falta" role="status">
+          {/* La consulta es solo en español. i18n:ignorar */}
           Falta responder algo en esta pantalla para seguir.
         </p>
       ) : null}
       {paso > 0 ? (
-        <button type="button" className="cp-boton cp-boton--suave" onClick={() => ir(paso - 1, "atras")} aria-label="Pregunta anterior">
+        <button
+          type="button"
+          className="cp-boton cp-boton--suave"
+          onClick={() => ir(paso - 1, "atras")}
+          aria-label="Pregunta anterior" // i18n:ignorar
+        >
           <Icono nombre="atras" />
         </button>
       ) : null}

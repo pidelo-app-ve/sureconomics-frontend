@@ -7,6 +7,7 @@ import { Icono } from "./Iconos";
  */
 export const Bienvenida = ({ definicion, acepta, setAcepta, onComenzar, onFoco }) => (
   <section className="cp-pantalla cp-pantalla--entra cp-pantalla--inicio">
+    {/* La consulta es solo en español. i18n:ignorar */}
     <ul className="cp-datos" aria-label="Sobre la consulta">
       <li>
         <Icono nombre="reloj" />
@@ -82,6 +83,7 @@ export const Cargando = () => (
       <i />
       <i />
     </span>
+    {/* i18n:ignorar */}
     <p className="cp-nota">Preparando la consulta…</p>
   </section>
 );

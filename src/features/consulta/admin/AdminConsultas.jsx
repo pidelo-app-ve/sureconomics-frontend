@@ -10,16 +10,18 @@ import "./consultas-admin.css";
 /**
  * «Consultas»: los cuestionarios privados (aparte de SurEconomics, solo con el enlace) y
  * sus respuestas anónimas. Solo para administradores: copiar el enlace, abrir o cerrar,
- * mirar el resumen y descargar todo en Excel o CSV, con filtros de fecha y de validez.
+ * mirar el resumen y descargar todo en Excel o CSV, con filtros de fecha, de validez y
+ * de versión del cuestionario (si hay respuestas de más de una).
  */
 export const AdminConsultas = () => {
   const [consultas, setConsultas] = useState(null);
   const [error, setError] = useState(null);
-  const [filtros, setFiltros] = useState({ desde: "", hasta: "", soloValidas: false });
+  const [filtros, setFiltros] = useState({ desde: "", hasta: "", soloValidas: false, version: "" });
   const [resumen, setResumen] = useState(null);
   const [aviso, setAviso] = useState("");
   const [ocupado, setOcupado] = useState("");
   const actual = consultas?.[0] ?? null;
+  const versiones = actual?.versiones ?? [];
 
   const cargar = useCallback(async () => {
     try {
@@ -90,6 +92,19 @@ export const AdminConsultas = () => {
               <span className="se-form-label">Hasta</span>
               <input type="date" className="se-form-control" value={filtros.hasta} onChange={filtro("hasta")} />
             </label>
+            {versiones.length > 1 ? (
+              <label className="se-admin-filters__field">
+                <span className="se-form-label">Versión del cuestionario</span>
+                <select className="se-form-control" value={filtros.version} onChange={filtro("version")}>
+                  <option value="">Todas</option>
+                  {versiones.map((v) => (
+                    <option key={v} value={v}>
+                      Versión {v}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
             <label className="se-admin-filters__check">
               <input type="checkbox" checked={filtros.soloValidas} onChange={filtro("soloValidas")} />
               <span>

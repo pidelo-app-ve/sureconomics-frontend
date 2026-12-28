@@ -15,6 +15,7 @@ export const PASOS_CONSULTAS = [
     titulo: "Filtrar antes de mirar o descargar",
     puntos: [
       "Desde y hasta: las respuestas de esos días (hora de Caracas).",
+      "Versión del cuestionario: aparece cuando hay respuestas de antes y de después de cambiar las preguntas, para no mezclarlas.",
       "Solo válidas: deja fuera a quien no terminó (menores de edad o quien no vive en Venezuela) y a quien falló la pregunta de atención.",
     ],
   },

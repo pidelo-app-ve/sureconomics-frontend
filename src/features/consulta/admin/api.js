@@ -9,12 +9,13 @@ import { unwrapEntity } from "../../../services/adminResponseUtils";
 
 const listaDe = (v) => (Array.isArray(v) ? v : []);
 
-/** Los filtros como consulta de la dirección (`desde`, `hasta`, `solo_validas`). */
-export const consultaDeFiltros = ({ desde, hasta, soloValidas }) => {
+/** Los filtros como consulta de la dirección (`desde`, `hasta`, `solo_validas`, `version`). */
+export const consultaDeFiltros = ({ desde, hasta, soloValidas, version }) => {
   const q = new URLSearchParams();
   if (desde) q.set("desde", desde);
   if (hasta) q.set("hasta", hasta);
   if (soloValidas) q.set("solo_validas", "1");
+  if (version) q.set("version", version);
   return q.toString();
 };
 

@@ -219,7 +219,7 @@ await conFetch(fetchNormal(CON_CUERPO), async () => {
   const raiz = (h.match(/<div id="root">([\s\S]*?)<\/div><script/) || [])[1] || "";
   check("el titular va en un h1 dentro del root", /<h1 class="se-piece__title">Concertación &quot;tripartita&quot;/.test(raiz));
   check("el cuerpo va en el HTML", raiz.includes("Primer párrafo con <strong>datos</strong>"));
-  check("la firma y la fecha también", raiz.includes("Por Pablo Quintero") && raiz.includes('datetime="2026-08-25T15:00:00+00:00"'));
+  check("la firma y la fecha también", raiz.includes('Por <a href="/equipo/pablo-quintero" rel="author">Pablo Quintero</a>') && raiz.includes('datetime="2026-08-25T15:00:00+00:00"'));
   // En el HTML visible no queda nada ejecutable. (En `se-pieza` el cuerpo viaja
   // escapado como texto JSON, igual que llegaba antes de la API a la página.)
   check("sin scripts ni manejadores del cuerpo", !raiz.includes("<script") && !raiz.includes("onclick") && !raiz.includes("alert(1)"));

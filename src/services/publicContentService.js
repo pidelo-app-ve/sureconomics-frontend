@@ -164,11 +164,13 @@ export const getPieces = async ({
   // porque la sección educativa cruza los seis formatos: filtrarlo en el navegador
   // obligaría a traerse el sitio entero para quedarse con una parte.
   educational,
+  // Las formas de una firma («Óscar Doval|Oscar Doval»): la página de quien firma.
+  firma,
   page = 1,
   limit = 20,
 } = {}) => {
   const payload = await client().request("/posts", {
-    query: { format, topic, place, q, educational, page, limit },
+    query: { format, topic, place, q, educational, firma, page, limit },
   });
   return listado(payload);
 };

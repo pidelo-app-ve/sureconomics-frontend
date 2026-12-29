@@ -1,6 +1,15 @@
 import PropTypes from "prop-types";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
+import { autorDeFirma, rutaDeAutor } from "../../config/autores";
+import { Enlace } from "../Enlace";
 import { IconLinkedIn } from "../icons/social";
+
+/** El nombre, con su página (`/equipo/…`) si esa persona firma. */
+const Nombre = ({ nombre }) => {
+  const autor = autorDeFirma(nombre);
+  return autor ? <Enlace to={rutaDeAutor(autor)}>{nombre}</Enlace> : nombre;
+};
+Nombre.propTypes = { nombre: PropTypes.string };
 
 const getInitials = (name) => {
   const parts = String(name ?? "")
@@ -52,7 +61,7 @@ export const TeamMemberCard = ({ member, foto, compacta }) => {
               ficha mide un renglón en vez de tres. */}
           {compacta ? (
             <div className="se-member-card__nombre-fila">
-              <h3 className="se-member-card__name">{member.name}</h3>
+              <h3 className="se-member-card__name"><Nombre nombre={member.name} /></h3>
               {hasLinkedin ? (
                 <a
                   href={member.linkedin}
@@ -66,7 +75,7 @@ export const TeamMemberCard = ({ member, foto, compacta }) => {
               ) : null}
             </div>
           ) : (
-            <h3 className="se-member-card__name">{member.name}</h3>
+            <h3 className="se-member-card__name"><Nombre nombre={member.name} /></h3>
           )}
           {/* El cargo se quito de todas las fichas a pedido del cliente (15/09/2026):
               solo Colaboradores lleva algo debajo del nombre, y es su credencial

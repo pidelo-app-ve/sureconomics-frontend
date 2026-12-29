@@ -514,7 +514,7 @@ export const AdminPostEditor = () => {
                         form={form}
                         setForm={setForm}
                         handleChange={handleChange}
-                        nPalabras={nPalabras}
+                        nPalabras={nPalabras} postId={numericPostId}
                         estadoIngles={estadoIngles}
                         traductorDisponible={traductorDisponible}
                         traducir={traducir}

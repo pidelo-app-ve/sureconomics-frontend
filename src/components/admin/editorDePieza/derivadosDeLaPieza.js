@@ -3,6 +3,7 @@
  * falta para publicar, el resumen del estado y la lista «Antes de publicar». Sin React.
  */
 import { destacadaHastaDe, fechaDeCaracas, palabras, textoPlano } from "./formulario";
+import { claseDePieza, tieneEsencial } from "../../../lib/estructuraDePieza";
 import {
     FOTO_ANCHO_BUENO,
     TITULAR_BUENO,
@@ -141,6 +142,25 @@ const filaDelIngles = (form) => {
         : { nivel: "bien", texto: "Inglés", detalle: " Revisada: sale en Google en /en." };
 };
 
+/** La fila «Texto»: cuántas palabras lleva y qué clase de pieza es, con las que le tocan (playbook 2027, lámina 18). */
+const filaDelTexto = (form, nPalabras, sinTexto) => {
+    if (!nPalabras) return { nivel: sinTexto ? "falta" : "conviene", texto: "Texto" };
+    const clase = claseDePieza(form.format, nPalabras);
+    const detalle = ` ${nPalabras} palabras · ${Math.max(1, Math.round(nPalabras / 200))} min de lectura`;
+    if (!clase || clase.clase === "D") return { nivel: "bien", texto: "Texto", detalle };
+    const corta = nPalabras < clase.minimo;
+    const rango = `${clase.nombre} (clase ${clase.clase}): de ${clase.minimo} a ${clase.maximo} palabras`;
+    return { nivel: corta || nPalabras > clase.maximo ? "conviene" : "bien", texto: "Texto", detalle: `${detalle}. ${rango}.` };
+};
+
+/** La fila «Lo esencial»: en las noticias y los artículos, para que Google y las IA la citen. No frena publicar. */
+const filaDelEsencial = (form, nPalabras) =>
+    !nPalabras || !["noticia", "articulo"].includes(form.format)
+        ? null
+        : tieneEsencial(form.content)
+          ? { nivel: "bien", texto: "Lo esencial" }
+          : { nivel: "conviene", texto: "Lo esencial", detalle: " Tres puntos con cifras al principio: los pone «Ajustar a la guía»." };
+
 /** Lo que se le dice a quien intenta publicar una pieza de la IA que nadie ha leído. */
 export const AVISO_IA_SIN_REVISAR = "La escribió la IA: léala y marque «Revisé el texto» antes de publicarla.";
 
@@ -231,13 +251,11 @@ export const estadoDeLaPieza = ({ form, base, requiredMedia, canPublish, program
     ].filter(Boolean);
 
     // «Antes de publicar»: lo que bloquea, lo que conviene y lo que ya está, de un vistazo.
-    const minutosDeLectura = Math.max(1, Math.round(nPalabras / 200));
     const tieneImagen = Boolean(form.image_asset_id || legacyImage);
     const chequeo = [
         filaDelTitulo(titulo, titularFrena),
-        nPalabras
-            ? { nivel: "bien", texto: "Texto", detalle: ` ${nPalabras} palabras · ${minutosDeLectura} min de lectura` }
-            : { nivel: sinTexto ? "falta" : "conviene", texto: "Texto" },
+        filaDelTexto(form, nPalabras, sinTexto),
+        filaDelEsencial(form, nPalabras),
         missingMedia || requiredMedia !== "none"
             ? {
                   nivel: missingMedia ? "falta" : "bien",

@@ -179,6 +179,8 @@ export const piezaFromApi = (row) => {
     inglesRevisado: Boolean(row.en_ingles && !row.traduccion_automatica),
     // La escribió la IA y la revisó una persona (`app/domains/revision`): la firma lo dice.
     conIa: Boolean(row.con_ia),
+    /** La firma un lector que colaboró, no alguien del equipo. */
+    deLector: Boolean(row.firma_de_colaborador),
     temas: (row.topics ?? []).map(nombreTraducido),
     geos: (row.places ?? []).map(nombreTraducido),
     // The slugs of the principal tags. The names are what a reader sees; the slugs

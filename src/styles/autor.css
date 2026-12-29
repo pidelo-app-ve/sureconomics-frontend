@@ -1,0 +1,76 @@
+/* ═══ La página de quien firma (`/equipo/…`) ═══
+   La usan la página (`Autor.jsx`) y el HTML que manda el servidor (`api/equipo.js`), con las
+   mismas clases. Papel, tinta y filetes, como el resto del sitio; la lista es `.se-newslist`. */
+.se-autor {
+  padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 4rem;
+}
+
+.se-autor .se-container {
+  max-width: 60rem;
+}
+
+.se-autor__migas {
+  font-size: 0.875rem;
+}
+
+.se-autor a:not(.se-newslist__title) {
+  color: var(--marca-verde);
+  text-underline-offset: 3px;
+}
+
+.se-autor__cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+  padding-block: 1.25rem 2rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.se-autor__cabeza > div {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.se-autor__foto {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.se-autor__nombre {
+  margin: 0;
+  font-family: var(--titular);
+  font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.se-autor__cargo {
+  margin: 0.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.se-autor__bio {
+  max-width: 62ch;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.se-autor__titulo {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-hairline);
+  font-family: var(--titular);
+  font-size: 1.5rem;
+}
+
+.se-autor__vacio {
+  min-height: 3rem;
+}

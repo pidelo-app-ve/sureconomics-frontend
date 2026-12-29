@@ -18,6 +18,7 @@
  * cien veces no le pide cien listados a Render.
  */
 
+import { AUTORES, rutaDeAutor } from "../src/config/autores.js";
 import { RUTA, SUBPAGINAS } from "../src/features/entorno/frases.js";
 
 const API =
@@ -153,6 +154,8 @@ export const mapaCompleto = (piezas, termometro = null) => {
       filas.push(`  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${lastmod}</url>`);
     }
   }
+  // Quien firma, solo en español: en inglés va sin índice (`api/equipo.js`).
+  for (const autor of AUTORES) filas.push(`  <url><loc>${xml(`${SITIO}${rutaDeAutor(autor)}`)}</loc></url>`);
   for (const p of piezas) {
     const loc = urlDe(p);
     if (!loc) continue;

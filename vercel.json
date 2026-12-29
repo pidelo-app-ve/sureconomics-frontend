@@ -185,6 +185,34 @@
             "destination": "/api/pieza?seccion=resumen&fecha=:fecha&edicion=:edicion"
         },
         {
+            "source": "/en/equipo/:slug",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/en/equipo/:slug",
+            "destination": "/api/equipo?slug=:slug&lang=en"
+        },
+        {
+            "source": "/equipo/:slug",
+            "has": [
+                {
+                    "type": "query",
+                    "key": "_s"
+                }
+            ],
+            "destination": "/app.html"
+        },
+        {
+            "source": "/equipo/:slug",
+            "destination": "/api/equipo?slug=:slug"
+        },
+        {
             "source": "/en/termometro/:pagina",
             "has": [
                 {
@@ -317,7 +345,7 @@
             "destination": "/app.html"
         },
         {
-            "source": "/((?!.*\\.[A-Za-z0-9]{1,8}$)(?:en/)?(?:(?:noticias|articulos|editorial|entrevistas|informes|podcast|articulo|categoria|educacion|resumen|termometro)/[^/]+|(?:educacion|resumen)/[^/]+/[^/]+|cuenta/envios/[^/]+(?:/editar)?)/?)",
+            "source": "/((?!.*\\.[A-Za-z0-9]{1,8}$)(?:en/)?(?:(?:noticias|articulos|editorial|entrevistas|informes|podcast|articulo|categoria|educacion|resumen|termometro|equipo)/[^/]+|(?:educacion|resumen)/[^/]+/[^/]+|cuenta/envios/[^/]+(?:/editar)?)/?)",
             "destination": "/app.html"
         },
         {

@@ -36,6 +36,18 @@ export const PASOS_EDITOR = [
       "Debajo, plegada, la versión en inglés: con «Traducir con Claude» se rellena sola para revisarla.",
   },
   {
+    clave: "ajustar",
+    titulo: "Ajustar a la guía",
+    texto:
+      "Pone lo que le falte a la pieza para que Google y las IA la entiendan. No cambia sus párrafos ni guarda nada: " +
+      "queda en el editor para leerlo, corregirlo o deshacerlo.",
+    puntos: [
+      "Lo esencial: tres puntos con las cifras de la pieza, al principio.",
+      "Subtítulos: dos, si el texto tiene cuatro párrafos o más y no los lleva.",
+      "Enlaces: dos piezas del mismo tema y un informe. Necesita que la pieza tenga tema.",
+    ],
+  },
+  {
     clave: "archivos",
     titulo: "Foto y archivos",
     texto:

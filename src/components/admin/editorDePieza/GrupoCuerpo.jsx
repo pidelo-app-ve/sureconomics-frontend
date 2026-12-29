@@ -3,14 +3,17 @@ import { CampoMovil } from "../CampoMovil";
 import { EditorConImagenes } from "../cuerpo/EditorConImagenes";
 import { RichTextEditor } from "../../editor/RichTextEditor";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
+import { AjustarALaGuia } from "./AjustarALaGuia";
 import { CampoEnIngles } from "./CampoEnIngles";
 import { FORMATOS_CON_FOTOS_EN_EL_CUERPO } from "./formulario";
 import { subirFotoDePieza } from "./subirFotoDePieza";
 
 const { ancla } = recorridoEditor;
 
+const FORMATOS_QUE_SE_LEEN = new Set(["noticia", "articulo", "editorial"]);
+
 /** «Cuerpo»: el texto de la pieza y, plegada debajo, su versión en inglés. */
-export const GrupoCuerpo = ({ esMovil, form, setForm, nPalabras, ...ingles }) => (
+export const GrupoCuerpo = ({ esMovil, form, setForm, nPalabras, postId, ...ingles }) => (
     <div className="se-editor-group" {...ancla("cuerpo")}>
         <p className="se-editor-group__title">Cuerpo</p>
         <CampoMovil
@@ -41,6 +44,8 @@ export const GrupoCuerpo = ({ esMovil, form, setForm, nPalabras, ...ingles }) =>
                 />
             )}
         </div>
+            {/* Solo en lo que se lee: en una entrevista o un podcast el texto es un resumen. */}
+            {FORMATOS_QUE_SE_LEEN.has(form.format) ? <AjustarALaGuia form={form} setForm={setForm} postId={postId} /> : null}
         </CampoMovil>
 
         <CampoEnIngles esMovil={esMovil} form={form} setForm={setForm} {...ingles} />
@@ -53,4 +58,5 @@ GrupoCuerpo.propTypes = {
     form: PropTypes.object.isRequired,
     setForm: PropTypes.func.isRequired,
     nPalabras: PropTypes.number.isRequired,
+    postId: PropTypes.number,
 };

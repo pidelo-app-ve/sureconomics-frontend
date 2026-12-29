@@ -46,6 +46,9 @@
 import { enlaceWeb } from "../src/lib/enlaces.js";
 import { cuerpoConTallas, fotoDePortada, imagenAncho, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 import { idDeYoutube } from "../src/lib/youtube.js";
+import { conEstructura } from "../src/lib/estructuraDePieza.js";
+import { autorDeFirma, rutaDeAutor } from "../src/config/autores.js";
+import { personaDe } from "./equipo.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -294,46 +297,6 @@ export const duracionIso = (valor) => {
   return `PT${h ? `${h}H` : ""}${m ? `${m}M` : ""}${s ? `${s}S` : ""}`;
 };
 
-/** Perfiles verificados de la redacción y dirección para E-E-A-T (YMYL) en `Person`. */
-const AUTORES_VERIFICADOS = {
-  "oscar doval": {
-    jobTitle: "Director General",
-    sameAs: ["https://www.linkedin.com/in/oscardoval"],
-  },
-  "pablo quintero": {
-    jobTitle: "Editor en Jefe",
-    sameAs: ["https://www.linkedin.com/in/pablo-andr%C3%A9s-quintero-m-07a821119"],
-  },
-  "alex lund": {
-    jobTitle: "Comité Editorial",
-    sameAs: ["https://www.linkedin.com/in/alex-lund-77ba56151"],
-  },
-  "saul benarroch": {
-    jobTitle: "Analista Económico",
-    sameAs: ["https://www.linkedin.com/in/saul-benarroch-3361bb411"],
-  },
-  "mateo rodriguez": {
-    jobTitle: "Colaborador Económico",
-    sameAs: ["https://www.linkedin.com/in/mateo-r-025673219"],
-  },
-  "daniel berconsky": {
-    jobTitle: "Junta Directiva",
-    sameAs: ["https://www.linkedin.com/in/daniel-berconsky-b99b4816a"],
-  },
-  "aknaton matute": {
-    jobTitle: "Junta Directiva",
-    sameAs: ["https://www.linkedin.com/in/aknatonmatute"],
-  },
-};
-
-const normalizarAutor = (nombre) =>
-  String(nombre ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
-
 const rutaListadoDeFormato = (formato, en) => {
   const prefijo = en ? "/en" : "";
   if (formato === "informe") return `${SITIO}${prefijo}/informes`;
@@ -363,17 +326,12 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   const autor = String(pieza.byline || "").trim();
   const esRedaccion =
     !autor || (!pieza.firma_de_colaborador && /redacci[oó]n|sureconomics/i.test(autor));
-  const verificado = !esRedaccion && !pieza.firma_de_colaborador ? AUTORES_VERIFICADOS[normalizarAutor(autor)] : null;
+  // Quien firma y tiene página (`src/config/autores.js`), con su cargo de verdad y su enlace.
+  const conPagina = pieza.firma_de_colaborador ? null : autorDeFirma(autor);
   const fichaAutor = esRedaccion
     ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
-    : verificado
-      ? {
-          "@type": "Person",
-          name: autor,
-          jobTitle: verificado.jobTitle,
-          url: `${SITIO}${idioma === "en" ? "/en" : ""}/quienes-somos`,
-          sameAs: verificado.sameAs,
-        }
+    : conPagina
+      ? personaDe(conPagina, idioma)
       : { "@type": "Person", name: autor };
   const tipoSchema = pieza.format === "informe" ? "Report" : "NewsArticle";
   const ficha = {
@@ -423,6 +381,11 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
   const en = idioma === "en";
   const kicker = (en ? FORMAT_NAME : NOMBRE_DE_FORMATO)[pieza.format] || "";
   const firma = String(pieza.byline || (en ? "SurEconomics" : "Redacción SurEconomics")).trim();
+  // La firma lleva a la página de quien firma, igual que en la página (`PieceByline`).
+  const autor = pieza.firma_de_colaborador ? null : autorDeFirma(firma);
+  const firmaHtml = autor
+    ? `<a href="${en ? "/en" : ""}${rutaDeAutor(autor)}" rel="author">${escapar(autor.nombre)}</a>`
+    : escapar(firma);
   const fecha = pieza.published_at ? fechaLarga(pieza.published_at, idioma) : "";
   const entradilla = textoLlano(pieza.excerpt, 600);
   // La foto de cabecera: la misma `<img>` que pinta la página (`Media`, con
@@ -458,12 +421,12 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     `<h1 class="se-piece__title">${escapar(pieza.title)}</h1>`,
     entradilla ? `<p class="se-piece__lead se-piece__lead--head">${escapar(entradilla)}</p>` : "",
     `</div>${img ? `<div class="se-piece__head-media">${img}</div>` : ""}</header>`,
-    `<p class="se-piece__meta">${en ? "By" : "Por"} ${escapar(firma)}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
+    `<p class="se-piece__meta">${en ? "By" : "Por"} ${firmaHtml}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
     // Lo que escribió la IA lo dice bajo la firma, como la página (`FirmaDeLaPieza`;
     // playbook 2027, láminas 17 y 26). El servidor no la deja salir sin que alguien la lea.
     pieza.con_ia ? `<p class="se-piece__ia">${en ? LINEA_DE_IA.en : LINEA_DE_IA.es}</p>` : "",
     // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
-    `<div class="se-piece__body">${cuerpoConTallas(cuerpoSeguro(pieza.content))}</div>`,
+    `<div class="se-piece__body">${conEstructura(cuerpoConTallas(cuerpoSeguro(pieza.content)))}</div>`,
     `</article></div></section></main>`,
   ];
   void imagen;

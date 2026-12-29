@@ -193,3 +193,10 @@ export const getRevisionDeIA = async (postId) => unwrapEntity(await adminRequest
  */
 export const marcarRevisadaLaIA = async (postId) =>
     unwrapEntity(await adminRequest(`/admin/revision/piezas/${postId}`, { method: "POST" }));
+
+/**
+ * «Ajustar a la guía»: lo que le falta a la pieza tal como está en el editor («Lo esencial»,
+ * subtítulos y enlaces a lo nuestro). Devuelve `{ content, cambios, avisos }`; no guarda nada.
+ */
+export const ajustarALaGuia = async (pieza) =>
+    unwrapEntity(await adminRequest("/admin/estructura/proponer", { method: "POST", json: pieza }));

@@ -4,6 +4,8 @@ import { BRAND } from "../brand/publicBrandLogos";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { formatearFecha } from "../i18n/motor";
 import { fotoPequena, tallasPequenas } from "../lib/fotoDePieza";
+import { autorDeFirma, rutaDeAutor } from "../config/autores";
+import { Enlace } from "../components/Enlace";
 
 /**
  * La firma de una pieza, como la define el brandbook.
@@ -103,7 +105,7 @@ const IconoPersona = () => (
   </svg>
 );
 
-export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso, minutos, unidad, esEditorial }) => {
+export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso, minutos, unidad, esEditorial, deLector }) => {
   const { t, lang } = useIdioma();
   // Una foto que no carga dejaría el hueco vacío y la firma descuadrada. Al fallar se
   // cae a la silueta, que es justamente el estado previsto para "no hay retrato".
@@ -121,6 +123,9 @@ export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso,
   if (!autor && !fecha && !unidad) return null;
 
   const nombre = esEditorial ? t("piezas.firma.redaccion") : autor;
+  // Quien tiene página propia (`src/config/autores.js`), con su enlace. La firma de un lector
+  // nunca: puede llamarse igual que alguien de la casa.
+  const autorConPagina = deLector ? null : autorDeFirma(nombre);
   const laCasa = esEditorial || (nombre ? ES_LA_CASA.test(nombre) : false);
 
   // El retrato es de personas. Sobre la casa va el isotipo y nada más.
@@ -157,7 +162,13 @@ export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso,
       {nombre ? (
         <div className="se-firma__quien">
           <span className="se-firma__por">{t("piezas.firma.por")}</span>
-          <span className="se-firma__nombre">{nombre}</span>
+          {autorConPagina ? (
+            <Enlace className="se-firma__nombre" to={rutaDeAutor(autorConPagina)} rel="author">
+              {autorConPagina.organizacion ? nombre : autorConPagina.nombre}
+            </Enlace>
+          ) : (
+            <span className="se-firma__nombre">{nombre}</span>
+          )}
           {unidad ? (
             <span className="se-firma__rol">{t("piezas.firma.investigacionDe", { unidad })}</span>
           ) : null}
@@ -193,6 +204,8 @@ PieceByline.propTypes = {
   minutos: PropTypes.number,
   unidad: PropTypes.string,
   esEditorial: PropTypes.bool,
+  /** La firma es la de un lector que colaboró: no enlaza a la página de nadie del equipo. */
+  deLector: PropTypes.bool,
 };
 
 PieceByline.defaultProps = {
@@ -204,4 +217,5 @@ PieceByline.defaultProps = {
   minutos: null,
   unidad: null,
   esEditorial: false,
+  deLector: false,
 };

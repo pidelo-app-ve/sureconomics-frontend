@@ -71,6 +71,8 @@ export const rutasPublicas = (lang) => [
             // token de la direccion es la unica credencial. Ver `BoletinBaja`.
             { path: "boletin/baja", lazy: pagina(() => import("./features/boletin/BoletinBaja"), "BoletinBaja", { zonas: ["boletin"], lang }) },
             { path: "quienes-somos", lazy: pagina(() => import("./pages/QuienesSomos"), "QuienesSomos", { zonas: ["paginas"], lang }) },
+            // Quien firma: llega ya escrita en el HTML (`api/equipo.js`).
+            { path: "equipo/:slug", lazy: pagina(() => import("./pages/Autor"), "Autor", { zonas: ["paginas"], lang }) },
             { path: "articulos", lazy: pagina(() => import("./pages/Articulos"), "Articulos", { zonas: ["listados"], lang }) },
             { path: "informes", lazy: pagina(() => import("./pages/Informes"), "Informes", { zonas: ["listados"], lang }) },
             // «Al punto»: entrevistas y podcast juntos. Antes cada uno era un filtro de

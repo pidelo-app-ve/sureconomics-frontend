@@ -3764,6 +3764,16 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
   color: var(--se-black);
 }
 
+/* Con página propia (`/equipo/…`), la firma es un enlace: se subraya al acercarse. */
+a.se-firma__nombre {
+  text-decoration: none;
+}
+
+a.se-firma__nombre:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .se-firma__rol {
   font-size: var(--se-text-small);
   color: var(--se-gray-500);
@@ -8757,6 +8767,41 @@ html {
 
 .se-publico .se-piece__main .se-piece__body > p:first-of-type {
   font-size: 1.1em;
+}
+
+/* «Lo esencial»: los tres datos de la noticia, antes del primer párrafo (`conEstructura`). */
+.se-publico .se-piece__main .se-piece__body > .se-esencial {
+  margin: 0 0 1.75em;
+  padding: 1em 0 0.25em;
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.se-publico .se-piece__main .se-esencial h2 {
+  margin: 0 0 0.5em;
+  padding: 0;
+  border: 0;
+  font-size: 1.125rem;
+}
+
+.se-publico .se-piece__main .se-esencial ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.se-publico .se-piece__main .se-esencial li,
+.se-publico .se-piece__main .se-esencial li p {
+  margin: 0 0 0.5em;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+/* «Lea también» y «Para profundizar»: un enlace a lo nuestro, más bajo que el texto. */
+.se-publico .se-piece__main .se-piece__body > .se-lea {
+  padding-left: 1em;
+  border-left: 1px solid var(--color-hairline);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 /* La capitular, en la serif: solo en textos con cuerpo (tres párrafos o más). */

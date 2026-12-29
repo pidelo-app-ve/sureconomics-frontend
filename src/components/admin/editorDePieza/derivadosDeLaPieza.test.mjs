@@ -147,7 +147,8 @@ describe("la lista «Antes de publicar»", () => {
   test("lo que falta, lo que conviene y lo que está", () => {
     const { chequeo } = estado(lista());
     assert.equal(nivel(chequeo, "Título"), "bien");
-    assert.equal(nivel(chequeo, "Texto"), "bien");
+    assert.equal(nivel(chequeo, "Texto"), "conviene"); // tres palabras no son una noticia
+    assert.equal(nivel(chequeo, "Lo esencial"), "conviene");
     assert.equal(nivel(chequeo, "Tema"), "bien");
     assert.equal(nivel(chequeo, "Lugar"), "bien");
     assert.equal(nivel(chequeo, "Foto"), "conviene");
@@ -203,9 +204,20 @@ describe("la lista «Antes de publicar»", () => {
   });
 
   test("las palabras y los minutos (a 200 por minuto)", () => {
-    const texto = `<p>${"palabra ".repeat(1000)}</p>`;
-    const fila = estado(lista({ content: texto })).chequeo.find((c) => c.texto === "Texto");
-    assert.equal(fila.detalle, " 1000 palabras · 5 min de lectura");
+    const filaDe = (n, format) =>
+      estado(lista({ format, content: `<p>${"palabra ".repeat(n)}</p>` })).chequeo.find((c) => c.texto === "Texto");
+    assert.equal(filaDe(1000, "articulo").detalle, " 1000 palabras · 5 min de lectura. Análisis (clase C): de 800 a 2000 palabras.");
+    assert.equal(filaDe(1000, "articulo").nivel, "bien");
+    assert.match(filaDe(240, "noticia").detalle, /clase A/);
+    assert.equal(filaDe(600, "noticia").nivel, "conviene"); // pasa de lo que toca a una noticia
+    assert.equal(filaDe(200, "podcast").detalle, " 200 palabras · 1 min de lectura");
+  });
+
+  test("«Lo esencial»: se pide en noticias y artículos, y no frena publicar", () => {
+    const con = { content: "<h2>Lo esencial</h2><ul><li>Uno</li><li>Dos</li></ul><p>Texto</p>" };
+    assert.equal(nivel(estado(lista({ format: "noticia", ...con })).chequeo, "Lo esencial"), "bien");
+    assert.equal(nivel(estado(lista({ format: "editorial" })).chequeo, "Lo esencial"), undefined);
+    assert.deepEqual(estado(lista({ format: "noticia" })).faltas, []);
   });
 
   test("temas y lugares por su nombre", () => {

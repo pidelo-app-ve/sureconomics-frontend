@@ -5897,6 +5897,11 @@
 
 /* El contenido, a toda la hoja: la barra de formato se queda arriba mientras se
    escribe y el texto crece con la hoja en vez de con una caja de 32 rem. */
+/* «Ajustar a la guía», debajo de la caja del texto. */
+.se-ajustar {
+  margin-top: 1rem;
+}
+
 .se-campo-movil__cuerpo .se-editor-cuerpo .se-richtext {
   overflow: visible;
 }

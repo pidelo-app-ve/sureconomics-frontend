@@ -9,6 +9,7 @@ import { descargarArchivoDeUsuario } from "../../../lib/userApi";
 import { piezaShape } from "../../../components/home/piezaShape";
 import { estiloDeFoto } from "../../../lib/pieza";
 import { cuerpoConTallas, fotoDePortada } from "../../../lib/fotoDePieza";
+import { conEstructura } from "../../../lib/estructuraDePieza";
 import { useFotoConRespaldo } from "../../../hooks/useFotoConRespaldo";
 import { enlaceWeb, esDeDominio } from "../../../lib/enlaces";
 import { esShort, idDeYoutube } from "../../../lib/youtube";
@@ -31,8 +32,8 @@ import { VideoDeCabecera, tieneVideo } from "../../video";
 const Cuerpo = ({ html }) => {
   if (!html) return null;
   // Las fotos del cuerpo piden una talla en `src`, no la original (`cuerpoConTallas`), igual
-  // que en el HTML que sirve `api/pieza.js`.
-  return <div className="se-piece__body" dangerouslySetInnerHTML={{ __html: cuerpoConTallas(html) }} />;
+  // que en el HTML que sirve `api/pieza.js`; y «Lo esencial» va en su caja (`conEstructura`).
+  return <div className="se-piece__body" dangerouslySetInnerHTML={{ __html: conEstructura(cuerpoConTallas(html)) }} />;
 };
 
 Cuerpo.propTypes = { html: PropTypes.string };

@@ -275,6 +275,13 @@
         }
       }
     },
+    "autor": {
+      "piezas": "Lo que ha publicado",
+      "perfil": "Perfil en LinkedIn",
+      "sinPiezas": "Todavía no hay piezas con esta firma.",
+      "verTodo": "Ver todas las noticias",
+      "noExiste": "No tenemos a nadie con ese nombre"
+    },
     "quienesSomos": {
       "meta": {
         "titulo": "Quiénes somos — {marca}",

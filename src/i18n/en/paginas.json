@@ -275,6 +275,13 @@
         }
       }
     },
+    "autor": {
+      "piezas": "Published work",
+      "perfil": "LinkedIn profile",
+      "sinPiezas": "There are no pieces under this byline yet.",
+      "verTodo": "See all the news",
+      "noExiste": "We have no one by that name"
+    },
     "quienesSomos": {
       "meta": {
         "titulo": "About us — {marca}",

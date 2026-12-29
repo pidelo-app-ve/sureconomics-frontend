@@ -90,7 +90,6 @@ const TOPES = {
   "src/features/cuenta/pages/CuentaRecuperar.jsx#CuentaRecuperar": 251,
   "src/components/Footer.jsx#Footer": 247,
   "src/features/cuenta/pages/CuentaPerfil.jsx#CuentaPerfil": 241,
-  "src/pages/admin/AdminEquipo.jsx#AdminEquipo": 235,
   "src/features/analitica/Cookies.jsx#Cookies": 231,
   "src/components/admin/BylinePhotoField.jsx#BylinePhotoField": 230,
   "src/features/boletin/admin/components/Envio.jsx#Envio": 229,

@@ -138,8 +138,8 @@ export const BylinePhotoField = ({ id, value, asset, byline, onChange }) => {
     <fieldset className="se-form-field se-retrato" id={id}>
       <legend className="se-form-label">Foto de quien firma</legend>
       <p className="se-retrato__hint">
-        Opcional. Sin foto, la pieza sale con un icono de persona. Las fotos se
-        reutilizan entre piezas: busque por el nombre antes de subir una nueva.
+        Opcional: sin foto sale la de su ficha o, si no la tiene, un icono de persona. Las
+        fotos se reutilizan entre piezas: busque por el nombre antes de subir una nueva.
       </p>
 
       {value ? (
@@ -189,7 +189,7 @@ export const BylinePhotoField = ({ id, value, asset, byline, onChange }) => {
         </div>
       ) : (
         <p className="se-retrato__vacio">
-          Sin foto. La pieza saldrá con un icono de persona, que es un caso normal y no
+          Sin foto propia: sale la de su ficha o un icono de persona, que es un caso normal y no
           un error.
         </p>
       )}

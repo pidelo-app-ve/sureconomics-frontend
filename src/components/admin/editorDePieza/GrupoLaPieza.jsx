@@ -3,6 +3,7 @@ import { CampoMovil } from "../CampoMovil";
 import { BylinePhotoField } from "../BylinePhotoField";
 import { SourcesField } from "../SourcesField";
 import { RichTextEditor } from "../../editor/RichTextEditor";
+import { CampoDeFirma } from "../../../features/autores/admin";
 import { recorridoEditor } from "../../../lib/guias/guiaEditor";
 import { AvisoDelColaborador } from "./AvisoDelColaborador";
 import { recortar, textoPlano } from "./formulario";
@@ -129,22 +130,10 @@ export const GrupoLaPieza = ({
                         handleQuitarVinculo={handleQuitarVinculo}
                     />
                 ) : null}
-                <label className="se-form-field" htmlFor="post-byline">
-                    <span className="se-form-label">
-                        Firma — nombre con el que se publica
-                    </span>
-                    <input
-                        id="post-byline"
-                        className="se-form-control"
-                        value={form.byline}
-                        onChange={handleChange("byline")}
-                        placeholder="Pablo Quintero, Redacción SurEconomics, …"
-                    />
-                    <span className="se-admin-meta-hint">
-                        Si lo deja vacío, la pieza se publica sin firma. No se usa el
-                        nombre de la cuenta.
-                    </span>
-                </label>
+                <CampoDeFirma
+                    valor={form.byline}
+                    onCambio={(byline) => setForm((f) => ({ ...f, byline }))}
+                />
 
                 {/* Dentro de la misma condición que la firma, y no al
                     lado de las otras tres adjunciones: un formato que no

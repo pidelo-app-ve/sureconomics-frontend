@@ -22,7 +22,7 @@ export const FirmaDeLaPieza = ({ pieza, minutos }) => {
         minutos={minutos}
         unidad={pieza.unidad}
         esEditorial={pieza.formatoApi === "editorial"}
-        deLector={pieza.deLector}
+        autores={pieza.autores}
       />
       {pieza.conIa ? <p className="se-piece__ia">{t("piezas.pieza.conIa")}</p> : null}
     </div>
@@ -38,7 +38,7 @@ FirmaDeLaPieza.propTypes = {
     unidad: PropTypes.string,
     formatoApi: PropTypes.string,
     conIa: PropTypes.bool,
-    deLector: PropTypes.bool,
+    autores: PropTypes.array,
   }).isRequired,
   minutos: PropTypes.number,
 };

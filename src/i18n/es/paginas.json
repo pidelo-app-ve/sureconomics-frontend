@@ -277,10 +277,17 @@
     },
     "autor": {
       "piezas": "Lo que ha publicado",
-      "perfil": "Perfil en LinkedIn",
       "sinPiezas": "Todavía no hay piezas con esta firma.",
-      "verTodo": "Ver todas las noticias",
-      "noExiste": "No tenemos a nadie con ese nombre"
+      "noExiste": "No tenemos a nadie con ese nombre",
+      "ubicacion": "Dónde está en el sitio",
+      "datos": {
+        "enSur": "En SurEconomics",
+        "formacion": "Formación",
+        "escribeSobre": "Escribe sobre",
+        "publicaDesde": "Publica desde",
+        "perfil": "Perfil",
+        "contacto": "Contacto"
+      }
     },
     "quienesSomos": {
       "meta": {
@@ -307,9 +314,7 @@
       "enviarCorreoA": "Enviar correo a {nombre}",
       "cvPerfil": "CV / Perfil",
       "perfilLinkedin": "Perfil de {nombre} en LinkedIn",
-      "arbol": {
-        "pista": "Señale un nombre y verá todos sus cargos."
-      }
+      "loUltimo": "Lo último que publicó"
     }
   }
 }

@@ -27,7 +27,7 @@ export const MENU_DEL_PANEL = [
       { to: "/admin/estudio", nombre: "Estudio de Instagram", permiso: "editorial", palabras: "instagram post redes marketing plantilla titulares copy imagen ia" },
       { to: "/admin/comments", nombre: "Comentarios", permiso: "editorial", palabras: "moderar lectores" },
       { to: "/admin/submissions", nombre: "Propuestas de lectores", permiso: "editorial", palabras: "envíos colaborativos colaboradores ajustes abrir cerrar recibir" },
-      { to: "/admin/equipo", nombre: "Fotos del equipo", permiso: "todos", palabras: "quiénes somos retratos" },
+      { to: "/admin/equipo", nombre: "Equipo y autores", permiso: "todos", palabras: "quiénes somos fotos retratos biografías bios firmas colaboradores cargos" },
     ],
   },
   {

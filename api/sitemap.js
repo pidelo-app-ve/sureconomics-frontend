@@ -18,7 +18,8 @@
  * cien veces no le pide cien listados a Render.
  */
 
-import { AUTORES, rutaDeAutor } from "../src/config/autores.js";
+import { leerEquipo } from "./_comun.js";
+import { rutaDeAutor } from "../src/lib/autores.js";
 import { RUTA, SUBPAGINAS } from "../src/features/entorno/frases.js";
 
 const API =
@@ -143,7 +144,7 @@ const envolverUrlset = (filas) =>
  * revisada por un humano (`esInglesRevisado`); las automáticas sin revisar quedan fuera
  * para no inflar la cola de rastreo de Google con cientos de `hreflang` en `noindex`.
  */
-export const mapaCompleto = (piezas, termometro = null) => {
+export const mapaCompleto = (piezas, termometro = null, equipo = []) => {
   const filas = PAGINAS_FIJAS.map(
     (ruta) => `  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${alternativasBilingues(ruta)}</url>`
   );
@@ -154,8 +155,8 @@ export const mapaCompleto = (piezas, termometro = null) => {
       filas.push(`  <url><loc>${xml(`${SITIO}${ruta}`)}</loc>${lastmod}</url>`);
     }
   }
-  // Quien firma, solo en español: en inglés va sin índice (`api/equipo.js`).
-  for (const autor of AUTORES) filas.push(`  <url><loc>${xml(`${SITIO}${rutaDeAutor(autor)}`)}</loc></url>`);
+  // Quien tiene página, solo en español: en inglés va sin índice (`api/equipo.js`).
+  for (const autor of equipo.filter((p) => p.con_pagina)) filas.push(`  <url><loc>${xml(`${SITIO}${rutaDeAutor(autor)}`)}</loc></url>`);
   for (const p of piezas) {
     const loc = urlDe(p);
     if (!loc) continue;
@@ -230,8 +231,14 @@ export default async function handler(req, res) {
   const ingles = tipo === "en";
   let piezas;
   let termometro;
+  let equipo;
   try {
-    [piezas, termometro] = await Promise.all([todasLasPiezas(), noticias || ingles ? null : fechaDelTermometro()]);
+    // Sin el equipo, el mapa sale igual: son una docena de páginas, y las noticias no esperan.
+    [piezas, termometro, equipo] = await Promise.all([
+      todasLasPiezas(),
+      noticias || ingles ? null : fechaDelTermometro(),
+      noticias || ingles ? [] : leerEquipo(LIMITE_MS).catch(() => []),
+    ]);
   } catch {
     // Mejor «inténtalo luego» que un mapa a medias: uno incompleto le diría al buscador
     // que las piezas que faltan ya no existen.
@@ -248,6 +255,6 @@ export default async function handler(req, res) {
       ? "public, s-maxage=300, stale-while-revalidate=3600"
       : "public, s-maxage=1800, stale-while-revalidate=86400"
   );
-  const xmlSalida = noticias ? mapaDeNoticias(piezas) : ingles ? mapaEnIngles(piezas) : mapaCompleto(piezas, termometro);
+  const xmlSalida = noticias ? mapaDeNoticias(piezas) : ingles ? mapaEnIngles(piezas) : mapaCompleto(piezas, termometro, equipo);
   res.status(200).send(xmlSalida);
 }

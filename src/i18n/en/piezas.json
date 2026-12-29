@@ -77,6 +77,14 @@
       "yaTengoCuenta": "I already have an account",
       "verificarCorreo": "Verify my email"
     },
+    "autor": {
+      "quienFirma": "About the author",
+      "quienesFirman": "About the authors",
+      "suPagina": "All published work",
+      "linkedin": "{nombre} on LinkedIn",
+      "loUltimo": "Latest by {nombre}",
+      "con": "With {nombres}."
+    },
     "firma": {
       "lectura": "{n} min read",
       "redaccion": "SurEconomics Newsroom",

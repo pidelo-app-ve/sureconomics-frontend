@@ -77,6 +77,14 @@
       "yaTengoCuenta": "Ya tengo cuenta",
       "verificarCorreo": "Verificar mi correo"
     },
+    "autor": {
+      "quienFirma": "Quién firma",
+      "quienesFirman": "Quiénes firman",
+      "suPagina": "Todo lo que ha publicado",
+      "linkedin": "Perfil de {nombre} en LinkedIn",
+      "loUltimo": "Lo último de {nombre}",
+      "con": "Con {nombres}."
+    },
     "firma": {
       "lectura": "{n} min de lectura",
       "redaccion": "Redacción SurEconomics",

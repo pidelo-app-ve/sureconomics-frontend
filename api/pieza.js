@@ -47,8 +47,8 @@ import { enlaceWeb } from "../src/lib/enlaces.js";
 import { cuerpoConTallas, fotoDePortada, imagenAncho, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 import { idDeYoutube } from "../src/lib/youtube.js";
 import { conEstructura } from "../src/lib/estructuraDePieza.js";
-import { autorDeFirma, rutaDeAutor } from "../src/config/autores.js";
-import { personaDe } from "./equipo.js";
+import { cargoDe, presentacionDe, rutaDeAutor } from "../src/lib/autores.js";
+import { personaDe, retratoEnHtml } from "./equipo.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -326,12 +326,12 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   const autor = String(pieza.byline || "").trim();
   const esRedaccion =
     !autor || (!pieza.firma_de_colaborador && /redacci[oó]n|sureconomics/i.test(autor));
-  // Quien firma y tiene página (`src/config/autores.js`), con su cargo de verdad y su enlace.
-  const conPagina = pieza.firma_de_colaborador ? null : autorDeFirma(autor);
-  const fichaAutor = esRedaccion
-    ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
-    : conPagina
-      ? personaDe(conPagina, idioma)
+  // Cada persona que la firma, con su cargo de verdad y su página (`autores`, del servidor).
+  const personas = (pieza.autores ?? []).map((a) => personaDe(a, idioma));
+  const fichaAutor = personas.length
+    ? personas.length > 1 ? personas : personas[0]
+    : esRedaccion
+      ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
       : { "@type": "Person", name: autor };
   const tipoSchema = pieza.format === "informe" ? "Report" : "NewsArticle";
   const ficha = {
@@ -371,6 +371,63 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
   return ficha;
 };
 
+/** La firma: cada nombre con el enlace a su página, igual que en la página (`PieceByline`). */
+const firmaEnHtml = (pieza, en) => {
+  const autores = pieza.autores ?? [];
+  if (!autores.length) return escapar(String(pieza.byline || (en ? "SurEconomics" : "Redacción SurEconomics")).trim());
+  const enlazados = autores.map((a) =>
+    a.slug ? `<a href="${en ? "/en" : ""}${rutaDeAutor(a)}" rel="author">${escapar(a.nombre)}</a>` : escapar(a.nombre)
+  );
+  return new Intl.ListFormat(en ? "en" : "es", { type: "conjunction" }).format(enlazados);
+};
+
+/** Los del recuadro (`piezas.autor` en `src/i18n`). */
+export const TEXTOS_DE_FIRMA = {
+  es: { una: "Quién firma", varias: "Quiénes firman", pagina: "Todo lo que ha publicado", ultimo: "Lo último de ", con: "Con " },
+  en: { una: "About the author", varias: "About the authors", pagina: "All published work", ultimo: "Latest by ", con: "With " },
+};
+
+/** Lo último que publicó quien firma: `LoUltimo` en la página. */
+const ultimoEnHtml = (a, t, idioma) => {
+  const filas = (a.ultimas ?? []).filter((p) => p?.slug && SECCION_DE_FORMATO[p.format]);
+  if (!filas.length) return "";
+  const lista = filas.map((p) => {
+    // La versión en inglés solo si la pieza la tiene, como la página.
+    const enIngles = idioma === "en" && p.en_ingles;
+    return (
+      `<li><a class="se-ultimo__titular" href="${enIngles ? "/en" : ""}/${SECCION_DE_FORMATO[p.format]}/${escapar(p.slug)}">${escapar(enIngles ? p.title_en : p.title)}</a>` +
+      (p.published_at ? `<time class="se-ultimo__fecha" datetime="${escapar(p.published_at)}">${escapar(fechaLarga(p.published_at, idioma))}</time>` : "") +
+      `</li>`
+    );
+  });
+  return `<div class="se-ultimo"><p class="se-ultimo__rotulo">${t.ultimo}${escapar(a.nombre)}</p><ul class="se-ultimo__lista">${lista.join("")}</ul></div>`;
+};
+
+/** Quién firma, al final del texto: lo mismo que pinta `RecuadroDeAutores`. */
+const recuadroEnHtml = (autores, idioma) => {
+  const en = idioma === "en";
+  const t = TEXTOS_DE_FIRMA[idioma];
+  const conFicha = (autores ?? []).filter((a) => a.slug);
+  if (!conFicha.length) return "";
+  const fichas = conFicha.map((a) => {
+    const cargo = cargoDe(a, idioma);
+    const presentacion = presentacionDe(a, idioma);
+    const ruta = `${en ? "/en" : ""}${rutaDeAutor(a)}`;
+    return (
+      `<article class="se-autores__ficha"><div class="se-autores__quien">${retratoEnHtml(a, "se-autores__foto", 96, 120)}<div class="se-autores__datos">` +
+      `<h3 class="se-autores__nombre"><a class="se-enlace-nombre" href="${ruta}" rel="author">${escapar(a.nombre)}</a></h3>` +
+      (cargo ? `<p class="se-autores__cargo">${escapar(cargo)}</p>` : "") +
+      (presentacion ? `<p class="se-autores__bio">${escapar(presentacion)}</p>` : "") +
+      `<p class="se-autores__enlaces"><a href="${ruta}">${t.pagina}</a>` +
+      (a.linkedin ? ` <a href="${escapar(a.linkedin)}" rel="noopener noreferrer">LinkedIn</a>` : "") +
+      `</p></div></div>${ultimoEnHtml(a, t, idioma)}</article>`
+    );
+  });
+  const sinFicha = autores.filter((a) => !a.slug).map((a) => escapar(a.nombre));
+  const con = sinFicha.length ? `<p class="se-autores__con">${t.con}${new Intl.ListFormat(idioma, { type: "conjunction" }).format(sinFicha)}.</p>` : "";
+  return `<section class="se-autores"><h2 class="se-autores__rotulo">${autores.length > 1 ? t.varias : t.una}</h2>${fichas.join("")}${con}</section>`;
+};
+
 /**
  * La pieza en HTML sencillo, para el `<div id="root">`.
  *
@@ -380,12 +437,6 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
 export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
   const en = idioma === "en";
   const kicker = (en ? FORMAT_NAME : NOMBRE_DE_FORMATO)[pieza.format] || "";
-  const firma = String(pieza.byline || (en ? "SurEconomics" : "Redacción SurEconomics")).trim();
-  // La firma lleva a la página de quien firma, igual que en la página (`PieceByline`).
-  const autor = pieza.firma_de_colaborador ? null : autorDeFirma(firma);
-  const firmaHtml = autor
-    ? `<a href="${en ? "/en" : ""}${rutaDeAutor(autor)}" rel="author">${escapar(autor.nombre)}</a>`
-    : escapar(firma);
   const fecha = pieza.published_at ? fechaLarga(pieza.published_at, idioma) : "";
   const entradilla = textoLlano(pieza.excerpt, 600);
   // La foto de cabecera: la misma `<img>` que pinta la página (`Media`, con
@@ -421,12 +472,13 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     `<h1 class="se-piece__title">${escapar(pieza.title)}</h1>`,
     entradilla ? `<p class="se-piece__lead se-piece__lead--head">${escapar(entradilla)}</p>` : "",
     `</div>${img ? `<div class="se-piece__head-media">${img}</div>` : ""}</header>`,
-    `<p class="se-piece__meta">${en ? "By" : "Por"} ${firmaHtml}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
+    `<p class="se-piece__meta">${en ? "By" : "Por"} ${firmaEnHtml(pieza, en)}${fecha ? ` · <time datetime="${escapar(pieza.published_at)}">${escapar(fecha)}</time>` : ""}</p>`,
     // Lo que escribió la IA lo dice bajo la firma, como la página (`FirmaDeLaPieza`;
     // playbook 2027, láminas 17 y 26). El servidor no la deja salir sin que alguien la lea.
     pieza.con_ia ? `<p class="se-piece__ia">${en ? LINEA_DE_IA.en : LINEA_DE_IA.es}</p>` : "",
     // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
     `<div class="se-piece__body">${conEstructura(cuerpoConTallas(cuerpoSeguro(pieza.content)))}</div>`,
+    recuadroEnHtml(pieza.autores, idioma),
     `</article></div></section></main>`,
   ];
   void imagen;

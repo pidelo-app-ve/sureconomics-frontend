@@ -6,7 +6,7 @@ import { useBlocker } from "react-router-dom";
  * al cerrar o recargar la pestaña.
  *
  * Nació dentro del editor de piezas (un clic de más en el menú se llevaba lo escrito) y
- * se sacó aquí para que «En redes» y «Fotos del equipo» pregunten lo mismo y con las
+ * se sacó aquí para que «En redes» y «Equipo y autores» pregunten lo mismo y con las
  * mismas palabras. Una sola guardia por página: el enrutador solo admite un bloqueo.
  *
  * `confirm` es el de `useAdminConfirm` de la página (su diálogo ya está pintado).

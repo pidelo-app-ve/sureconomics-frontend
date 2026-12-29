@@ -277,10 +277,17 @@
     },
     "autor": {
       "piezas": "Published work",
-      "perfil": "LinkedIn profile",
       "sinPiezas": "There are no pieces under this byline yet.",
-      "verTodo": "See all the news",
-      "noExiste": "We have no one by that name"
+      "noExiste": "We have no one by that name",
+      "ubicacion": "Where you are on the site",
+      "datos": {
+        "enSur": "At SurEconomics",
+        "formacion": "Background",
+        "escribeSobre": "Writes about",
+        "publicaDesde": "Publishing since",
+        "perfil": "Profile",
+        "contacto": "Contact"
+      }
     },
     "quienesSomos": {
       "meta": {
@@ -307,9 +314,7 @@
       "enviarCorreoA": "Email {nombre}",
       "cvPerfil": "CV / Profile",
       "perfilLinkedin": "{nombre}'s LinkedIn profile",
-      "arbol": {
-        "pista": "Point to a name to see every role they hold."
-      }
+      "loUltimo": "Latest story"
     }
   }
 }

@@ -1,0 +1,177 @@
+/* ═══ Quién firma: el recuadro al final de la noticia ═══
+   Un filete de tinta arriba y dos zonas: quién es y lo último que publicó. Sin caja ni fondo.
+   Lo usan la página (`RecuadroDeAutores`), el HTML del servidor (`api/pieza.js`) y la vista
+   previa del panel, con las mismas clases. Se parte por su propio ancho, no por el de la
+   ventana: la columna de lectura mide distinto en la noticia y en la vista previa. */
+.se-autores {
+  container-type: inline-size;
+  margin-top: 3rem;
+  border-top: 2px solid var(--color-ink);
+}
+
+.se-autores__rotulo {
+  margin: 0;
+  padding-top: 0.625rem;
+  font-family: var(--titular);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.se-autores__ficha {
+  display: grid;
+  gap: 1.25rem 1.75rem;
+  padding-block: 1.125rem 1.5rem;
+}
+
+.se-autores__ficha + .se-autores__ficha {
+  border-top: 1px solid var(--color-hairline);
+}
+
+@container (min-width: 600px) {
+  .se-autores__ficha:has(.se-ultimo) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .se-autores .se-ultimo {
+    padding-left: 1.75rem;
+    border-left: 1px solid var(--color-hairline);
+  }
+}
+
+.se-autores__quien {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.se-autores__datos {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* La cara de cualquier ficha: recta, como las fotos de un diario. El círculo se queda para el
+   punto de «en vivo» (DESIGN.md). */
+.se-cara {
+  flex: 0 0 auto;
+  object-fit: cover;
+  /* Algo por encima del centro: en una foto de medio cuerpo, el centro es el pecho. */
+  object-position: center 20%;
+}
+
+.se-cara--marca {
+  object-fit: contain;
+}
+
+.se-autores__foto {
+  width: 96px;
+  height: 120px;
+}
+
+.se-autores__foto.se-cara--marca {
+  width: 64px;
+  height: 64px;
+}
+
+@container (max-width: 420px) {
+  .se-autores__quien {
+    gap: 1rem;
+  }
+
+  .se-autores__foto:not(.se-cara--marca) {
+    width: 72px;
+    height: 90px;
+  }
+}
+
+.se-autores__nombre {
+  margin: 0;
+  font-family: var(--titular);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.se-autores__cargo {
+  margin: 0.25rem 0 0;
+  font-family: var(--titular);
+  font-size: 1.0625rem;
+  font-style: italic;
+  color: var(--marca-verde);
+}
+
+.se-autores__bio {
+  max-width: 62ch;
+  margin: 0.625rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-slate);
+}
+
+.se-autores__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.se-autores__enlaces a {
+  padding-block: 0.625rem;
+  color: var(--marca-verde);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.se-autores__con {
+  margin: 0;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--color-hairline);
+  font-size: 0.9375rem;
+  color: var(--color-slate);
+}
+
+/* —— Lo último que publicó: también en «Quiénes somos» —— */
+.se-ultimo__rotulo {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--color-slate);
+}
+
+.se-ultimo__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.se-ultimo__lista li {
+  padding-block: 0.625rem;
+}
+
+.se-ultimo__lista li + li {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.se-ultimo__titular {
+  display: block;
+  font-family: var(--titular);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-ink);
+  text-decoration: none;
+  text-wrap: pretty;
+}
+
+.se-ultimo__titular:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.se-ultimo__fecha {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-slate-2);
+}

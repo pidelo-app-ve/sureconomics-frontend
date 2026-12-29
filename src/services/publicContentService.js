@@ -34,21 +34,13 @@ const listOf = (payload) => {
 export const getFormats = async () => listOf(await client().request("/formats"));
 
 /**
- * Las caras del equipo: `{ id de persona: direccion de la foto }`.
- *
- * Solo trae a quien tiene foto. Quien no aparezca se dibuja con sus iniciales, que es
- * el estado normal de la pagina y no un error -- de ahi que un fallo de red devuelva
- * un mapa vacio en vez de propagarse: la lista del equipo la tiene el frontend, asi
- * que sin esto la pagina sigue completa, solo que con iniciales.
+ * El equipo y quién firma: una ficha por persona (`src/lib/autores.js` dice qué trae), con
+ * los bloques de «Quiénes somos» en los que sale. Se escriben en el panel.
  */
-export const getFotosDelEquipo = async () => {
-  try {
-    const payload = await client().request("/equipo/fotos");
-    const fotos = payload?.data?.fotos ?? payload?.fotos;
-    return fotos && typeof fotos === "object" ? fotos : {};
-  } catch {
-    return {};
-  }
+export const getEquipo = async () => {
+  const payload = await client().request("/equipo");
+  const personas = payload?.data?.personas ?? payload?.personas;
+  return Array.isArray(personas) ? personas : [];
 };
 
 /**
@@ -164,13 +156,13 @@ export const getPieces = async ({
   // porque la sección educativa cruza los seis formatos: filtrarlo en el navegador
   // obligaría a traerse el sitio entero para quedarse con una parte.
   educational,
-  // Las formas de una firma («Óscar Doval|Oscar Doval»): la página de quien firma.
-  firma,
+  // El `slug` de una persona del equipo: lo que firma, también con otra (su página).
+  autor,
   page = 1,
   limit = 20,
 } = {}) => {
   const payload = await client().request("/posts", {
-    query: { format, topic, place, q, educational, firma, page, limit },
+    query: { format, topic, place, q, educational, autor, page, limit },
   });
   return listado(payload);
 };

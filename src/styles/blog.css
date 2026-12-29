@@ -3693,9 +3693,8 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
    "POR" en cobre, el nombre en grueso, una regla vertical y la fecha con su icono,
    como el brandbook la dibuja.
 
-   Sin retrato de la persona, y es una decisión editorial: conseguir y mantener una
-   fotografía por cada firmante cuesta más de lo que aporta. Cuando firma la casa sí
-   va el isotipo, que es un archivo y no cien. */
+   Con su retrato si lo hay, recto como los de «Quiénes somos» y la página de cada uno; sin
+   él, nada en su sitio. Cuando firma la casa va el isotipo. */
 .se-firma {
   display: flex;
   align-items: center;
@@ -3716,28 +3715,9 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
   width: 56px;
   height: 56px;
   flex: 0 0 auto;
-  border-radius: 50%;
   object-fit: cover;
-  /* Un aro finisimo. Sin el, una foto de fondo claro se derrama en la pagina y deja
-     de leerse como retrato. */
-  box-shadow: 0 0 0 1px var(--color-hairline);
+  object-position: center 20%;
   background: rgba(var(--se-tinte), 0.05);
-}
-
-/* La silueta, cuando firma una persona de la que no hay foto. Ocupa exactamente el
-   mismo hueco: si midiera menos, la firma daria un salto entre una pieza con retrato
-   y otra sin el, que es justo lo que se nota y molesta al bajar por un listado. */
-.se-firma__silueta {
-  width: 56px;
-  height: 56px;
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  color: var(--se-gray-500);
-  background: rgba(var(--se-tinte), 0.05);
-  box-shadow: 0 0 0 1px var(--color-hairline);
 }
 
 .se-firma__quien {
@@ -3756,27 +3736,43 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
   color: var(--color-accent);
 }
 
+/* La «y» entre dos nombres, en su misma letra y más fina. */
+.se-firma__nombres {
+  font-family: var(--titular);
+  font-size: 1.125rem;
+  line-height: 1.3;
+}
+
 .se-firma__nombre {
-  font-family: var(--se-font-heading);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-family: var(--titular);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--se-black);
 }
 
-/* Con página propia (`/equipo/…`), la firma es un enlace: se subraya al acercarse. */
-a.se-firma__nombre {
-  text-decoration: none;
+/* El nombre de una persona con página propia (`/equipo/…`), en la firma, en su recuadro y en
+   «Quiénes somos»: en tinta, con un filete fino debajo que dice que lleva a algún sitio, y
+   verde al acercarse. Nunca el azul del navegador. */
+.se-enlace-nombre {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--color-slate-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 160ms ease;
 }
 
-a.se-firma__nombre:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.se-enlace-nombre:is(:hover, :focus-visible) {
+  color: var(--marca-verde);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
 }
 
 .se-firma__rol {
-  font-size: var(--se-text-small);
-  color: var(--se-gray-500);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-slate);
 }
 
 /* La regla vertical del brandbook. Va en el borde y no como elemento propio, así
@@ -4158,7 +4154,6 @@ a.se-firma__nombre:is(:hover, :focus-visible) {
    una jerarquía que funciona y agrandar la letra la rompería. */
 @media (max-width: 900px), (pointer: coarse) {  /* tambien en tablet: un dedo es un dedo a cualquier ancho */
   .se-footer__link,
-  .se-member-card__link,
   .se-footer a.se-link {
     display: inline-flex;
     align-items: center;

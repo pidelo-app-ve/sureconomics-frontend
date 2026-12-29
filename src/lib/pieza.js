@@ -179,8 +179,9 @@ export const piezaFromApi = (row) => {
     inglesRevisado: Boolean(row.en_ingles && !row.traduccion_automatica),
     // La escribió la IA y la revisó una persona (`app/domains/revision`): la firma lo dice.
     conIa: Boolean(row.con_ia),
-    /** La firma un lector que colaboró, no alguien del equipo. */
-    deLector: Boolean(row.firma_de_colaborador),
+    /** Las fichas de quienes la firman (`src/lib/autores.js`): solo en la pieza abierta, no
+        en los listados. Un formato sin autor no las lleva, igual que la firma. */
+    autores: row.content_format?.shows_author === false ? [] : row.autores ?? [],
     temas: (row.topics ?? []).map(nombreTraducido),
     geos: (row.places ?? []).map(nombreTraducido),
     // The slugs of the principal tags. The names are what a reader sees; the slugs

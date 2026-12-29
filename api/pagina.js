@@ -10,7 +10,9 @@
  * así (`api/sitemap.js`, `filaBilingue`); ahora la página dice lo mismo.
  *
  * Sin datos de la API: solo el shell con la `<head>` de la página. El texto lo pinta React
- * como siempre. Si el shell no se puede leer, al archivo estático (`?_s=1`), como la portada.
+ * como siempre. La salvedad es «Quiénes somos» (`equipoEnHtml`): quién hace el medio, con
+ * nombre y enlace a su página, va escrito en el HTML, que es lo que Google mira para saber
+ * si fiarse (playbook 2027, lámina 17). Si el shell no se puede leer, al archivo estático (`?_s=1`), como la portada.
  *
  * Las mismas reglas que la página al cargar (`senalesDeLaPagina`, en `useMetaPagina`):
  * - la canónica lleva solo la consulta que cambia de página (`consultaCanonica`: hoy,
@@ -23,7 +25,20 @@
  * el de la página al montar.
  */
 
-import { IMAGEN_DE_MARCA, SIN_META, SITIO, consultaDelLector, esNuestroShell, inyectar, leerShell } from "./_comun.js";
+import {
+  IMAGEN_DE_MARCA,
+  SIN_META,
+  SITIO,
+  consultaDelLector,
+  equipoEnScript,
+  escapar,
+  esNuestroShell,
+  inyectar,
+  leerEquipo,
+  leerShell,
+} from "./_comun.js";
+import { ROTULOS_DEL_EQUIPO, personaDe } from "./equipo.js";
+import { BLOQUES, EN_GRANDE, cargoDe, lineaDe, personasDelBloque, presentacionDe, rutaDeAutor } from "../src/lib/autores.js";
 import { consultaCanonica, esPaginaDeFiltro } from "../src/lib/canonica.js";
 import noEncontrada from "./no-encontrada.js";
 import { TEXTOS } from "./portada.js";
@@ -226,11 +241,57 @@ export const META_POR_RUTA = {
   },
 };
 
+/** El equipo por bloques, en HTML sencillo. React lo reemplaza al montar por la mancheta. */
+export const equipoEnHtml = (personas, idioma) => {
+  const rotulos = ROTULOS_DEL_EQUIPO[idioma];
+  const prefijo = idioma === "en" ? "/en" : "";
+  const bloques = Object.entries(BLOQUES).map(([bloque, clave]) => {
+    const filas = personasDelBloque(personas, bloque).map((p) => {
+      const nombre = escapar(p.nombre);
+      const quien = p.con_pagina ? `<a href="${prefijo}${rutaDeAutor(p)}">${nombre}</a>` : nombre;
+      // Lo que se ve de cada uno: quien dirige y quien edita, su biografía; un colaborador, su credencial.
+      const linea = EN_GRANDE.includes(bloque) ? presentacionDe(p, idioma) : bloque === "colaboradores" ? lineaDe(p, idioma) : "";
+      return `<li>${quien}${linea ? `. ${escapar(linea)}` : ""}</li>`;
+    });
+    return filas.length ? `<h2>${rotulos[clave]}</h2><ul>${filas.join("")}</ul>` : "";
+  });
+  return `<main class="se-blog se-about se-previa"><div class="se-container"><h1>${rotulos.titulo}</h1>${bloques.join("")}</div></main>`;
+};
+
+/** El medio y su gente, para Google: `AboutPage` con cada persona una sola vez. */
+export const fichaDelEquipo = (personas, { url, titulo, idioma }) => ({
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${url}#pagina`,
+  url,
+  name: titulo,
+  inLanguage: idioma,
+  isPartOf: { "@id": `${SITIO}/#sitio` },
+  mainEntity: {
+    "@type": "NewsMediaOrganization",
+    "@id": `${SITIO}/#medio`,
+    name: "SurEconomics",
+    url: SITIO,
+    employee: personas
+      .filter((p) => !p.organizacion && Object.keys(p.grupos ?? {}).length)
+      .map((p) =>
+        p.con_pagina
+          ? personaDe(p, idioma)
+          : {
+              "@type": "Person",
+              name: p.nombre,
+              ...(cargoDe(p, idioma) ? { jobTitle: cargoDe(p, idioma) } : {}),
+              ...(p.linkedin ? { sameAs: [p.linkedin] } : {}),
+            }
+      ),
+  },
+});
+
 /**
  * La página entera a partir del shell. `ruta` sin barras (`informes`); `consulta`, la del
  * lector (`?formato=noticias&utm_source=x`). Separada del `handler` para las pruebas.
  */
-export const armarPagina = (shell, { ruta, consulta = "", idioma = "en" }) => {
+export const armarPagina = (shell, { ruta, consulta = "", idioma = "en", personas = null }) => {
   const canonica = consultaCanonica(consulta);
   const enEspanol = `${SITIO}/${ruta}${canonica}`;
   const enIngles = `${SITIO}/en/${ruta}${canonica}`;
@@ -248,6 +309,13 @@ export const armarPagina = (shell, { ruta, consulta = "", idioma = "en" }) => {
     alternativas: filtro ? null : { es: enEspanol, en: enIngles },
     noindex: filtro,
     sinCanonica: filtro,
+    ...(personas?.length
+      ? {
+          html: equipoEnHtml(personas, idioma),
+          cabecera: equipoEnScript(personas),
+          ficha: fichaDelEquipo(personas, { url: idioma === "en" ? enIngles : enEspanol, titulo: propio.titulo, idioma }),
+        }
+      : {}),
   });
 };
 
@@ -265,7 +333,8 @@ export default async function handler(req, res) {
   const consulta = consultaDelLector(query, PARAMETROS_INTERNOS);
   const rutaPropia = `${idioma === "en" ? "/en" : ""}/${ruta}`;
 
-  const { shell, fuente } = await leerShell();
+  const conEquipo = ruta === "quienes-somos";
+  const [{ shell, fuente }, personas] = await Promise.all([leerShell(), conEquipo ? leerEquipo().catch(() => null) : null]);
   res.setHeader("X-Shell", fuente);
   if (!esNuestroShell(shell)) {
     // Sin la aplicación no hay nada que servir con honradez: al archivo estático, que
@@ -278,7 +347,9 @@ export default async function handler(req, res) {
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   // Solo cambia al desplegar (el shell) o con la consulta, que es parte de la clave del borde.
-  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  // «Quiénes somos» también, cuando alguien corrige una ficha; sin el equipo, casi no se guarda.
+  const segundos = !conEquipo ? 3600 : personas ? 300 : 30;
+  res.setHeader("Cache-Control", `public, s-maxage=${segundos}${segundos > 30 ? ", stale-while-revalidate=86400" : ""}`);
   res.setHeader("X-Pieza-Meta", "pagina");
-  res.status(200).send(armarPagina(shell, { ruta, consulta, idioma }));
+  res.status(200).send(armarPagina(shell, { ruta, consulta, idioma, personas }));
 }

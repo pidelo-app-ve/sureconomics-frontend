@@ -67,22 +67,25 @@ check("noticias: solo las de 48 h", noticias.includes("pieza-1") && noticias.inc
 check("noticias: nombre del medio e idioma", noticias.includes("<news:name>SurEconomics</news:name>") && noticias.includes("<news:language>es</news:language>"));
 check("noticias: título escapado", noticias.includes("Titular 1 &amp; &quot;comillas&quot;"));
 
-// 4. El manejador pide todas las páginas de la API.
+// 4. El manejador pide todas las páginas de la API. Sin el equipo, el mapa sale igual (abajo).
 const conFetch = async (impl, fn) => {
   const previo = globalThis.fetch;
   globalThis.fetch = impl;
   try { return await fn(); } finally { globalThis.fetch = previo; }
 };
 const pedidas = [];
+const EQUIPO = { ok: true, status: 200, json: async () => ({ data: { personas: [{ slug: "ana-perez", con_pagina: true }] } }) };
 const TERMOMETRO = { ok: true, status: 200, json: async () => ({ data: { actualizado: "2026-12-24T13:17:07+00:00" } }) };
 await conFetch(async (url) => {
   if (String(url).endsWith("/termometro/resumen")) return TERMOMETRO;
+  if (String(url).endsWith("/equipo")) return EQUIPO;
   pedidas.push(String(url));
   const n = Number(new URL(url).searchParams.get("page"));
   return { ok: true, status: 200, json: async () => ({ meta: { pages: 3 }, data: [pieza(n * 10, 1)] }) };
 }, async () => {
   const res = respuestaFalsa();
   await handler({ query: {} }, res);
+  check("y la gente del equipo con página", String(res.body).includes("/equipo/ana-perez</loc>"));
   check("pide las tres páginas", pedidas.length === 3, pedidas.map((u) => new URL(u).searchParams.get("page")).join(","));
   check("200 con XML", res.code === 200 && res.headers["Content-Type"].startsWith("application/xml"));
   check("con el Termómetro publicado, sus nueve páginas en español y con su fecha",
@@ -134,6 +137,16 @@ await conFetch(async () => { throw new Error("ECONNREFUSED"); }, async () => {
   check("el de noticias, igual", [...mapaDeNoticias(variadas, AHORA).matchAll(/<loc>([^<]+)<\/loc>/g)]
     .every((m) => variadas.some((p) => m[1] === `https://www.sureconomics.com/${seccionDeLaPieza(p, null)}/${p.slug}`)));
 }
+
+await conFetch(async (url) => {
+  if (String(url).endsWith("/equipo")) throw new Error("caído");
+  if (String(url).endsWith("/termometro/resumen")) return TERMOMETRO;
+  return { ok: true, status: 200, json: async () => ({ meta: { pages: 1 }, data: [pieza(7, 1)] }) };
+}, async () => {
+  const res = respuestaFalsa();
+  await handler({ query: {} }, res);
+  check("sin el equipo, el mapa sale con las piezas", res.code === 200 && res.body.includes("pieza-7") && !res.body.includes("/equipo/"));
+});
 
 console.log(fallos ? `\n  ${fallos} fallo(s)` : "\n  todo verde");
 process.exit(fallos ? 1 : 0);

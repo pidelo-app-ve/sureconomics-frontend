@@ -4,6 +4,8 @@ import { createPortal } from "react-dom";
 
 import { Media, PieceBody } from "../../features/pieza";
 import { PieceByline } from "../../ui/PieceByline";
+import { RecuadroDeAutores } from "../../features/autores";
+import { useFirma } from "../../features/autores/admin";
 import { piezaFromApi } from "../../lib/pieza";
 
 /**
@@ -27,6 +29,10 @@ import { piezaFromApi } from "../../lib/pieza";
 export const VistaPreviaDePieza = ({ abierta, onCerrar, form, assets, topics, formato }) => {
   const idTitulo = useId();
   const cerrarRef = useRef(null);
+  // Quién firma, como lo resuelve el servidor: sin firma, y en un editorial, la casa.
+  const sinPersona = form.format === "editorial" || !form.byline?.trim();
+  const firma = sinPersona ? "Redacción SurEconomics" : form.byline;
+  const autores = useFirma(abierta && formato?.shows_author !== false ? firma : "");
 
   const pieza = useMemo(() => {
     if (!abierta) return null;
@@ -119,6 +125,7 @@ export const VistaPreviaDePieza = ({ abierta, onCerrar, form, assets, topics, fo
                   <PieceByline
                     autor={pieza.autor}
                     autorFoto={pieza.autorFoto}
+                    autores={autores}
                     fecha={pieza.fecha}
                     unidad={pieza.unidad}
                     esEditorial={pieza.formatoApi === "editorial"}
@@ -132,6 +139,7 @@ export const VistaPreviaDePieza = ({ abierta, onCerrar, form, assets, topics, fo
                     ) : (
                       <p className="se-previa__vacio">El cuerpo todavía está vacío.</p>
                     )}
+                    <RecuadroDeAutores autores={autores} />
                   </div>
                 </div>
               </article>

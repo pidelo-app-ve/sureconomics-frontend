@@ -24,7 +24,7 @@ export const PASOS_EDITOR = [
     puntos: [
       "Título: el que sale en la portada y en la pieza.",
       "Resumen: dos o tres líneas bajo el título y en las tarjetas. Va plegado.",
-      "Firma y foto: el nombre con el que se publica. Vacía, la pieza sale sin firma. Va plegado.",
+      "Firma y foto: el nombre con el que se publica; se escribe o se elige del equipo, y se pueden sumar varias personas. Debajo dice quién tendrá su recuadro al final de la noticia. La foto es opcional: sin ella va la de su ficha. Vacía, la pieza sale sin firma. Va plegado.",
       "Fuentes: de dónde sale lo que se cuenta. Va plegado; su cabecera dice cuántas hay.",
     ],
   },

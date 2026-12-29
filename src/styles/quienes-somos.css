@@ -1,8 +1,8 @@
 /* ═══ Quiénes somos ═══
    La cabecera, el propósito y las fichas del equipo: las reglas que solo usa esta página.
-   Hoja propia, y no la de las demás institucionales, para que entre antes que la de
-   `ArbolDelEquipo`, como cuando estaba en `blog.css`: una hoja que comparten varias
-   páginas se carga después de la de cada página.
+   Hoja propia, y no la de las demás institucionales: una hoja que comparten varias páginas
+   se carga después de la de cada página. La mancheta del equipo lleva la suya
+   (`components/institutional/manchetaDelEquipo.css`).
    Vivían en `blog.css`, que se descarga con la portada; aquí llegan con la página que
    las usa. Los bloques están tal cual y en el mismo orden que tenían allí.
 
@@ -177,11 +177,6 @@
   color: rgba(var(--se-tinte), 0.68);
 }
 
-.se-about__bands {
-  padding-top: clamp(1.75rem, 4vw, 2.75rem);
-  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
-}
-
 .se-about__band-title {
   margin: 0 0 0.75rem;
   font-family: var(--se-font-heading);
@@ -222,7 +217,7 @@
   margin-bottom: 1.1rem;
 }
 
-.se-about__team-title {
+.se-publico .se-about__team-head .se-about__team-title {
   margin: 0;
 }
 
@@ -251,182 +246,6 @@
   }
 }
 
-.se-member-card {
-  position: relative;
-  border: 1px solid rgba(var(--se-tinte), 0.12);
-  border-radius: 18px;
-  /* Era un gris neutro que sobre papel no decía nada. Mismo par que la cabecera:
-     verde de base y el cobrizo entrando por una esquina. */
-  background:
-    linear-gradient(105deg, var(--marca-verde) 0%, #0a3520 70%, #24301f 100%);
-  color: #ffffff;
-  padding: clamp(1rem, 2.2vw, 1.25rem);
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  overflow: hidden;
-  /* Columna, y el bloque de enlaces empujado al fondo con `margin-top: auto`. Sin
-     esto "Correo" quedaba a una altura distinta en cada ficha de la fila, porque un
-     cargo de dos lineas ("Director de operaciones y comercializacion") baja todo lo
-     que viene detras. Las fichas ya median igual -- las estira la rejilla -- pero su
-     contenido no estaba alineado, que es lo que se ve. */
-  display: flex;
-  flex-direction: column;
-  transition:
-    transform 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease,
-    background 220ms ease;
-}
-
-.se-member-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.06) 40%, transparent 70%);
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
-.se-member-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(185, 83, 42, 0.26);
-  box-shadow: 0 26px 62px rgba(0, 0, 0, 0.62);
-}
-
-.se-member-card:hover::before {
-  opacity: 1;
-}
-
-.se-member-card:focus-within {
-  outline: 2px solid rgba(185, 83, 42, 0.65);
-  outline-offset: 4px;
-}
-
-.se-member-card__top {
-  display: flex;
-  gap: var(--se-space-md);
-  align-items: center;
-}
-
-.se-member-card__avatar {
-  width: 54px;
-  height: 54px;
-  /* Sin esto no es un circulo: es un elemento flexible dentro de `__top`, y un nombre
-     largo lo comprimia. Medido, 49x54 en vez de 54x54 -- un ovalo. No se veia porque
-     todas las fichas tenian el mismo defecto; con fotos de por medio, que si conservan
-     su tamano, la fila habria quedado a saltos. */
-  flex: 0 0 auto;
-  border-radius: 999px;
-  background:
-    radial-gradient(120% 120% at 30% 20%, rgba(var(--se-tinte), 0.12) 0%, rgba(255, 255, 255, 0.06) 60%),
-    rgba(var(--se-tinte), 0.04);
-  border: 2px solid rgba(var(--se-tinte), 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--se-font-label);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  /* Blanco, no `--se-tinte`. El token es "0, 0, 0", asi que sobre este verde daba
-     negro sobre negro: las iniciales estaban ahi y no se leian. Es el mismo fallo
-     que ya esta avisado en `.se-header__nav-link`, que se arreglo alli y quedo sin
-     arreglar aqui -- y la auditoria de contraste no lo caza porque recorre paginas
-     en reposo y estas fichas viven dentro de un acordeon. */
-  color: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
-}
-
-/* La misma pieza, con foto en vez de iniciales: mismo tamano y mismo borde, para que
-   una fila mezclada -- unos con foto y otros sin ella, que es como va a estar casi
-   siempre -- no quede a saltos.
-
-   `object-fit: cover` recorta al centro en vez de deformar: un retrato vertical
-   metido a la fuerza en un circulo saldria con la cara aplastada. */
-.se-member-card__avatar--foto {
-  display: block;
-  padding: 0;
-  object-fit: cover;
-  /* Centrado arriba y no en el medio. `cover` recorta al centro del cuadrado por
-     omision, y una foto de medio cuerpo suele tener mas aire sobre la cabeza que
-     debajo de la barbilla -- el centro cae en el pecho y la cabeza queda mocha.
-     Sesgar el recorte hacia arriba deja la cara dentro casi siempre, a costa de
-     perder un poco mas de hombros en las fotos ya encuadradas de cerca -- que
-     sigue siendo mejor perdida que una cabeza cortada. */
-  object-position: center 20%;
-  background: rgba(var(--se-tinte), 0.04);
-}
-
-.se-member-card__name {
-  font-family: var(--se-font-heading);
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin: 0;
-  color: #ffffff;
-  /* Un nombre largo parte por donde toca en vez de desbordar la ficha. */
-  overflow-wrap: break-word;
-}
-
-/* El cargo se quito de las fichas (15/09/2026); solo Colaboradores lleva algo debajo
-   del nombre, y es la credencial de abajo -- una linea corrida, no una etiqueta en
-   versalitas. */
-.se-member-card__bio {
-  font-family: var(--se-font-ui);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.78);
-  margin: var(--se-space-xs) 0 0;
-  overflow-wrap: break-word;
-}
-
-/* `.se-about .se-text-body` (0,2,0) pinta `--about-muted`, que es negro al 68%, y
-   el resumen lleva las dos clases. Con un solo nombre esta regla es 0,1,0 y perdia
-   siempre -- daba igual que fuera despues. De ahi que el nombre y el cargo salieran
-   blancos y la descripcion siguiera negra sobre verde: los otros dos no llevan
-   `se-text-body`. Se sube a 0,2,0 con el ancestro y gana por orden. */
-.se-member-card__links {
-  /* `auto` y no una medida: pega el bloque al fondo de la ficha, que es lo que
-     alinea los "Correo" de una fila entre si. */
-  margin-top: auto;
-  padding-top: var(--se-space-md);
-  display: flex;
-  gap: var(--se-space-sm);
-  flex-wrap: wrap;
-}
-
-.se-member-card__link {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.9);
-  border-bottom-color: rgba(255, 255, 255, 0.4);
-}
-
-/* Al pasar por encima iba a un rosa (#ffb4b4) que no esta en la paleta: es de la
-   familia del #ff4d6d que ya se saco de los avisos del panel. Va al cobre, que es
-   el acento de la casa y el mismo que subraya el enlace activo del nav. */
-.se-member-card__link:hover {
-  color: #f0a17c;
-  border-color: rgba(240, 161, 124, 0.7);
-}
-
-.se-member-card__link:focus-visible {
-  outline: 2px solid rgba(185, 83, 42, 0.65);
-  outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .se-member-card,
-  .se-member-card::before {
-    transition: none;
-  }
-  .se-member-card:hover {
-    transform: none;
-  }
-}
-
 /* —— Quiénes somos: el propósito como entradilla, el equipo en listas de prensa —— */
 .se-publico .se-about {
   --about-canvas: var(--papel);
@@ -450,59 +269,6 @@
   color: var(--tinta);
 }
 
-.se-publico .se-member-card {
-  padding: 14px 0;
-  border: 0;
-  border-top: 1px solid var(--filete);
-  border-radius: 0;
-  background: transparent;
-  color: var(--tinta);
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.se-publico .se-member-card::before {
-  display: none;
-}
-
-.se-publico .se-member-card:hover {
-  transform: none;
-  box-shadow: none;
-  border-color: var(--filete);
-}
-
-.se-publico .se-member-card__avatar {
-  border: 1px solid var(--filete-fuerte);
-  background: #ffffff;
-  box-shadow: none;
-  font-family: var(--titular);
-  color: var(--tinta);
-}
-
-.se-publico .se-member-card__name {
-  font-family: var(--titular);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--tinta);
-}
-
-.se-publico .se-member-card__bio {
-  color: var(--color-slate);
-}
-
-.se-publico .se-member-card__link {
-  font-size: 0.8125rem;
-  color: var(--tinta);
-  border-bottom-color: var(--filete-fuerte);
-}
-
-.se-publico .se-member-card__link:hover {
-  color: var(--marca-verde);
-  border-color: var(--marca-verde);
-}
-
 /* En Quiénes somos el contenedor iba sin relleno y la rejilla de dos columnas, con un
    solo hijo, lo centraba en la primera: el bloque quedaba corrido 20 px. */
 .se-publico .se-about__hero .se-container {
@@ -512,10 +278,18 @@
 
 .se-publico .se-about__hero-grid {
   grid-template-columns: minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
   justify-items: start;
   max-width: none;
   margin-inline: 0;
   padding-inline: 0;
+}
+
+@media (min-width: 960px) {
+  .se-publico .se-about__hero-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  }
 }
 
 /* ═══ Quiénes somos ═══
@@ -547,8 +321,8 @@
 }
 
 .se-publico .se-about__proposito {
-  max-width: 46rem;
-  margin: 0 0 var(--se-space-xl);
+  width: 100%;
+  margin: 0;
 }
 
 .se-publico .se-about__proposito .se-about__band-title {
@@ -556,36 +330,4 @@
   font-family: var(--se-font-ui);
   font-weight: 700;
   color: var(--marca-rojo);
-}
-
-/* El perfil del árbol, pegado al nombre y no al borde de la casilla. */
-.se-publico .se-member-card__nombre-fila {
-  display: block;
-  line-height: 1.2;
-}
-
-.se-publico .se-member-card__nombre-fila .se-member-card__name {
-  display: inline;
-}
-
-/* Del tamaño del icono, para no estirar el renglón; el área que responde al dedo la
-   da una capa invisible alrededor. */
-.se-publico .se-member-card__nombre-fila .se-member-card__in {
-  position: relative;
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin: 0 0 0 5px;
-  vertical-align: -1px;
-}
-
-.se-publico .se-member-card__nombre-fila .se-member-card__in::after {
-  content: "";
-  position: absolute;
-  inset: -12px;
-}
-
-.se-publico .se-member-card__nombre-fila .se-member-card__in-svg {
-  display: block;
-  transform: none;
 }

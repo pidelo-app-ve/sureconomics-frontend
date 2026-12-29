@@ -1,14 +1,12 @@
-// Su hoja, antes que los componentes: la de `ArbolDelEquipo` tiene que entrar después,
-// como cuando estas reglas vivían en `blog.css`.
 import "../styles/quienes-somos.css";
 import { BRAND } from "../config/sitio";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { useMetaPagina } from "../i18n/useMetaPagina";
-import { getFotosDelEquipo } from "../services/publicContentService";
+import { useEquipo } from "../features/autores";
+import { ErrorState, LoadingState } from "../ui";
 import { BRAND_PUBLIC_LOGO } from "../brand/publicBrandLogos";
-import { ArbolDelEquipo } from "../components/institutional/ArbolDelEquipo";
+import { ManchetaDelEquipo } from "../components/institutional/ManchetaDelEquipo";
 import { Recorte, Recortes } from "../components/comun/Recorte";
-import { useEffect, useState } from "react";
 
 /**
  * El logotipo, del archivo del brandbook y no dibujado a mano.
@@ -32,31 +30,9 @@ const BrandWordmark = () => (
   />
 );
 
-/**
- * Las fotos del equipo, del panel.
- *
- * Se piden una vez para toda la página y se reparten por `id`. La lista de personas no
- * viene de aquí -- esa la tiene `TEAM` -- así que si la petición falla, o si nadie ha
- * subido ninguna foto todavía, la página se dibuja igual de completa con las
- * iniciales. Por eso no hay estado de carga ni de error: no hay nada que esperar.
- */
-const useFotosDelEquipo = () => {
-  const [fotos, setFotos] = useState({});
-  useEffect(() => {
-    let vivo = true;
-    getFotosDelEquipo().then((mapa) => {
-      if (vivo) setFotos(mapa);
-    });
-    return () => {
-      vivo = false;
-    };
-  }, []);
-  return fotos;
-};
-
 export const QuienesSomos = () => {
   const { t } = useIdioma();
-  const fotos = useFotosDelEquipo();
+  const { personas, error, reintentar } = useEquipo();
   useMetaPagina({
     title: t("paginas.quienesSomos.meta.titulo", { marca: BRAND.name }),
     description: t("paginas.quienesSomos.meta.descripcion"),
@@ -85,24 +61,17 @@ export const QuienesSomos = () => {
                 ))}
               </div>
             </div>
+            {/* El propósito, recortado como una cita de la casa. Al lado de la presentación:
+                debajo ocupaba una pantalla entera y el equipo no se veía sin bajar. */}
+            <Recortes className="se-about__proposito">
+              <Recorte as="article">
+                <h2 className="se-about__band-title">{t("paginas.quienesSomos.proposito")}</h2>
+                <p className="se-text-body se-about__band-text se-about__band-text--lead">
+                  {t("paginas.quienesSomos.propositoTexto")}
+                </p>
+              </Recorte>
+            </Recortes>
           </div>
-        </div>
-      </section>
-
-      {/* El diagrama de "Objetivos" se quito a pedido del cliente (09/2026): solo
-          queda el Proposito. `INSTITUTIONAL.flow` tambien se retiro de los datos --
-          nada mas lo usaba. */}
-      <section className="se-section se-about__bands">
-        <div className="se-container">
-          {/* El propósito, recortado como una cita de la casa. */}
-          <Recortes className="se-about__proposito">
-            <Recorte as="article">
-              <h2 className="se-about__band-title">{t("paginas.quienesSomos.proposito")}</h2>
-              <p className="se-text-body se-about__band-text se-about__band-text--lead">
-                {t("paginas.quienesSomos.propositoTexto")}
-              </p>
-            </Recorte>
-          </Recortes>
         </div>
       </section>
 
@@ -114,10 +83,10 @@ export const QuienesSomos = () => {
           </header>
 
           {/* Seis grupos, calcados del documento del cliente ("Quiénes Somos - SurE",
-              15/09/2026) y en su mismo orden, ahora como organigrama. La misma persona
-              puede estar en más de un grupo -- ver el comentario de `TEAM` --: cada
-              bloque es un cargo o un comité, no una casilla exclusiva. */}
-          <ArbolDelEquipo fotos={fotos} />
+              15/09/2026) y en su mismo orden, como la mancheta de un periódico. */}
+          {error ? <ErrorState error={error} onRetry={reintentar} /> : null}
+          {!error && !personas ? <LoadingState /> : null}
+          {personas ? <ManchetaDelEquipo personas={personas} /> : null}
         </div>
       </section>
     </main>

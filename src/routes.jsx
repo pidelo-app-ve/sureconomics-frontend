@@ -211,7 +211,7 @@ export const router = createBrowserRouter([
                     { path: "cinta", lazy: pagina(() => import("./pages/admin/AdminMarketTicker"), "AdminMarketTicker") },
                     // Solo las fotos del equipo: los nombres y los cargos viven en
                     // el codigo, y esta pantalla no los toca.
-                    { path: "equipo", lazy: pagina(() => import("./pages/admin/AdminEquipo"), "AdminEquipo") },
+                    { path: "equipo", lazy: pagina(() => import("./features/autores/admin/AdminAutores"), "AdminAutores") },
                     // Las publicaciones de redes que se destacan al pie de todas
                     // las vistas. Curadas a mano: ver `redes_service.py`.
                     { path: "redes", lazy: pagina(() => import("./pages/admin/AdminRedes"), "AdminRedes") },

@@ -227,6 +227,18 @@ export const tallasPequenas = (url, anchoOriginal) => {
 };
 
 /**
+ * El retrato de una ficha del equipo: los atributos de su `<img>`, los mismos en la página
+ * (`RetratoDeAutor`) y en el HTML del servidor. `alto` es lo que mide en pantalla; el `sizes`
+ * es ese alto por 1,5, lo que ocupa de ancho una foto apaisada recortada con `cover`. Con la
+ * original al final: se suben de 512 px, y la página de cada uno la enseña a 300.
+ */
+export const fotoDeRetrato = (url, ancho, alto) => ({
+  src: fotoPequena(url, ancho) || url,
+  srcSet: (ancho && imagenSrcSet(url, [], ancho, { pequenas: true, original: true })) || undefined,
+  sizes: `${Math.round(alto * 1.5)}px`,
+});
+
+/**
  * El encuadre de la foto («x,y» en por ciento) como `[x, y]`, o `null` si no hay o está
  * al centro. Lo elige la redacción en el editor (`EncuadreDeFoto`).
  */

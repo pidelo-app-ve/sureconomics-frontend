@@ -209,6 +209,7 @@ const CON_CUERPO = {
   slug: "concertacion-tripartita",
   format: "articulo",
   byline: "Pablo Quintero",
+  autores: [{ slug: "pablo-quintero", nombre: "Pablo Quintero", cargo: "Editor en Jefe", con_pagina: true }],
   updated_at: "2026-08-25T16:00:00+00:00",
   content: '<p>Primer párrafo con <strong>datos</strong>.</p><p onclick="robar()">Segundo.</p><script>alert(1)</script>',
 };
@@ -241,7 +242,7 @@ await conFetch(fetchNormal(CON_CUERPO), async () => {
 });
 
 // Una firma de la redacción sale como el medio, no como una persona llamada «Redacción».
-await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Redacción SurEconomics" }), async () => {
+await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Redacción SurEconomics", autores: [{ slug: "redaccion", nombre: "Redacción SurEconomics", organizacion: true, con_pagina: true }] }), async () => {
   const res = respuestaFalsa();
   await handler({ query: { seccion: "articulos", slug: "x" } }, res);
   const ld = (res.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
@@ -250,7 +251,7 @@ await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Redacción SurEconomics" })
 
 // La pieza de un lector (propuesta aceptada) es su crédito: la API ya trae su nombre en
 // `byline`, y la ficha lo da como persona aunque su nombre recuerde a la redacción.
-await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Ana Pérez", firma_de_colaborador: true }), async () => {
+await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Ana Pérez", autores: [], firma_de_colaborador: true }), async () => {
   const res = respuestaFalsa();
   await handler({ query: { seccion: "articulos", slug: "x" } }, res);
   const ld = JSON.parse((res.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]);
@@ -259,7 +260,7 @@ await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Ana Pérez", firma_de_colab
   check("y su nombre sale en la firma del HTML y en la meta author",
     res.body.includes("Por Ana Pérez") && res.body.includes('<meta name="author" content="Ana Pérez" />'));
 });
-await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Sureconomics Fan", firma_de_colaborador: true }), async () => {
+await conFetch(fetchNormal({ ...CON_CUERPO, byline: "Sureconomics Fan", autores: [], firma_de_colaborador: true }), async () => {
   const res = respuestaFalsa();
   await handler({ query: { seccion: "articulos", slug: "x" } }, res);
   const ld = JSON.parse((res.body.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1]);
@@ -276,7 +277,7 @@ for (const nombre of [
   "$& $' $` $<x> $1",
   "\u2028</SCRIPT >\u2029",
 ]) {
-  await conFetch(fetchNormal({ ...CON_CUERPO, byline: nombre, firma_de_colaborador: true }), async () => {
+  await conFetch(fetchNormal({ ...CON_CUERPO, byline: nombre, autores: [], firma_de_colaborador: true }), async () => {
     const res = respuestaFalsa();
     await handler({ query: { seccion: "articulos", slug: "x" } }, res);
     const h = res.body;
@@ -291,7 +292,7 @@ for (const nombre of [
   });
 }
 check("los patrones de replace salen literales en la firma",
-  await conFetch(fetchNormal({ ...CON_CUERPO, byline: "$& $1", firma_de_colaborador: true }), async () => {
+  await conFetch(fetchNormal({ ...CON_CUERPO, byline: "$& $1", autores: [], firma_de_colaborador: true }), async () => {
     const res = respuestaFalsa();
     await handler({ query: { seccion: "articulos", slug: "x" } }, res);
     return res.body.includes('<meta name="author" content="$&amp; $1" />') && res.body.includes("Por $&amp; $1");
@@ -926,7 +927,12 @@ check("fotoDePortada: medidas raras no se ponen",
   check("un enlace que solo menciona YouTube no se declara",
     videoParaGoogle({ ...conVideo, video_asset: { url: "https://otro.com/?a=https://www.youtube.com/watch?v=AbCdEfGhIj0" } }, imagen) === undefined);
   const fichaInforme = fichaDeNoticia(
-    { ...CON_CUERPO, format: "informe", byline: "Óscar Doval" },
+    {
+      ...CON_CUERPO,
+      format: "informe",
+      byline: "Óscar Doval",
+      autores: [{ slug: "oscar-doval", nombre: "Óscar Doval", cargo: "Director General", linkedin: "https://www.linkedin.com/in/oscardoval", con_pagina: true }],
+    },
     { url: "https://www.sureconomics.com/informes/perspectivas-2027", imagen }
   );
   check("informe usa Schema Report, vincula RendiGroup, perfil verificado y BreadcrumbList",

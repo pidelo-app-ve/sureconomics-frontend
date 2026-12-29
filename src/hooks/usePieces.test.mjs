@@ -24,7 +24,7 @@ sustituir({
   "src/lib/precargarApertura.js": { precargarApertura: () => {} },
   "src/services/publicContentService.js": {
     ...Object.fromEntries(
-      ["getFormats", "getFotosDelEquipo", "getRedes", "getCanal", "getTopics", "getPlaces", "getMasLeidas",
+      ["getFormats", "getEquipo", "getRedes", "getCanal", "getTopics", "getPlaces", "getMasLeidas",
         "getPieceFila", "getPiece", "getRelatedFilas"].map((n) => [n, sinUso]),
     ),
     getPieces: async (peticion) => {

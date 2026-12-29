@@ -224,6 +224,19 @@ export const conDeadline = async (url, ms, opciones = {}) => {
   }
 };
 
+/** Las fichas del equipo y de quien firma (`/equipo`; qué traen, en `src/lib/autores.js`). */
+export const leerEquipo = async (ms = LIMITE_MS) => {
+  const respuesta = await conDeadline(`${API}/equipo`, ms);
+  if (!respuesta.ok) throw new Error(`equipo-${respuesta.status}`);
+  const personas = (await respuesta.json())?.data?.personas;
+  if (!Array.isArray(personas)) throw new Error("equipo-sin-personas");
+  return personas;
+};
+
+/** Esas fichas dentro de la página, para que React no las pida otra vez (`useEquipo`). */
+export const equipoEnScript = (personas) =>
+  `<script type="application/json" id="se-equipo">${jsonEnScript(personas)}</script>`;
+
 /** Is this actually our application, or something that merely returned 200? */
 export const esNuestroShell = (html) =>
   typeof html === "string" &&

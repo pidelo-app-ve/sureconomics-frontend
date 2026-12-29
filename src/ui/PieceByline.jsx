@@ -1,10 +1,10 @@
 import PropTypes from "prop-types";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { BRAND } from "../brand/publicBrandLogos";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { formatearFecha } from "../i18n/motor";
 import { fotoPequena, tallasPequenas } from "../lib/fotoDePieza";
-import { autorDeFirma, rutaDeAutor } from "../config/autores";
+import { LA_CASA, cargoDe, rutaDeAutor } from "../lib/autores";
 import { Enlace } from "../components/Enlace";
 
 /**
@@ -23,11 +23,12 @@ import { Enlace } from "../components/Enlace";
  * firme esa persona. Desaparecido el coste, desaparece el motivo de la decisión, y la
  * firma puede llevar la cara que el brandbook siempre dibujó.
  *
- * Sin foto va un icono de persona. Es un caso normal y no un error: exigir retrato
- * bloquearía publicar por no tener uno a mano.
+ * Sin foto no va nada en su sitio: el nombre y el cargo son lo que da confianza, y una
+ * silueta gris decía lo contrario («no sabemos quién es»). Cuando firma la casa va el
+ * isotipo.
  *
- * Cuando firma la casa va el isotipo, que es un archivo y no cien -- nunca un retrato
- * ni una silueta anónima, que ahí sería un paso atrás.
+ * Debajo del nombre, su cargo («Editor en Jefe»), si firma una sola persona con ficha. Con
+ * varias, los cargos están en el recuadro del final (`RecuadroDeAutores`).
  *
  * El editorial firma siempre como la casa: es la posición del medio, no la de una
  * persona, y ese es justamente el rasgo que lo distingue de un análisis firmado.
@@ -89,48 +90,56 @@ Retrato.propTypes = {
   onError: PropTypes.func,
 };
 
-/** Lo que va cuando firma una persona de la que no hay retrato. */
-const IconoPersona = () => (
-  <svg
-    viewBox="0 0 24 24"
-    width="34"
-    height="34"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.5"
-    aria-hidden="true"
-  >
-    <circle cx="12" cy="8.5" r="3.75" />
-    <path d="M4.5 20.5c0-3.6 3.36-6 7.5-6s7.5 2.4 7.5 6" strokeLinecap="round" />
-  </svg>
-);
+/**
+ * Los nombres de quienes firman («Óscar Doval y Luis Martínez»), cada uno con el enlace a su
+ * página si tiene ficha. Sin fichas, la firma tal como se escribió.
+ */
+const Firmantes = ({ nombre, autores }) => {
+  const { lang } = useIdioma();
+  if (!autores.length) return <span className="se-firma__nombre">{nombre}</span>;
+  let i = 0;
+  return new Intl.ListFormat(lang, { type: "conjunction" }).formatToParts(autores.map((a) => a.nombre)).map((parte, n) => {
+    if (parte.type === "literal") return <Fragment key={n}>{parte.value}</Fragment>;
+    const a = autores[i++];
+    return a.slug ? (
+      <Enlace key={n} className="se-firma__nombre se-enlace-nombre" to={rutaDeAutor(a)} rel="author">
+        {a.nombre}
+      </Enlace>
+    ) : (
+      <span key={n} className="se-firma__nombre">{a.nombre}</span>
+    );
+  });
+};
 
-export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso, minutos, unidad, esEditorial, deLector }) => {
+export const PieceByline = ({ autor, autorFoto, autorFotoAncho, autores, fecha, fechaIso, minutos, unidad, esEditorial }) => {
   const { t, lang } = useIdioma();
-  // Una foto que no carga dejaría el hueco vacío y la firma descuadrada. Al fallar se
-  // cae a la silueta, que es justamente el estado previsto para "no hay retrato".
+  // Una foto que no carga dejaría el hueco vacío: al fallar, la firma va sin ella.
   //
   // Los dos hooks van **antes** de la salida temprana de abajo, y no es cosmético: una
   // pieza que pasa de tener firma a no tenerla cambiaría el número de hooks entre dos
   // renders y React se rompe. El linter lo cazó.
   const [fotoRota, setFotoRota] = useState(false);
+  // La foto elegida para esta pieza manda; sin ella, la de la ficha de quien firma.
+  const conFoto = autorFoto ? { foto: autorFoto, foto_ancho: autorFotoAncho } : autores.find((a) => a.foto);
+  const foto = conFoto?.foto ?? null;
   useEffect(() => {
     setFotoRota(false);
-  }, [autorFoto]);
+  }, [foto]);
 
   // Sin firma y sin fecha no hay bloque que dibujar. Una pieza puede publicarse sin
   // firma a propósito -- así se decidió cuando la firma dejó de salir de la cuenta.
   if (!autor && !fecha && !unidad) return null;
 
   const nombre = esEditorial ? t("piezas.firma.redaccion") : autor;
-  // Quien tiene página propia (`src/config/autores.js`), con su enlace. La firma de un lector
-  // nunca: puede llamarse igual que alguien de la casa.
-  const autorConPagina = deLector ? null : autorDeFirma(nombre);
-  const laCasa = esEditorial || (nombre ? ES_LA_CASA.test(nombre) : false);
+  // Con fichas, firma la casa si es la única; sin ellas, lo dice el nombre.
+  const laCasa =
+    esEditorial ||
+    (Boolean(nombre) && (autores.length ? autores.every((a) => a.slug === LA_CASA) : ES_LA_CASA.test(nombre)));
 
   // El retrato es de personas. Sobre la casa va el isotipo y nada más.
-  const retrato = !laCasa && nombre && autorFoto && !fotoRota ? autorFoto : null;
-  const silueta = !laCasa && Boolean(nombre) && !retrato;
+  const retrato = !laCasa && nombre && !fotoRota ? foto : null;
+  const [unico] = autores;
+  const cargo = autores.length === 1 && unico.slug && !unico.organizacion ? cargoDe(unico, lang) : "";
 
   return (
     <div className="se-firma">
@@ -142,7 +151,7 @@ export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso,
         <Retrato
           className="se-firma__retrato"
           url={retrato}
-          ancho={autorFotoAncho}
+          ancho={conFoto.foto_ancho}
           // Vacío a propósito: el nombre va escrito justo al lado, así que describir la
           // foto haría que un lector de pantalla dijera la misma persona dos veces.
           alt=""
@@ -153,24 +162,16 @@ export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso,
         />
       ) : null}
 
-      {silueta ? (
-        <span className="se-firma__silueta">
-          <IconoPersona />
-        </span>
-      ) : null}
-
       {nombre ? (
         <div className="se-firma__quien">
           <span className="se-firma__por">{t("piezas.firma.por")}</span>
-          {autorConPagina ? (
-            <Enlace className="se-firma__nombre" to={rutaDeAutor(autorConPagina)} rel="author">
-              {autorConPagina.organizacion ? nombre : autorConPagina.nombre}
-            </Enlace>
-          ) : (
-            <span className="se-firma__nombre">{nombre}</span>
-          )}
+          <span className="se-firma__nombres">
+            <Firmantes nombre={nombre} autores={autores} />
+          </span>
           {unidad ? (
             <span className="se-firma__rol">{t("piezas.firma.investigacionDe", { unidad })}</span>
+          ) : cargo ? (
+            <span className="se-firma__rol">{cargo}</span>
           ) : null}
         </div>
       ) : null}
@@ -191,9 +192,14 @@ export const PieceByline = ({ autor, autorFoto, autorFotoAncho, fecha, fechaIso,
   );
 };
 
+Firmantes.propTypes = {
+  nombre: PropTypes.string,
+  autores: PropTypes.arrayOf(PropTypes.object).isRequired,
+};
+
 PieceByline.propTypes = {
   autor: PropTypes.string,
-  /** La dirección del retrato. Nulo es el caso normal: entonces va la silueta. */
+  /** La dirección del retrato. Nulo es el caso normal: entonces va solo el nombre. */
   autorFoto: PropTypes.string,
   /** El ancho de su original, para pedir su talla pequeña. */
   autorFotoAncho: PropTypes.number,
@@ -204,8 +210,8 @@ PieceByline.propTypes = {
   minutos: PropTypes.number,
   unidad: PropTypes.string,
   esEditorial: PropTypes.bool,
-  /** La firma es la de un lector que colaboró: no enlaza a la página de nadie del equipo. */
-  deLector: PropTypes.bool,
+  /** Las fichas de quienes firman (`autores` de la pieza), con su página y su foto. */
+  autores: PropTypes.arrayOf(PropTypes.shape({ slug: PropTypes.string, nombre: PropTypes.string, foto: PropTypes.string })),
 };
 
 PieceByline.defaultProps = {
@@ -217,5 +223,5 @@ PieceByline.defaultProps = {
   minutos: null,
   unidad: null,
   esEditorial: false,
-  deLector: false,
+  autores: [],
 };

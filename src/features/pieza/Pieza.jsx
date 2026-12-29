@@ -14,7 +14,7 @@ import { BotonDeMarcador } from "./components/BotonDeMarcador";
 import { Media, PieceBody } from "./components/PieceBody";
 import { tieneVideo } from "../video";
 import { FirmaDeLaPieza } from "./components/FirmaDeLaPieza";
-import { PieceTags } from "./components/PieceTags";
+import { PieDelTexto } from "./components/PieDelTexto";
 import { PieceComments } from "./components/PieceComments";
 import { RelatedPieces } from "./components/RelatedPieces";
 import { SiguienteLectura } from "./components/SiguienteLectura";
@@ -407,7 +407,7 @@ export const Pieza = () => {
                 <div lang={enEspanolEnIngles ? "es" : undefined} style={{ display: "contents" }}>
                   <PieceBody pieza={pieza} enCabecera={conPortada} />
                 </div>
-                <PieceTags temas={pieza.temas} geos={pieza.geos} temaSlugs={pieza.temaSlugs} />
+                <PieDelTexto pieza={pieza} />
 
                 {/* Lo que viene después del texto no es la noticia: el modo lectura del
                     navegador lo deja fuera (ver el carril). */}

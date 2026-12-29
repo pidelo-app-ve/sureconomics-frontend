@@ -33,10 +33,10 @@ const PIEZA = { title: "T", format: "articulo", content: "<p>x</p>", byline: "Po
 test("lleva foto, nombre, cargo, línea, LinkedIn y sus piezas, con el texto escapado", () => {
   const html = autorEnHtml(pablo, PIEZAS);
   assert.match(html, /<h1 class="se-autor__nombre">Pablo Quintero<\/h1>/);
-  assert.match(html, /Editor en Jefe/);
+  // Su cargo y los bloques del árbol en los que está, sin repetir el cargo.
+  assert.match(html, /<ul class="se-autor__cargos"><li>Editor en Jefe<\/li><li>Colaboradores<\/li><\/ul>/);
   assert.match(html, /Politólogo, Caracas, Venezuela\./);
   assert.match(html, /<img class="se-cara se-autor__foto" src="\/media\/image\/pablo-320\.jpg" srcset="[^"]*pablo\.jpg 512w"/);
-  assert.match(html, /<dt>En SurEconomics<\/dt><dd>Editor en Jefe<\/dd><dd>Colaboradores<\/dd>/);
   assert.match(html, /<dt>Escribe sobre<\/dt><dd><a href="\/explorar\?tema=petroleo">Petróleo<\/a><\/dd>/);
   assert.match(html, /<dt>Publica desde<\/dt><dd>octubre de 2026<\/dd>/);
   // Sin biografía, su línea va debajo del nombre y no se repite en los datos.
@@ -46,6 +46,18 @@ test("lleva foto, nombre, cargo, línea, LinkedIn y sus piezas, con el texto esc
   assert.ok(html.includes(pablo.linkedin));
   assert.ok(!autorEnHtml(pablo, []).includes('class="se-obra"'));
   assert.ok(!autorEnHtml(mala, []).includes("<img src=x"));
+});
+
+test("cada pieza lleva su foto: la primera en grande y con su resumen; las demás, cuando se llega a ellas", () => {
+  const con = (slug) => ({ ...PIEZAS[0], slug, excerpt: `Resumen de ${slug}`, image_asset: { url: `/media/${slug}.jpg`, width: 1536, height: 1024 } });
+  const html = autorEnHtml({ ...pablo, piezas: 26 }, [con("una"), con("dos")]);
+  assert.match(html, /Lo que ha publicado<span class="se-obra__cuantas"> 26<\/span>/);
+  assert.match(html, /<img class="se-obra__foto" src="\/media\/una-1100\.jpg"[^>]*56vw"[^>]*height="1024" alt=""/);
+  assert.match(html, /<img class="se-obra__foto" src="\/media\/dos-640\.jpg"[^>]*loading="lazy"/);
+  assert.ok(html.includes("Resumen de una") && !html.includes("Resumen de dos"));
+  const datos = armarAutor(SHELL, { autor: pablo, piezas: [con("una"), con("dos")] });
+  const { filas } = JSON.parse(/id="se-piezas-de-autor">(.*?)<\/script>/s.exec(datos)[1]);
+  assert.deepEqual([filas[1].image_asset.width, filas[1].excerpt], [1536, undefined]);
 });
 
 test("en español se indexa y en inglés no; las fichas viajan dentro, sin poder romper el HTML", () => {
@@ -98,7 +110,7 @@ test("un lector que se llame igual no lleva ni enlace ni recuadro", () => {
 
 test("«Quiénes somos» lleva a su gente en el HTML, con enlace solo a quien tiene página", () => {
   const html = armarPagina(SHELL, { ruta: "quienes-somos", idioma: "es", personas: EQUIPO });
-  assert.match(html, /<h2>Editor en Jefe<\/h2><ul><li><a href="\/equipo\/pablo-quintero">Pablo Quintero<\/a>\. Politólogo, Caracas, Venezuela\.<\/li><\/ul>/);
+  assert.match(html, /<h2>Editor en Jefe<\/h2><ul><li><a href="\/equipo\/pablo-quintero">Pablo Quintero<\/a><\/li><\/ul>/);
   assert.match(html, /<h2>Colaboradores<\/h2><ul><li>.*?<\/a>\. Politólogo, Caracas, Venezuela\.<\/li>/);
   assert.match(html, /<li>&lt;img src=x/);
   assert.ok(!html.includes('href="/equipo/mala"'));

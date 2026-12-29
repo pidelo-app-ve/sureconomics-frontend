@@ -8,9 +8,9 @@
  * nombre que no existe, o que todavía no tiene biografía ni piezas, es la 404 del sitio. En
  * inglés va con `noindex`: los titulares de la lista están en español.
  */
-import { LA_CASA, cargoDe, datosDeAutor, metaDeAutor, presentacionDe, rutaDeAutor } from "../src/lib/autores.js";
+import { LA_CASA, cargoDe, datosDeAutor, metaDeAutor, presentacionDe, rotulosDe, rutaDeAutor } from "../src/lib/autores.js";
 import { enlaceWeb } from "../src/lib/enlaces.js";
-import { fotoDePortada, fotoDeRetrato, posicionDeFoco } from "../src/lib/fotoDePieza.js";
+import { fotoDeObra, fotoDeRetrato, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 import {
   API,
   IMAGEN_DE_MARCA,
@@ -40,13 +40,13 @@ export const TEXTOS = {
     inicio: "Inicio",
     equipo: "Quiénes somos",
     piezas: "Lo que ha publicado",
-    datos: { enSur: "En SurEconomics", formacion: "Formación", escribeSobre: "Escribe sobre", publicaDesde: "Publica desde", perfil: "Perfil", contacto: "Contacto" },
+    datos: { formacion: "Formación", escribeSobre: "Escribe sobre", publicaDesde: "Publica desde", perfil: "Perfil", contacto: "Contacto" },
   },
   en: {
     inicio: "Home",
     equipo: "About us",
     piezas: "Published work",
-    datos: { enSur: "At SurEconomics", formacion: "Background", escribeSobre: "Writes about", publicaDesde: "Publishing since", perfil: "Profile", contacto: "Contact" },
+    datos: { formacion: "Background", escribeSobre: "Writes about", publicaDesde: "Publishing since", perfil: "Profile", contacto: "Contact" },
   },
 };
 
@@ -80,13 +80,16 @@ export const CORREO = "info@sureconomics.com";
  * con la aplicación, y sin ellas la página se pintaba en una columna y luego saltaba.
  */
 const MEDIDAS =
-  "<style>.se-autor{padding-block:clamp(1.25rem,1rem + 1vw,2rem) 4rem}.se-autor__migas{margin:0 0 .75rem;font-size:.8125rem}.se-autor__migas a{display:inline-block;padding-block:.375rem}" +
-  ".se-autor__cabeza{display:grid;gap:1.5rem clamp(2rem,4vw,4rem);align-items:start;padding-block:1.5rem clamp(2.5rem,5vw,4rem);border-top:2px solid}" +
-  ".se-autor__nombre{margin:0;font:600 clamp(2.5rem,1.7rem + 3.2vw,4.5rem)/1 var(--titular);letter-spacing:-.02em;text-wrap:balance}.se-autor__cargo{margin:.75rem 0 0;font:italic 1.25rem var(--titular)}.se-autor__bio{max-width:58ch;margin:1.25rem 0 0;font-size:1.125rem;line-height:1.6}" +
-  ".se-autor__foto{order:-1;width:144px;height:180px;object-fit:cover;object-position:center 20%}.se-autor__datos{margin:0;font-size:.9375rem;line-height:1.45}.se-autor__datos>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:0 1rem;padding-block:.625rem}.se-autor__datos dd{grid-column:2;margin:0}" +
-  ".se-obra__rotulo{margin:0;padding-block:.75rem .5rem;border-top:2px solid;font:600 clamp(1.625rem,1.25rem + 1.1vw,2.25rem)/1.1 var(--titular)}.se-obra__lista{margin:0;padding:0;list-style:none}.se-obra__fila{display:grid;gap:.375rem 2rem;padding-block:1rem}.se-obra__meta,.se-obra__titular{margin:0}.se-obra__meta{font-size:.8125rem}.se-obra__titular{font:600 1.125rem/1.3 var(--titular)}.se-obra__foto{order:-1;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}" +
-  "@media (min-width:760px){.se-autor__cabeza{grid-template-columns:minmax(0,1fr) auto}.se-autor__foto{order:0;width:240px;height:300px}.se-autor__datos{grid-column:1/-1}.se-obra__fila{grid-template-columns:7.5rem minmax(0,1fr) 9rem}.se-obra__fila--principal{grid-template-columns:7.5rem minmax(0,1fr) minmax(0,26rem)}.se-obra__foto{order:0}}" +
-  "@media (min-width:1120px){.se-autor__cabeza{grid-template-columns:minmax(0,1fr) auto 19rem}.se-autor__datos{grid-column:3}}</style>";
+  "<style>.se-autor{padding-block:clamp(1.25rem,1rem + 1vw,2rem) 4rem}.se-autor__migas{margin:0;font-size:.8125rem}.se-autor__migas a{display:inline-block;padding-block:.375rem}" +
+  ".se-autor__cabeza{display:grid;gap:1.25rem clamp(1.5rem,3.5vw,3.5rem);align-items:start;padding-block:1.5rem clamp(2.5rem,5vw,4rem)}" +
+  ".se-autor__nombre{margin:0;font:600 clamp(2.25rem,1.6rem + 2.8vw,4rem)/1 var(--titular);letter-spacing:-.02em;text-wrap:balance}.se-autor__cargos{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.125rem 0 0;padding:0;list-style:none}.se-autor__cargos li{padding:5px 13px 6px;border:1px solid;font:600 .9375rem/1.2 var(--titular);font-variant:small-caps;letter-spacing:.05em}.se-autor__bio{max-width:58ch;margin:1.25rem 0 0;font-size:1.0625rem;line-height:1.6}" +
+  ".se-autor__foto{width:128px;height:128px;border:2px solid;border-radius:50%;object-fit:cover;object-position:center 20%}.se-autor__datos{align-self:center;margin:0;font-size:.9375rem;line-height:1.45}.se-autor__datos>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:0 1rem;padding-block:.625rem;border-top:1px solid transparent}.se-autor__datos dd{grid-column:2;margin:0}" +
+  ".se-obra__rotulo{margin:0;padding-block:.75rem 1.25rem;border-top:2px solid;font:600 clamp(1.625rem,1.25rem + 1.1vw,2.25rem)/1.1 var(--titular)}.se-obra__lista{display:grid;gap:1.25rem 2rem;margin:0;padding:0;list-style:none}.se-obra__fila{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:.75rem 1rem;align-content:start;padding-top:1.25rem;border-top:1px solid transparent}.se-obra__fila--principal{grid-template-columns:minmax(0,1fr);padding-top:0;border-top:0}" +
+  ".se-obra__titular{margin:0;font:600 1.125rem/1.25 var(--titular)}.se-obra__fila--principal .se-obra__titular{font-size:clamp(1.625rem,1.2rem + 1.5vw,2.5rem);line-height:1.1}.se-obra__resumen{margin:.75rem 0 0;font-size:1.0625rem;line-height:1.5}.se-obra__meta{margin:.5rem 0 0;font-size:.8125rem;line-height:1.5}.se-obra__foto{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.se-obra__fila--principal .se-obra__foto{order:-1;aspect-ratio:16/9}" +
+  "@media (min-width:640px){.se-obra__lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem 2rem}.se-obra__fila{grid-template-columns:minmax(0,1fr)}.se-obra__foto{order:-1;aspect-ratio:16/9}.se-obra__fila--principal{grid-column:1/-1}}" +
+  "@media (min-width:760px){.se-autor__cabeza{grid-template-columns:auto minmax(0,1fr)}.se-autor__quien{align-self:center}.se-autor__foto{width:208px;height:208px}.se-autor__datos{grid-column:1/-1}}" +
+  "@media (min-width:900px){.se-obra__fila--principal:has(.se-obra__foto){grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 2.5rem;align-items:center}}" +
+  "@media (min-width:1120px){.se-autor__cabeza{grid-template-columns:auto minmax(0,1fr) 19rem;padding-top:2.5rem}.se-autor__datos{grid-column:3}.se-obra__lista{grid-template-columns:repeat(3,minmax(0,1fr))}}</style>";
 
 const urlDePieza = (p) => `${SITIO}/${SECCION_DE_FORMATO[p.format]}/${p.slug}`;
 
@@ -169,23 +172,22 @@ const parteEnHtml = ({ texto, ruta, url }, prefijo) => {
   return url ? `<a href="${escapar(url)}"${url.startsWith("http") ? ' rel="noopener noreferrer me"' : ""}>${escapar(texto)}</a>` : escapar(texto);
 };
 
-/** Una pieza de su lista; la primera, con su resumen y su foto (`ObraDeAutor`). */
+/** Una pieza de su lista, con su foto; la primera, también con su resumen (`ObraDeAutor`). */
 const filaEnHtml = (p, i, lang) => {
   const lugar = p.places?.[0];
-  const url = i ? null : enlaceWeb(p.image_asset?.url) || enlaceWeb(p.featured_image_url);
-  const foto = url ? fotoDePortada(url, p.image_asset?.width ?? null, p.image_asset?.height ?? null) : null;
+  const url = enlaceWeb(p.image_asset?.url) || enlaceWeb(p.featured_image_url);
+  const foto = url ? fotoDeObra(url, p.image_asset?.width ?? null, p.image_asset?.height ?? null, !i) : null;
   const foco = foto ? posicionDeFoco(p.imagen_foco) : undefined;
   const resumen = i ? "" : textoLlano(p.excerpt, 600);
   return (
-    `<li class="se-obra__fila${i ? "" : " se-obra__fila--principal"}"><p class="se-obra__meta">` +
-    (p.published_at ? `<time datetime="${escapar(p.published_at)}">${escapar(fechaLarga(p.published_at, lang))}</time>` : "") +
-    (lugar?.name ? ` <span>${escapar((lang === "en" && lugar.name_en) || lugar.name)}</span>` : "") +
-    `</p><div class="se-obra__texto"><h3 class="se-obra__titular"><a href="${escapar(urlDePieza(p).slice(SITIO.length))}">${escapar(p.title)}</a></h3>` +
+    `<li class="se-obra__fila${i ? "" : " se-obra__fila--principal"}"><div class="se-obra__texto"><h3 class="se-obra__titular"><a href="${escapar(urlDePieza(p).slice(SITIO.length))}">${escapar(p.title)}</a></h3>` +
     (resumen ? `<p class="se-obra__resumen">${escapar(resumen)}</p>` : "") +
-    `</div>` +
+    `<p class="se-obra__meta">${lugar?.name ? `<span>${escapar((lang === "en" && lugar.name_en) || lugar.name)}</span> ` : ""}` +
+    (p.published_at ? `<time datetime="${escapar(p.published_at)}">${escapar(fechaLarga(p.published_at, lang))}</time>` : "") +
+    `</p></div>` +
     (foto
       ? `<img class="se-obra__foto" src="${escapar(foto.src)}"${foto.srcSet ? ` srcset="${escapar(foto.srcSet)}"` : ""} sizes="${escapar(foto.sizes)}"` +
-        `${foto.width ? ` width="${foto.width}" height="${foto.height}"` : ""}${foco ? ` style="object-position:${escapar(foco)}"` : ""} alt="" />`
+        `${foto.width ? ` width="${foto.width}" height="${foto.height}"` : ""}${foco ? ` style="object-position:${escapar(foco)}"` : ""}${i ? ' loading="lazy"' : ""} alt="" />`
       : "") +
     `</li>`
   );
@@ -194,22 +196,22 @@ const filaEnHtml = (p, i, lang) => {
 export const autorEnHtml = (autor, piezas, lang = "es") => {
   const t = TEXTOS[lang];
   const prefijo = lang === "en" ? "/en" : "";
-  const cargo = cargoDe(autor, lang);
+  const rotulos = rotulosDe(autor, { lang, secciones: ROTULOS_DEL_EQUIPO[lang] });
   const presentacion = presentacionDe(autor, lang);
-  const datos = datosDeAutor(autor, { lang, textos: t.datos, secciones: ROTULOS_DEL_EQUIPO[lang], correo: CORREO });
+  const datos = datosDeAutor(autor, { lang, textos: t.datos, correo: CORREO });
   return (
     `${MEDIDAS}<main class="se-blog se-autor se-previa"><div class="se-container">` +
     `<nav class="se-autor__migas"><a href="${prefijo || "/"}">${t.inicio}</a> › <a href="${prefijo}/quienes-somos">${t.equipo}</a></nav>` +
-    `<header class="se-autor__cabeza"><div class="se-autor__quien"><h1 class="se-autor__nombre">${escapar(autor.nombre)}</h1>` +
-    (cargo ? `<p class="se-autor__cargo">${escapar(cargo)}</p>` : "") +
+    `<header class="se-autor__cabeza">${retratoEnHtml(autor, "se-autor__foto", 208)}<div class="se-autor__quien"><h1 class="se-autor__nombre">${escapar(autor.nombre)}</h1>` +
+    (rotulos.length ? `<ul class="se-autor__cargos">${rotulos.map((r) => `<li>${escapar(r)}</li>`).join("")}</ul>` : "") +
     (presentacion ? `<p class="se-autor__bio">${escapar(presentacion)}</p>` : "") +
-    `</div>${retratoEnHtml(autor, "se-autor__foto", 240, 300)}<dl class="se-autor__datos">` +
+    `</div><dl class="se-autor__datos">` +
     datos
       .map(({ rotulo, partes }) => `<div><dt>${rotulo}</dt>${partes.map((p) => `<dd>${parteEnHtml(p, prefijo)}</dd>`).join("")}</div>`)
       .join("") +
     `</dl></header>` +
     (piezas.length
-      ? `<section class="se-obra"><h2 class="se-obra__rotulo">${t.piezas}</h2><ul class="se-obra__lista">${piezas.map((p, i) => filaEnHtml(p, i, lang)).join("")}</ul></section>`
+      ? `<section class="se-obra"><h2 class="se-obra__rotulo">${t.piezas}${autor.piezas ? `<span class="se-obra__cuantas"> ${Number(autor.piezas)}</span>` : ""}</h2><ul class="se-obra__lista">${piezas.map((p, i) => filaEnHtml(p, i, lang)).join("")}</ul></section>`
       : "") +
     `</div></main>`
   );
@@ -227,8 +229,11 @@ const piezasEnScript = (autor, piezas) =>
       en_ingles: p.en_ingles,
       published_at: p.published_at,
       places: p.places,
-      // La primera va con su resumen y su foto.
-      ...(i ? {} : { excerpt: p.excerpt, excerpt_en: p.excerpt_en, image_asset: p.image_asset, featured_image_url: p.featured_image_url, imagen_foco: p.imagen_foco }),
+      image_asset: p.image_asset && { url: p.image_asset.url, width: p.image_asset.width, height: p.image_asset.height },
+      featured_image_url: p.featured_image_url,
+      imagen_foco: p.imagen_foco,
+      // La primera va con su resumen.
+      ...(i ? {} : { excerpt: p.excerpt, excerpt_en: p.excerpt_en }),
     })),
   })}</script>`;
 

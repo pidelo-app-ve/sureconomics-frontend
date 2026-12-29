@@ -281,7 +281,6 @@
       "noExiste": "No tenemos a nadie con ese nombre",
       "ubicacion": "Dónde está en el sitio",
       "datos": {
-        "enSur": "En SurEconomics",
         "formacion": "Formación",
         "escribeSobre": "Escribe sobre",
         "publicaDesde": "Publica desde",
@@ -314,7 +313,9 @@
       "enviarCorreoA": "Enviar correo a {nombre}",
       "cvPerfil": "CV / Perfil",
       "perfilLinkedin": "Perfil de {nombre} en LinkedIn",
-      "loUltimo": "Lo último que publicó"
+      "arbol": {
+        "pista": "Señale a una persona y verá todos sus cargos. Los nombres subrayados llevan a su página."
+      }
     }
   }
 }

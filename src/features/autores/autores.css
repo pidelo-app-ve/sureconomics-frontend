@@ -50,10 +50,11 @@
   min-width: 0;
 }
 
-/* La cara de cualquier ficha: recta, como las fotos de un diario. El círculo se queda para el
-   punto de «en vivo» (DESIGN.md). */
+/* La cara de cualquier ficha, redonda en todas partes: en el árbol, en su página, en la firma y
+   en el panel (DESIGN.md, «Shapes»). */
 .se-cara {
   flex: 0 0 auto;
+  border-radius: 50%;
   object-fit: cover;
   /* Algo por encima del centro: en una foto de medio cuerpo, el centro es el pecho. */
   object-position: center 20%;
@@ -63,9 +64,20 @@
   object-fit: contain;
 }
 
+.se-cara--iniciales {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--titular);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-slate);
+  background: rgba(var(--se-tinte), 0.05);
+}
+
 .se-autores__foto {
   width: 96px;
-  height: 120px;
+  height: 96px;
 }
 
 .se-autores__foto.se-cara--marca {
@@ -80,7 +92,7 @@
 
   .se-autores__foto:not(.se-cara--marca) {
     width: 72px;
-    height: 90px;
+    height: 72px;
   }
 }
 
@@ -95,10 +107,9 @@
 
 .se-autores__cargo {
   margin: 0.25rem 0 0;
-  font-family: var(--titular);
-  font-size: 1.0625rem;
-  font-style: italic;
-  color: var(--marca-verde);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--marca-rojo);
 }
 
 .se-autores__bio {
@@ -132,7 +143,7 @@
   color: var(--color-slate);
 }
 
-/* —— Lo último que publicó: también en «Quiénes somos» —— */
+/* —— Lo último que publicó —— */
 .se-ultimo__rotulo {
   margin: 0;
   font-size: 0.8125rem;

@@ -281,7 +281,6 @@
       "noExiste": "We have no one by that name",
       "ubicacion": "Where you are on the site",
       "datos": {
-        "enSur": "At SurEconomics",
         "formacion": "Background",
         "escribeSobre": "Writes about",
         "publicaDesde": "Publishing since",
@@ -314,7 +313,9 @@
       "enviarCorreoA": "Email {nombre}",
       "cvPerfil": "CV / Profile",
       "perfilLinkedin": "{nombre}'s LinkedIn profile",
-      "loUltimo": "Latest story"
+      "arbol": {
+        "pista": "Point to a person to see every role they hold. Underlined names lead to their page."
+      }
     }
   }
 }

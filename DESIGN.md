@@ -210,7 +210,7 @@ Papel y tinta con un solo tono profundo de marca y un rojo cobrizo de acento; el
 
 ### Hierarchy
 - **Display** (600, clamp 1,375–2,75 rem, 1,08, -0,02 em, `balance`): el titular de la noticia que manda en la primera plana.
-- **Nombre de autor** (600, clamp 2,5–4,5 rem, 1, -0,02 em, `balance`): solo el `h1` de la página de quien firma (`/equipo/…`), que no compite con ninguna noticia.
+- **Nombre de autor** (600, clamp 2,25–4 rem, 1, -0,02 em, `balance`): solo el `h1` de la página de quien firma (`/equipo/…`), que no compite con ninguna noticia.
 - **Headline** (600, clamp 1,625–2,25 rem, 1,1, -0,015 em): el nombre de cada sección (Noticias, Artículos, Editorial, Informes…) y el título del boletín.
 - **Title editorial** (600, 1,5 rem, 1,2): el titular de la editorial del día en la columna de opinión.
 - **Title** (600, 1,25 rem, 1,2): titulares de tarjetas de prensa (artículos, informes, Al punto).
@@ -254,7 +254,7 @@ Plano. La profundidad no existe: la jerarquía la llevan las reglas y el cuerpo 
 
 ## Shapes
 
-Esquinas rectas. Fotos, tarjetas, insignias, tablas, el boletín y su botón van a 0. La pastilla de Última hora y los botones de la interfaz llevan 2 px, el máximo del sistema. Los únicos círculos son el punto vivo de Última hora (7 px). Las imágenes se recortan con `object-fit: cover` a 16:9 (principal, tarjetas) o 4:3 (informes en escritorio, principal de Noticias).
+Esquinas rectas. Fotos, tarjetas, insignias, tablas, el boletín y su botón van a 0. La pastilla de Última hora y los botones de la interfaz llevan 2 px, el máximo del sistema. Los únicos círculos son el punto vivo de Última hora (7 px) y los retratos de quien hace el medio (el árbol de «Quiénes somos», su página, la firma de cada noticia), con su aro de tinta en los dos primeros. Las imágenes se recortan con `object-fit: cover` a 16:9 (principal, tarjetas) o 4:3 (informes en escritorio, principal de Noticias).
 
 ## Components
 

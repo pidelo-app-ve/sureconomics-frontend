@@ -3,17 +3,13 @@ import { CargarMas } from "../comun/CargarMas";
 import { Enlace } from "../Enlace";
 import { usePiezasDeAutor } from "../../hooks/usePiezasDeAutor";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { fotoDePortada } from "../../lib/fotoDePieza";
+import { fotoDeObra } from "../../lib/fotoDePieza";
 import { piezasFromApi, rutaDePieza } from "../../lib/pieza";
 import { TituloDePieza } from "../../ui/TituloDePieza";
 
-/** La fecha y el lugar, delante del titular: es una hoja de servicio, se lee por fechas. */
+/** Una pieza suya: la foto y el titular, y debajo el lugar y la fecha. El enlace cubre la tarjeta. */
 const Fila = ({ pieza, principal }) => (
   <li className={`se-obra__fila${principal ? " se-obra__fila--principal" : ""}`}>
-    <p className="se-obra__meta">
-      <time dateTime={pieza.fechaIso ?? undefined}>{pieza.fecha}</time>
-      {pieza.geos[0] ? <span>{pieza.geos[0]}</span> : null}
-    </p>
     <div className="se-obra__texto">
       <h3 className="se-obra__titular">
         <Enlace to={rutaDePieza(pieza)}>
@@ -21,12 +17,17 @@ const Fila = ({ pieza, principal }) => (
         </Enlace>
       </h3>
       {principal && pieza.resumen ? <p className="se-obra__resumen">{pieza.resumen}</p> : null}
+      <p className="se-obra__meta">
+        {pieza.geos[0] ? <span>{pieza.geos[0]}</span> : null}
+        <time dateTime={pieza.fechaIso ?? undefined}>{pieza.fecha}</time>
+      </p>
     </div>
-    {principal && pieza.imagenUrl ? (
-      // Sin enlace ni texto alternativo: el titular de al lado ya lleva a la pieza.
+    {pieza.imagenUrl ? (
+      // Sin texto alternativo: el titular de al lado ya dice qué es.
       <img
         className="se-obra__foto"
-        {...fotoDePortada(pieza.imagenUrl, pieza.imagenAnchoOriginal, pieza.imagenAltoOriginal)}
+        {...fotoDeObra(pieza.imagenUrl, pieza.imagenAnchoOriginal, pieza.imagenAltoOriginal, principal)}
+        loading={principal ? undefined : "lazy"}
         style={pieza.imagenFoco ? { objectPosition: pieza.imagenFoco } : undefined}
         alt=""
       />
@@ -37,7 +38,7 @@ const Fila = ({ pieza, principal }) => (
 Fila.propTypes = { pieza: PropTypes.object.isRequired, principal: PropTypes.bool };
 Fila.defaultProps = { principal: false };
 
-/** Lo que ha publicado: lo último, con su foto y su resumen, y el resto por fecha. */
+/** Lo que ha publicado: lo último en grande, con su resumen, y el resto en tarjetas. */
 export const ObraDeAutor = ({ autor }) => {
   const { t } = useIdioma();
   const { filas, hayMas, cargarMas } = usePiezasDeAutor(autor.slug, autor.piezas);
@@ -46,6 +47,7 @@ export const ObraDeAutor = ({ autor }) => {
     <section className="se-obra" aria-labelledby="autor-piezas">
       <h2 id="autor-piezas" className="se-obra__rotulo">
         {t("paginas.autor.piezas")}
+        {autor.piezas ? <span className="se-obra__cuantas"> {autor.piezas}</span> : null}
       </h2>
       {piezas?.length ? (
         <ul className="se-obra__lista">

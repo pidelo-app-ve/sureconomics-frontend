@@ -1,14 +1,14 @@
 /* ═══ La página de quien firma (`/equipo/…`) ═══
    La usan la página (`Autor.jsx`) y el HTML que manda el servidor (`api/equipo.js`), con las
-   mismas clases. Una hoja de servicio de periódico: el nombre en grande, la foto recta, los
-   datos en filas y lo publicado por fecha. El servidor adelanta las medidas de la cabeza
-   (`MEDIDAS`): si cambian aquí, cambian allí. */
+   mismas clases. Habla como el árbol de «Quiénes somos»: el retrato redondo con su aro de tinta
+   y sus cargos en rótulos. El servidor adelanta las medidas (`MEDIDAS`): si cambian aquí,
+   cambian allí. */
 .se-autor {
   padding-block: clamp(1.25rem, 1rem + 1vw, 2rem) 4rem;
 }
 
 .se-autor__migas {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-size: 0.8125rem;
   color: var(--color-slate-2);
 }
@@ -28,37 +28,36 @@
 
 .se-autor__cabeza {
   display: grid;
-  gap: 1.5rem clamp(2rem, 4vw, 4rem);
+  gap: 1.25rem clamp(1.5rem, 3.5vw, 3.5rem);
   align-items: start;
   padding-block: 1.5rem clamp(2.5rem, 5vw, 4rem);
-  border-top: 2px solid var(--color-ink);
 }
 
 .se-autor__foto {
-  order: -1;
-  width: 144px;
-  height: 180px;
+  width: 128px;
+  height: 128px;
 }
 
-.se-autor__foto.se-cara--marca {
-  width: 96px;
-  height: 96px;
+.se-autor__foto:not(.se-cara--marca) {
+  border: 2px solid var(--color-ink);
+}
+
+.se-autor__datos {
+  align-self: center;
 }
 
 @media (min-width: 760px) {
   .se-autor__cabeza {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .se-autor__quien {
+    align-self: center;
   }
 
   .se-autor__foto {
-    order: 0;
-    width: 240px;
-    height: 300px;
-  }
-
-  .se-autor__foto.se-cara--marca {
-    width: 160px;
-    height: 160px;
+    width: 208px;
+    height: 208px;
   }
 
   .se-autor__datos {
@@ -68,7 +67,8 @@
 
 @media (min-width: 1120px) {
   .se-autor__cabeza {
-    grid-template-columns: minmax(0, 1fr) auto 19rem;
+    grid-template-columns: auto minmax(0, 1fr) 19rem;
+    padding-top: 2.5rem;
   }
 
   .se-autor__datos {
@@ -79,7 +79,7 @@
 .se-autor__nombre {
   margin: 0;
   font-family: var(--titular);
-  font-size: clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem);
+  font-size: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -87,18 +87,37 @@
   color: var(--color-ink);
 }
 
-.se-autor__cargo {
-  margin: 0.75rem 0 0;
+/* —— Lo que hace aquí: su cargo, relleno, y los demás sitios en los que está, huecos —— */
+.se-autor__cargos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.125rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.se-autor__cargos li {
+  padding: 5px 13px 6px;
+  border: 1px solid var(--color-ink);
   font-family: var(--titular);
-  font-size: 1.25rem;
-  font-style: italic;
-  color: var(--marca-verde);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.se-autor__cargos li:first-child {
+  background: var(--color-ink);
+  color: var(--papel);
 }
 
 .se-autor__bio {
   max-width: 58ch;
   margin: 1.25rem 0 0;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   line-height: 1.6;
   text-wrap: pretty;
 }
@@ -158,10 +177,10 @@
   }
 }
 
-/* —— Lo que ha publicado —— */
+/* —— Lo que ha publicado: lo último en grande y el resto en tarjetas, con su foto —— */
 .se-obra__rotulo {
   margin: 0;
-  padding-block: 0.75rem 0.5rem;
+  padding-block: 0.75rem 1.25rem;
   border-top: 2px solid var(--color-ink);
   font-family: var(--titular);
   font-size: clamp(1.625rem, 1.25rem + 1.1vw, 2.25rem);
@@ -170,38 +189,51 @@
   letter-spacing: -0.015em;
 }
 
+.se-obra__cuantas {
+  margin-left: 0.25em;
+  font-weight: 400;
+  color: var(--color-slate-2);
+}
+
 .se-obra__lista {
+  display: grid;
+  gap: 1.25rem 2rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* La foto lleva a la pieza igual que el titular: el enlace cubre la tarjeta. */
 .se-obra__fila {
+  position: relative;
   display: grid;
-  gap: 0.375rem 2rem;
-  padding-block: 1rem;
+  grid-template-columns: minmax(0, 1fr) 112px;
+  gap: 0.75rem 1rem;
+  align-content: start;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--color-hairline);
 }
 
+.se-obra__fila:not(:has(.se-obra__foto)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .se-obra__fila--principal {
-  gap: 0.75rem 2rem;
-  padding-block: 0.75rem 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: 0;
   border-top: 0;
 }
 
-.se-obra__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.875rem;
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  color: var(--color-slate-2);
+.se-obra__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
 }
 
-.se-obra__meta span {
-  font-weight: 700;
-  color: var(--color-ink);
+.se-obra__fila--principal .se-obra__foto {
+  order: -1;
+  aspect-ratio: 16 / 9;
 }
 
 .se-obra__titular {
@@ -209,7 +241,7 @@
   font-family: var(--titular);
   font-size: 1.125rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   text-wrap: pretty;
 }
 
@@ -218,15 +250,22 @@
   text-decoration: none;
 }
 
-.se-obra__titular a:is(:hover, :focus-visible) {
+.se-obra__titular a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.se-obra__fila:hover .se-obra__titular a,
+.se-obra__titular a:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 .se-obra__fila--principal .se-obra__titular {
-  font-size: clamp(1.625rem, 1.25rem + 1.1vw, 2.25rem);
-  line-height: 1.12;
+  font-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.5rem);
+  line-height: 1.1;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
@@ -239,51 +278,50 @@
   color: var(--color-slate);
 }
 
-.se-obra__foto {
-  order: -1;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+.se-obra__meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-slate-2);
 }
 
-@media (min-width: 760px) {
-  /* La fecha en su columna y el lugar al otro extremo: el ojo baja por una sola línea. */
-  .se-obra__fila {
-    grid-template-columns: 7.5rem minmax(0, 1fr) 9rem;
+.se-obra__meta span {
+  margin-right: 0.625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .se-obra__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 2rem;
   }
 
-  .se-obra__fila:not(.se-obra__fila--principal) .se-obra__meta {
-    display: contents;
-  }
-
-  .se-obra__fila:not(.se-obra__fila--principal) time {
-    padding-top: 0.25rem;
-  }
-
-  .se-obra__fila:not(.se-obra__fila--principal) .se-obra__meta span {
-    grid-column: 3;
-    grid-row: 1;
-    padding-top: 0.25rem;
-    text-align: right;
-  }
-
-  .se-obra__fila:not(.se-obra__fila--principal) .se-obra__texto {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .se-obra__fila--principal {
-    grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 26rem);
-  }
-
-  .se-obra__fila--principal .se-obra__meta {
-    flex-direction: column;
-    padding-top: 0.5rem;
+  .se-obra__fila:not(.se-obra__fila--principal) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .se-obra__foto {
-    order: 0;
+    order: -1;
+    aspect-ratio: 16 / 9;
+  }
+
+  .se-obra__fila--principal {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 900px) {
+  .se-obra__fila--principal:has(.se-obra__foto) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 0 2.5rem;
+    align-items: center;
+  }
+}
+
+@media (min-width: 1120px) {
+  .se-obra__lista {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

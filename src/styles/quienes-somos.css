@@ -1,8 +1,8 @@
 /* ═══ Quiénes somos ═══
    La cabecera, el propósito y las fichas del equipo: las reglas que solo usa esta página.
    Hoja propia, y no la de las demás institucionales: una hoja que comparten varias páginas
-   se carga después de la de cada página. La mancheta del equipo lleva la suya
-   (`components/institutional/manchetaDelEquipo.css`).
+   se carga después de la de cada página. El árbol del equipo lleva la suya
+   (`components/institutional/arbolDelEquipo.css`).
    Vivían en `blog.css`, que se descarga con la portada; aquí llegan con la página que
    las usa. Los bloques están tal cual y en el mismo orden que tenían allí.
 

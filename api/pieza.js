@@ -414,7 +414,7 @@ const recuadroEnHtml = (autores, idioma) => {
     const presentacion = presentacionDe(a, idioma);
     const ruta = `${en ? "/en" : ""}${rutaDeAutor(a)}`;
     return (
-      `<article class="se-autores__ficha"><div class="se-autores__quien">${retratoEnHtml(a, "se-autores__foto", 96, 120)}<div class="se-autores__datos">` +
+      `<article class="se-autores__ficha"><div class="se-autores__quien">${retratoEnHtml(a, "se-autores__foto", 96)}<div class="se-autores__datos">` +
       `<h3 class="se-autores__nombre"><a class="se-enlace-nombre" href="${ruta}" rel="author">${escapar(a.nombre)}</a></h3>` +
       (cargo ? `<p class="se-autores__cargo">${escapar(cargo)}</p>` : "") +
       (presentacion ? `<p class="se-autores__bio">${escapar(presentacion)}</p>` : "") +

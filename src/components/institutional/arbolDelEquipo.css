@@ -1,0 +1,680 @@
+/* ═══ EL ÁRBOL DEL EQUIPO ═══ Ver `ArbolDelEquipo.jsx`.
+   En escritorio, un organigrama centrado: tronco de tinta, cargos en rótulo negro, llaves que
+   abren a las personas y los Colaboradores en una rama discontinua. Por debajo de 1200 px, una
+   línea de tiempo a la izquierda: el mismo orden, sin llaves. */
+
+.se-arbol-equipo {
+  --tronco: 40px;
+  --diente: 18px;
+  --raya: 2px;
+  --codo: 12px;
+  /* El lado de la foto; cada nivel pone el suyo. */
+  --cara: 88px;
+  --insignia: 26px;
+  --sale: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.se-arbol,
+.se-arbol__personas {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* —— El cargo: un rótulo de tinta, y de cobre cuando está en él la persona señalada —— */
+.se-arbol__cargo {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin: 0;
+  padding: 7px 16px 8px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--titular);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+/* Los Colaboradores no están en la redacción: rótulo hueco, trazo discontinuo. */
+.se-arbol__cargo--rama {
+  padding: 6px 15px 7px;
+  border: 1px dashed var(--tinta);
+  background: var(--fondo-vivo, var(--papel));
+  color: var(--tinta);
+}
+
+.se-arbol__cargo.es-suyo {
+  border-color: var(--marca-rojo);
+  background: var(--marca-rojo);
+  color: #ffffff;
+}
+
+/* —— La persona —— */
+.se-arbol__ficha {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.se-arbol__cara {
+  width: var(--cara);
+  height: var(--cara);
+  border: var(--raya) solid var(--tinta);
+  border-radius: 50%;
+  background: var(--fondo-vivo, var(--papel));
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.se-arbol__quien {
+  min-width: 0;
+}
+
+.se-arbol__nombre {
+  margin: 0;
+  font-family: var(--titular);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--tinta);
+  overflow-wrap: break-word;
+}
+
+/* El enlace del nombre cubre la ficha entera: la foto también lleva a su página. */
+.se-arbol__nombre .se-enlace-nombre::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.se-arbol__linea {
+  margin: 3px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--color-slate);
+}
+
+/* LinkedIn, una insignia sobre el borde de la foto. Al lado del nombre se iba sola al renglón
+   de abajo, y al tocar el principio del nombre se abría LinkedIn. */
+.se-arbol__in {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--cara) - var(--insignia));
+  left: calc(var(--cara) - var(--insignia) + 4px);
+  display: grid;
+  place-items: center;
+  width: var(--insignia);
+  height: var(--insignia);
+  border: 1px solid var(--tinta);
+  border-radius: 50%;
+  background: var(--fondo-vivo, var(--papel));
+  color: var(--tinta);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+/* Más sitio para el dedo, hacia donde no hay nombre que pisar. */
+.se-arbol__in::after {
+  content: "";
+  position: absolute;
+  inset: -8px -6px -8px -10px;
+}
+
+.se-arbol__in:is(:hover, :focus-visible) {
+  border-color: var(--marca-verde);
+  background: var(--marca-verde);
+  color: #ffffff;
+}
+
+/* —— Encendida: la misma persona en todos sus cargos; las demás, al fondo —— */
+.se-arbol__ficha > * {
+  transition: opacity 200ms ease;
+}
+
+.se-arbol-equipo--resaltando .se-arbol__persona:not(.es-resaltada) .se-arbol__ficha > * {
+  opacity: 0.35;
+}
+
+.se-arbol .es-resaltada .se-arbol__cara {
+  border-color: var(--marca-rojo);
+  box-shadow: 0 0 0 3px var(--marca-rojo);
+}
+
+/* La pista, arriba y quieta: dice qué hacer con el árbol. */
+.se-arbol-equipo__pista {
+  margin: 0 0 clamp(1.5rem, 3vw, 2.25rem);
+  font-size: 0.875rem;
+  color: var(--color-slate);
+}
+
+/* —— La línea de lectura: quién es y qué cargos tiene —— Pegada al pie de la pantalla mientras
+   el árbol está a la vista, y solo con alguien encendido. */
+.se-arbol-equipo__lectura {
+  position: sticky;
+  bottom: 16px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 8px 16px 9px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease-out,
+    transform 240ms var(--sale);
+}
+
+.se-arbol-equipo__lectura:empty {
+  padding: 0;
+}
+
+.se-arbol-equipo__lectura.es-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.se-arbol-equipo__lectura strong {
+  font-family: var(--titular);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* ═══ Escritorio: el organigrama ═══ */
+@media (min-width: 1200px) {
+  .se-arbol-equipo__pista {
+    text-align: center;
+  }
+
+  .se-arbol {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .se-arbol__nivel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding-top: var(--tronco);
+  }
+
+  .se-arbol__nivel:first-child {
+    padding-top: 0;
+  }
+
+  /* Quien dirige y quien edita van solos en su nivel, y más grandes. */
+  .se-arbol__nivel--solo {
+    --cara: 128px;
+  }
+
+  .se-arbol__nivel--solo > .se-arbol__personas .se-arbol__nombre {
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* El tronco, del nivel de arriba al cargo. */
+  .se-arbol__nivel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(50% - var(--raya) / 2);
+    width: var(--raya);
+    height: var(--tronco);
+    background: var(--tinta);
+    transform-origin: top;
+  }
+
+  .se-arbol__nivel:first-child::before {
+    display: none;
+  }
+
+  /* Del cargo a la llave. */
+  .se-arbol__nivel > .se-arbol__cargo::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(50% - var(--raya) / 2);
+    width: var(--raya);
+    height: var(--diente);
+    background: var(--tinta);
+    transform-origin: top;
+  }
+
+  .se-arbol__personas {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--cuantos), minmax(0, 1fr));
+    width: min(100%, calc(var(--cuantos) * 12.5rem));
+    margin-top: var(--diente);
+  }
+
+  .se-arbol__nivel--solo > .se-arbol__personas {
+    width: 16rem;
+  }
+
+  /* Las llaves, arriba y abajo, de la primera persona a la última, con el codo redondeado:
+     sus lados son los dientes de los extremos. Con una sola persona no hay llave. */
+  .se-arbol__personas::before,
+  .se-arbol__personas::after {
+    content: "";
+    position: absolute;
+    left: calc(50% / var(--cuantos) - var(--raya) / 2);
+    right: calc(50% / var(--cuantos) - var(--raya) / 2);
+    height: var(--diente);
+    border: var(--raya) solid var(--tinta);
+    pointer-events: none;
+  }
+
+  .se-arbol__personas::before {
+    top: 0;
+    border-bottom: 0;
+    border-radius: var(--codo) var(--codo) 0 0;
+  }
+
+  .se-arbol__personas::after {
+    bottom: 0;
+    border-top: 0;
+    border-radius: 0 0 var(--codo) var(--codo);
+  }
+
+  .se-arbol__persona {
+    position: relative;
+    padding: calc(var(--diente) + 2px) 8px;
+  }
+
+  /* Los dientes: de la llave a la persona, y de la persona a la llave de abajo. */
+  .se-arbol__persona::before,
+  .se-arbol__persona::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--raya) / 2);
+    width: var(--raya);
+    height: var(--diente);
+    background: var(--tinta);
+    transform-origin: top;
+  }
+
+  .se-arbol__persona::before {
+    top: 0;
+  }
+
+  .se-arbol__persona::after {
+    bottom: 0;
+  }
+
+  .se-arbol__nivel:not(.se-arbol__nivel--solo) > .se-arbol__personas > .se-arbol__persona--esquina::before,
+  .se-arbol__nivel:not(.se-arbol__nivel--solo) > .se-arbol__personas > .se-arbol__persona--esquina::after,
+  .se-arbol__nivel--filas > .se-arbol__personas::after,
+  .se-arbol__nivel--filas > .se-arbol__personas > .se-arbol__persona::after,
+  .se-arbol__persona--abajo::before,
+  .se-arbol__nivel--solo > .se-arbol__personas::before,
+  .se-arbol__nivel--solo > .se-arbol__personas::after,
+  .se-arbol__nivel:last-child > .se-arbol__personas::after,
+  .se-arbol__nivel:last-child > .se-arbol__personas > .se-arbol__persona::after {
+    display: none;
+  }
+
+  .se-arbol__nivel:last-child > .se-arbol__personas > .se-arbol__persona {
+    padding-bottom: 0;
+  }
+
+  .se-arbol__persona--abajo {
+    padding-top: 1.5rem;
+  }
+
+  .se-arbol__personas:not(.se-arbol__personas--rama) .se-arbol__ficha {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .se-arbol__personas:not(.se-arbol__personas--rama) .se-arbol__in {
+    left: calc(50% + var(--cara) / 2 - var(--insignia) + 4px);
+  }
+
+  .se-arbol__personas:not(.se-arbol__personas--rama) .se-arbol__nombre {
+    text-wrap: balance;
+  }
+
+  /* —— La rama: al costado del Director General, colgando junto al Editor en Jefe, que son los
+     dos niveles de una sola persona y dejan sitio a los lados. Por encima del nivel siguiente,
+     que ocupa todo el ancho y se quedaba con los toques. —— */
+  .se-arbol__rama {
+    position: absolute;
+    z-index: 1;
+    top: var(--tronco);
+    left: calc(50% + 11rem);
+    width: min(24rem, calc(50% - 11rem));
+  }
+
+  .se-arbol__rama:has(.se-arbol__personas--doble) {
+    width: calc(50% - 11rem);
+  }
+
+  /* El trazo discontinuo, desde el tronco: pasa por detrás del rótulo del cargo. */
+  .se-arbol__rama::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    right: 100%;
+    width: 11rem;
+    border-top: var(--raya) dashed var(--tinta);
+    transform-origin: left;
+  }
+
+  .se-arbol__personas--rama {
+    display: block;
+    width: auto;
+    margin-top: 12px;
+  }
+
+  .se-arbol__personas--doble {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1.5rem;
+  }
+
+  .se-arbol__personas--rama::before,
+  .se-arbol__personas--rama::after,
+  .se-arbol__personas--rama > .se-arbol__persona::before,
+  .se-arbol__personas--rama > .se-arbol__persona::after {
+    display: none !important;
+  }
+
+  .se-arbol__personas--rama > .se-arbol__persona {
+    padding: 12px 0;
+  }
+
+  .se-arbol__personas--rama:not(.se-arbol__personas--doble) > .se-arbol__persona + .se-arbol__persona {
+    border-top: 1px solid var(--filete);
+  }
+}
+
+/* —— La persona de la rama: retrato a la izquierda y su credencial debajo del nombre —— */
+.se-arbol__personas--rama {
+  --cara: 60px;
+  --insignia: 24px;
+}
+
+.se-arbol__personas--rama .se-arbol__ficha {
+  gap: 16px;
+}
+
+/* ═══ Tableta y teléfono: la línea de tiempo ═══ */
+@media (max-width: 1199px) {
+  .se-arbol-equipo {
+    --cara: 60px;
+    --insignia: 24px;
+  }
+
+  .se-arbol {
+    padding-left: 34px;
+  }
+
+  .se-arbol__nivel {
+    position: relative;
+    padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .se-arbol__nivel--solo > .se-arbol__personas {
+    --cara: 84px;
+    --insignia: 26px;
+  }
+
+  .se-arbol__nivel--solo > .se-arbol__personas .se-arbol__nombre {
+    font-size: 1.25rem;
+  }
+
+  /* El tronco, de este cargo al siguiente. */
+  .se-arbol__nivel::before {
+    content: "";
+    position: absolute;
+    top: 17px;
+    bottom: -17px;
+    left: -27px;
+    width: var(--raya);
+    background: var(--tinta);
+    transform-origin: top;
+  }
+
+  .se-arbol__nivel:last-child::before {
+    display: none;
+  }
+
+  /* El nudo: un punto de tinta sobre el tronco. */
+  .se-arbol__nivel > .se-arbol__cargo::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 7px);
+    left: -33px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--tinta);
+    box-shadow: 0 0 0 4px var(--fondo-vivo, var(--papel));
+    transition: background-color 200ms ease;
+  }
+
+  .se-arbol__nivel > .se-arbol__cargo.es-suyo::before {
+    background: var(--marca-rojo);
+  }
+
+  .se-arbol__personas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.875rem;
+    margin-top: 1rem;
+  }
+
+  .se-arbol__personas--rama,
+  .se-arbol__nivel--solo > .se-arbol__personas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .se-arbol__ficha {
+    gap: 12px;
+    min-height: var(--cara);
+  }
+
+  .se-arbol__nombre {
+    font-size: 1rem;
+  }
+
+  /* La rama, hacia dentro y con su trazo discontinuo desde el tronco. */
+  .se-arbol__rama {
+    position: relative;
+    margin: 1.75rem 0 0 20px;
+  }
+
+  .se-arbol__rama::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: -46px;
+    width: 46px;
+    border-top: var(--raya) dashed var(--tinta);
+    transform-origin: left;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1199px) {
+  .se-arbol__personas:not(.se-arbol__personas--rama) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .se-arbol__personas--rama {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* En el teléfono, la foto cede un poco de sitio: un apellido largo no se parte. */
+@media (max-width: 479px) {
+  .se-arbol-equipo {
+    --cara: 52px;
+    --insignia: 22px;
+  }
+
+  .se-arbol {
+    padding-left: 30px;
+  }
+
+  .se-arbol__nivel::before {
+    left: -23px;
+  }
+
+  .se-arbol__nivel > .se-arbol__cargo::before {
+    left: -29px;
+  }
+
+  .se-arbol__personas {
+    column-gap: 0.5rem;
+  }
+
+  .se-arbol__rama::before {
+    left: -43px;
+    width: 43px;
+  }
+
+  .se-arbol__ficha {
+    gap: 10px;
+  }
+
+  .se-arbol__nivel:not(.se-arbol__nivel--solo) > .se-arbol__personas .se-arbol__nombre {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 759px) {
+  /* Encima de la barra inferior del teléfono. */
+  .se-arbol-equipo__lectura {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+    margin-left: 0;
+  }
+}
+
+/* ═══ El árbol crece al asomarse cada nivel ═══
+   Baja el tronco, aparece el cargo, se abre la llave y caen las personas, una tras otra. Solo
+   con movimiento permitido; sin él, todo está ahí desde el principio. */
+@media (prefers-reduced-motion: no-preference) {
+  .se-arbol__nivel::before,
+  .se-arbol__nivel > .se-arbol__cargo::after,
+  .se-arbol__persona::before {
+    transform: scaleY(0);
+    transition: transform 320ms var(--sale);
+  }
+
+  .se-arbol__persona::after {
+    transform: scaleY(0);
+    transition: transform 260ms var(--sale);
+  }
+
+  .se-arbol__personas::before,
+  .se-arbol__personas::after,
+  .se-arbol__rama::before {
+    transform: scaleX(0);
+    transition: transform 380ms var(--sale);
+  }
+
+  .se-arbol__nivel > .se-arbol__cargo,
+  .se-arbol__rama > .se-arbol__cargo {
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 260ms ease-out,
+      transform 360ms var(--sale),
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+
+  .se-arbol__persona .se-arbol__ficha {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 300ms ease-out,
+      transform 420ms var(--sale);
+  }
+
+  /* Dentro: cada pieza con su turno. */
+  .se-reveal--in::before,
+  .se-reveal--in > .se-arbol__cargo::after,
+  .se-reveal--in .se-arbol__persona::before,
+  .se-reveal--in .se-arbol__persona::after {
+    transform: scaleY(1);
+  }
+
+  .se-reveal--in .se-arbol__personas::before,
+  .se-reveal--in .se-arbol__personas::after,
+  .se-reveal--in .se-arbol__rama::before {
+    transform: scaleX(1);
+  }
+
+  .se-reveal--in > .se-arbol__cargo,
+  .se-reveal--in > .se-arbol__rama > .se-arbol__cargo,
+  .se-reveal--in .se-arbol__persona .se-arbol__ficha {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* El turno es solo de la entrada: el color al señalar cambia al momento. */
+  .se-reveal--in > .se-arbol__cargo {
+    transition-delay: 120ms, 120ms, 0ms, 0ms;
+  }
+
+  .se-reveal--in > .se-arbol__cargo::after {
+    transition-delay: 260ms;
+  }
+
+  .se-reveal--in > .se-arbol__personas::before {
+    transition-delay: 340ms;
+  }
+
+  .se-reveal--in > .se-arbol__personas > .se-arbol__persona::before {
+    transition-delay: calc(460ms + var(--i) * 35ms);
+  }
+
+  .se-reveal--in .se-arbol__persona .se-arbol__ficha {
+    transition-delay: calc(500ms + var(--i) * 45ms);
+  }
+
+  .se-reveal--in > .se-arbol__personas > .se-arbol__persona::after {
+    transition-delay: calc(720ms + var(--i) * 25ms);
+  }
+
+  .se-reveal--in > .se-arbol__personas::after {
+    transition-delay: 820ms;
+  }
+
+  .se-reveal--in .se-arbol__rama::before {
+    transition-delay: 560ms;
+  }
+
+  .se-reveal--in > .se-arbol__rama > .se-arbol__cargo {
+    transition-delay: 800ms, 800ms, 0ms, 0ms;
+  }
+
+  .se-reveal--in .se-arbol__personas--rama .se-arbol__ficha {
+    transition-delay: calc(900ms + var(--i) * 60ms);
+  }
+}

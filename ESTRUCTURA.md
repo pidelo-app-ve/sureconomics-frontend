@@ -54,7 +54,7 @@ un tope que solo baja.
 | Guías («Guía» de cada página) | `lib/guias`, `lib/recorridoVista.js`, `components/recorrido`; los pasos de las guías de monedas, titulares, audiencia, publicidad, el boletín y la cuenta (sus nueve, en un solo archivo) viven en `features/*/guia.js` |
 | Llamadas al servidor (lo común) | `src/api/`: el núcleo (`nucleo.js`), la sesión (`sesion.js`), el quiosco y los archivos del propio sitio (`archivoDelSitio.js`). Se entra por los envoltorios de siempre: `lib/api.js` (panel), `lib/userApi.js` (lector), `services/apiClient.js` (lo público) |
 | Datos fijos del sitio (marca, menú, aliadas, contacto, redes, consultoría) | `src/config/sitio.js` |
-| Equipo y autores (el recuadro de quien firma cada noticia, su página, la mancheta de «Quiénes somos» y las fichas del panel) | `src/features/autores`; lo que comparte con Vercel, `src/lib/autores.js`; la página, `api/equipo.js` y `pages/Autor.jsx`. Los datos están en la base (`GET /equipo`), no en el código |
+| Equipo y autores (el recuadro de quien firma cada noticia, su página, el árbol de «Quiénes somos» y las fichas del panel) | `src/features/autores`; lo que comparte con Vercel, `src/lib/autores.js`; la página, `api/equipo.js` y `pages/Autor.jsx`. Los datos están en la base (`GET /equipo`), no en el código |
 | Arranque y desplazamiento (cuándo monta React sin quitarle el LCP a la foto del HTML, «atrás» a la misma altura, lo que espera a después del pintado) | `main.jsx` y `lib/fotoDelHtml.js`; `components/ScrollToTop.jsx` y `lib/desplazamiento.js`; `lib/trasElPintado.js` |
 | Vista previa para redes y sitemap (Vercel) | `api/` de la raíz (no confundir con `src/api/`, el cliente) |
 

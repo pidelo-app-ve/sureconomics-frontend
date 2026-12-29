@@ -3715,6 +3715,7 @@ label.se-form-field:has(> input[type="checkbox"]) input[type="checkbox"] {
   width: 56px;
   height: 56px;
   flex: 0 0 auto;
+  border-radius: 50%;
   object-fit: cover;
   object-position: center 20%;
   background: rgba(var(--se-tinte), 0.05);

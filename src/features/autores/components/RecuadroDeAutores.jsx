@@ -29,7 +29,7 @@ export const RecuadroDeAutores = ({ autores }) => {
         return (
           <article key={a.slug} className="se-autores__ficha">
             <div className="se-autores__quien">
-              <RetratoDeAutor autor={a} ancho={96} alto={a.organizacion ? 96 : 120} className="se-autores__foto" />
+              <RetratoDeAutor autor={a} ancho={96} className="se-autores__foto" />
               <div className="se-autores__datos">
                 <h3 className="se-autores__nombre">
                   <NombreDeAutor autor={a} conPagina />

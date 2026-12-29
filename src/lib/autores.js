@@ -5,7 +5,7 @@
  * el HTML que lee Google dicen lo mismo.
  *
  * Una ficha: `{ slug, nombre, organizacion, cargo, cargo_en, linea, linea_en, bio, bio_en,
- * linkedin, foto, foto_ancho, con_pagina, grupos?, piezas?, desde?, temas?, ultima? }`. Quien firma junto a alguien y no tiene
+ * linkedin, foto, foto_ancho, con_pagina, grupos?, piezas?, desde?, temas? }`. Quien firma junto a alguien y no tiene
  * ficha viene solo con su nombre (`slug` nulo). La biografía llega ya aprobada, o no llega.
  */
 
@@ -34,17 +34,49 @@ export const lineaDe = (autor, lang = "es") => (lang === "en" && autor.linea_en)
 export const presentacionDe = (autor, lang = "es") =>
   (lang === "en" ? autor.bio_en || autor.linea_en : "") || autor.bio || autor.linea || "";
 
-/** Los que van en grande en la mancheta, con quiénes son: responden por lo que se lee. */
-export const EN_GRANDE = ["director_general", "editor_en_jefe"];
-
 /** Los bloques de alguien, en el orden de «Quiénes somos». */
 export const bloquesDe = (autor) => Object.keys(BLOQUES).filter((b) => autor.grupos?.[b]);
+
+/**
+ * Todo lo que hace aquí, para los rótulos de su página: su cargo primero y luego los bloques en
+ * los que está, sin decir lo mismo dos veces («Colaborador» y «Colaboradores»).
+ */
+export const rotulosDe = (autor, { lang = "es", secciones }) => {
+  const cargo = cargoDe(autor, lang);
+  const bloques = bloquesDe(autor).map((b) => secciones[BLOQUES[b]]);
+  return cargo ? [cargo, ...bloques.filter((b) => !b.startsWith(cargo))] : bloques;
+};
 
 /** Las personas de un bloque, en su orden. */
 export const personasDelBloque = (personas, bloque) =>
   personas.filter((p) => p.grupos?.[bloque]).sort((a, b) => a.grupos[bloque] - b.grupos[bloque]);
 
-/** «Óscar Doval» → «ÓD», para quien no tiene foto (solo en el panel). */
+/** Hasta cuántos Colaboradores caben en la rama, al costado del árbol, y desde cuántos en dos columnas. */
+const EN_LA_RAMA = 10;
+const EN_UNA_COLUMNA = 5;
+/** Con más personas en un nivel, dos filas. */
+const EN_UNA_FILA = 10;
+
+/**
+ * El árbol de «Quiénes somos»: `[{ bloque, gente, porFila, fuera?, rama? }]`, de la Junta al
+ * Equipo, sin los bloques vacíos. Los Colaboradores cuelgan del Director General como `rama`
+ * (`{ bloque, gente, doble }`); si son muchos, o no hay de dónde colgarlos, van de último nivel
+ * (`fuera`): el panel deja añadir a cualquiera y el árbol no se puede montar encima de sí mismo.
+ */
+export const arbolDe = (personas) => {
+  const nivel = (bloque) => {
+    const gente = personasDelBloque(personas, bloque);
+    return { bloque, gente, porFila: gente.length > EN_UNA_FILA ? Math.ceil(gente.length / 2) : gente.length };
+  };
+  const niveles = Object.keys(BLOQUES).filter((b) => b !== "colaboradores").map(nivel).filter((n) => n.gente.length);
+  const { porFila, ...fuera } = nivel("colaboradores");
+  if (!fuera.gente.length) return niveles;
+  const director = niveles.find((n) => n.bloque === "director_general" && n.gente.length === 1);
+  if (!director || fuera.gente.length > EN_LA_RAMA) return [...niveles, { ...fuera, porFila, fuera: true }];
+  return niveles.map((n) => (n === director ? { ...n, rama: { ...fuera, doble: fuera.gente.length > EN_UNA_COLUMNA } } : n));
+};
+
+/** «Óscar Doval» → «ÓD», para quien no tiene foto. */
 export const inicialesDe = (nombre) => {
   const partes = String(nombre ?? "").split(/\s+/).filter(Boolean);
   return `${partes[0]?.[0] ?? ""}${partes.length > 1 ? partes.at(-1)[0] : ""}`.toUpperCase() || "SE";
@@ -63,11 +95,10 @@ export const desdeCuando = (autor, lang = "es") => {
  * que tienen algo que decir. Los textos los pone quien llama: la página los toma de sus
  * traducciones y el servidor de las suyas.
  */
-export const datosDeAutor = (autor, { lang = "es", textos, secciones, correo }) => {
+export const datosDeAutor = (autor, { lang = "es", textos, correo }) => {
   const linea = lineaDe(autor, lang);
   const desde = desdeCuando(autor, lang);
   return [
-    [textos.enSur, bloquesDe(autor).map((b) => ({ texto: secciones[BLOQUES[b]] }))],
     // Sin biografía, la línea ya va debajo del nombre.
     [textos.formacion, linea && linea !== presentacionDe(autor, lang) ? [{ texto: linea }] : []],
     [

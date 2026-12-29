@@ -7,8 +7,9 @@ import "../autores.css";
 
 /**
  * La cara de una ficha: su foto o, si es la casa, el isotipo. Sin foto no se pinta nada: el
- * nombre vale solo, y un hueco con iniciales pesaba más que él. En el panel sí van las
- * iniciales (`conIniciales`), que es donde se ve a quién le falta la foto.
+ * nombre vale solo, y un hueco con iniciales pesaba más que él. Sí van las iniciales
+ * (`conIniciales`) en el árbol del equipo, donde cada persona cuelga de su foto, y en el panel,
+ * que es donde se ve a quién le falta.
  *
  * Siempre sin texto alternativo: el nombre va escrito al lado.
  */

@@ -1,6 +1,6 @@
 /**
  * El equipo y quién firma (`app/domains/autores` en el backend): el recuadro del autor en
- * cada noticia y las piezas con que se arman la mancheta de «Quiénes somos» y la página de
+ * cada noticia y las piezas con que se arman el árbol de «Quiénes somos» y la página de
  * cada uno. Esas dos vistas están en `src/components/institutional`: por esta puerta pasa la
  * noticia, y lo que se exporte aquí se baja con ella.
  *

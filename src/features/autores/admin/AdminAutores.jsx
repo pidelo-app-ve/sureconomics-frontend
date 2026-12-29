@@ -15,7 +15,7 @@ import "./autores-admin.css";
 
 /**
  * «Equipo y autores»: la ficha de cada persona del equipo o que firma. De aquí salen el
- * recuadro del autor de cada noticia, su página y la mancheta de «Quiénes somos».
+ * recuadro del autor de cada noticia, su página y el árbol de «Quiénes somos».
  */
 export const AdminAutores = () => {
   const { role } = useAuth();

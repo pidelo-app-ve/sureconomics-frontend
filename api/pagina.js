@@ -38,7 +38,7 @@ import {
   leerShell,
 } from "./_comun.js";
 import { ROTULOS_DEL_EQUIPO, personaDe } from "./equipo.js";
-import { BLOQUES, EN_GRANDE, cargoDe, lineaDe, personasDelBloque, presentacionDe, rutaDeAutor } from "../src/lib/autores.js";
+import { BLOQUES, cargoDe, lineaDe, personasDelBloque, rutaDeAutor } from "../src/lib/autores.js";
 import { consultaCanonica, esPaginaDeFiltro } from "../src/lib/canonica.js";
 import noEncontrada from "./no-encontrada.js";
 import { TEXTOS } from "./portada.js";
@@ -241,7 +241,7 @@ export const META_POR_RUTA = {
   },
 };
 
-/** El equipo por bloques, en HTML sencillo. React lo reemplaza al montar por la mancheta. */
+/** El equipo por bloques, en HTML sencillo. React lo reemplaza al montar por el árbol. */
 export const equipoEnHtml = (personas, idioma) => {
   const rotulos = ROTULOS_DEL_EQUIPO[idioma];
   const prefijo = idioma === "en" ? "/en" : "";
@@ -249,8 +249,8 @@ export const equipoEnHtml = (personas, idioma) => {
     const filas = personasDelBloque(personas, bloque).map((p) => {
       const nombre = escapar(p.nombre);
       const quien = p.con_pagina ? `<a href="${prefijo}${rutaDeAutor(p)}">${nombre}</a>` : nombre;
-      // Lo que se ve de cada uno: quien dirige y quien edita, su biografía; un colaborador, su credencial.
-      const linea = EN_GRANDE.includes(bloque) ? presentacionDe(p, idioma) : bloque === "colaboradores" ? lineaDe(p, idioma) : "";
+      // Lo mismo que se ve en el árbol: solo un colaborador lleva algo más que su nombre.
+      const linea = bloque === "colaboradores" ? lineaDe(p, idioma) : "";
       return `<li>${quien}${linea ? `. ${escapar(linea)}` : ""}</li>`;
     });
     return filas.length ? `<h2>${rotulos[clave]}</h2><ul>${filas.join("")}</ul>` : "";

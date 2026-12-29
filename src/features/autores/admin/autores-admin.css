@@ -23,18 +23,6 @@
   filter: grayscale(1);
 }
 
-/* Sin foto, las iniciales: aquí es donde se ve a quién le falta. */
-.se-cara--iniciales {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--titular);
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--color-slate);
-  background: rgba(var(--se-tinte), 0.05);
-}
-
 .aut-fila__cara {
   width: 48px;
   height: 48px;

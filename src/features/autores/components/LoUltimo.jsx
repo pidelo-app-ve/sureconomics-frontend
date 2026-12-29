@@ -29,6 +29,6 @@ export const LoUltimo = ({ rotulo, filas }) => {
 
 LoUltimo.propTypes = {
   rotulo: PropTypes.string.isRequired,
-  /** Como las da el servidor (`ultimas` de una firma, `ultima` del equipo). */
+  /** Como las da el servidor (`ultimas` de cada firma). */
   filas: PropTypes.arrayOf(PropTypes.object).isRequired,
 };

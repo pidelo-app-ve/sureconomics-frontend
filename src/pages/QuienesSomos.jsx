@@ -5,7 +5,7 @@ import { useMetaPagina } from "../i18n/useMetaPagina";
 import { useEquipo } from "../features/autores";
 import { ErrorState, LoadingState } from "../ui";
 import { BRAND_PUBLIC_LOGO } from "../brand/publicBrandLogos";
-import { ManchetaDelEquipo } from "../components/institutional/ManchetaDelEquipo";
+import { ArbolDelEquipo } from "../components/institutional/ArbolDelEquipo";
 import { Recorte, Recortes } from "../components/comun/Recorte";
 
 /**
@@ -83,10 +83,10 @@ export const QuienesSomos = () => {
           </header>
 
           {/* Seis grupos, calcados del documento del cliente ("Quiénes Somos - SurE",
-              15/09/2026) y en su mismo orden, como la mancheta de un periódico. */}
+              15/09/2026) y en su mismo orden, como organigrama. */}
           {error ? <ErrorState error={error} onRetry={reintentar} /> : null}
           {!error && !personas ? <LoadingState /> : null}
-          {personas ? <ManchetaDelEquipo personas={personas} /> : null}
+          {personas ? <ArbolDelEquipo personas={personas} /> : null}
         </div>
       </section>
     </main>

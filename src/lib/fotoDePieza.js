@@ -272,6 +272,20 @@ export const tallasHastaLaOriginal = (url, anchoOriginal) => {
   return imagenSrcSet(url, ANCHOS_DE_TARJETA, anchoOriginal, { original: anchoOriginal <= 1400 });
 };
 
+/**
+ * La foto de una pieza en la página de quien la firma: la principal, a siete doceavos, y las
+ * tarjetas, en tres columnas (en el teléfono, una miniatura de 112). La pintan la página
+ * (`ObraDeAutor`) y el HTML del servidor (`api/equipo.js`), y tiene que salir igual.
+ */
+export const fotoDeObra = (url, ancho = null, alto = null, principal = false) => ({
+  src: imagenAncho(url, principal ? 1100 : 640, ancho),
+  srcSet: tallasHastaLaOriginal(url, ancho) ?? undefined,
+  sizes: principal
+    ? "(max-width: 899px) calc(100vw - 48px), 56vw"
+    : "(max-width: 639px) 112px, (max-width: 1119px) 46vw, 30vw",
+  ...(ancho > 0 && alto > 0 ? { width: ancho, height: alto } : {}),
+});
+
 /** Las tallas que se ofrecen para la foto de cabecera, las mismas que en las tarjetas.
  *  En nuestro bucket mandan las que el backend generó (ver `imagenSrcSet`). */
 const ANCHOS_DE_PORTADA = [640, 800, 1100, 1400];

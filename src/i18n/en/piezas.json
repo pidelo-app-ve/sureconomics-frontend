@@ -78,8 +78,7 @@
       "verificarCorreo": "Verify my email"
     },
     "autor": {
-      "quienFirma": "About the author",
-      "quienesFirman": "About the authors",
+      "escritoPor": "Written by",
       "suPagina": "All published work",
       "linkedin": "{nombre} on LinkedIn",
       "loUltimo": "Latest by {nombre}",

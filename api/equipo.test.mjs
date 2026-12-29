@@ -87,7 +87,7 @@ test("la ficha es un ProfilePage con la persona; la redacción no es una persona
 test("la noticia enlaza a quien la firma y lleva su recuadro, en el HTML y para Google", () => {
   const html = piezaEnHtml(PIEZA, {});
   assert.match(html, /Por <a href="\/equipo\/pablo-quintero" rel="author">Pablo Quintero<\/a>/);
-  assert.match(html, /<h2 class="se-autores__rotulo">Quién firma<\/h2>/);
+  assert.match(html, /<h2 class="se-autores__rotulo">Escrito por<\/h2>/);
   assert.match(html, /<p class="se-autores__cargo">Editor en Jefe<\/p>/);
   assert.deepEqual(fichaDeNoticia(PIEZA, { url: "u" }).author, personaDe(pablo));
 });
@@ -96,7 +96,7 @@ test("con varias firmas van todas; quien no tiene ficha, solo con su nombre", ()
   const dos = { ...PIEZA, byline: "Pablo Quintero y Luis Martínez", autores: [pablo, { slug: null, nombre: "Luis <Martínez>" }] };
   assert.match(piezaEnHtml(dos, {}), /rel="author">Pablo Quintero<\/a> y Luis &lt;Martínez&gt;/);
   assert.equal(piezaEnHtml(dos, {}).match(/se-autores__ficha/g).length, 1);
-  assert.match(piezaEnHtml(dos, {}), /Quiénes firman<.*<p class="se-autores__con">Con Luis &lt;Martínez&gt;\.<\/p>/);
+  assert.match(piezaEnHtml(dos, {}), /Escrito por<.*<p class="se-autores__con">Con Luis &lt;Martínez&gt;\.<\/p>/);
   const autores = fichaDeNoticia(dos, { url: "u" }).author;
   assert.deepEqual(autores.map((a) => a.name), ["Pablo Quintero", "Luis <Martínez>"]);
 });
@@ -137,7 +137,7 @@ test("los textos del servidor son los de la página", () => {
     assert.deepEqual([TEXTOS[lang].piezas, TEXTOS[lang].datos], [autor.piezas, autor.datos]);
     const firma = lee("piezas").piezas.autor;
     const suyos = TEXTOS_DE_FIRMA[lang];
-    assert.deepEqual([suyos.una, suyos.varias, suyos.pagina], [firma.quienFirma, firma.quienesFirman, firma.suPagina]);
+    assert.deepEqual([suyos.rotulo, suyos.pagina], [firma.escritoPor, firma.suPagina]);
     assert.deepEqual([`${suyos.ultimo}{nombre}`, `${suyos.con}{nombres}.`], [firma.loUltimo, firma.con]);
     const { titulo, ...rotulos } = ROTULOS_DEL_EQUIPO[lang];
     assert.ok(titulo);

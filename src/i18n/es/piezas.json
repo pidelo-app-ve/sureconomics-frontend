@@ -78,8 +78,7 @@
       "verificarCorreo": "Verificar mi correo"
     },
     "autor": {
-      "quienFirma": "Quién firma",
-      "quienesFirman": "Quiénes firman",
+      "escritoPor": "Escrito por",
       "suPagina": "Todo lo que ha publicado",
       "linkedin": "Perfil de {nombre} en LinkedIn",
       "loUltimo": "Lo último de {nombre}",

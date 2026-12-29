@@ -383,8 +383,8 @@ const firmaEnHtml = (pieza, en) => {
 
 /** Los del recuadro (`piezas.autor` en `src/i18n`). */
 export const TEXTOS_DE_FIRMA = {
-  es: { una: "Quién firma", varias: "Quiénes firman", pagina: "Todo lo que ha publicado", ultimo: "Lo último de ", con: "Con " },
-  en: { una: "About the author", varias: "About the authors", pagina: "All published work", ultimo: "Latest by ", con: "With " },
+  es: { rotulo: "Escrito por", pagina: "Todo lo que ha publicado", ultimo: "Lo último de ", con: "Con " },
+  en: { rotulo: "Written by", pagina: "All published work", ultimo: "Latest by ", con: "With " },
 };
 
 /** Lo último que publicó quien firma: `LoUltimo` en la página. */
@@ -403,7 +403,7 @@ const ultimoEnHtml = (a, t, idioma) => {
   return `<div class="se-ultimo"><p class="se-ultimo__rotulo">${t.ultimo}${escapar(a.nombre)}</p><ul class="se-ultimo__lista">${lista.join("")}</ul></div>`;
 };
 
-/** Quién firma, al final del texto: lo mismo que pinta `RecuadroDeAutores`. */
+/** «Escrito por», al final del texto: lo mismo que pinta `RecuadroDeAutores`. */
 const recuadroEnHtml = (autores, idioma) => {
   const en = idioma === "en";
   const t = TEXTOS_DE_FIRMA[idioma];
@@ -425,7 +425,7 @@ const recuadroEnHtml = (autores, idioma) => {
   });
   const sinFicha = autores.filter((a) => !a.slug).map((a) => escapar(a.nombre));
   const con = sinFicha.length ? `<p class="se-autores__con">${t.con}${new Intl.ListFormat(idioma, { type: "conjunction" }).format(sinFicha)}.</p>` : "";
-  return `<section class="se-autores"><h2 class="se-autores__rotulo">${autores.length > 1 ? t.varias : t.una}</h2>${fichas.join("")}${con}</section>`;
+  return `<section class="se-autores"><h2 class="se-autores__rotulo">${t.rotulo}</h2>${fichas.join("")}${con}</section>`;
 };
 
 /**

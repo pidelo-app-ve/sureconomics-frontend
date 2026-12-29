@@ -8,7 +8,7 @@ import { RetratoDeAutor } from "./RetratoDeAutor";
 import "../autores.css";
 
 /**
- * Quién firma la noticia, al final del texto: a la izquierda quién es y a la derecha lo último
+ * «Escrito por», al final de la noticia: a la izquierda quién es y a la derecha lo último
  * que publicó. Uno por persona con ficha; quien firma junto a ella sin tenerla se nombra
  * debajo. El mismo recuadro va en el HTML que lee Google (`api/pieza.js`).
  */
@@ -19,9 +19,9 @@ export const RecuadroDeAutores = ({ autores }) => {
   const sinFicha = autores.filter((a) => !a.slug).map((a) => a.nombre);
   return (
     // `role`: no es la noticia; el modo lectura del navegador lo deja fuera (ver `Pieza.jsx`).
-    <section className="se-autores" role="complementary" aria-labelledby="quien-firma">
-      <h2 id="quien-firma" className="se-autores__rotulo">
-        {autores.length > 1 ? t("piezas.autor.quienesFirman") : t("piezas.autor.quienFirma")}
+    <section className="se-autores" role="complementary" aria-labelledby="escrito-por">
+      <h2 id="escrito-por" className="se-autores__rotulo">
+        {t("piezas.autor.escritoPor")}
       </h2>
       {conFicha.map((a) => {
         const cargo = cargoDe(a, lang);

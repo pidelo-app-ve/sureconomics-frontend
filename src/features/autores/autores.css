@@ -1,4 +1,4 @@
-/* ═══ Quién firma: el recuadro al final de la noticia ═══
+/* ═══ «Escrito por»: el recuadro al final de la noticia ═══
    Un filete de tinta arriba y dos zonas: quién es y lo último que publicó. Sin caja ni fondo.
    Lo usan la página (`RecuadroDeAutores`), el HTML del servidor (`api/pieza.js`) y la vista
    previa del panel, con las mismas clases. Se parte por su propio ancho, no por el de la

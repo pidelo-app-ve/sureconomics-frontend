@@ -20,7 +20,7 @@
 import { SITIO } from "../../lib/seo";
 
 /** El de la propiedad (`G-…`). Es público: va en cada página. Vacío, Google no se carga. */
-const ID_DE_GOOGLE = "";
+const ID_DE_GOOGLE = "G-B51Q3Q7EW0";
 
 /** Trece meses. El de Google es de dos años, y el navegador no guarda ninguna más de 400 días. */
 const VIDA_DE_LA_COOKIE = 60 * 60 * 24 * 395;
@@ -77,9 +77,15 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     else window.addEventListener("load", pedir, { once: true });
   };
 
-  const cargar = () => {
+  const cargar = (direccion) => {
     cargado = true;
     anterior = sitioAnterior(document.referrer);
+    const ajustes = {
+      send_page_view: false,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      cookie_expires: VIDA_DE_LA_COOKIE,
+    };
     window.dataLayer = window.dataLayer || [];
     gtag("consent", "default", {
       analytics_storage: "granted",
@@ -87,13 +93,12 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
+    // Antes de `js`, y no solo en `config`: el programa arranca al leer `js`, y lo que viene
+    // detrás le llega tarde. Contaba él la primera página, con la dirección sin limpiar.
+    gtag("set", { ...ajustes, page_location: direccion, page_referrer: anterior });
     gtag("js", new Date());
-    gtag("config", id, {
-      send_page_view: false,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_expires: VIDA_DE_LA_COOKIE,
-    });
+    // Sin la dirección: puesta aquí, mandaría sobre la de cada página siguiente.
+    gtag("config", id, ajustes);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") soltar();
     });
@@ -131,7 +136,7 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     if (ruta === ultima) return;
     window[`ga-disable-${id}`] = false;
     if (cargado) soltar();
-    else cargar();
+    else cargar(direccion);
     ultima = ruta;
     pendiente = direccion;
     reloj = setTimeout(soltar, ESPERA_DEL_TITULO);

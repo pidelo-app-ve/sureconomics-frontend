@@ -80,6 +80,22 @@ test("cada página se cuenta una vez, con su título, y el programa se pide una 
   assert.equal(ajustes.allow_google_signals, false);
 });
 
+test("los ajustes y la dirección limpia van antes de «js»: detrás, Google no los lee a tiempo", () => {
+  const g = nuevo();
+  g.pagina("/noticias/a");
+  mock.timers.tick(1500);
+  const ordenes = window.dataLayer.map((x) => [...x]);
+  const js = ordenes.findIndex(([orden]) => orden === "js");
+  const antes = Object.assign({}, ...ordenes.slice(0, js).filter(([o]) => o === "set").map(([, a]) => a));
+  assert.equal(antes.send_page_view, false);
+  assert.equal(antes.allow_google_signals, false);
+  assert.equal(antes.cookie_expires, 395 * 24 * 60 * 60);
+  assert.equal(antes.page_location, "https://www.sureconomics.com/noticias/a");
+  assert.ok(ordenes.slice(0, js).some(([o, a]) => o === "consent" && a === "default"));
+  const ajustes = ordenes.find(([o]) => o === "config")[2];
+  assert.equal("page_location" in ajustes, false, "ahí mandaría sobre la de las páginas siguientes");
+});
+
 test("quien pasa deprisa o cambia de pestaña no pierde la página que esperaba", () => {
   const g = nuevo();
   g.pagina("/a");

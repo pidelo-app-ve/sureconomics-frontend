@@ -7,11 +7,14 @@ import {
   MEDICION_HABILITADA,
   aceptado,
   arrancar,
+  avisoPendiente,
   consentimiento,
   contarDecision,
   contarPagina,
   decidir,
+  pausarGoogle,
   registrarVista,
+  revocar,
 } from "./medicion";
 
 /**
@@ -40,6 +43,10 @@ import {
  * **No bloquea.** Ni capa oscura ni foco secuestrado: se puede leer el sitio sin
  * contestar. Un muro que obliga a aceptar para pasar tampoco es consentimiento libre.
  *
+ * **A quien acepto un aviso anterior se le vuelve a preguntar.** Dijo que si a otra cosa:
+ * entonces no estaba Google. Mientras no conteste, todo sigue como lo dejo -- la medicion
+ * propia si, Google no --, y si ahora dice que no, se borra tambien lo que habia guardado.
+ *
  * ## Por que tambien vive aqui el aviso de navegacion
  *
  * El sitio es una sola pagina que cambia de ruta sin recargar, asi que nadie se entera
@@ -57,13 +64,14 @@ import {
  * texto siga sin aprobar.
  */
 export const AvisoDeCookies = () => {
-  const [decision, setDecision] = useState(() => consentimiento());
+  const [decision, setDecision] = useState(() => (avisoPendiente() ? null : consentimiento()));
   const { pathname } = useLocation();
   const { t } = useIdioma();
 
   // Un si dicho en una visita anterior enciende la medicion sin volver a preguntar.
   useEffect(() => {
     if (MEDICION_HABILITADA && aceptado()) arrancar();
+    return pausarGoogle;
   }, []);
 
   useEffect(() => {
@@ -91,7 +99,8 @@ export const AvisoDeCookies = () => {
       // `contarDecision`. Aqui y no en `decidir`, porque esto es la unica vez que se
       // *pregunta*; lo que se cambie despues desde `/cookies` es otra pregunta.
       contarDecision(respuesta);
-      decidir(respuesta);
+      if (respuesta === "no" && aceptado()) revocar();
+      else decidir(respuesta);
     });
   }, []);
 

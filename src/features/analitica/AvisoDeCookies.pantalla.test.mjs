@@ -11,7 +11,7 @@ import { traducir } from "../../i18n/motor.js";
 
 const { pintar, pantalla, fireEvent, act, waitFor, servidor } = await import("../../../scripts/pruebas/dom.mjs");
 const { AvisoDeCookies } = await import("./AvisoDeCookies.jsx");
-const { EVENTO_CONSENTIMIENTO, consentimiento, parar } = await import("./medicion.js");
+const { EVENTO_CONSENTIMIENTO, avisoPendiente, consentimiento, parar } = await import("./medicion.js");
 
 const es = (clave) => traducir("es", clave);
 const raiz = document.documentElement;
@@ -60,4 +60,40 @@ test("con una respuesta ya guardada, ni barra ni reserva", async () => {
   pintar(createElement(AvisoDeCookies));
   assert.equal(pantalla.queryByRole("region", { name: es("paginas.cookies.aviso.region") }), null);
   assert.ok(!raiz.classList.contains("se-con-aviso-cookies"));
+});
+
+test("a quien aceptó el aviso anterior se le pregunta otra vez, y mientras tanto su sí sigue valiendo", async () => {
+  servidor.contestar("POST", "/analitica/eventos", {});
+  document.cookie = "cookie_consent=si; path=/";
+  try {
+    pintar(createElement(AvisoDeCookies));
+    assert.ok(pantalla.getByRole("region", { name: es("paginas.cookies.aviso.region") }));
+    assert.equal(consentimiento(), "si");
+    assert.equal(avisoPendiente(), true);
+    await act(async () => {
+      fireEvent.click(pantalla.getByRole("button", { name: es("paginas.cookies.aviso.aceptar") }));
+    });
+    await waitFor(() => assert.equal(avisoPendiente(), false));
+    assert.match(document.cookie, /cookie_consent=si-2/);
+  } finally {
+    parar();
+  }
+});
+
+test("si esta vez dice que no, se borra también lo que había guardado en el servidor", async () => {
+  servidor.contestar("POST", "/analitica/eventos", {});
+  servidor.contestar("POST", "/analitica/olvidar", {});
+  document.cookie = "cookie_consent=si; path=/";
+  document.cookie = "user_id=el-de-antes; path=/";
+  try {
+    pintar(createElement(AvisoDeCookies));
+    await act(async () => {
+      fireEvent.click(pantalla.getByRole("button", { name: es("paginas.cookies.aviso.rechazar") }));
+    });
+    await waitFor(() => assert.equal(consentimiento(), "no"));
+    assert.doesNotMatch(document.cookie, /user_id/);
+    await waitFor(() => assert.ok(servidor.peticiones.some((p) => p.ruta === "/analitica/olvidar")));
+  } finally {
+    parar();
+  }
 });

@@ -191,6 +191,37 @@ párrafo para las altas al boletín.
 
 ---
 
+## 5. Google Analytics (preparado el 30/12/2026)
+
+El sitio mide también con Google Analytics 4 (`src/features/analitica/google.js`), con el
+mismo «Aceptar» que la medición propia. El aviso prometía que ninguna empresa de terceros
+medía la lectura, así que se reescribieron la barra y `/cookies`, en los dos idiomas.
+
+| Lo que promete el aviso | Dónde se cumple |
+|---|---|
+| Sin «Aceptar», el programa de Google no se descarga | `contarEnGoogle` (`medicion.js`) solo llama con el permiso de hoy |
+| A quien aceptó el aviso anterior se le pregunta otra vez | `SI_DE_HOY = "si-2"`; el `si` de antes no vale para Google |
+| No va lo buscado, ni la cuenta, ni el panel, ni la consulta privada | `direccionParaGoogle` |
+| Sin publicidad: ni señales de Google ni anuncios personalizados | `config` y `consent`, en `google.js` |
+| Cookies de trece meses | `VIDA_DE_LA_COOKIE` |
+| Google guarda los datos catorce meses | **En la propiedad de Google**: Administrar → Retención de datos |
+| No se cuenta dos veces cada página | **En la propiedad de Google**: «Medición mejorada», apagada |
+
+Las dos últimas no están en el código: si alguien las cambia en Google, el aviso deja de ser
+verdad (la primera) o los números salen dobles (la segunda).
+
+**Para el abogado**, tres preguntas:
+
+1. **Un solo «Aceptar»** cubre la medición propia, Google Analytics y las vistas previas de
+   YouTube. ¿Basta, o hace falta un interruptor por cada cosa?
+2. **Al retirar el permiso** se borran las cookies de Google y se deja de medir, pero lo que
+   Google ya recibió no se borra: se elimina a los catorce meses. El aviso lo dice así.
+   ¿Basta, o hay que pedirle a Google el borrado de ese identificador (tiene cómo)?
+3. **El contrato de datos con Google** (sus condiciones de tratamiento) se acepta al crear la
+   cuenta de Analytics. Hay que decir quién lo acepta en nombre de la empresa.
+
+---
+
 ## Lo que no pudo verificarse desde el código
 
 **Dónde están los servidores.** El aviso dice «servidores propios en la Unión Europea y

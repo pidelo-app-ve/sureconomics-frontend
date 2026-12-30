@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { EVENTO_CONSENTIMIENTO, consentimiento } from "../analitica";
+import { EVENTO_CONSENTIMIENTO, avisoPendiente, consentimiento } from "../analitica";
 import { cargarUnaVez } from "../../lib/cargarUnaVez";
 import { restaurando } from "../../lib/desplazamiento";
 import {
@@ -90,7 +90,7 @@ export const InvitacionAlBoletin = () => {
     if (abiertaRef.current) return;
     const invitar = debeInvitar({
       pathname,
-      consentimiento: consentimiento(),
+      consentimiento: avisoPendiente() ? null : consentimiento(),
       vistas: vistas.current,
       msEnVisita: Date.now() - INICIO_VISITA,
       maximoLeido: maximoLeido.current,

@@ -1,0 +1,122 @@
+/**
+ * Google Analytics (`google.js`): qué se le manda, cuándo y qué no sale nunca. Se prueba con
+ * una propiedad de mentira y mirando lo que se deja en `dataLayer`, que es lo que lee el
+ * programa de Google; el programa no se descarga aquí. `npm test`.
+ */
+import { test, beforeEach, mock } from "node:test";
+import assert from "node:assert/strict";
+
+const { fireEvent } = await import("../../../scripts/pruebas/dom.mjs");
+const { crearGoogle, cookiesDeGoogle, direccionParaGoogle, sitioAnterior } = await import("./google.js");
+
+const ID = "G-PRUEBA";
+const nuevo = (extra) => crearGoogle({ id: ID, servidor: window.location.hostname, ...extra });
+const paginas = () => {
+  const vistas = [];
+  let puesta = null;
+  for (const [orden, a, b] of (window.dataLayer ?? []).map((x) => [...x])) {
+    if (orden === "set") puesta = a;
+    if (orden === "event" && a === "page_view") vistas.push({ ...puesta, ...b });
+  }
+  return vistas;
+};
+const rutas = () => paginas().map((p) => new URL(p.page_location).pathname);
+const guiones = () => document.querySelectorAll('script[src*="googletagmanager"]').length;
+
+/** El navegador de las pruebas dice que lo maneja un programa, y a esos no se les mide. */
+const conducido = (si) => Object.defineProperty(navigator, "webdriver", { value: si, configurable: true });
+
+beforeEach(() => {
+  conducido(false);
+  delete window.dataLayer;
+  delete window[`ga-disable-${ID}`];
+  document.querySelectorAll('script[src*="googletagmanager"]').forEach((g) => g.remove());
+  mock.timers.reset();
+  mock.timers.enable({ apis: ["setTimeout"] });
+  document.title = "Portada";
+});
+
+test("la dirección va limpia: sin lo buscado ni los códigos, y con la campaña", () => {
+  assert.equal(direccionParaGoogle("/explorar", "?q=dolar"), "https://www.sureconomics.com/explorar");
+  assert.equal(
+    direccionParaGoogle("/noticias/a", "?utm_source=boletin&codigo=123&utm_medium=correo"),
+    "https://www.sureconomics.com/noticias/a?utm_source=boletin&utm_medium=correo"
+  );
+  assert.equal(sitioAnterior("https://www.google.com/search?q=dolar"), "https://www.google.com/");
+  assert.equal(sitioAnterior(""), "");
+});
+
+test("lo privado no tiene dirección para Google; lo que solo se le parece, sí", () => {
+  for (const ruta of ["/consulta/clave-secreta", "/admin", "/admin/posts/3", "/cuenta/recuperar", "/en/cuenta/perfil", "/boletin/baja", "/educacion/pago/volver"])
+    assert.equal(direccionParaGoogle(ruta), null, ruta);
+  for (const ruta of ["/", "/en", "/consultoria", "/educacion/curso", "/noticias/admin"])
+    assert.ok(direccionParaGoogle(ruta), ruta);
+});
+
+test("sin código, en otro dominio o con un programa al volante, no se carga nada", () => {
+  crearGoogle({ id: "", servidor: window.location.hostname }).pagina("/");
+  nuevo({ servidor: "otro.example" }).pagina("/");
+  conducido(true);
+  nuevo().pagina("/");
+  assert.equal(window.dataLayer, undefined);
+  assert.equal(guiones(), 0);
+});
+
+test("cada página se cuenta una vez, con su título, y el programa se pide una sola vez", () => {
+  const g = nuevo();
+  g.pagina("/");
+  assert.deepEqual(rutas(), [], "espera a que la página tenga su título");
+  mock.timers.tick(1500);
+  g.pagina("/");
+  g.pagina("/noticias/a");
+  document.title = "La noticia";
+  mock.timers.tick(1500);
+  assert.deepEqual(rutas(), ["/", "/noticias/a"]);
+  assert.deepEqual(paginas().map((p) => p.page_title), ["Portada", "La noticia"]);
+  assert.equal(paginas()[1].page_referrer, "https://www.sureconomics.com/");
+  assert.equal(guiones(), 1);
+  const ajustes = [...window.dataLayer.find((x) => x[0] === "config")][2];
+  assert.equal(ajustes.send_page_view, false);
+  assert.equal(ajustes.allow_google_signals, false);
+});
+
+test("quien pasa deprisa o cambia de pestaña no pierde la página que esperaba", () => {
+  const g = nuevo();
+  g.pagina("/a");
+  g.pagina("/b");
+  assert.deepEqual(rutas(), ["/a"]);
+  Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
+  try {
+    fireEvent(document, new Event("visibilitychange"));
+  } finally {
+    delete document.visibilityState;
+  }
+  assert.deepEqual(rutas(), ["/a", "/b"]);
+});
+
+test("en lo privado Google queda en pausa, y al volver sigue", () => {
+  const g = nuevo();
+  g.pagina("/a");
+  g.pagina("/cuenta/entrar");
+  assert.equal(window[`ga-disable-${ID}`], true);
+  g.pagina("/a");
+  assert.equal(window[`ga-disable-${ID}`], false);
+  mock.timers.tick(1500);
+  assert.deepEqual(rutas(), ["/a", "/a"]);
+});
+
+test("al retirar el permiso se deja de medir y se borran sus cookies", () => {
+  document.cookie = "_ga=GA1.1.1.1; path=/";
+  document.cookie = "_ga_PRUEBA=GS1.1; path=/";
+  document.cookie = "_gana=no-es-de-google; path=/";
+  assert.deepEqual(cookiesDeGoogle().sort(), ["_ga", "_ga_PRUEBA"]);
+  const g = nuevo();
+  g.pagina("/a");
+  g.apagar();
+  mock.timers.tick(5000);
+  assert.deepEqual(rutas(), [], "lo que esperaba tampoco sale");
+  assert.equal(window[`ga-disable-${ID}`], true);
+  // happy-dom no quita una cookie caducada: la deja sin valor.
+  assert.doesNotMatch(document.cookie, /_ga(_PRUEBA)?=[^;]/);
+  assert.match(document.cookie, /_gana=no-es-de-google/);
+});

@@ -1,5 +1,6 @@
 /**
- * La medicion de audiencia, entera y sin dependencias.
+ * La medicion de audiencia propia, y el permiso del lector, que vale tambien para la de
+ * Google (`google.js`): se enciende, cuenta y se apaga desde aqui.
  *
  * Cuatro cookies propias -- `user_id`, `session_id`, `last_activity`, `exit_page` --, un
  * latido por minuto (solo si no salio nada en ese minuto, ver `LATIDO`) y un aviso de
@@ -39,6 +40,7 @@
 
 import { aparatoDe, bloqueDeLlegada, etiquetaDeCampana, sitioDeOrigen } from "./utils";
 import { tocaLatido, trocearEventos } from "../../lib/lotesDeEnvio";
+import { cookiesDeGoogle, google } from "./google";
 
 /**
  * El interruptor general. Encendido el 22/09/2026, con el texto del aviso aprobado.
@@ -151,13 +153,32 @@ const uuid = () => {
 
 /* ─── Consentimiento ───────────────────────────────────────────────────────── */
 
-/** `"si"`, `"no"`, o `null` mientras no haya contestado. */
+/**
+ * El «si» que cubre lo que se mide hoy, Google Analytics incluido. El de antes se guardaba
+ * como `si`, cuando el aviso decia que ninguna empresa de terceros media la lectura: vale
+ * para lo que se acepto entonces -- la medicion propia y las vistas previas de video --,
+ * no para Google, y por eso a esa persona se le vuelve a preguntar.
+ *
+ * Si algun dia se mide algo que este aviso no cuenta, aqui va otro valor.
+ */
+const SI_DE_HOY = "si-2";
+
+/** `"si"`, `"no"`, o `null` mientras no haya contestado. Un si de antes sigue siendo un si. */
 export const consentimiento = () => {
   const valor = leer(COOKIE_CONSENTIMIENTO);
-  return valor === "si" || valor === "no" ? valor : null;
+  if (valor === "si" || valor === SI_DE_HOY) return "si";
+  return valor === "no" ? "no" : null;
 };
 
 export const aceptado = () => consentimiento() === "si";
+
+/** Suma la pagina en Google, solo con el permiso de hoy. Ver `google.js`. */
+const contarEnGoogle = (ruta) => {
+  if (leer(COOKIE_CONSENTIMIENTO) === SI_DE_HOY) google.pagina(ruta);
+};
+
+/** Al salir de las paginas del sitio (al panel, por ejemplo): ahi Google no mide. */
+export const pausarGoogle = () => google.pausar();
 
 /**
  * Guarda la decision. Seis meses: pasado ese plazo se vuelve a preguntar, que es lo que
@@ -176,9 +197,12 @@ export const decidir = (respuesta) => {
   // la decision que ya hubiera, si la hay, sin tocarla.
   if (!MEDICION_HABILITADA) return consentimiento();
   const valor = respuesta === "si" ? "si" : "no";
-  escribir(COOKIE_CONSENTIMIENTO, valor, SEIS_MESES);
-  if (valor === "si") arrancar();
-  else parar({ borrarCookies: true });
+  escribir(COOKIE_CONSENTIMIENTO, valor === "si" ? SI_DE_HOY : "no", SEIS_MESES);
+  if (valor === "si") {
+    arrancar();
+    // Con un si de antes la medicion propia ya estaba en marcha y `arrancar` no hace nada.
+    contarEnGoogle(window.location.pathname);
+  } else parar({ borrarCookies: true });
   // Para quien espera a que el lector conteste: la barra publicitaria no sale mientras
   // el aviso esté en pantalla (ver `BarraPublicitaria`).
   try {
@@ -193,10 +217,12 @@ export const decidir = (respuesta) => {
 export const EVENTO_CONSENTIMIENTO = "sureconomics:consentimiento";
 
 /**
- * Si el aviso de cookies está esperando respuesta. Mientras lo esté, nada fijo puede
- * ponerse encima: un aviso tapado no es un aviso.
+ * Si el aviso de cookies está esperando respuesta: de quien no ha contestado y de quien
+ * dijo que sí a un aviso anterior. Mientras lo esté, nada fijo puede ponerse encima: un
+ * aviso tapado no es un aviso.
  */
-export const avisoPendiente = () => MEDICION_HABILITADA && consentimiento() === null;
+export const avisoPendiente = () =>
+  MEDICION_HABILITADA && !["no", SI_DE_HOY].includes(leer(COOKIE_CONSENTIMIENTO));
 
 /**
  * Revoca y borra. Devuelve la promesa del borrado en el servidor para que la pantalla
@@ -518,6 +544,7 @@ export const arrancar = () => {
 
   const primera = evento("vista");
   if (primera) enviar([primera]);
+  contarEnGoogle(rutaActual);
 
   // Se mira cada REVISION y se late solo si hace LATIDO que no sale nada (`latir`).
   temporizador = window.setInterval(latir, REVISION);
@@ -542,7 +569,10 @@ export const parar = ({ borrarCookies = false } = {}) => {
   acumulado = 0;
   desde = null;
   ultimoEnvio = 0;
-  if (borrarCookies) COOKIES_DE_MEDICION.forEach(borrar);
+  if (borrarCookies) {
+    COOKIES_DE_MEDICION.forEach(borrar);
+    google.apagar();
+  }
 };
 
 /**
@@ -552,6 +582,8 @@ export const parar = ({ borrarCookies = false } = {}) => {
 export const registrarVista = (ruta) => {
   if (!encendido) return;
   const destino = ruta || window.location.pathname;
+  // Antes de mirar si se repite: al volver del panel a la misma pagina, Google sigue en pausa.
+  contarEnGoogle(destino);
   if (destino === rutaActual) return;
 
   const eventos = [];
@@ -596,4 +628,5 @@ export const estado = () => ({
   session_id: leer(COOKIE_SESION),
   last_activity: leer(COOKIE_ACTIVIDAD),
   exit_page: leer(COOKIE_SALIDA),
+  google: Object.fromEntries(cookiesDeGoogle().map((nombre) => [nombre, leer(nombre)])),
 });

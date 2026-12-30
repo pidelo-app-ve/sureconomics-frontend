@@ -154,7 +154,7 @@ export const META_POR_RUTA = {
     },
     "cookies": {
       titulo: "Política de cookies — SurEconomics",
-      descripcion: "Qué guarda cada una de las cuatro cookies propias de SurEconomics, durante cuánto tiempo y cómo retirar el permiso en un clic.",
+      descripcion: "Qué guarda cada cookie de SurEconomics y de Google Analytics, durante cuánto tiempo y cómo retirar el permiso en un clic.",
     },
   },
   en: {
@@ -236,7 +236,7 @@ export const META_POR_RUTA = {
     },
     "cookies": {
       titulo: "Cookie policy — SurEconomics",
-      descripcion: "What each of SurEconomics' four first-party cookies stores, for how long, and how to withdraw your permission in one click.",
+      descripcion: "What each SurEconomics and Google Analytics cookie stores, for how long, and how to withdraw your permission in one click.",
     },
   },
 };

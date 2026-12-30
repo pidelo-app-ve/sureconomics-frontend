@@ -27,11 +27,15 @@ import { MEDICION_HABILITADA, consentimiento, decidir, estado, revocar } from ".
  */
 
 /** Fecha de la última revisión del texto. Se formatea en el idioma de la página. */
-const ACTUALIZADO = "2026-11-12";
+const ACTUALIZADO = "2026-12-30";
 
-/* Las cinco cookies. Tipo, finalidad, duración y base viven en `paginas.json`
-   (`paginas.cookies.tabla.<nombre>`), para los dos idiomas. */
-const COOKIES = ["cookie_consent", "user_id", "session_id", "last_activity", "exit_page"];
+/* Las siete cookies: la de la respuesta, las cuatro propias y las dos de Google Analytics.
+   Tipo, finalidad, duración y base viven en `paginas.json` (`paginas.cookies.tabla.<nombre>`),
+   para los dos idiomas. */
+const COOKIES = ["cookie_consent", "user_id", "session_id", "last_activity", "exit_page", "_ga", "_ga_"];
+
+/** Donde Google cuenta qué hace con lo que recibe de los sitios que usan sus servicios. */
+const GOOGLE_EXPLICA = "https://policies.google.com/technologies/partner-sites";
 
 /* En el orden en que se leen: lo de la visita primero y, para cerrar, las categorias
    especiales. Las claves no van seguidas porque `l6` y `l7` llegaron despues. */
@@ -66,6 +70,13 @@ const EstadoActual = ({
             <div key={clave} className="se-legal__valor">
               <dt>{clave}</dt>
               <dd>{legible(clave, cookies[clave])}</dd>
+            </div>
+          ))}
+          {/* Las de Google, solo si están: quien aceptó un aviso anterior no las tiene. */}
+          {Object.entries(cookies.google).map(([clave, valor]) => (
+            <div key={clave} className="se-legal__valor">
+              <dt>{clave}</dt>
+              <dd>{valor}</dd>
             </div>
           ))}
         </dl>
@@ -113,6 +124,34 @@ EstadoActual.propTypes = {
   borrando: PropTypes.bool,
   borrado: PropTypes.bool,
   deshabilitado: PropTypes.bool,
+};
+
+/**
+ * Qué recibe Google Analytics (`google.js`). Cada frase sale de cómo está puesto ahí y en la
+ * propiedad de Google (catorce meses, publicidad apagada): si algo de eso cambia, cambia aquí.
+ */
+const GoogleAnalytics = () => {
+  const { t } = useIdioma();
+  return (
+    <section className="se-legal__bloque" aria-labelledby="cookies-google">
+      <h2 id="cookies-google" className="se-legal__h2">
+        {t("paginas.cookies.google")}
+      </h2>
+      <p>{t("paginas.cookies.google1")}</p>
+      <p>{t("paginas.cookies.google2", { fuerte: <strong>{t("paginas.cookies.google2Fuerte")}</strong> })}</p>
+      <p>{t("paginas.cookies.google3", { fuerte: <strong>{t("paginas.cookies.google3Fuerte")}</strong> })}</p>
+      <p>
+        {t("paginas.cookies.google4", {
+          enlace: (
+            <a className="se-legal__enlace" href={GOOGLE_EXPLICA} target="_blank" rel="noopener noreferrer">
+              {t("paginas.cookies.google4Enlace")}
+            </a>
+          ),
+        })}
+      </p>
+      <p>{t("paginas.cookies.google5")}</p>
+    </section>
+  );
 };
 
 export const Cookies = () => {
@@ -214,7 +253,7 @@ export const Cookies = () => {
                 {COOKIES.map((nombre) => (
                   <tr key={nombre}>
                     <th scope="row">
-                      <code>{nombre}</code>
+                      <code>{nombre === "_ga_" ? t("paginas.cookies.nombreGa") : nombre}</code>
                     </th>
                     <td>{t(`paginas.cookies.tabla.${nombre}.tipo`)}</td>
                     <td>{t(`paginas.cookies.tabla.${nombre}.finalidad`)}</td>
@@ -291,9 +330,9 @@ export const Cookies = () => {
           <p>{t("paginas.cookies.datos6")}</p>
         </section>
 
-        {/* Los videos de YouTube: lo único de un tercero que puede cargarse en la página, y
-            cuándo. Las vistas previas que arrancan solas dependen del mismo «Aceptar», así
-            que se dice aquí y en la barra (`paginas.cookies.aviso.cuerpo`). */}
+        <GoogleAnalytics />
+        {/* Los videos de YouTube. Las vistas previas que arrancan solas dependen del mismo
+            «Aceptar»: se dice aquí y en la barra (`paginas.cookies.aviso.cuerpo`). */}
         <section className="se-legal__bloque" aria-labelledby="cookies-videos">
           <h2 id="cookies-videos" className="se-legal__h2">
             {t("paginas.cookies.videos")}

@@ -1,6 +1,7 @@
 /**
- * La medición de audiencia propia: el aviso de cookies, el envío de lo que se mide y el
- * panel «Audiencia» (`app/domains/analitica` en el backend).
+ * La medición de audiencia: el aviso de cookies, el envío de lo que se mide y el panel
+ * «Audiencia» (`app/domains/analitica` en el backend). Y, con el mismo permiso, Google
+ * Analytics (`google.js`), que va aparte: el panel no usa sus números.
  *
  * Solo cuenta a quien acepta el aviso, y sin nada que identifique fuera de este sitio:
  * dos identificadores que se inventa el navegador, la ruta, los segundos visibles y, una
@@ -14,6 +15,8 @@
  *
  * Lo que hay dentro:
  * - `medicion.js`: las cookies, el consentimiento y el envío de eventos al servidor.
+ * - `google.js`: Google Analytics. Solo se descarga con el permiso, y solo lo llama
+ *   `medicion.js`.
  * - `utils.js`: de dónde se llegó y con qué aparato, en cuentas puras (con prueba).
  * - `AvisoDeCookies.jsx`: la barra del aviso, que además enciende la medición.
  * - `Cookies.jsx`: la página `/cookies`, con el interruptor de verdad.

@@ -499,7 +499,7 @@ export const AdminAnalitica = () => {
         titulo="Audiencia"
         explica={
           <>
-            Medición propia, sin herramientas de terceros. Cuenta solo a quien aceptó las
+            Medición propia del sitio, aparte de Google Analytics. Cuenta solo a quien aceptó las
             cookies, así que casi todo lo de aquí es un mínimo: cuánto queda fuera lo dice
             «Audiencia real estimada».
           </>

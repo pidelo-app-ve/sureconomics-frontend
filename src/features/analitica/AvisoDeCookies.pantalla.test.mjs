@@ -62,23 +62,25 @@ test("con una respuesta ya guardada, ni barra ni reserva", async () => {
   assert.ok(!raiz.classList.contains("se-con-aviso-cookies"));
 });
 
-test("a quien aceptó el aviso anterior se le pregunta otra vez, y mientras tanto su sí sigue valiendo", async () => {
-  servidor.contestar("POST", "/analitica/eventos", {});
-  document.cookie = "cookie_consent=si; path=/";
-  try {
-    pintar(createElement(AvisoDeCookies));
-    assert.ok(pantalla.getByRole("region", { name: es("paginas.cookies.aviso.region") }));
-    assert.equal(consentimiento(), "si");
-    assert.equal(avisoPendiente(), true);
-    await act(async () => {
-      fireEvent.click(pantalla.getByRole("button", { name: es("paginas.cookies.aviso.aceptar") }));
-    });
-    await waitFor(() => assert.equal(avisoPendiente(), false));
-    assert.match(document.cookie, /cookie_consent=si-2/);
-  } finally {
-    parar();
-  }
-});
+for (const deAntes of ["si", "si-2"]) {
+  test(`a quien aceptó un aviso anterior (${deAntes}) se le pregunta otra vez, y mientras tanto su sí sigue valiendo`, async () => {
+    servidor.contestar("POST", "/analitica/eventos", {});
+    document.cookie = `cookie_consent=${deAntes}; path=/`;
+    try {
+      pintar(createElement(AvisoDeCookies));
+      assert.ok(pantalla.getByRole("region", { name: es("paginas.cookies.aviso.region") }));
+      assert.equal(consentimiento(), "si");
+      assert.equal(avisoPendiente(), true);
+      await act(async () => {
+        fireEvent.click(pantalla.getByRole("button", { name: es("paginas.cookies.aviso.aceptar") }));
+      });
+      await waitFor(() => assert.equal(avisoPendiente(), false));
+      assert.match(document.cookie, /cookie_consent=si-3/);
+    } finally {
+      parar();
+    }
+  });
+}
 
 test("si esta vez dice que no, se borra también lo que había guardado en el servidor", async () => {
   servidor.contestar("POST", "/analitica/eventos", {});

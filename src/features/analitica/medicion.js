@@ -154,19 +154,20 @@ const uuid = () => {
 /* ─── Consentimiento ───────────────────────────────────────────────────────── */
 
 /**
- * El «si» que cubre lo que se mide hoy, Google Analytics incluido. El de antes se guardaba
- * como `si`, cuando el aviso decia que ninguna empresa de terceros media la lectura: vale
- * para lo que se acepto entonces -- la medicion propia y las vistas previas de video --,
- * no para Google, y por eso a esa persona se le vuelve a preguntar.
+ * El «si» que cubre lo que se mide hoy, Google Analytics incluido. Hubo dos antes: `si`,
+ * cuando el aviso decia que ninguna empresa de terceros media la lectura, y `si-2`, cuando
+ * decia que a Google no se le contaba si alguien tenia cuenta. Valen para lo que se acepto
+ * entonces -- la medicion propia y las vistas previas de video --, no para Google, y por
+ * eso a esa persona se le vuelve a preguntar.
  *
  * Si algun dia se mide algo que este aviso no cuenta, aqui va otro valor.
  */
-const SI_DE_HOY = "si-2";
+const SI_DE_HOY = "si-3";
 
 /** `"si"`, `"no"`, o `null` mientras no haya contestado. Un si de antes sigue siendo un si. */
 export const consentimiento = () => {
   const valor = leer(COOKIE_CONSENTIMIENTO);
-  if (valor === "si" || valor === SI_DE_HOY) return "si";
+  if (["si", "si-2", SI_DE_HOY].includes(valor)) return "si";
   return valor === "no" ? "no" : null;
 };
 
@@ -176,6 +177,17 @@ export const aceptado = () => consentimiento() === "si";
 const contarEnGoogle = (ruta) => {
   if (leer(COOKIE_CONSENTIMIENTO) === SI_DE_HOY) google.pagina(ruta);
 };
+
+/** Le cuenta a Google que paso algo, nunca a quien. Con el mismo permiso que las paginas. */
+const avisarAGoogle = (nombre, datos) => {
+  if (MEDICION_HABILITADA && leer(COOKIE_CONSENTIMIENTO) === SI_DE_HOY) google.avisar(nombre, datos);
+};
+
+/** Alguien creo su cuenta. `metodo`: «correo» o «google». */
+export const registrarCuenta = (metodo) => avisarAGoogle("sign_up", { method: metodo });
+
+/** Alguien se inscribio en un curso. */
+export const registrarInscripcion = () => avisarAGoogle("inscripcion_curso");
 
 /** Al salir de las paginas del sitio (al panel, por ejemplo): ahi Google no mide. */
 export const pausarGoogle = () => google.pausar();
@@ -611,8 +623,11 @@ export const registrarVista = (ruta) => {
  * Va con la visita que esta en la cookie tal cual, sin pasar por `identidad()`: quien
  * tarda mas de media hora en rellenar el formulario con la pestana quieta estrenaria
  * ahi una visita nueva, que el servidor no conoce, y el alta se perderia.
+ *
+ * A Google se le avisa tambien, y con su propio permiso (`avisarAGoogle`).
  */
 export const registrarAlta = () => {
+  avisarAGoogle("suscripcion_boletin");
   if (!encendido) return;
   const userId = leer(COOKIE_USUARIO);
   const sessionId = leer(COOKIE_SESION);

@@ -2,6 +2,7 @@ import "../styles/educacion.css";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Enlace } from "../components/Enlace";
+import { registrarInscripcion } from "../features/analitica";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { getEstadoDePago } from "../services/educacionService";
 
@@ -26,6 +27,18 @@ import { getEstadoDePago } from "../services/educacionService";
 const INTENTOS = 10;
 const ESPERA_MS = 3000;
 
+/** Cuenta la inscripción una vez por compra: recargar esta página no es inscribirse otra vez. */
+const contarInscripcion = (referencia) => {
+  const clave = `se_inscripcion_${referencia}`;
+  try {
+    if (window.sessionStorage.getItem(clave)) return;
+    window.sessionStorage.setItem(clave, "1");
+  } catch {
+    /* Sin almacenamiento, lo peor que pasa es contarla dos veces. */
+  }
+  registrarInscripcion();
+};
+
 export const EducacionPagoVuelta = () => {
   const { t } = useIdioma();
   const [params] = useSearchParams();
@@ -49,6 +62,7 @@ export const EducacionPagoVuelta = () => {
         if (!vivo) return;
 
         if (compra?.pagada) {
+          contarInscripcion(referencia);
           setEstado({ fase: "pagado", compra, error: "" });
           return;
         }

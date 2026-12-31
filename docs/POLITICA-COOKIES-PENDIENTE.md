@@ -200,7 +200,8 @@ medía la lectura, así que se reescribieron la barra y `/cookies`, en los dos i
 | Lo que promete el aviso | Dónde se cumple |
 |---|---|
 | Sin «Aceptar», el programa de Google no se descarga | `contarEnGoogle` (`medicion.js`) solo llama con el permiso de hoy |
-| A quien aceptó el aviso anterior se le pregunta otra vez | `SI_DE_HOY = "si-2"`; el `si` de antes no vale para Google |
+| A quien aceptó un aviso anterior se le pregunta otra vez | `SI_DE_HOY = "si-3"`; ni `si` ni `si-2` valen para Google |
+| De una suscripción, un registro o una inscripción va solo que ocurrió, con la última página pública | `avisar`, en `google.js` |
 | No va lo buscado, ni la cuenta, ni el panel, ni la consulta privada | `direccionParaGoogle` |
 | Sin publicidad: ni señales de Google ni anuncios personalizados | `config` y `consent`, en `google.js` |
 | Cookies de trece meses | `VIDA_DE_LA_COOKIE` |

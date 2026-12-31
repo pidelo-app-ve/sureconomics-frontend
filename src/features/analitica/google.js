@@ -13,10 +13,13 @@
  *   Solo se dejan las etiquetas de campaña (`utm_*`) de la página con la que se llegó.
  * - **Lo privado no va**: la cuenta del lector, el panel y la consulta privada, cuya clave
  *   está en la dirección. Ahí la medición de Google se pone en pausa.
+ * - **Tres avisos, y solo que pasó** (`avisar`): una suscripción al boletín, una cuenta
+ *   creada, una inscripción en un curso. Sin quién, ni la página privada donde ocurrió.
  * - **Nada de publicidad**: ni señales de Google, ni anuncios personalizados. Es lo que
  *   promete `/cookies`; si cambia aquí, ese texto deja de ser verdad.
  */
 
+import { BRAND } from "../../config/sitio";
 import { SITIO } from "../../lib/seo";
 
 /** El de la propiedad (`G-…`). Es público: va en cada página. Vacío, Google no se carga. */
@@ -56,6 +59,8 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
   let anterior = "";
   let pendiente = null;
   let reloj = null;
+  /** Avisos dados en una página privada que Google aún no ha mandado: hasta entonces, sin pausa. */
+  let porSalir = 0;
 
   // Google lee `arguments`, no una lista: con `(...a) => push(a)` no hace caso.
   function gtag() {
@@ -77,9 +82,9 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     else window.addEventListener("load", pedir, { once: true });
   };
 
-  const cargar = (direccion) => {
+  const cargar = ({ direccion, titulo, desde }) => {
     cargado = true;
-    anterior = sitioAnterior(document.referrer);
+    anterior = desde;
     const ajustes = {
       send_page_view: false,
       allow_google_signals: false,
@@ -95,7 +100,7 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     });
     // Antes de `js`, y no solo en `config`: el programa arranca al leer `js`, y lo que viene
     // detrás le llega tarde. Contaba él la primera página, con la dirección sin limpiar.
-    gtag("set", { ...ajustes, page_location: direccion, page_referrer: anterior });
+    gtag("set", { ...ajustes, page_location: direccion, page_title: titulo, page_referrer: anterior });
     gtag("js", new Date());
     // Sin la dirección: puesta aquí, mandaría sobre la de cada página siguiente.
     gtag("config", id, ajustes);
@@ -122,7 +127,7 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     if (!cargado) return;
     soltar();
     ultima = null;
-    window[`ga-disable-${id}`] = true;
+    if (!porSalir) window[`ga-disable-${id}`] = true;
   };
 
   /** Cuenta una página. Repetir la misma no la cuenta dos veces. */
@@ -136,10 +141,37 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     if (ruta === ultima) return;
     window[`ga-disable-${id}`] = false;
     if (cargado) soltar();
-    else cargar(direccion);
+    else cargar({ direccion, titulo: document.title, desde: sitioAnterior(document.referrer) });
     ultima = ruta;
     pendiente = direccion;
     reloj = setTimeout(soltar, ESPERA_DEL_TITULO);
+  };
+
+  /**
+   * Avisa de algo que hizo el lector: solo que pasó, sin quién.
+   *
+   * Crear la cuenta y volver de pagar ocurren en páginas que a Google no se le cuentan. El
+   * aviso sale igual, pero con la dirección de la última página pública que leyó -- el
+   * informe que le hizo registrarse, por ejemplo --, y al salir Google vuelve a la pausa. A
+   * quien entró directo a una página privada se le pone la portada, y sin decir de dónde
+   * venía: al volver de pagar, sería la pasarela.
+   */
+  const avisar = (nombre, datos = {}) => {
+    if (!activo()) return;
+    if (ultima !== null) {
+      soltar();
+      gtag("event", nombre, datos);
+      return;
+    }
+    window[`ga-disable-${id}`] = false;
+    if (!cargado) cargar({ direccion: direccionParaGoogle("/", window.location.search), titulo: BRAND.name, desde: "" });
+    porSalir += 1;
+    const alSalir = () => {
+      porSalir = Math.max(0, porSalir - 1);
+      // Si mientras tanto volvió a una página pública, ahí Google ya mide.
+      if (ultima === null && !porSalir) window[`ga-disable-${id}`] = true;
+    };
+    gtag("event", nombre, { ...datos, event_callback: alSalir });
   };
 
   /** El lector retiró el permiso: Google deja de medir y sus cookies se borran. */
@@ -148,6 +180,7 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     clearTimeout(reloj);
     pendiente = null;
     ultima = null;
+    porSalir = 0;
     window[`ga-disable-${id}`] = true;
     const dominio = servidor.replace(/^www\./, "");
     for (const nombre of cookiesDeGoogle()) {
@@ -157,7 +190,7 @@ export const crearGoogle = ({ id = ID_DE_GOOGLE, servidor = new URL(SITIO).hostn
     }
   };
 
-  return { pagina, pausar, apagar };
+  return { pagina, pausar, avisar, apagar };
 };
 
 /** Las de Google que hay puestas ahora: `_ga` y `_ga_<propiedad>`. */

@@ -3,6 +3,7 @@
  * el perfil, salir (de aquí o de todas partes), las guías ya vistas y Google.
  */
 import { userPublicRequest, userRequest } from "../../lib/userApi";
+import { registrarCuenta } from "../analitica";
 
 const pickTokens = (data) => {
   if (!data || typeof data !== "object") return null;
@@ -95,6 +96,8 @@ export const registerUser = async (payload) => {
     method: "POST",
     json,
   });
+  // Aquí y no en la pantalla, como el alta del boletín: ningún registro se queda sin contar.
+  registrarCuenta("correo");
   const userRaw = userFromRegisterPayload(data);
   return {
     data,
@@ -209,5 +212,7 @@ export const entrarConGoogle = async (credential) => {
     method: "POST",
     json: { credential },
   });
+  // El mismo botón sirve para entrar y para registrarse: solo el servidor sabe cuál fue.
+  if (data?.nueva) registrarCuenta("google");
   return { data, tokens: pickTokens(data) };
 };

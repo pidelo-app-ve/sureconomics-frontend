@@ -139,6 +139,7 @@ const GoogleAnalytics = () => {
       </h2>
       <p>{t("paginas.cookies.google1")}</p>
       <p>{t("paginas.cookies.google2", { fuerte: <strong>{t("paginas.cookies.google2Fuerte")}</strong> })}</p>
+      <p>{t("paginas.cookies.googleAvisos", { fuerte: <strong>{t("paginas.cookies.googleAvisosFuerte")}</strong> })}</p>
       <p>{t("paginas.cookies.google3", { fuerte: <strong>{t("paginas.cookies.google3Fuerte")}</strong> })}</p>
       <p>
         {t("paginas.cookies.google4", {

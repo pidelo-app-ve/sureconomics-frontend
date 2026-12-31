@@ -121,6 +121,72 @@ test("en lo privado Google queda en pausa, y al volver sigue", () => {
   assert.deepEqual(rutas(), ["/a", "/a"]);
 });
 
+const avisos = () =>
+  (window.dataLayer ?? []).map((x) => [...x]).filter(([o, a]) => o === "event" && a !== "page_view");
+/** Lo que lleva puesto un aviso: lo último que se dejó con `set` antes de él. */
+const direccionDelAviso = (nombre) => {
+  const ordenes = window.dataLayer.map((x) => [...x]);
+  const donde = ordenes.findIndex(([o, a]) => o === "event" && a === nombre);
+  return Object.assign({}, ...ordenes.slice(0, donde).filter(([o]) => o === "set").map(([, a]) => a));
+};
+
+test("un aviso en una página pública sale después de contarla", () => {
+  const g = nuevo();
+  g.pagina("/informes/a");
+  g.avisar("suscripcion_boletin");
+  assert.deepEqual(rutas(), ["/informes/a"]);
+  assert.deepEqual(avisos(), [["event", "suscripcion_boletin", {}]]);
+  assert.equal(direccionDelAviso("suscripcion_boletin").page_location, "https://www.sureconomics.com/informes/a");
+});
+
+test("un registro dice qué informe se leyó antes, no la página de la cuenta, y luego vuelve la pausa", () => {
+  const g = nuevo();
+  g.pagina("/informes/a");
+  g.pagina("/cuenta/registro");
+  g.avisar("sign_up", { method: "correo" });
+  assert.equal(window[`ga-disable-${ID}`], false, "en pausa, Google no lo mandaría");
+  const [, , datos] = avisos()[0];
+  assert.equal(datos.method, "correo");
+  assert.equal(direccionDelAviso("sign_up").page_location, "https://www.sureconomics.com/informes/a");
+  datos.event_callback();
+  assert.equal(window[`ga-disable-${ID}`], true);
+  assert.deepEqual(rutas(), ["/informes/a"], "la página de la cuenta sigue sin contarse");
+});
+
+test("si al salir el aviso ya se está en una página pública, Google no se pausa", () => {
+  const g = nuevo();
+  g.pagina("/informes/a");
+  g.pagina("/cuenta/registro");
+  g.avisar("sign_up");
+  g.pagina("/informes/a");
+  avisos()[0][2].event_callback();
+  assert.equal(window[`ga-disable-${ID}`], false);
+});
+
+test("pasar a otra página privada no corta el aviso que aún no ha salido", () => {
+  const g = nuevo();
+  g.pagina("/cuenta/registro");
+  g.avisar("sign_up");
+  g.pagina("/cuenta/verificar-email");
+  assert.equal(window[`ga-disable-${ID}`], false, "el programa de Google puede estar aún bajando");
+  avisos()[0][2].event_callback();
+  assert.equal(window[`ga-disable-${ID}`], true);
+});
+
+test("quien entró directo a una página privada avisa como portada, sin decir de dónde venía", () => {
+  document.title = "Crear una cuenta";
+  const g = nuevo();
+  g.pagina("/cuenta/registro");
+  assert.equal(guiones(), 0);
+  g.avisar("sign_up", { method: "google" });
+  assert.equal(guiones(), 1);
+  const puesto = direccionDelAviso("sign_up");
+  assert.equal(puesto.page_location, "https://www.sureconomics.com/");
+  assert.equal(puesto.page_title, "SurEconomics");
+  assert.equal(puesto.page_referrer, "");
+  assert.deepEqual(rutas(), []);
+});
+
 test("al retirar el permiso se deja de medir y se borran sus cookies", () => {
   document.cookie = "_ga=GA1.1.1.1; path=/";
   document.cookie = "_ga_PRUEBA=GS1.1; path=/";

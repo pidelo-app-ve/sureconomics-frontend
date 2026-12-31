@@ -35,4 +35,11 @@
  */
 
 export { AvisoDeCookies } from "./AvisoDeCookies";
-export { EVENTO_CONSENTIMIENTO, avisoPendiente, consentimiento, registrarAlta } from "./medicion";
+export {
+  EVENTO_CONSENTIMIENTO,
+  avisoPendiente,
+  consentimiento,
+  registrarAlta,
+  registrarCuenta,
+  registrarInscripcion,
+} from "./medicion";

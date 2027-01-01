@@ -91,8 +91,10 @@ export const Monedas = () => {
   const comparables = monedas.filter((m) => !m.fija && m.valor !== null && !m.vieja).map((m) => m.codigo);
   const actualizado = state.datos?.actualizado ? new Date(state.datos.actualizado) : null;
 
+  const cargando = state.status === "loading";
+
   return (
-    <main className="se-blog se-monedas">
+    <main className={`se-blog se-monedas${cargando ? " se-cargando-pantalla" : ""}`}>
       <section className="se-section">
         <div className="se-container">
           <header className="se-monedas__cabeza">
@@ -191,8 +193,13 @@ export const Monedas = () => {
               })}
             </p>
           ) : null}
-          <p className="se-monedas__nota">{t("monedas.nota")}</p>
-          <p className="se-monedas__nota se-monedas__nota--aviso">{t("monedas.aviso")}</p>
+          {/* Con la tabla y no antes: solas arriba, la tabla las empujaba al llegar. */}
+          {cargando ? null : (
+            <>
+              <p className="se-monedas__nota">{t("monedas.nota")}</p>
+              <p className="se-monedas__nota se-monedas__nota--aviso">{t("monedas.aviso")}</p>
+            </>
+          )}
         </div>
       </section>
     </main>

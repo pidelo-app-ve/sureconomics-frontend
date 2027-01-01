@@ -50,6 +50,15 @@ test("«Cargar más» es un enlace a la siguiente, y al pulsarlo carga debajo si
   assert.equal(pantalla.getByRole("link", { name: "Cargar más" }).getAttribute("href"), "/articulos?formato=noticias&pagina=3");
 });
 
+test("mientras carga guarda una pantalla de alto, para que el pie no suba y baje; después, no", async () => {
+  conArchivo(5);
+  const { container } = abrir("", "articulos");
+  const seccion = container.querySelector("section.se-articles__hero");
+  assert.ok(seccion.classList.contains("se-cargando-pantalla"));
+  await waitFor(() => assert.equal(titulares(), 5));
+  assert.ok(!seccion.classList.contains("se-cargando-pantalla"));
+});
+
 test("una página de más en una lista corta vuelve a la última que hay", async () => {
   conArchivo(30);
   // Otro formato: las listas se guardan un rato, y la de noticias ya la pidió la primera prueba.

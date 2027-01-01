@@ -26,5 +26,7 @@ export const useDelayedFlag = (active, delay = 400) => {
     return () => clearTimeout(timer);
   }, [active, delay]);
 
-  return shown;
+  // `active &&`: al terminar, `shown` sigue en pie hasta que corre el efecto, y en ese
+  // cuadro se pintaban juntos el «Cargando…» y lo cargado, que luego subía de golpe.
+  return active && shown;
 };

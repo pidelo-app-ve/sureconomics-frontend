@@ -36,6 +36,9 @@
   color: #ffffff;
 }
 
+/* El sitio de la barra mientras no llega (`FormatListing`, `Explorar`): lo que mide. */
+.se-explorer-hueco { min-height: 112px; }
+
 .se-explorer__bar {
   display: flex;
   flex-wrap: wrap;
@@ -295,6 +298,7 @@ section:has(.se-explorer--pendiente) .se-listing {
 }
 
 @media (max-width: 640px) {
+  .se-explorer-hueco { min-height: 138px; }
   .se-explorer { padding: var(--se-space-sm); }
   .se-explorer__field { flex-basis: 100%; }
   .se-explorer__panel { min-width: 0; width: 100%; }

@@ -115,7 +115,7 @@ html.se-con-aviso-cookies {
   scroll-padding-bottom: calc(var(--se-aviso-cookies-alto, 240px) + 12px);
 }
 
-/* —— Mientras carga la portada, una pieza o el resumen (CLS) ——
+/* —— Mientras carga la portada, una pieza, el resumen o un listado (CLS) ——
    La portada no dibujaba nada hasta tener el contenido, asi que el boletin, los
    aliados y el pie subian hasta la cabecera y luego bajaban de golpe. El hueco
    guarda una pantalla de alto: lo que hay debajo ya nace donde va a quedarse.

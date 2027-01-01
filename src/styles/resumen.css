@@ -65,6 +65,12 @@
   border-radius: 6px;
 }
 
+/* Con sus medidas, el mismo tamaño que tendría al llegar, desde antes de llegar. */
+.se-res__imagen .se-res__foto--medida {
+  width: min(100%, var(--foto-ancho), calc(min(520px, 60vh) * var(--foto-proporcion)));
+  aspect-ratio: auto var(--foto-proporcion);
+}
+
 .se-res__imagen figcaption {
   margin-top: 0.35rem;
   text-align: center;

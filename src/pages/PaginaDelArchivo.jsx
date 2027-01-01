@@ -47,7 +47,7 @@ export const PaginaDelArchivo = ({ formatoApi, pagina, pintar, rutaDe }) => {
   if (estado.status === "success" && !estado.filas.length) return <Redirigir to={rutaDeFormato(formatoApi)} replace />;
 
   return (
-    <section className="se-section se-articles__hero" aria-label={titulo}>
+    <section className={`se-section se-articles__hero${estado.status === "loading" ? " se-cargando-pantalla" : ""}`} aria-label={titulo}>
       <div className="se-container">
         <div className="se-articles__head">
           <h1 className="se-articles__title">{titulo}</h1>

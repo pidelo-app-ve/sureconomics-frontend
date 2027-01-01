@@ -217,7 +217,8 @@ export const UltimaHora = () => {
   return (
     <main className="se-section se-uh-seccion" role="main">
       <div className="se-container se-uh-seccion__rejilla">
-        <div className="se-uh-seccion__caja">
+        {/* La caja y no la página: en el teléfono, lo lateral va debajo de la lista. */}
+        <div className={`se-uh-seccion__caja${status === "loading" && !items.length ? " se-cargando-pantalla" : ""}`}>
           <h1 className="se-uh-seccion__titulo">
             <span className={`se-uh__punto${enVivo ? " se-uh__punto--vivo" : ""}`} aria-hidden="true" />
             {t("titulares.seccion.titulo")}

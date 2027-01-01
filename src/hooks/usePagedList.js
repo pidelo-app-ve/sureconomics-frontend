@@ -1,8 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { PARAMETRO_DE_PAGINA as PARAM, numeroDePagina } from "../lib/canonica";
 
 /** The page lives in the query string, so a page of results is a shareable link. */
-const PARAM = "pagina";
+const conPagina = (searchParams, target) => {
+  const next = new URLSearchParams(searchParams);
+  // Page one is the default, so it stays out of the URL entirely.
+  if (target <= 1) next.delete(PARAM);
+  else next.set(PARAM, String(target));
+  return next;
+};
 
 /**
  * Slice a list into pages, with the current page held in the URL.
@@ -15,37 +22,34 @@ const PARAM = "pagina";
  *
  * @param {Array<object>} items full result set, already filtered
  * @param {number} perPage how many to show per page
- * @param {{ scrollTo?: React.RefObject<HTMLElement>, acumulado?: boolean }} [options]
+ * @param {{ scrollTo?: React.RefObject<HTMLElement>, acumulado?: boolean, entera?: boolean }} [options]
  *   `scrollTo` is brought back into view whenever the page changes, so paging
  *   does not leave the reader stranded halfway down the previous page.
  *   `acumulado`: «Cargar más». La página N enseña las N primeras tandas seguidas, y
  *   `cargarMas` suma una sin mover la pantalla. La URL guarda cuántas: al volver de
  *   una pieza, la lista está tan larga como se dejó.
+ *   `entera`: si `items` ya es la lista completa. Mientras carga (vacía, o con las cien
+ *   primeras), «la página 20 no existe» todavía no se sabe: se enseña lo que hay y la
+ *   dirección no se toca. Sin esto, un enlace a `?pagina=3` perdía el número al abrirse.
  */
-export const usePagedList = (items, perPage, { scrollTo, acumulado = false } = {}) => {
+export const usePagedList = (items, perPage, { scrollTo, acumulado = false, entera = true } = {}) => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const { pathname } = useLocation();
 
   const total = items.length;
   const totalPages = Math.max(1, Math.ceil(total / perPage));
 
-  const parsed = Number.parseInt(searchParams.get(PARAM) ?? "1", 10);
-  const requested = Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
+  const requested = numeroDePagina(searchParams.get(PARAM));
   const page = Math.min(requested, totalPages);
 
   const write = useCallback(
-    (target, replace) => {
-      const next = new URLSearchParams(searchParams);
-      // Page one is the default, so it stays out of the URL entirely.
-      if (target <= 1) next.delete(PARAM);
-      else next.set(PARAM, String(target));
-      setSearchParams(next, { replace });
-    },
+    (target, replace) => setSearchParams(conPagina(searchParams, target), { replace }),
     [searchParams, setSearchParams]
   );
 
   useEffect(() => {
-    if (requested !== page) write(page, true);
-  }, [requested, page, write]);
+    if (entera && requested !== page) write(page, true);
+  }, [entera, requested, page, write]);
 
   /**
    * Only a deliberate move through the pager scrolls anything.
@@ -94,6 +98,8 @@ export const usePagedList = (items, perPage, { scrollTo, acumulado = false } = {
     goTo,
     resetPage,
     cargarMas,
+    // La dirección de la página siguiente, para que «Cargar más» sea un enlace de verdad.
+    rutaSiguiente: page < totalPages ? `${pathname}?${conPagina(searchParams, page + 1)}` : null,
     total,
     from: total === 0 ? 0 : acumulado ? 1 : (page - 1) * perPage + 1,
     to: Math.min(page * perPage, total),

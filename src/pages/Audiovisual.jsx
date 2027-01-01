@@ -154,7 +154,7 @@ export const Audiovisual = () => {
   const listingRef = useRef(null);
   const { visible, cargarMas, resetPage, to, total } = usePagedList(resto, POR_PAGINA, {
     scrollTo: listingRef,
-    acumulado: true,
+    acumulado: true, entera: entrevistas.entera && podcasts.entera,
   });
 
   useMetaPagina({

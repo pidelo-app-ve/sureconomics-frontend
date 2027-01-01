@@ -8977,6 +8977,9 @@ html {
 }
 
 .se-cargar-mas__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 44px;
   padding: 0 22px;
   border: 1px solid var(--tinta);
@@ -8986,6 +8989,7 @@ html {
   font-family: var(--se-font-ui);
   font-size: 0.9375rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease-out;
 }

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { useNavigationType, useSearchParams } from "react-router-dom";
 import { BRAND } from "../config/sitio";
-import { Redirigir } from "../components/Enlace";
+import { Enlace, Redirigir } from "../components/Enlace";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { useMetaPagina } from "../i18n/useMetaPagina";
 import { EmptyState, ErrorState, LoadingState } from "../ui";
@@ -15,12 +15,13 @@ import {
   ReportGrid,
 } from "../components/home";
 import { ContentExplorer } from "../components/home/ContentExplorer";
-import { FORMATO_META, FORMATO_POR_RUTA, nombreDeFormato, nombreTraducido } from "../lib/pieza";
+import { FORMATO_META, FORMATO_POR_RUTA, nombreDeFormato, nombreTraducido, rutaDeFormato } from "../lib/pieza";
+import { PARAMETRO_DE_PAGINA, numeroDePagina } from "../lib/canonica";
 import { useContentFilter } from "../hooks/useContentFilter";
 import { usePagedList } from "../hooks/usePagedList";
 import { CargarMas } from "../components/comun/CargarMas";
 import { enTandas } from "../lib/tandas";
-import { usePieces } from "../hooks/usePieces";
+import { TECHO_DE_LA_LISTA, usePieces } from "../hooks/usePieces";
 import { useTaxonomy } from "../hooks/useTaxonomy";
 import { useDelayedFlag } from "../hooks/useDelayedFlag";
 import {
@@ -31,6 +32,7 @@ import {
   contextoDeLaSeleccion,
   useEspacios,
 } from "../features/publicidad";
+import { PaginaDelArchivo } from "./PaginaDelArchivo";
 import "../styles/listados.css";
 
 /**
@@ -56,6 +58,12 @@ const LAYOUTS = {
   podcast: (items) => <PodcastGrid items={items} />,
 };
 
+/** La última página que cabe en la lista que se alarga; las siguientes, `PaginaDelArchivo`. */
+const ultimaDeLaLista = (formatoApi) => Math.ceil(TECHO_DE_LA_LISTA / FORMATO_META[formatoApi].porPagina);
+
+/** La dirección de la página `n` del listado de un formato, sin el prefijo de idioma. */
+const rutaDeLaPagina = (formatoApi, n) => `${rutaDeFormato(formatoApi)}&${PARAMETRO_DE_PAGINA}=${n}`;
+
 /**
  * One format's view, mounted fresh for each format.
  *
@@ -74,7 +82,7 @@ export const FormatListing = ({ formatoApi }) => {
   // Lo escrito, para el servidor. Copia de `query` (`useContentFilter`), que filtra
   // además aquí lo que se ve mientras llega la respuesta.
   const [buscado, setBuscado] = useState("");
-  const { items: pieces, status, error, truncated, buscando } = usePieces({ format: formatoApi, q: buscado });
+  const { items: pieces, status, error, truncated, buscando, entera } = usePieces({ format: formatoApi, q: buscado });
 
   const tree = {
     geoTop: taxonomy.geoTop,
@@ -85,9 +93,10 @@ export const FormatListing = ({ formatoApi }) => {
     useContentFilter(pieces, tree);
 
   const listingRef = useRef(null);
-  const { visible, cargarMas, resetPage, to, total } = usePagedList(results, meta.porPagina, {
+  const { visible, cargarMas, rutaSiguiente, resetPage, to, total } = usePagedList(results, meta.porPagina, {
     scrollTo: listingRef,
     acumulado: true,
+    entera,
   });
 
   // Every format shares the `/articulos` path, so the app's ScrollToTop — which
@@ -229,6 +238,15 @@ export const FormatListing = ({ formatoApi }) => {
                 {query.trim()
                   ? t("listados.listado.soloRecientesBusqueda")
                   : t("listados.listado.soloRecientes")}
+                {/* Al final de la lista, la puerta a lo anterior: sin ella no había por dónde. */}
+                {to >= total && !isFiltered ? (
+                  <>
+                    {" "}
+                    <Enlace to={rutaDeLaPagina(formatoApi, ultimaDeLaLista(formatoApi) + 1)}>
+                      {t("listados.archivo.anteriores")}
+                    </Enlace>
+                  </>
+                ) : null}
               </p>
             ) : null}
 
@@ -237,6 +255,8 @@ export const FormatListing = ({ formatoApi }) => {
               total={total}
               unidad={titulo.toLowerCase()}
               onCargar={cargarMas}
+              // Con un filtro puesto, no: la dirección no lo lleva y daría otra lista.
+              href={isFiltered ? null : rutaSiguiente}
             />
           </>
         ) : null}
@@ -284,9 +304,22 @@ export const Articulos = () => {
     );
   }
 
+  const pagina = numeroDePagina(searchParams.get(PARAMETRO_DE_PAGINA));
+  const ultima = ultimaDeLaLista(formatoApi);
+
   return (
     <main className="se-blog se-articles" role="main">
-      <FormatListing formatoApi={formatoApi} key={formatoApi} />
+      {pagina > ultima ? (
+        <PaginaDelArchivo
+          key={`${formatoApi}-${pagina}`}
+          formatoApi={formatoApi}
+          pagina={pagina}
+          pintar={LAYOUTS[formatoApi]}
+          rutaDe={(n) => rutaDeLaPagina(formatoApi, n)}
+        />
+      ) : (
+        <FormatListing formatoApi={formatoApi} key={formatoApi} />
+      )}
     </main>
   );
 };

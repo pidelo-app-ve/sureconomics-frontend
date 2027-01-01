@@ -39,6 +39,9 @@ import { getPieces, getPortadaDelHtml, soltarPortadaDelHtml } from "../services/
 const PER_PAGE = 100;
 const MAX_PAGES = 5;
 
+/** Las piezas que caben en una lista, como mucho. Las de más atrás: `PaginaDelArchivo`. */
+export const TECHO_DE_LA_LISTA = PER_PAGE * MAX_PAGES;
+
 /**
  * Lo que se espera desde la última tecla antes de preguntar al servidor: escribir
  * «petróleo» no son ocho búsquedas. Mientras tanto, y mientras llega la respuesta, se
@@ -63,7 +66,7 @@ const fresco = (clave) => {
 };
 /** A la portada le sirve también la lista entera, si está guardada. */
 const guardadoPara = (portada, entera) => (portada && fresco(entera)) || fresco(portada ? "portada" : entera);
-const deGuardado = ({ filas, total, truncated, faltan, de }) => ({ status: "success", filas, total, truncated, faltan, error: null, de, buscando: false });
+const deGuardado = ({ filas, total, truncated, faltan, de }) => ({ status: "success", filas, total, truncated, faltan, error: null, de, buscando: false, entera: true });
 
 const pedirPagina = ({ format, educational, q }, page, limit = PER_PAGE) =>
   // `undefined` y no `false` (ni "") cuando no se pide: el cliente omite los nulos, y un
@@ -198,6 +201,8 @@ const pedirLasCinco = async (primera, filtro) => {
  *
  * `buscando`: lo que se ve es la lista anterior y ya viene la de otra búsqueda (`q`).
  * Quien pinta no debe decir «sin resultados» mientras tanto.
+ *
+ * `entera`: ya llegaron todas las páginas de la lista, no solo la primera (`usePagedList`).
  */
 export const usePieces = ({ format, educational, q, portada = false, aplazar = false } = {}) => {
   const { lang } = useIdioma();
@@ -268,7 +273,7 @@ export const usePieces = ({ format, educational, q, portada = false, aplazar = f
           setState((s) =>
             sigue(s) && !yaVino?.vieja
               ? s
-              : { ...pintable(p1), status: "success", faltan: portada ? null : 0, error: null, de: clave, buscando: false },
+              : { ...pintable(p1), status: "success", faltan: portada ? null : 0, error: null, de: clave, buscando: false, entera: false },
           );
         }
         return p1;
@@ -290,7 +295,7 @@ export const usePieces = ({ format, educational, q, portada = false, aplazar = f
       if (!lista.incompleta && !busca) {
         guardado.set(clave, { ...lista, de: clave, primera: portada ? primeraEnPantalla.current : null, en: reusada ? reusada.en : sirve ? sirve.generada : Date.now() });
       }
-      setState({ ...lista, status: "success", error: null, de: clave, buscando: false });
+      setState({ ...lista, status: "success", error: null, de: clave, buscando: false, entera: true });
     };
 
     const correr = () =>
@@ -329,5 +334,6 @@ export const usePieces = ({ format, educational, q, portada = false, aplazar = f
     error: state.error,
     faltan: state.faltan,
     buscando: Boolean(state.buscando),
+    entera: Boolean(state.entera) && !state.buscando,
   };
 };

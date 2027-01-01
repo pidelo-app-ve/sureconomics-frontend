@@ -31,6 +31,41 @@
   color: rgba(var(--se-tinte), 0.92);
 }
 
+/* El pie de una página del archivo (`PaginaDelArchivo`): la anterior, cuál es y la
+   siguiente, con el botón de «Cargar más». En el teléfono, la cuenta arriba y los dos
+   botones a la par. */
+.se-archivo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.se-archivo > a:first-child {
+  justify-self: start;
+}
+
+.se-archivo > a:last-child:not(:first-child) {
+  justify-self: end;
+}
+
+@media (max-width: 599px) {
+  .se-archivo {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .se-archivo > .se-cargar-mas__cuenta {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .se-archivo > .se-cargar-mas__boton {
+    grid-row: 2;
+  }
+}
+
 .se-articles__lead {
   margin-top: 0.9rem;
   /* The 980px half keeps the lead wrapping exactly where it did before the

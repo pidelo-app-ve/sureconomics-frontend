@@ -8,10 +8,19 @@ import { useIdioma } from "../../i18n/ProveedorIdioma";
  * más que cargar, no se pinta.
  *
  * La cuenta es una región viva: quien usa lector de pantalla oye que llegaron más.
+ *
+ * Con `href` (la dirección de la tanda siguiente), es un enlace que se ve y se usa igual: un
+ * clic carga debajo, y quien no pulsa botones, como Google, tiene por dónde seguir. Abrirlo
+ * en otra pestaña también funciona.
  */
-export const CargarMas = ({ mostradas, total, onCargar, unidad = "" }) => {
+export const CargarMas = ({ mostradas, total, onCargar, unidad = "", href = null }) => {
   const { t } = useIdioma();
   if (mostradas >= total) return null;
+  const alPulsar = (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onCargar();
+  };
   return (
     <div className="se-cargar-mas">
       <p className="se-cargar-mas__cuenta" aria-live="polite">
@@ -24,9 +33,15 @@ export const CargarMas = ({ mostradas, total, onCargar, unidad = "" }) => {
       <span className="se-cargar-mas__regla" aria-hidden="true">
         <span style={{ transform: `scaleX(${mostradas / total})` }} />
       </span>
-      <button type="button" className="se-cargar-mas__boton" onClick={onCargar}>
-        {t("comun.cargarMas.boton")}
-      </button>
+      {href ? (
+        <a href={href} className="se-cargar-mas__boton" onClick={alPulsar}>
+          {t("comun.cargarMas.boton")}
+        </a>
+      ) : (
+        <button type="button" className="se-cargar-mas__boton" onClick={onCargar}>
+          {t("comun.cargarMas.boton")}
+        </button>
+      )}
     </div>
   );
 };
@@ -37,6 +52,8 @@ CargarMas.propTypes = {
   onCargar: PropTypes.func.isRequired,
   /** Qué se cuenta, en minúscula y plural: «artículos», «noticias». */
   unidad: PropTypes.string,
+  /** La dirección de la tanda siguiente, si la tiene. */
+  href: PropTypes.string,
 };
 
 export default CargarMas;

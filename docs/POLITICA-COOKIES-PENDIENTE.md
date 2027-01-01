@@ -228,11 +228,15 @@ verdad (la primera) o los números salen dobles (la segunda).
 **Dónde están los servidores.** El aviso dice «servidores propios en la Unión Europea y
 Estados Unidos». `render.yaml` no fija región, así que la decide el panel de Render, y
 Vercel igual. Hay que mirarlo en los dos paneles antes de dejarlo por escrito.
+**Desde el 1-ene-2027** el texto ya no dice «propios» ni «Unión Europea»: dice que pueden estar en
+Estados Unidos y en otros países.
 
 **El estado de la ley venezolana.** El documento de partida ya lo marcaba y sigue sin
 resolverse: no se confirmó por fuente independiente que la Ley de Protección de Datos
 Personales de Venezuela esté sancionada y la Superintendencia operativa. El texto las
 cita como vigentes. Hace falta que el abogado lo confirme en una línea.
+**Resuelto el 1-ene-2027:** se quitaron las dos del texto, porque ninguna fuente las da por
+promulgadas. Ver `LEGAL-PENDIENTE.md`, pregunta 7.
 
 **El domicilio fiscal.** El modelo legal lo dejaba como marcador de posición y sigue sin
 rellenarse. Si la página tiene que identificar al responsable del tratamiento con su

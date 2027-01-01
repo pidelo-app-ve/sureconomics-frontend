@@ -6,6 +6,7 @@ import { useIdioma } from "../../i18n/ProveedorIdioma";
 import { useMetaPagina } from "../../i18n/useMetaPagina";
 import { formatearFecha, tActual } from "../../i18n/motor";
 import { BRAND, CONTACT } from "../../config/sitio";
+import { LEGAL_A_LA_VISTA } from "../../config/legal";
 import { MEDICION_HABILITADA, consentimiento, decidir, estado, revocar } from "./medicion";
 
 /**
@@ -27,7 +28,7 @@ import { MEDICION_HABILITADA, consentimiento, decidir, estado, revocar } from ".
  */
 
 /** Fecha de la última revisión del texto. Se formatea en el idioma de la página. */
-const ACTUALIZADO = "2026-12-30";
+const ACTUALIZADO = "2027-01-01";
 
 /* Las siete cookies: la de la respuesta, las cuatro propias y las dos de Google Analytics.
    Tipo, finalidad, duración y base viven en `paginas.json` (`paginas.cookies.tabla.<nombre>`),
@@ -320,15 +321,13 @@ export const Cookies = () => {
           {/* Las altas al boletin se cuentan por canal, y solo en una visita medida. Va
               junto a lo de la cuenta porque es la misma promesa: el numero no lleva a nadie. */}
           <p>{t("paginas.cookies.datosBoletin")}</p>
-          {/* Lo que ocurre tambien cuando la respuesta es no: dos contadores, el de la
-              decision y el de paginas vistas (`contarDecision` y `contarPagina`, en
-              `medicion.js`). Va dicho aqui, en la seccion de los datos, y no escondido:
-              la promesa de que un no no deja rastro se sostiene porque lo que se manda es
-              un uno sin nadie detras. Si alguno de los dos pasa a mandar algo mas, estos
-              tres parrafos dejan de ser verdad. */}
+          {/* Lo que ocurre tambien cuando la respuesta es no: los dos contadores sin nadie
+              detras (`contarDecision` y `contarPagina`, en `medicion.js`) y los medidores sin
+              cookies de `index.html`. Si alguno pasa a mandar algo mas, esto deja de ser verdad. */}
           <p>{t("paginas.cookies.datos4")}</p>
           <p>{t("paginas.cookies.datos5")}</p>
           <p>{t("paginas.cookies.datos6")}</p>
+          <p>{t("paginas.cookies.sinCookies", { fuerte: <strong>{t("paginas.cookies.sinCookiesFuerte")}</strong> })}</p>
         </section>
 
         <GoogleAnalytics />
@@ -372,7 +371,8 @@ export const Cookies = () => {
 
         <footer className="se-legal__pie">
           <p>
-            {t("paginas.cookies.pie", {
+            {t(LEGAL_A_LA_VISTA ? "paginas.cookies.pieConPrivacidad" : "paginas.cookies.pie", {
+              privacidad: <Enlace to="/privacidad">{t("paginas.cookies.piePrivacidad")}</Enlace>,
               correo: (
                 <a className="se-legal__enlace" href={`mailto:${CONTACT.privacyEmail}`}>
                   {CONTACT.privacyEmail}

@@ -7,7 +7,7 @@
       },
       "kicker": "Legal notice",
       "titulo": "Cookie policy",
-      "entrada": "{marca} measures how many people read it in two ways: with four first-party cookies and with Google Analytics. Neither starts until you accept. This page explains what each cookie stores, what Google receives, for how long, and how to withdraw your permission in one click.",
+      "entrada": "{marca} uses cookies to measure how many people read it, in two ways: with four of its own and with Google Analytics. Neither starts until you accept. Separately, visits are counted without cookies. This page explains what each cookie stores, what Google receives, for how long, and how to withdraw your permission in one click.",
       "actualizacion": "Last updated: {fecha}",
       "revision": "This page is under review before going live: the notice does not appear on the site yet and the buttons below do nothing for now. It is published here so the legal team can read the full text before permission starts being requested.",
       "tabla": {

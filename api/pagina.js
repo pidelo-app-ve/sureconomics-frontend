@@ -39,6 +39,7 @@ import {
 } from "./_comun.js";
 import { ROTULOS_DEL_EQUIPO, personaDe } from "./equipo.js";
 import { BLOQUES, cargoDe, lineaDe, personasDelBloque, rutaDeAutor } from "../src/lib/autores.js";
+import { LEGAL_EN_VIGOR } from "../src/config/legal.js";
 import { consultaCanonica, esPaginaDeFiltro } from "../src/lib/canonica.js";
 import noEncontrada from "./no-encontrada.js";
 import { TEXTOS } from "./portada.js";
@@ -65,10 +66,15 @@ export const PAGINAS = new Set([
   "lvbp",
   "monedas",
   "pausa",
+  "privacidad",
   "quienes-somos",
   "resumen",
   "suscribirse",
+  "terminos",
 ]);
+
+/** Las legales: mientras sean borrador (`config/legal.js`), fuera de Google, como dice la página. */
+const LEGALES = new Set(["privacidad", "terminos"]);
 
 /** Lo que `vercel.json` añade a la consulta; lo demás es del lector. */
 const PARAMETROS_INTERNOS = ["ruta", "lang"];
@@ -156,6 +162,14 @@ export const META_POR_RUTA = {
       titulo: "Política de cookies — SurEconomics",
       descripcion: "Qué guarda cada cookie de SurEconomics y de Google Analytics, durante cuánto tiempo y cómo retirar el permiso en un clic.",
     },
+    "privacidad": {
+      titulo: "Política de privacidad — SurEconomics",
+      descripcion: "Qué datos personales guarda SurEconomics, para qué los usa, quién más los recibe y cómo pedir que los borremos.",
+    },
+    "terminos": {
+      titulo: "Términos de uso — SurEconomics",
+      descripcion: "Las condiciones para usar SurEconomics: la cuenta, los comentarios, las propuestas, los derechos sobre lo publicado y los límites de la información.",
+    },
   },
   en: {
     informes: {
@@ -238,6 +252,14 @@ export const META_POR_RUTA = {
       titulo: "Cookie policy — SurEconomics",
       descripcion: "What each SurEconomics and Google Analytics cookie stores, for how long, and how to withdraw your permission in one click.",
     },
+    "privacidad": {
+      titulo: "Privacy policy — SurEconomics",
+      descripcion: "What personal data SurEconomics keeps, what it is used for, who else receives it and how to ask us to delete it.",
+    },
+    "terminos": {
+      titulo: "Terms of use — SurEconomics",
+      descripcion: "The conditions for using SurEconomics: accounts, comments, proposals, rights over what we publish and the limits of the information.",
+    },
   },
 };
 
@@ -296,6 +318,7 @@ export const armarPagina = (shell, { ruta, consulta = "", idioma = "en", persona
   const enEspanol = `${SITIO}/${ruta}${canonica}`;
   const enIngles = `${SITIO}/en/${ruta}${canonica}`;
   const filtro = esPaginaDeFiltro(`/${ruta}`, consulta);
+  const borrador = LEGALES.has(ruta) && !LEGAL_EN_VIGOR;
   const clave = `${ruta}${canonica}`;
   const propio = META_POR_RUTA[idioma]?.[clave] ?? META_POR_RUTA[idioma]?.[ruta] ?? TEXTOS[idioma];
   return inyectar(shell, {
@@ -306,8 +329,8 @@ export const armarPagina = (shell, { ruta, consulta = "", idioma = "en", persona
     tipo: "website",
     idioma,
     locale: idioma === "en" ? "en_US" : "es_LA",
-    alternativas: filtro ? null : { es: enEspanol, en: enIngles },
-    noindex: filtro,
+    alternativas: filtro || borrador ? null : { es: enEspanol, en: enIngles },
+    noindex: filtro || borrador,
     sinCanonica: filtro,
     ...(personas?.length
       ? {

@@ -1,0 +1,271 @@
+{
+  "legal": {
+    "actualizacion": "Última actualización: {fecha}",
+    "borrador": "Borrador en revisión: este texto todavía no está en vigor. Lo marcado en amarillo falta por completar o por confirmar.",
+    "enEstaPagina": "En esta página",
+    "edad": "13 años",
+    "ley": "las leyes de la República Bolivariana de Venezuela, y los desacuerdos que no se arreglen hablando los resolverán los tribunales de Caracas",
+    "falta": {
+      "nombre": "[nombre legal de la empresa]",
+      "rif": "[RIF]",
+      "direccion": "[dirección]"
+    },
+    "enlaces": {
+      "cookies": "Política de cookies",
+      "privacidad": "Política de privacidad",
+      "terminos": "Términos de uso"
+    },
+    "privacidad": {
+      "meta": {
+        "titulo": "Política de privacidad — {marca}",
+        "descripcion": "Qué datos personales guarda SurEconomics, para qué los usa, quién más los recibe y cómo pedir que los borremos."
+      },
+      "titulo": "Política de privacidad",
+      "entrada": "Para leer {marca} no hace falta crear una cuenta ni decirnos su nombre. Si decide darnos algún dato, aquí está qué guardamos, para qué, quién más lo recibe y cómo pedir que lo borremos.",
+      "quien": {
+        "titulo": "Quién responde por sus datos",
+        "p1": "{marca} es una publicación de {titular}, RIF {rif}, con domicilio en {direccion}. Esa empresa decide para qué se usan los datos que se describen aquí y responde por ellos.",
+        "p2": "Para cualquier asunto de privacidad, escriba a {correo}."
+      },
+      "datos": {
+        "titulo": "Qué guardamos y para qué",
+        "p1": "Solo guardamos lo que usted nos da o lo que hace falta para que el sitio funcione:",
+        "columnas": {
+          "cuando": "Cuándo",
+          "que": "Qué guardamos",
+          "paraQue": "Para qué",
+          "cuanto": "Cuánto tiempo"
+        },
+        "filas": {
+          "cuenta": {
+            "cuando": "Al crear una cuenta",
+            "que": "Nombre, apellido, correo y contraseña. La contraseña se guarda transformada: ni nosotros podemos leerla.",
+            "paraQue": "Abrirle la cuenta, comprobar que el correo es suyo y dejarle entrar.",
+            "cuanto": "Mientras tenga la cuenta."
+          },
+          "google": {
+            "cuando": "Si entra con Google, cuando esa opción esté disponible",
+            "que": "Su correo, su nombre, su apellido y el número con el que Google identifica su cuenta. No pedimos permiso para ver sus mensajes, sus archivos ni sus contactos.",
+            "paraQue": "Abrirle la cuenta o dejarle entrar sin otra contraseña. Para nada más.",
+            "cuanto": "Mientras tenga la cuenta."
+          },
+          "perfil": {
+            "cuando": "Si completa su perfil",
+            "que": "Edad, sexo, país, ciudad, ocupación, teléfono y foto. Todo es opcional.",
+            "paraQue": "Que la redacción sepa quién propone un artículo y pueda localizarle. La foto sale junto a su nombre en lo que le publiquemos; lo demás solo lo ve la redacción.",
+            "cuanto": "Hasta que lo cambie, nos pida quitarlo o cierre la cuenta."
+          },
+          "uso": {
+            "cuando": "Al usar su cuenta",
+            "que": "Los artículos que guarda, los temas que sigue, la fecha de su última entrada y, en los juegos que lo permiten, su partida y su puntuación.",
+            "paraQue": "Que los encuentre cuando vuelva, también en otro aparato.",
+            "cuanto": "Mientras tenga la cuenta."
+          },
+          "comentarios": {
+            "cuando": "Al comentar",
+            "que": "El comentario y la fecha.",
+            "paraQue": "Revisarlo y publicarlo. En público salen su nombre y la inicial de su apellido; nunca su correo.",
+            "cuanto": "Mientras tenga la cuenta o hasta que nos pida retirarlo."
+          },
+          "propuestas": {
+            "cuando": "Al proponer un artículo",
+            "que": "El texto, la foto si incluye una y las notas que cruce con la redacción.",
+            "paraQue": "Valorarlo, editarlo con usted y publicarlo con su firma si se acepta.",
+            "cuanto": "La propuesta, mientras tenga la cuenta. Lo ya publicado sigue en el sitio."
+          },
+          "boletin": {
+            "cuando": "Al suscribirse al boletín",
+            "que": "Su correo, la fecha y desde qué parte del sitio se suscribió.",
+            "paraQue": "Enviarle el boletín. No medimos si lo abre.",
+            "cuanto": "Hasta que se dé de baja. Después conservamos el correo marcado «de baja», para no volver a escribirle."
+          },
+          "contacto": {
+            "cuando": "Al escribirnos",
+            "que": "Nombre, correo, asunto y mensaje.",
+            "paraQue": "Responderle.",
+            "cuanto": "No se guarda en el sitio: llega al buzón de la redacción y se queda allí."
+          },
+          "compras": {
+            "cuando": "Si compra un curso",
+            "que": "Qué compró, cuánto pagó, cuándo y el número de la operación. Los datos de su tarjeta los recibe la empresa que cobra; a nosotros no nos llegan.",
+            "paraQue": "Darle acceso a lo que compró y resolver reclamos.",
+            "cuanto": "Mientras tenga la cuenta."
+          },
+          "seguridad": {
+            "cuando": "Al entrar o enviar un formulario",
+            "que": "La dirección IP desde la que se conecta y, si falla la contraseña, el correo que se probó.",
+            "paraQue": "Frenar a los robots y a quien prueba contraseñas ajenas.",
+            "cuanto": "Los intentos fallidos se borran pasada una hora, en la siguiente comprobación."
+          }
+        },
+        "p2": "No tomamos decisiones automáticas sobre usted con estos datos, ni los usamos para mostrarle anuncios."
+      },
+      "medicion": {
+        "titulo": "Cómo contamos las visitas",
+        "p1": "Si usted acepta las cookies, medimos qué se lee con nuestro propio sistema y con Google Analytics. Qué guarda cada uno, durante cuánto tiempo y cómo retirar el permiso está en la {cookies}.",
+        "p2": "Hay otra medición que funciona siempre, también si rechaza las cookies, porque no guarda nada en su navegador. La hacen dos empresas que nos prestan servicio, Vercel y Cloudflare: cuentan cuántas visitas recibe cada página y cuánto tarda en cargar.",
+        "p3": "Para eso reciben la página que abre, el sitio desde el que llegó, su navegador, el tipo de aparato y una ubicación aproximada sacada de la dirección IP. Ninguna usa cookies ni sigue a una persona de un día para otro, según explican {vercel} y {cloudflare}."
+      },
+      "terceros": {
+        "titulo": "Quién más recibe sus datos",
+        "p1": "No vendemos sus datos ni los prestamos. Los reciben las empresas que hacen funcionar el sitio, cada una solo lo que necesita:",
+        "columnas": {
+          "quien": "Empresa",
+          "paraQue": "Qué hace",
+          "recibe": "Qué recibe"
+        },
+        "filas": {
+          "render": {
+            "quien": "Render",
+            "paraQue": "Aloja nuestro servidor y la base de datos.",
+            "recibe": "Todo lo que guardamos de su cuenta y su dirección IP."
+          },
+          "vercel": {
+            "quien": "Vercel",
+            "paraQue": "Aloja las páginas y cuenta visitas sin cookies.",
+            "recibe": "Su dirección IP, las páginas que abre y datos técnicos de su navegador."
+          },
+          "cloudflare": {
+            "quien": "Cloudflare",
+            "paraQue": "Guarda las fotos y los videos, distingue a las personas de los robots en los formularios y cuenta visitas sin cookies.",
+            "recibe": "Su foto de perfil, si sube una; su dirección IP, las páginas que abre y datos técnicos de su navegador."
+          },
+          "n8n": {
+            "quien": "n8n",
+            "paraQue": "Envía el código para confirmar su correo y nos hace llegar los mensajes de contacto.",
+            "recibe": "Su nombre, su correo y el código o el mensaje."
+          },
+          "google": {
+            "quien": "Google",
+            "paraQue": "Envía el boletín y otros correos del sitio. Además, Google Analytics, si acepta las cookies, y la entrada con Google, si la usa.",
+            "recibe": "Su correo y, en cada caso, lo que se explica en esta página y en la {cookies}."
+          },
+          "videos": {
+            "quien": "YouTube, Vimeo y TikTok",
+            "paraQue": "Muestran los videos que no alojamos nosotros.",
+            "recibe": "Su dirección IP y datos técnicos de su navegador, cuando se carga uno de esos videos."
+          },
+          "tradingview": {
+            "quien": "TradingView",
+            "paraQue": "Muestra la cinta de cotizaciones de la parte de arriba.",
+            "recibe": "Su dirección IP y datos técnicos de su navegador, al abrir una página con la cinta. No le decimos qué está leyendo."
+          },
+          "pagos": {
+            "quien": "Stripe y Mercado Pago",
+            "paraQue": "Cobran los cursos.",
+            "recibe": "Su correo y los datos de pago que usted les da directamente."
+          },
+          "sentry": {
+            "quien": "Sentry",
+            "paraQue": "Nos avisa cuando algo falla en el servidor.",
+            "recibe": "Datos técnicos del fallo. Antes de enviarlos se quitan contraseñas y claves."
+          }
+        },
+        "p2": "Estas empresas pueden guardar los datos en Estados Unidos y en otros países.",
+        "p3": "También los entregaríamos si un tribunal u otra autoridad nos obliga conforme a la ley."
+      },
+      "anuncios": {
+        "titulo": "Los anuncios",
+        "p1": "Los anuncios del sitio los servimos nosotros, sin programas de terceros. Contamos cuántas veces se ve y se pulsa cada uno, no quién lo hizo. Para no contar dos veces lo mismo usamos un código sacado de su dirección IP, que está solo en la memoria del servidor y caduca en un día."
+      },
+      "redes": {
+        "titulo": "Nuestras redes sociales",
+        "p1": "El sitio muestra publicaciones de las cuentas de {marca} en Instagram y TikTok. Para eso leemos, con permiso de esas plataformas, los datos de nuestras propias cuentas y nada más. No recibimos datos de quienes nos siguen ni les enviamos los de nuestros lectores."
+      },
+      "navegador": {
+        "titulo": "Lo que se queda en su navegador",
+        "p1": "Además de las cookies, su navegador recuerda algunas cosas para que el sitio funcione: que ha entrado en su cuenta (se olvida al cerrar la pestaña), sus puntuaciones en los juegos o un aviso que ya cerró. Puede borrarlo todo desde la configuración del navegador."
+      },
+      "derechos": {
+        "titulo": "Cómo ver, corregir o borrar sus datos",
+        "p1": "Lo más común puede hacerlo usted:",
+        "l1": "Su nombre, su perfil y su foto se cambian en su cuenta.",
+        "l2": "El boletín se cancela con el enlace de baja que lleva cada envío.",
+        "l3": "El permiso de las cookies se retira con un botón en la {cookies}.",
+        "l4": "Si dejó la cuenta abierta en otro aparato, puede cerrarla en todos a la vez desde su perfil.",
+        "p2": "Para recibir una copia de sus datos o para que borremos su cuenta, escriba a {correo} desde el mismo correo con el que se registró. Al borrar la cuenta se borran también sus comentarios, sus guardados, sus compras y sus propuestas. Lo que ya le hayamos publicado como autor sigue en el sitio.",
+        "p3": "El artículo 28 de la Constitución de la República Bolivariana de Venezuela le reconoce el derecho a conocer los datos que haya sobre usted y el uso que se les da, y a pedir ante un tribunal que se actualicen, se corrijan o se destruyan si son erróneos o le perjudican.",
+        "p4": "Si nos lee desde la Unión Europea o Brasil, tiene además los derechos que le dan el Reglamento General de Protección de Datos y la Lei Geral de Proteção de Dados, y puede reclamar ante la autoridad de protección de datos de su país."
+      },
+      "menores": {
+        "titulo": "Menores de edad",
+        "p1": "Para crear una cuenta hay que tener al menos {edad}. Quien sea menor de edad necesita el permiso de su madre, su padre o su representante. Si cree que un niño nos dio sus datos sin permiso, escríbanos a {correo} y los borramos."
+      },
+      "cambios": {
+        "titulo": "Si esto cambia",
+        "p1": "Si cambia lo que guardamos o quién lo recibe, lo escribiremos aquí y pondremos la fecha nueva arriba. Las condiciones para usar el sitio están en los {terminos}."
+      }
+    },
+    "terminos": {
+      "meta": {
+        "titulo": "Términos de uso — {marca}",
+        "descripcion": "Las condiciones para usar SurEconomics: la cuenta, los comentarios, las propuestas, los derechos sobre lo publicado y los límites de la información."
+      },
+      "titulo": "Términos de uso",
+      "entrada": "Estas son las reglas para usar {marca}: qué puede esperar de nosotros y qué le pedimos a usted.",
+      "quien": {
+        "titulo": "Quiénes somos y a quién se aplican",
+        "p1": "{marca} es una publicación de {titular}, RIF {rif}, con domicilio en {direccion}. Puede escribirnos a {correo}.",
+        "p2": "Estas condiciones valen para todo el que use el sitio, con cuenta o sin ella. Si no está de acuerdo con ellas, no lo use."
+      },
+      "informacion": {
+        "titulo": "Informamos, no asesoramos",
+        "p1": "Las noticias, los análisis, los informes, los índices, las cotizaciones y los cursos son información general. No son asesoría financiera, legal ni de inversión, ni una oferta para comprar o vender nada. Antes de tomar una decisión con su dinero, consulte a un profesional que conozca su caso.",
+        "p2": "Las cotizaciones y otros datos vienen de bancos centrales, mercados y otras fuentes, y pueden llegar tarde o con errores. Si va a usar una cifra, compruébela en su fuente."
+      },
+      "ia": {
+        "titulo": "Cómo usamos la inteligencia artificial",
+        "p1": "Algunos artículos y noticias se redactan con ayuda de inteligencia artificial. Lo dicen en la propia página, y una persona de la redacción los revisa antes de publicarlos.",
+        "p2": "«Última hora» y el resumen diario se preparan de forma automática, y las traducciones al inglés empiezan siendo automáticas. También lo dicen en la página. Si ve un error, escríbanos a {correo}."
+      },
+      "cuenta": {
+        "titulo": "Su cuenta",
+        "p1": "Para crear una cuenta hay que tener al menos {edad} y dar datos verdaderos. La cuenta es personal: cuide su contraseña y avísenos si cree que alguien más la usa.",
+        "p2": "Podemos desactivar una cuenta que incumpla estas condiciones. Usted puede pedir que borremos la suya cuando quiera; cómo hacerlo está en la {privacidad}."
+      },
+      "comentarios": {
+        "titulo": "Los comentarios",
+        "p1": "Revisamos cada comentario antes de publicarlo. Firma con su nombre y la inicial de su apellido, y responde por lo que escribe. No publicamos:",
+        "l1": "insultos, amenazas ni ataques a personas por lo que son;",
+        "l2": "datos privados de otros, ni acusaciones sin sustento;",
+        "l3": "publicidad, mensajes repetidos o enlaces engañosos.",
+        "p2": "También podemos retirar después un comentario que incumpla esto."
+      },
+      "propuestas": {
+        "titulo": "Si nos propone un artículo",
+        "p1": "Lo que nos envía sigue siendo suyo. Al enviarlo nos autoriza a editarlo, traducirlo y publicarlo con su firma en el sitio, en el boletín y en nuestras redes, sin plazo y sin exclusividad: puede publicarlo también en otra parte.",
+        "p2": "Nos asegura que lo escribió usted y que tiene permiso para usar las fotos y los datos que incluya. Enviarlo no nos obliga a publicarlo ni a pagar por él, salvo que lo acordemos por escrito."
+      },
+      "propiedad": {
+        "titulo": "De quién es lo que publicamos",
+        "p1": "Los textos, los informes, los gráficos y la marca son de {titular} o de quien nos dio permiso para usarlos.",
+        "p2": "Puede enlazar cualquier página y citar fragmentos, diciendo que son de {marca} y con un enlace al original. Para reproducir una pieza entera, un informe o un gráfico, pídanos permiso en {correo}."
+      },
+      "pagos": {
+        "titulo": "Lo que se paga",
+        "p1": "Leer el sitio es gratis. Si ofrecemos un curso o un informe de pago, verá el precio y las condiciones, también las de devolución, antes de pagar. El cobro lo hace una empresa especializada, con sus propias condiciones."
+      },
+      "terceros": {
+        "titulo": "Anuncios y enlaces a otros sitios",
+        "p1": "Los anuncios van señalados como publicidad, y de lo que ofrecen responde el anunciante. También enlazamos páginas y mostramos videos de otros: cada sitio tiene sus propias reglas, y no respondemos por lo que publiquen."
+      },
+      "uso": {
+        "titulo": "Lo que le pedimos",
+        "p1": "No intente entrar donde no tiene permiso, no sobrecargue el sitio y no copie su contenido en masa con programas. Los buscadores y asistentes que respeten nuestro archivo robots.txt son bienvenidos."
+      },
+      "responsabilidad": {
+        "titulo": "Hasta dónde respondemos",
+        "p1": "Trabajamos para que lo que publicamos sea correcto y el sitio esté disponible, pero no podemos garantizar que no haya errores ni interrupciones. Si se equivoca un dato, díganoslo y lo revisamos.",
+        "p2": "Hasta donde la ley lo permite, no respondemos por las pérdidas que vengan de decisiones tomadas con lo que se publica aquí."
+      },
+      "ley": {
+        "titulo": "Qué ley se aplica",
+        "p1": "Estas condiciones se rigen por {ley}. Si la ley de su país le da como consumidor una protección mayor, la conserva."
+      },
+      "cambios": {
+        "titulo": "Si esto cambia",
+        "p1": "Si cambiamos estas condiciones, lo escribiremos aquí con la fecha nueva arriba. Valen desde ese día, no para lo anterior."
+      }
+    }
+  }
+}

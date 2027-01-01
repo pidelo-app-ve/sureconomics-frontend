@@ -60,6 +60,9 @@
       "creando": "Creando su cuenta…",
       "crear": "Crear mi cuenta",
       "nota": "Después podrá completar su perfil y subir una foto: es la que sale junto a su nombre en lo que le publiquen.",
+      "legal": "Al crear la cuenta acepta los {terminos} y la {privacidad}.",
+      "legalTerminos": "términos de uso",
+      "legalPrivacidad": "política de privacidad",
       "yaTieneCuenta": "¿Ya tiene cuenta? {enlace}",
       "entrar": "Entrar"
     },

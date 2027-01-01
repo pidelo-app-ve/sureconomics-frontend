@@ -1,0 +1,271 @@
+{
+  "legal": {
+    "actualizacion": "Last updated: {fecha}",
+    "borrador": "Draft under review: this text is not yet in force. Anything highlighted in yellow still has to be completed or confirmed.",
+    "enEstaPagina": "On this page",
+    "edad": "13 years old",
+    "ley": "the laws of the Bolivarian Republic of Venezuela, and any dispute we cannot settle by talking will be decided by the courts of Caracas",
+    "falta": {
+      "nombre": "[legal name of the company]",
+      "rif": "[tax ID (RIF)]",
+      "direccion": "[address]"
+    },
+    "enlaces": {
+      "cookies": "Cookie policy",
+      "privacidad": "Privacy policy",
+      "terminos": "Terms of use"
+    },
+    "privacidad": {
+      "meta": {
+        "titulo": "Privacy policy — {marca}",
+        "descripcion": "What personal data SurEconomics keeps, what it is used for, who else receives it and how to ask us to delete it."
+      },
+      "titulo": "Privacy policy",
+      "entrada": "You do not need an account to read {marca}, or to tell us your name. If you do choose to give us any data, this is what we keep, why, who else receives it and how to ask us to delete it.",
+      "quien": {
+        "titulo": "Who is responsible for your data",
+        "p1": "{marca} is published by {titular}, tax ID (RIF) {rif}, based at {direccion}. That company decides how the data described here is used and is responsible for it.",
+        "p2": "For any privacy matter, write to {correo}."
+      },
+      "datos": {
+        "titulo": "What we keep and why",
+        "p1": "We only keep what you give us or what the site needs in order to work:",
+        "columnas": {
+          "cuando": "When",
+          "que": "What we keep",
+          "paraQue": "Why",
+          "cuanto": "For how long"
+        },
+        "filas": {
+          "cuenta": {
+            "cuando": "When you create an account",
+            "que": "First name, last name, email and password. The password is stored scrambled: not even we can read it.",
+            "paraQue": "To open your account, check that the email is yours and let you sign in.",
+            "cuanto": "For as long as you have the account."
+          },
+          "google": {
+            "cuando": "If you sign in with Google, once that option is available",
+            "que": "Your email, first name, last name and the number Google uses to identify your account. We do not ask for access to your messages, files or contacts.",
+            "paraQue": "To open your account or let you sign in without another password. Nothing else.",
+            "cuanto": "For as long as you have the account."
+          },
+          "perfil": {
+            "cuando": "If you complete your profile",
+            "que": "Age, sex, country, city, occupation, phone number and photo. All of it is optional.",
+            "paraQue": "So the newsroom knows who is proposing an article and can reach you. The photo appears next to your name on anything of yours we publish; only the newsroom sees the rest.",
+            "cuanto": "Until you change it, ask us to remove it or close the account."
+          },
+          "uso": {
+            "cuando": "When you use your account",
+            "que": "The articles you save, the topics you follow, the date you last signed in and, in games that allow it, your saved game and score.",
+            "paraQue": "So you find them when you come back, on another device too.",
+            "cuanto": "For as long as you have the account."
+          },
+          "comentarios": {
+            "cuando": "When you comment",
+            "que": "The comment and the date.",
+            "paraQue": "To review and publish it. Your first name and the initial of your last name are shown in public; never your email.",
+            "cuanto": "For as long as you have the account or until you ask us to remove it."
+          },
+          "propuestas": {
+            "cuando": "When you propose an article",
+            "que": "The text, the photo if you include one and the notes you exchange with the newsroom.",
+            "paraQue": "To assess it, edit it with you and publish it under your name if it is accepted.",
+            "cuanto": "The proposal, for as long as you have the account. Anything already published stays on the site."
+          },
+          "boletin": {
+            "cuando": "When you subscribe to the newsletter",
+            "que": "Your email, the date and the part of the site you subscribed from.",
+            "paraQue": "To send you the newsletter. We do not measure whether you open it.",
+            "cuanto": "Until you unsubscribe. After that we keep the email marked as “unsubscribed”, so that we do not write to you again."
+          },
+          "contacto": {
+            "cuando": "When you write to us",
+            "que": "Name, email, subject and message.",
+            "paraQue": "To reply to you.",
+            "cuanto": "It is not stored on the site: it reaches the newsroom's mailbox and stays there."
+          },
+          "compras": {
+            "cuando": "If you buy a course",
+            "que": "What you bought, how much you paid, when, and the transaction number. Your card details go to the company that takes the payment; they never reach us.",
+            "paraQue": "To give you access to what you bought and deal with complaints.",
+            "cuanto": "For as long as you have the account."
+          },
+          "seguridad": {
+            "cuando": "When you sign in or send a form",
+            "que": "The IP address you connect from and, if the password is wrong, the email that was tried.",
+            "paraQue": "To stop bots and anyone trying other people's passwords.",
+            "cuanto": "Failed attempts are deleted after an hour, at the next check."
+          }
+        },
+        "p2": "We do not make automated decisions about you with this data, and we do not use it to show you ads."
+      },
+      "medicion": {
+        "titulo": "How we count visits",
+        "p1": "If you accept cookies, we measure what is read with our own system and with Google Analytics. What each one stores, for how long and how to withdraw your permission is in the {cookies}.",
+        "p2": "There is another kind of measurement that always runs, even if you decline cookies, because it stores nothing in your browser. It is done by two companies that provide us with services, Vercel and Cloudflare: they count how many visits each page gets and how long it takes to load.",
+        "p3": "To do that they receive the page you open, the site you came from, your browser, the type of device and an approximate location taken from the IP address. Neither uses cookies or follows a person from one day to the next, as {vercel} and {cloudflare} explain."
+      },
+      "terceros": {
+        "titulo": "Who else receives your data",
+        "p1": "We do not sell or lend your data. It is received by the companies that keep the site running, each one only what it needs:",
+        "columnas": {
+          "quien": "Company",
+          "paraQue": "What it does",
+          "recibe": "What it receives"
+        },
+        "filas": {
+          "render": {
+            "quien": "Render",
+            "paraQue": "Hosts our server and the database.",
+            "recibe": "Everything we keep about your account, and your IP address."
+          },
+          "vercel": {
+            "quien": "Vercel",
+            "paraQue": "Hosts the pages and counts visits without cookies.",
+            "recibe": "Your IP address, the pages you open and technical details of your browser."
+          },
+          "cloudflare": {
+            "quien": "Cloudflare",
+            "paraQue": "Stores photos and videos, tells people from bots in forms and counts visits without cookies.",
+            "recibe": "Your profile photo, if you upload one; your IP address, the pages you open and technical details of your browser."
+          },
+          "n8n": {
+            "quien": "n8n",
+            "paraQue": "Sends the code that confirms your email and passes contact messages on to us.",
+            "recibe": "Your name, your email and the code or message."
+          },
+          "google": {
+            "quien": "Google",
+            "paraQue": "Sends the newsletter and other emails from the site. Also Google Analytics, if you accept cookies, and Google sign-in, if you use it.",
+            "recibe": "Your email and, in each case, what is explained on this page and in the {cookies}."
+          },
+          "videos": {
+            "quien": "YouTube, Vimeo and TikTok",
+            "paraQue": "Show the videos we do not host ourselves.",
+            "recibe": "Your IP address and technical details of your browser, when one of those videos loads."
+          },
+          "tradingview": {
+            "quien": "TradingView",
+            "paraQue": "Shows the market ticker at the top.",
+            "recibe": "Your IP address and technical details of your browser, when you open a page with the ticker. We do not tell it what you are reading."
+          },
+          "pagos": {
+            "quien": "Stripe and Mercado Pago",
+            "paraQue": "Take payments for courses.",
+            "recibe": "Your email and the payment details you give them directly."
+          },
+          "sentry": {
+            "quien": "Sentry",
+            "paraQue": "Tells us when something fails on the server.",
+            "recibe": "Technical details of the failure. Passwords and keys are removed before they are sent."
+          }
+        },
+        "p2": "These companies may store the data in the United States and in other countries.",
+        "p3": "We would also hand it over if a court or another authority requires us to under the law."
+      },
+      "anuncios": {
+        "titulo": "The ads",
+        "p1": "We serve the ads on the site ourselves, with no third-party programs. We count how many times each one is seen and clicked, not who did it. To avoid counting the same thing twice we use a code derived from your IP address, which exists only in the server's memory and expires within a day."
+      },
+      "redes": {
+        "titulo": "Our social media",
+        "p1": "The site shows posts from {marca}'s accounts on Instagram and TikTok. To do that we read, with permission from those platforms, the data of our own accounts and nothing else. We receive no data about our followers and send them none about our readers."
+      },
+      "navegador": {
+        "titulo": "What stays in your browser",
+        "p1": "Besides cookies, your browser remembers a few things so that the site works: that you are signed in (forgotten when you close the tab), your scores in the games or a notice you have already closed. You can delete all of it from your browser's settings."
+      },
+      "derechos": {
+        "titulo": "How to see, correct or delete your data",
+        "p1": "The most common things you can do yourself:",
+        "l1": "Your name, profile and photo can be changed in your account.",
+        "l2": "The newsletter can be cancelled with the unsubscribe link in every issue.",
+        "l3": "Your cookie permission can be withdrawn with a button in the {cookies}.",
+        "l4": "If you left your account open on another device, you can close it on all of them at once from your profile.",
+        "p2": "To receive a copy of your data or have us delete your account, write to {correo} from the email address you signed up with. Deleting the account also deletes your comments, saved articles, purchases and proposals. Anything we have already published under your name stays on the site.",
+        "p3": "Article 28 of the Constitution of the Bolivarian Republic of Venezuela gives you the right to know what data is held about you and how it is used, and to ask a court to have it updated, corrected or destroyed if it is wrong or harms you.",
+        "p4": "If you are reading from the European Union or Brazil, you also have the rights granted by the General Data Protection Regulation and the Lei Geral de Proteção de Dados, and you can complain to your country's data protection authority."
+      },
+      "menores": {
+        "titulo": "Minors",
+        "p1": "To create an account you must be at least {edad}. Anyone under the age of majority needs permission from a parent or guardian. If you believe a child gave us their data without permission, write to {correo} and we will delete it."
+      },
+      "cambios": {
+        "titulo": "If this changes",
+        "p1": "If what we keep or who receives it changes, we will write it here and update the date at the top. The conditions for using the site are in the {terminos}."
+      }
+    },
+    "terminos": {
+      "meta": {
+        "titulo": "Terms of use — {marca}",
+        "descripcion": "The conditions for using SurEconomics: accounts, comments, proposals, rights over what we publish and the limits of the information."
+      },
+      "titulo": "Terms of use",
+      "entrada": "These are the rules for using {marca}: what you can expect from us and what we ask of you.",
+      "quien": {
+        "titulo": "Who we are and who these apply to",
+        "p1": "{marca} is published by {titular}, tax ID (RIF) {rif}, based at {direccion}. You can write to us at {correo}.",
+        "p2": "These conditions apply to everyone who uses the site, with or without an account. If you do not agree with them, do not use it."
+      },
+      "informacion": {
+        "titulo": "We inform, we do not advise",
+        "p1": "The news, analysis, reports, indices, exchange rates and courses are general information. They are not financial, legal or investment advice, or an offer to buy or sell anything. Before making a decision with your money, consult a professional who knows your situation.",
+        "p2": "Exchange rates and other data come from central banks, markets and other sources, and may arrive late or contain errors. If you are going to use a figure, check it at its source."
+      },
+      "ia": {
+        "titulo": "How we use artificial intelligence",
+        "p1": "Some articles and news stories are written with the help of artificial intelligence. The page itself says so, and a person from the newsroom reviews them before they are published.",
+        "p2": "Breaking news and the daily briefing are prepared automatically, and translations into English start out as automatic ones. The page says so too. If you see an error, write to {correo}."
+      },
+      "cuenta": {
+        "titulo": "Your account",
+        "p1": "To create an account you must be at least {edad} and give true information. The account is personal: look after your password and tell us if you think someone else is using it.",
+        "p2": "We may deactivate an account that breaks these conditions. You can ask us to delete yours at any time; how to do it is in the {privacidad}."
+      },
+      "comentarios": {
+        "titulo": "Comments",
+        "p1": "We review every comment before publishing it. You sign with your first name and the initial of your last name, and you are responsible for what you write. We do not publish:",
+        "l1": "insults, threats or attacks on people for who they are;",
+        "l2": "other people's private data, or unsupported accusations;",
+        "l3": "advertising, repeated messages or misleading links.",
+        "p2": "We may also remove a comment later if it breaks these rules."
+      },
+      "propuestas": {
+        "titulo": "If you propose an article",
+        "p1": "What you send us remains yours. By sending it you authorise us to edit, translate and publish it under your name on the site, in the newsletter and on our social media, with no time limit and no exclusivity: you may publish it elsewhere too.",
+        "p2": "You confirm that you wrote it and that you have permission to use any photos and data it includes. Sending it does not oblige us to publish it or to pay for it, unless we agree otherwise in writing."
+      },
+      "propiedad": {
+        "titulo": "Who owns what we publish",
+        "p1": "The texts, reports, charts and brand belong to {titular} or to whoever gave us permission to use them.",
+        "p2": "You may link to any page and quote excerpts, saying they are from {marca} and linking to the original. To reproduce a whole piece, a report or a chart, ask us for permission at {correo}."
+      },
+      "pagos": {
+        "titulo": "What is paid for",
+        "p1": "Reading the site is free. If we offer a paid course or report, you will see the price and the conditions, including refunds, before you pay. Payment is taken by a specialised company, under its own conditions."
+      },
+      "terceros": {
+        "titulo": "Ads and links to other sites",
+        "p1": "Ads are labelled as advertising, and the advertiser is responsible for what they offer. We also link to pages and show videos by others: each site has its own rules, and we are not responsible for what they publish."
+      },
+      "uso": {
+        "titulo": "What we ask of you",
+        "p1": "Do not try to get in where you have no permission, do not overload the site and do not copy its content in bulk with programs. Search engines and assistants that respect our robots.txt file are welcome."
+      },
+      "responsabilidad": {
+        "titulo": "How far our responsibility goes",
+        "p1": "We work to keep what we publish correct and the site available, but we cannot guarantee that there will be no errors or interruptions. If a figure is wrong, tell us and we will review it.",
+        "p2": "As far as the law allows, we are not liable for losses arising from decisions made on the basis of what is published here."
+      },
+      "ley": {
+        "titulo": "Which law applies",
+        "p1": "These conditions are governed by {ley}. If the law of your country gives you greater protection as a consumer, you keep it."
+      },
+      "cambios": {
+        "titulo": "If this changes",
+        "p1": "If we change these conditions, we will write it here with the new date at the top. They apply from that day on, not to anything before it."
+      }
+    }
+  }
+}

@@ -309,7 +309,7 @@
             "destination": "/api/portada?lang=en"
         },
         {
-            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
             "has": [
                 {
                     "type": "query",
@@ -319,11 +319,11 @@
             "destination": "/app.html"
         },
         {
-            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
             "destination": "/api/pagina?ruta=:ruta&lang=en"
         },
         {
-            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
             "has": [
                 {
                     "type": "query",
@@ -333,7 +333,7 @@
             "destination": "/app.html"
         },
         {
-            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|quienes-somos|resumen|suscribirse)",
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
             "destination": "/api/pagina?ruta=:ruta&lang=es"
         },
         {
@@ -341,7 +341,7 @@
             "destination": "/app.html"
         },
         {
-            "source": "/((?:en/)?(?:entorno|el-analista|suscribirse|boletin/baja|quienes-somos|articulos|informes|audiovisual|explorar|educacion|educacion/pago/volver|anunciate|consultoria|contacto|cookies|juegos|pausa|clave|lvbp|monedas|termometro|ultima-hora|resumen|backoffice|cuenta|cuenta/(?:entrar|registro|verificar-email|solicitar-codigo|recuperar|perfil|lo-mio|marcadores|temas|envios|envios/nuevo))/?)",
+            "source": "/((?:en/)?(?:entorno|el-analista|suscribirse|boletin/baja|quienes-somos|articulos|informes|audiovisual|explorar|educacion|educacion/pago/volver|anunciate|consultoria|contacto|cookies|privacidad|terminos|juegos|pausa|clave|lvbp|monedas|termometro|ultima-hora|resumen|backoffice|cuenta|cuenta/(?:entrar|registro|verificar-email|solicitar-codigo|recuperar|perfil|lo-mio|marcadores|temas|envios|envios/nuevo))/?)",
             "destination": "/app.html"
         },
         {

@@ -1361,6 +1361,7 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
+.se-entrada__nota a,
 .se-entrada__pie a {
   color: var(--se-accent-hover);
   font-weight: 600;

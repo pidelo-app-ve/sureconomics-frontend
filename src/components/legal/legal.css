@@ -1,0 +1,96 @@
+/* Lo que `/privacidad` y `/terminos` añaden a la plantilla de `/cookies`
+   (`styles/institucional.css`): el índice, lo que falta por completar y la tabla en fichas. */
+
+.se-legal__indice {
+  margin-bottom: 2.75rem;
+  font-family: var(--se-font-ui);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.se-legal__indice ol {
+  margin: 0;
+  padding-left: 1.8rem;
+  columns: 2;
+  column-gap: 2rem;
+}
+.se-legal__indice li {
+  break-inside: avoid;
+  padding: 0.28rem 0;
+}
+.se-legal__indice li::marker {
+  color: var(--color-slate);
+  font-variant-numeric: tabular-nums;
+}
+.se-legal__indice a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-hairline);
+  text-underline-offset: 3px;
+}
+.se-legal__indice a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* La cabecera va fija: sin esto, el título al que lleva el índice queda debajo. */
+.se-legal__h2[id] {
+  scroll-margin-top: 9rem;
+}
+
+.se-legal__falta {
+  padding: 0.05em 0.3em;
+  background: #ffe48a;
+  color: #111827;
+}
+
+.se-legal__tabla--fichas tbody th {
+  min-width: 11rem;
+  font-weight: 600;
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .se-legal__indice ol {
+    columns: 1;
+  }
+  .se-legal__indice li {
+    padding: 0.5rem 0;
+  }
+  .se-legal__tabla--fichas {
+    min-width: 0;
+  }
+  .se-legal__tabla--fichas thead {
+    display: none;
+  }
+  .se-legal__tabla--fichas tr,
+  .se-legal__tabla--fichas tbody th,
+  .se-legal__tabla--fichas td {
+    display: block;
+    min-width: 0;
+  }
+  .se-legal__tabla--fichas tr {
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-hairline);
+  }
+  .se-legal__tabla--fichas tbody tr:first-child {
+    border-top: 0;
+  }
+  .se-legal__tabla--fichas tbody tr:nth-child(odd) :is(th, td) {
+    background: transparent;
+  }
+  .se-legal__tabla--fichas tbody th,
+  .se-legal__tabla--fichas td {
+    padding: 0.2rem 0;
+    border: 0;
+  }
+  .se-legal__tabla--fichas tbody th {
+    font-size: 1rem;
+  }
+  .se-legal__tabla--fichas td {
+    font-size: 0.92rem;
+  }
+  .se-legal__tabla--fichas td::before {
+    content: attr(data-columna) ". ";
+    color: var(--color-slate-2);
+    font-weight: 600;
+  }
+}

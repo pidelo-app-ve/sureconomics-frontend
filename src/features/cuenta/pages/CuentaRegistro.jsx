@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { Enlace, Redirigir, useNavegar } from "../../../components/Enlace";
 import { useUserAuth } from "../UserAuthContext";
+import { AceptaLoLegal } from "../components/AceptaLoLegal";
 import { CampoDeTexto } from "../components/CampoDeTexto";
 import { FuerzaDeClave } from "../components/FuerzaDeClave";
 import { BotonDeGoogle } from "../components/BotonDeGoogle";
@@ -252,9 +253,8 @@ export const CuentaRegistro = () => {
 
           {/* Lo que falta se dice aquí y no después: quien va a firmar un artículo
               tiene que saber que hará falta más de lo que se pide ahora. */}
-          <p className="se-entrada__nota">
-            {t("cuenta.registro.nota")}
-          </p>
+          <p className="se-entrada__nota">{t("cuenta.registro.nota")}</p>
+          <AceptaLoLegal />
         </form>
 
         {/* Quien se registra con Google no pasa por la pantalla del código: Google ya

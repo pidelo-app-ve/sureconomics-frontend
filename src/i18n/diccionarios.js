@@ -27,6 +27,7 @@ registrarZonas({
   cuenta: zona(() => import("./es/cuenta.json"), () => import("./en/cuenta.json")),
   educacion: zona(() => import("./es/educacion.json"), () => import("./en/educacion.json")),
   juegos: zona(() => import("./es/juegos.json"), () => import("./en/juegos.json")),
+  legal: zona(() => import("./es/legal.json"), () => import("./en/legal.json")),
   listados: zona(() => import("./es/listados.json"), () => import("./en/listados.json")),
   lvbp: zona(() => import("./es/lvbp.json"), () => import("./en/lvbp.json")),
   monedas: zona(() => import("./es/monedas.json"), () => import("./en/monedas.json")),

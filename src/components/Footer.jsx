@@ -9,6 +9,7 @@ import { useState } from "react";
 import { marcarSuscrito, subscribeToNewsletter } from "../features/boletin";
 import { NO_PARECE_PERSONA, useVerificacionHumana } from "../hooks/useVerificacionHumana";
 import { AnadirEnGoogle } from "./comun/AnadirEnGoogle";
+import { EnlacesLegales } from "./legal/EnlacesLegales";
 
 /**
  * «Ir al boletín», en la portada: al bloque `#boletin` (`NewsletterBlock`), como el
@@ -268,12 +269,7 @@ export const Footer = () => {
           <p className="se-footer__copy">
             © {new Date().getFullYear()} {BRAND.name}. {t("pie.derechos")}
             {" · "}
-            {/* El aviso de cookies tiene que estar alcanzable desde cualquier pagina:
-                es donde vive el boton de retirar el consentimiento, y la ley pide que
-                retirarlo sea tan facil como haberlo dado. */}
-            <Enlace to="/cookies" className="se-footer__legal">
-              {t("pie.politicaCookies")}
-            </Enlace>
+            <EnlacesLegales />
           </p>
           {/* Donde está el grupo: las mismas ciudades que dice la descripción. */}
           <p className="se-footer__ciudades" translate="no">{t("pie.ciudades")}</p>

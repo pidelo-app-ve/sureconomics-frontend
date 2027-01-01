@@ -1,11 +1,40 @@
 # Privacidad y términos: pendiente
 
-Estado al 2 de octubre de 2026. Las páginas `/privacidad` y `/terminos` **no existen
-todavía**. Hacen falta para que TikTok apruebe la integración (Login Kit + Display API)
-en producción, y para que el registro de lectores tenga algo que aceptar. Se decidió
-dejarlo para después; este documento guarda lo que ya se investigó para no repetirlo.
+Estado al 1 de enero de 2027. Las páginas `/privacidad` y `/terminos` **están escritas, en los
+dos idiomas, como borrador**: avisan de que no están en vigor, llevan `noindex` y nadie las
+enlaza en producción (en local sí, desde el pie y el registro). Hacen falta para encender
+«Entrar con Google», para las condiciones de Google Analytics y para TikTok.
 
-Hermano de `POLITICA-COOKIES-PENDIENTE.md`, que cubre lo que falta en `/cookies`.
+- El texto: `src/i18n/es/legal.json` y `src/i18n/en/legal.json`. El orden: `src/components/legal/secciones.js`.
+- **Para publicarlas:** rellenar `TITULAR` y poner `APROBADO = true` en `src/config/legal.js`.
+  Con eso salen solas en el pie, en el registro, en `/cookies` y en Google.
+- El inventario de abajo es del 2-oct-2026. El texto se contrastó otra vez con el código el
+  1-ene-2027; si cambia qué se guarda o quién lo recibe, cambia `legal.json`.
+
+## Lo que falta
+
+**De la empresa:** nombre legal, RIF y dirección; si el correo de privacidad es
+`info@sureconomics.com` (el que sale ahora) o `servicios@rendigroup.com`.
+
+**Para el abogado:**
+
+1. **Ley y tribunales.** El borrador dice leyes de Venezuela y tribunales de Caracas.
+2. **Edad mínima.** Dice 13 años, que es lo que admite el perfil, y permiso del representante
+   para los menores de edad. Nada en el sitio lo comprueba.
+3. **Medición sin permiso.** Vercel y Cloudflare cuentan visitas sin cookies en todas las
+   páginas, también a quien rechaza. Está dicho en `/privacidad` y en `/cookies`. ¿Basta?
+4. **Aceptación.** El registro lleva una línea («Al crear la cuenta acepta…»), no una casilla,
+   y no se guarda la fecha. ¿Hace falta la casilla y guardar cuándo se aceptó?
+5. **Permiso sobre los artículos propuestos.** Dice: editar, traducir y publicar con su firma,
+   sin plazo y sin exclusividad.
+6. **Plazo de respuesta.** No se promete ninguno para atender una petición de datos.
+7. **Ley de datos venezolana.** `/cookies` citaba una «Ley de Protección de Datos Personales» y
+   una «Superintendencia» que no se pudo confirmar que existan: se quitaron el 1-ene-2027 y
+   queda el artículo 28 de la Constitución. Si ya hay ley, se añade.
+
+---
+
+*Lo que sigue es el plan y el inventario del 2 de octubre de 2026.*
 
 ## Lo que hay que montar
 

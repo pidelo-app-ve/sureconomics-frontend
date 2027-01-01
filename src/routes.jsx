@@ -109,6 +109,8 @@ export const rutasPublicas = (lang) => [
             { path: "consultoria", lazy: pagina(() => import("./pages/Consultoria"), "Consultoria", { zonas: ["paginas"], lang }) },
             { path: "contacto", lazy: pagina(() => import("./pages/Contacto"), "Contacto", { zonas: ["paginas"], lang }) },
             { path: "cookies", lazy: pagina(() => import("./features/analitica/Cookies"), "Cookies", { zonas: ["paginas"], lang }) },
+            { path: "privacidad", lazy: pagina(() => import("./pages/Privacidad"), "Privacidad", { zonas: ["legal"], lang }) },
+            { path: "terminos", lazy: pagina(() => import("./pages/Terminos"), "Terminos", { zonas: ["legal"], lang }) },
             // Todos los juegos del sitio, una tarjeta por juego. A ella lleva el botón
             // «Juegos» de la cabecera.
             { path: "juegos", lazy: pagina(() => import("./features/juegos/Juegos"), "Juegos", { zonas: ["juegos"], lang }) },

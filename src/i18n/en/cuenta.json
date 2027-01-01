@@ -60,6 +60,9 @@
       "creando": "Creating your account…",
       "crear": "Create my account",
       "nota": "Afterward you can complete your profile and upload a photo: it's the one shown next to your name on anything we publish of yours.",
+      "legal": "By creating an account you accept the {terminos} and the {privacidad}.",
+      "legalTerminos": "terms of use",
+      "legalPrivacidad": "privacy policy",
       "yaTieneCuenta": "Already have an account? {enlace}",
       "entrar": "Sign in"
     },

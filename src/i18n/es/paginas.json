@@ -157,7 +157,7 @@
     },
     "contacto": {
       "meta": {
-        "titulo": "Contacto — {marca}",
+        "titulo": "Contacto con la redacción — {marca}",
         "descripcion": "Escriba a la redacción de SurEconomics: consultas, alianzas, publicidad y proyectos de investigación o asesoría."
       },
       "titulo": "Contacto",
@@ -180,8 +180,8 @@
     },
     "consultoria": {
       "meta": {
-        "titulo": "Consultoría — {marca}",
-        "descripcion": "Investigación y acompañamiento institucional orientado a decisiones en economía, finanzas y escenarios políticos."
+        "titulo": "Consultoría e inteligencia económica — {marca}",
+        "descripcion": "Investigación económica, análisis sectorial y acompañamiento institucional para decidir en economía, finanzas y escenarios políticos."
       },
       "kicker": "Consultoría",
       "titulo": "Decisiones con criterio, estructura y señal",
@@ -231,8 +231,8 @@
     },
     "anunciate": {
       "meta": {
-        "titulo": "Anúnciate aquí — {marca}",
-        "descripcion": "Formatos publicitarios de SurEconomics: claros, medibles y sin interrumpir la lectura. Ocho maneras de llegar a quienes toman decisiones económicas en América Latina."
+        "titulo": "Publicidad y patrocinios — {marca}",
+        "descripcion": "Formatos publicitarios claros, medibles y sin interrumpir la lectura, para llegar a quienes toman decisiones económicas en América Latina."
       },
       "titulo": "Llegue a quienes toman decisiones económicas en la región",
       "lead": "Formatos claros, medibles y sin interrupciones forzadas: pensados para acompañar el contenido, no para competir con él. Los anuncios no llevan código de terceros ni rastrean al lector.",
@@ -319,7 +319,7 @@
     "quienesSomos": {
       "meta": {
         "titulo": "Quiénes somos — {marca}",
-        "descripcion": "Plataforma editorial de economía, mercados e inversión en América Latina. Grupo intergeneracional de profesionales con presencia en Miami, Caracas, Bogotá, Asunción y Buenos Aires."
+        "descripcion": "Quiénes hacen SurEconomics: dirección, redacción y colaboradores, con presencia en Miami, Caracas, Bogotá, Asunción y Buenos Aires."
       },
       "kicker": "Quiénes somos",
       "intro1": "Plataforma editorial de economía, mercados e inversión en América Latina",

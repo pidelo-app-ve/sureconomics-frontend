@@ -10,8 +10,18 @@
     },
     "formato": {
       "meta": {
-        "titulo": "{formato} — {marca}",
-        "descripcion": "{formato} from {marca}."
+        "noticia": {
+          "titulo": "Latin America & Venezuela Economic News — {marca}",
+          "descripcion": "Verified reporting on Venezuelan and Latin American economics, oil, sanctions, banking and financial markets."
+        },
+        "articulo": {
+          "titulo": "Economic Analysis & Articles — {marca}",
+          "descripcion": "In-depth analysis and explainers on macroeconomics, inflation, exchange rates, banking and energy in Venezuela and Latin America."
+        },
+        "editorial": {
+          "titulo": "Editorial — {marca}",
+          "descripcion": "Institutional perspective and editorial commentary from SurEconomics on Venezuela and Latin America."
+        }
       },
       "cargando": "Loading {titulo}…",
       "todasLasPiezas": "Everything in {titulo}",
@@ -19,11 +29,15 @@
     },
     "informes": {
       "meta": {
-        "titulo": "Reports — {marca}",
-        "descripcion": "Reports and research from {marca}."
+        "titulo": "Economic Reports & Research — {marca}",
+        "descripcion": "Proprietary sector reports, data and economic research on Venezuela and Latin American markets by SurEconomics and Rendigroup."
       }
     },
     "explorar": {
+      "portada": {
+        "titulo": "Archive of economic news and analysis — {marca}",
+        "descripcion": "Search every news story, analysis, editorial and report published by SurEconomics, by topic, country and format."
+      },
       "meta": {
         "titulo": "{titulo} — {marca}",
         "descripcion": "{marca} coverage of {titulo}."
@@ -51,8 +65,8 @@
     },
     "alPunto": {
       "meta": {
-        "titulo": "Al punto — {marca}",
-        "descripcion": "Videos from the {marca} YouTube channel: interviews, analysis and the word on the street."
+        "titulo": "Al punto: interviews and videos on the economy — {marca}",
+        "descripcion": "Videos from the SurEconomics channel: interviews, analysis and the word on the street about the economies of Latin America."
       },
       "kicker": "Videos from our channel: interviews, analysis and the word on the street",
       "queVer": "What to watch",

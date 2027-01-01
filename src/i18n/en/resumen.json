@@ -1,5 +1,9 @@
 {
   "resumen": {
+    "portada": {
+      "titulo": "Daily economic briefing — {marca}",
+      "descripcion": "The day's key economic stories in Venezuela and Latin America, with sources and figures. Prepared with AI, three editions a day."
+    },
     "meta": "{titulo} — {marca}",
     "descripcion": "The SurEconomics daily briefing, put together automatically with AI three times a day: the most important stories since the previous edition, the figures and, in the morning, Venezuelan baseball.",
     "titulo": "Today's essentials",

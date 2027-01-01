@@ -3,7 +3,7 @@
     "nombre": "Liga Venezolana de Béisbol Profesional",
     "meta": {
       "titulo": "LVBP: juegos de hoy, resultados y tabla de posiciones — {marca}",
-      "descripcion": "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la Liga Venezolana de Béisbol Profesional, temporada {temporada}."
+      "descripcion": "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la Liga Venezolana de Béisbol Profesional."
     },
     "entrada": "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la liga, actualizados mientras se juega.",
     "juegos": { "titulo": "Juegos", "sinJuegos": "No hay juegos programados este día." },

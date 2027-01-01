@@ -151,7 +151,8 @@ export const FormatListing = ({ formatoApi }) => {
   });
 
   return (
-    <section className="se-section se-articles__hero" aria-label={titulo}>
+    // Mientras carga, una pantalla de alto: sin ella el pie nace arriba y baja de golpe.
+    <section className={`se-section se-articles__hero${status === "loading" ? " se-cargando-pantalla" : ""}`} aria-label={titulo}>
       <div className="se-container">
         <div className="se-articles__head">
           <h1 className="se-articles__title">{titulo}</h1>
@@ -190,6 +191,8 @@ export const FormatListing = ({ formatoApi }) => {
                 scopeLabel={t("listados.listado.alcance", { ambito: titulo })}
               />
             ) : null}
+            {/* Su sitio, mientras llegan temas y países: la barra no empuja la lista al entrar. */}
+            {taxonomy.status === "loading" && pieces.length ? <div className="se-explorer-hueco" aria-hidden="true" /> : null}
 
             {/* Formato C: la franja de patrocinio, en la cabecera del listado ya
                 filtrado y **encima** de las piezas, que es donde la maqueta la
@@ -284,14 +287,14 @@ export const Articulos = () => {
   // llegando a esta dirección, así que se reenvían a la vista que corresponde.
   const reenvia = formato === "podcast" || formato === "entrevistas";
 
-  // Los dos formatos que se van a «Al punto» no ponen título: lo pone su página.
-  const nombre = nombreDeFormato(formatoApi);
+  // Los dos formatos que se van a «Al punto» no ponen título: lo pone su página. El de los
+  // demás es el mismo que escribe el servidor (`META_POR_RUTA`, en `api/pagina.js`).
   useMetaPagina(
     reenvia
       ? {}
       : {
-          title: t("listados.formato.meta.titulo", { formato: nombre, marca: BRAND.name }),
-          description: t("listados.formato.meta.descripcion", { formato: nombre, marca: BRAND.name }),
+          title: t(`listados.formato.meta.${formatoApi}.titulo`, { marca: BRAND.name }),
+          description: t(`listados.formato.meta.${formatoApi}.descripcion`),
         }
   );
 

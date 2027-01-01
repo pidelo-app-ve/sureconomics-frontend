@@ -18,7 +18,7 @@ export const Informes = () => {
   const { t } = useIdioma();
   useMetaPagina({
     title: t("listados.informes.meta.titulo", { marca: BRAND.name }),
-    description: t("listados.informes.meta.descripcion", { marca: BRAND.name }),
+    description: t("listados.informes.meta.descripcion"),
   });
 
   return (

@@ -95,11 +95,11 @@ export const Audiovisual = () => {
   const entrevistas = usePieces({ format: "entrevista" });
   const podcasts = usePieces({ format: "podcast" });
 
-  // La página no está lista hasta que las dos respondan, porque el orden por fecha
-  // mezcla las dos listas y un hueco de una se notaría como piezas que aparecen tarde.
+  // La página no está lista hasta que respondan las dos y el canal: el orden por fecha
+  // mezcla las listas, y los videos, al llegar tarde, empujaban «En la calle» hacia abajo.
   let status = "loading";
   if (entrevistas.status === "error" || podcasts.status === "error") status = "error";
-  else if (entrevistas.status === "success" && podcasts.status === "success") status = "success";
+  else if (entrevistas.status === "success" && podcasts.status === "success" && datosCanal) status = "success";
   const error = entrevistas.error ?? podcasts.error;
   const truncated = entrevistas.truncated || podcasts.truncated;
 
@@ -159,7 +159,7 @@ export const Audiovisual = () => {
 
   useMetaPagina({
     title: t("listados.alPunto.meta.titulo", { marca: BRAND.name }),
-    description: t("listados.alPunto.meta.descripcion", { marca: BRAND.name }),
+    description: t("listados.alPunto.meta.descripcion"),
   });
 
   // Cambiar de vista cambia el conjunto, así que la página vuelve a la primera. Se
@@ -215,7 +215,7 @@ export const Audiovisual = () => {
   const hayPiezas = todas.length > 0;
 
   return (
-    <main className="se-blog se-articles se-alpunto" role="main">
+    <main className={`se-blog se-articles se-alpunto${status === "loading" ? " se-cargando-pantalla" : ""}`} role="main">
       <section className="se-section se-articles__hero" aria-labelledby="alpunto-titulo">
         <div className="se-container">
           <div className="se-articles__head">
@@ -359,8 +359,8 @@ export const Audiovisual = () => {
         </div>
       </section>
 
-      {/* Los shorts del canal, como en la portada. Sin canal no pinta nada. */}
-      {hayCanal ? <EnLaCalle /> : null}
+      {/* Los shorts del canal, como en la portada; después de los videos, que la empujaban. */}
+      {hayCanal && status !== "loading" ? <EnLaCalle /> : null}
     </main>
   );
 };

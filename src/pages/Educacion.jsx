@@ -57,7 +57,7 @@ export const Educacion = () => {
 
   useMetaPagina({
     title: t("educacion.catalogo.meta.titulo", { marca: BRAND.name }),
-    description: t("educacion.catalogo.claim"),
+    description: t("educacion.catalogo.meta.descripcion"),
   });
 
   useEffect(() => {

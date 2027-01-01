@@ -105,51 +105,51 @@ export const META_POR_RUTA = {
     },
     "articulos?formato=noticias": {
       titulo: "Noticias de economía y mercados — SurEconomics",
-      descripcion: "Actualidad verificada sobre economía venezolana y latinoamericana: banca, energía, comercio, divisas y mercados financieros.",
+      descripcion: "Actualidad verificada sobre la economía venezolana y latinoamericana: banca, energía, comercio, divisas y mercados financieros.",
     },
     "articulos?formato=editorial": {
       titulo: "Editorial — SurEconomics",
-      descripcion: "La postura institucional y el análisis editorial de SurEconomics sobre la coyuntura económica de Venezuela y América Latina.",
+      descripcion: "La postura institucional y el análisis editorial de SurEconomics sobre la coyuntura económica de Venezuela y de América Latina.",
     },
     educacion: {
-      titulo: "Educación financiera y cursos — SurEconomics",
-      descripcion: "Guías prácticas, formación y cursos de finanzas personales, inversión y economía aplicada para lectores y empresas.",
+      titulo: "Educación financiera — SurEconomics",
+      descripcion: "Módulos cortos de economía y finanzas, escritos por la redacción de SurEconomics. Cada uno empieza con una clase abierta.",
     },
     "quienes-somos": {
       titulo: "Quiénes somos — SurEconomics",
-      descripcion: "Equipo directivo, redacción, política editorial y alianza de investigación de SurEconomics y Rendigroup.",
+      descripcion: "Quiénes hacen SurEconomics: dirección, redacción y colaboradores, con presencia en Miami, Caracas, Bogotá, Asunción y Buenos Aires.",
     },
     monedas: {
       titulo: "Tipo de cambio y monedas de América Latina — SurEconomics",
       descripcion: "Cotización oficial e historial del dólar frente al bolívar (BCV), peso colombiano, real brasileño, peso argentino y monedas de la región.",
     },
     audiovisual: {
-      titulo: "Entrevistas y podcast económicos — SurEconomics",
-      descripcion: "Conversaciones, entrevistas en video y episodios de podcast con economistas, empresarios y analistas de América Latina.",
+      titulo: "Al punto: entrevistas y videos de economía — SurEconomics",
+      descripcion: "Los videos del canal de SurEconomics: entrevistas, análisis y lo que dice la calle sobre la economía de Venezuela y América Latina.",
     },
     resumen: {
       titulo: "Resumen económico diario — SurEconomics",
-      descripcion: "Las claves económicas del día en Venezuela y América Latina, resumidas con cifras verificadas en tres ediciones diarias.",
+      descripcion: "Las claves económicas del día en Venezuela y América Latina, con sus fuentes y sus cifras. Preparado con IA en tres ediciones diarias.",
     },
     explorar: {
-      titulo: "Explorar archivo económico — SurEconomics",
-      descripcion: "Buscador y archivo temático y geográfico de noticias, análisis e informes publicados por SurEconomics.",
+      titulo: "Archivo de noticias y análisis económico — SurEconomics",
+      descripcion: "Busque por tema, por país y por formato entre todas las noticias, los análisis, los editoriales y los informes de SurEconomics.",
     },
     suscribirse: {
-      titulo: "Suscribirse al boletín económico — SurEconomics",
-      descripcion: "Reciba cada semana el análisis económico y los indicadores clave de Venezuela y la región en su correo.",
+      titulo: "Suscripción — SurEconomics",
+      descripcion: "Suscripción a SurEconomics: investigaciones, reportes y boletines con lectura ejecutiva para América Latina.",
     },
     consultoria: {
       titulo: "Consultoría e inteligencia económica — SurEconomics",
-      descripcion: "Servicios de investigación económica, análisis sectorial y asesoría estratégica junto a Rendigroup.",
+      descripcion: "Investigación económica, análisis sectorial y acompañamiento institucional para decidir en economía, finanzas y escenarios políticos.",
     },
     anunciate: {
       titulo: "Publicidad y patrocinios — SurEconomics",
-      descripcion: "Formatos publicitarios y alianzas de marca para conectar con tomadores de decisión y audiencia financiera.",
+      descripcion: "Formatos publicitarios claros, medibles y sin interrumpir la lectura, para llegar a quienes toman decisiones económicas en América Latina.",
     },
     contacto: {
       titulo: "Contacto con la redacción — SurEconomics",
-      descripcion: "Canales de contacto editorial, prensa, alianzas institucionales y soporte de SurEconomics.",
+      descripcion: "Escriba a la redacción de SurEconomics: consultas, alianzas, publicidad y proyectos de investigación o asesoría.",
     },
     "clave": {
       titulo: "La Clave: adivina la palabra del día — SurEconomics",
@@ -202,28 +202,28 @@ export const META_POR_RUTA = {
       descripcion: "Institutional perspective and editorial commentary from SurEconomics on Venezuela and Latin America.",
     },
     educacion: {
-      titulo: "Financial Education & Courses — SurEconomics",
-      descripcion: "Practical guides and financial literacy courses on personal finance, investing and economics.",
+      titulo: "Financial education — SurEconomics",
+      descripcion: "Short modules on economics and finance, written by the SurEconomics newsroom. Each one opens with a free lesson.",
     },
     "quienes-somos": {
-      titulo: "About Us — SurEconomics",
-      descripcion: "Editorial team, standards and research partnership behind SurEconomics and Rendigroup.",
+      titulo: "About us — SurEconomics",
+      descripcion: "Who makes SurEconomics: leadership, newsroom and contributors, based in Miami, Caracas, Bogotá, Asunción and Buenos Aires.",
     },
     monedas: {
       titulo: "Latin American Currencies & Exchange Rates — SurEconomics",
       descripcion: "Official central bank exchange rates and history for the Venezuelan bolívar (BCV) and major Latin American currencies.",
     },
     audiovisual: {
-      titulo: "Interviews & Economics Podcast — SurEconomics",
-      descripcion: "Video interviews and podcast episodes with leading economists and business voices across Latin America.",
+      titulo: "Al punto: interviews and videos on the economy — SurEconomics",
+      descripcion: "Videos from the SurEconomics channel: interviews, analysis and the word on the street about the economies of Latin America.",
     },
     resumen: {
-      titulo: "Daily Economic Briefing — SurEconomics",
-      descripcion: "Key economic developments and verified figures across Venezuela and Latin America, three times a day.",
+      titulo: "Daily economic briefing — SurEconomics",
+      descripcion: "The day's key economic stories in Venezuela and Latin America, with sources and figures. Prepared with AI, three editions a day.",
     },
     explorar: {
-      titulo: "Explore Archive — SurEconomics",
-      descripcion: "Search SurEconomics coverage by economic pillar, format and country.",
+      titulo: "Archive of economic news and analysis — SurEconomics",
+      descripcion: "Search every news story, analysis, editorial and report published by SurEconomics, by topic, country and format.",
     },
     "entorno": {
       titulo: "Entorno en Viñetas — SurEconomics",

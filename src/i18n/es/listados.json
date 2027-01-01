@@ -10,8 +10,18 @@
     },
     "formato": {
       "meta": {
-        "titulo": "{formato} — {marca}",
-        "descripcion": "{formato} de {marca}."
+        "noticia": {
+          "titulo": "Noticias de economía y mercados — {marca}",
+          "descripcion": "Actualidad verificada sobre la economía venezolana y latinoamericana: banca, energía, comercio, divisas y mercados financieros."
+        },
+        "articulo": {
+          "titulo": "Artículos y análisis económico — {marca}",
+          "descripcion": "Análisis profundo, guías y perspectivas sobre macroeconomía, tipo de cambio, inflación, empresas e inversión en Venezuela y la región."
+        },
+        "editorial": {
+          "titulo": "Editorial — {marca}",
+          "descripcion": "La postura institucional y el análisis editorial de SurEconomics sobre la coyuntura económica de Venezuela y de América Latina."
+        }
       },
       "cargando": "Cargando {titulo}…",
       "todasLasPiezas": "Todas las piezas de {titulo}",
@@ -19,11 +29,15 @@
     },
     "informes": {
       "meta": {
-        "titulo": "Informes — {marca}",
-        "descripcion": "Informes y reportes de {marca}."
+        "titulo": "Informes y reportes económicos — {marca}",
+        "descripcion": "Informes sectoriales, investigaciones y análisis propios sobre economía, banca, energía y mercados en Venezuela y América Latina."
       }
     },
     "explorar": {
+      "portada": {
+        "titulo": "Archivo de noticias y análisis económico — {marca}",
+        "descripcion": "Busque por tema, por país y por formato entre todas las noticias, los análisis, los editoriales y los informes de SurEconomics."
+      },
       "meta": {
         "titulo": "{titulo} — {marca}",
         "descripcion": "Contenido de {marca} sobre {titulo}."
@@ -51,8 +65,8 @@
     },
     "alPunto": {
       "meta": {
-        "titulo": "Al punto — {marca}",
-        "descripcion": "Los videos del canal de YouTube de {marca}: entrevistas, análisis y lo que dice la calle."
+        "titulo": "Al punto: entrevistas y videos de economía — {marca}",
+        "descripcion": "Los videos del canal de SurEconomics: entrevistas, análisis y lo que dice la calle sobre la economía de Venezuela y América Latina."
       },
       "kicker": "Los videos de nuestro canal: entrevistas, análisis y lo que dice la calle",
       "queVer": "Qué ver",

@@ -88,15 +88,26 @@ Punto.propTypes = {
 
 /**
  * La foto del día: las tallas WebP del servidor y no siempre la original (`fotoDelResumen`),
- * con la original de plan B si la talla no carga (`useFotoConRespaldo`).
+ * con la original de plan B si la talla no carga (`useFotoConRespaldo`). Con sus medidas
+ * guarda su sitio antes de bajar (`resumen.css`); sin ellas, el texto saltaba al llegar.
  */
 const FotoDelDia = ({ imagen }) => {
   const foto = useFotoConRespaldo(fotoDelResumen(imagen));
-  return <img {...foto} alt={imagen.alt || ""} />;
+  const medidas = imagen.ancho > 0 && imagen.alto > 0;
+  return (
+    <img
+      {...foto}
+      alt={imagen.alt || ""}
+      className={medidas ? "se-res__foto--medida" : undefined}
+      style={medidas ? { "--foto-ancho": `${imagen.ancho}px`, "--foto-proporcion": imagen.ancho / imagen.alto } : undefined}
+    />
+  );
 };
 
 FotoDelDia.propTypes = {
-  imagen: PropTypes.shape({ url: PropTypes.string, alt: PropTypes.string, ancho: PropTypes.number }).isRequired,
+  imagen: PropTypes.shape({
+    url: PropTypes.string, alt: PropTypes.string, ancho: PropTypes.number, alto: PropTypes.number,
+  }).isRequired,
 };
 
 /**
@@ -220,8 +231,10 @@ export const Resumen = () => {
   const retiradoEn = retirado ? momentoDeRetirada(error?.details?.retirado_en, lang) : "";
 
   useMetaPagina({
-    title: t("resumen.meta", { titulo, marca: BRAND.name }),
-    description: t("resumen.descripcion"),
+    // `/resumen` es siempre la última edición: un título fijo, el que escribe el servidor.
+    // La dirección de un día o de una edición lleva el suyo.
+    title: fecha ? t("resumen.meta", { titulo, marca: BRAND.name }) : t("resumen.portada.titulo", { marca: BRAND.name }),
+    description: fecha ? t("resumen.descripcion") : t("resumen.portada.descripcion"),
     // Retirada (410) o una edición que no salió (404 desde `api/pieza.js`): sin índice y
     // sin canónica. El día sin resumen (`/resumen`, `/resumen/<fecha>`) sigue como estaba.
     noEncontrada: retirado || (status === "vacio" && Boolean(edicion)),

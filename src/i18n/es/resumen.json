@@ -1,5 +1,9 @@
 {
   "resumen": {
+    "portada": {
+      "titulo": "Resumen económico diario — {marca}",
+      "descripcion": "Las claves económicas del día en Venezuela y América Latina, con sus fuentes y sus cifras. Preparado con IA en tres ediciones diarias."
+    },
     "meta": "{titulo} — {marca}",
     "descripcion": "El resumen diario de SurEconomics, preparado automáticamente con IA tres veces al día: lo más trascendente desde la edición anterior, las cifras y, por la mañana, la LVBP.",
     "titulo": "Lo importante de hoy",

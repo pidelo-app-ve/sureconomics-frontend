@@ -2,8 +2,8 @@
   "monedas": {
     "titulo": "Currencies of the region",
     "meta": {
-      "titulo": "Latin American currencies today: dollar, bolívar, peso, real and more — {marca}",
-      "descripcion": "What a dollar is worth today in bolívars, Mexican pesos, reais, soles, Colombian, Chilean, Argentine and Dominican pesos, guaraníes and euros, according to each central bank."
+      "titulo": "Latin American Currencies & Exchange Rates — {marca}",
+      "descripcion": "Official central bank exchange rates and history for the Venezuelan bolívar (BCV) and major Latin American currencies."
     },
     "entrada": "What one US dollar is worth in each currency, according to its central bank.",
     "columnas": {

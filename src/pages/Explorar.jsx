@@ -96,12 +96,18 @@ export const Explorar = () => {
     return partes.length ? partes.join(" · ") : t("listados.explorar.todoElContenido");
   }, [temas, geos, t]);
 
+  // Sin filtros, el archivo entero, con el título que escribe el servidor.
+  const conSeleccion = temas.size > 0 || geos.size > 0;
   useMetaPagina({
-    title: t("listados.explorar.meta.titulo", { titulo, marca: BRAND.name }),
-    description: t("listados.explorar.meta.descripcion", { marca: BRAND.name, titulo: titulo.toLowerCase() }),
+    title: conSeleccion
+      ? t("listados.explorar.meta.titulo", { titulo, marca: BRAND.name })
+      : t("listados.explorar.portada.titulo", { marca: BRAND.name }),
+    description: conSeleccion
+      ? t("listados.explorar.meta.descripcion", { marca: BRAND.name, titulo: titulo.toLowerCase() })
+      : t("listados.explorar.portada.descripcion"),
   });
 
-  const isFiltered = temas.size > 0 || geos.size > 0 || query.trim().length > 0;
+  const isFiltered = conSeleccion || query.trim().length > 0;
   const cargando = useDelayedFlag(status === "loading" || buscando);
   // El buscador se queda aunque una búsqueda no encuentre nada o falle: es donde se
   // corrige lo escrito.
@@ -124,7 +130,7 @@ export const Explorar = () => {
     .filter((g) => g.items.length > 0);
 
   return (
-    <main className="se-blog se-articles" role="main">
+    <main className={`se-blog se-articles${status === "loading" ? " se-cargando-pantalla" : ""}`} role="main">
       <section className="se-section se-articles__hero" aria-label={titulo}>
         <div className="se-container">
           <div className="se-articles__head">
@@ -163,6 +169,12 @@ export const Explorar = () => {
               total={results.length}
               scopeLabel={t("listados.explorar.alcance")}
             />
+          </div>
+        ) : null}
+        {/* Su sitio, mientras llegan temas y países (como en `FormatListing`). */}
+        {taxonomy.status === "loading" && pieces.length ? (
+          <div className="se-container">
+            <div className="se-explorer-hueco" aria-hidden="true" />
           </div>
         ) : null}
       </section>

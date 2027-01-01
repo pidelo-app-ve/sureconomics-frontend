@@ -35,7 +35,8 @@
     },
     "catalogo": {
       "meta": {
-        "titulo": "Educación — {marca}"
+        "titulo": "Educación financiera — {marca}",
+        "descripcion": "Módulos cortos de economía y finanzas, escritos por la redacción de SurEconomics. Cada uno empieza con una clase abierta."
       },
       "titulo": "Entienda la economía que ya está leyendo",
       "claim": "Módulos cortos, escritos por la misma redacción que firma los informes. Cada uno arranca con una clase abierta para que sepa qué está comprando antes de comprarlo.",

@@ -84,7 +84,7 @@ export const Lvbp = () => {
 
   useMetaPagina({
     title: t("lvbp.meta.titulo", { marca: BRAND.name }),
-    description: t("lvbp.meta.descripcion", { temporada: datos?.temporada ?? "2026-2027" }),
+    description: t("lvbp.meta.descripcion"),
   });
 
   // Si hoy no hay juegos, se abre en el día que sí tenga: mañana, o ayer.

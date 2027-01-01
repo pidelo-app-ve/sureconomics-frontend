@@ -309,7 +309,7 @@
             "destination": "/api/portada?lang=en"
         },
         {
-            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
+            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos|ultima-hora)",
             "has": [
                 {
                     "type": "query",
@@ -319,11 +319,11 @@
             "destination": "/app.html"
         },
         {
-            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
+            "source": "/en/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|entorno|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos|ultima-hora)",
             "destination": "/api/pagina?ruta=:ruta&lang=en"
         },
         {
-            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos|ultima-hora)",
             "has": [
                 {
                     "type": "query",
@@ -333,7 +333,7 @@
             "destination": "/app.html"
         },
         {
-            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos)",
+            "source": "/:ruta(anunciate|articulos|audiovisual|clave|consultoria|contacto|cookies|educacion|explorar|informes|juegos|lvbp|monedas|pausa|privacidad|quienes-somos|resumen|suscribirse|terminos|ultima-hora)",
             "destination": "/api/pagina?ruta=:ruta&lang=es"
         },
         {

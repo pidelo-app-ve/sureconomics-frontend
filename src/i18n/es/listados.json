@@ -45,6 +45,10 @@
       "verSeccion": "Ver toda la sección",
       "soloRecientes": "Se están mostrando las piezas más recientes del sitio. Para encontrar una anterior, escriba en el buscador una palabra de su título."
     },
+    "archivo": {
+      "pagina": "Página {n} de {total}",
+      "anteriores": "Ver las anteriores"
+    },
     "alPunto": {
       "meta": {
         "titulo": "Al punto — {marca}",

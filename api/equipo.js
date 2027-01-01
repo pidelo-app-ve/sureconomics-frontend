@@ -103,12 +103,20 @@ const leerPiezas = async (autor) => {
   return Array.isArray(filas) ? filas.filter((p) => p?.slug && SECCION_DE_FORMATO[p.format]) : [];
 };
 
+/** La firma de los informes («Equipo de Investigación Rendigroup Advisors»): una empresa. */
+const ES_RENDIGROUP = /rendi\s?group/i;
+
 /**
  * Quien firma, como lo entiende Google. La usa también la ficha de cada pieza. La casa es el
- * propio medio; un equipo con ficha, una organización; quien no tiene ficha, su nombre y ya.
+ * propio medio; un equipo con ficha, una organización; quien no tiene ficha, su nombre y ya
+ * (una persona, salvo la empresa que firma los informes).
  */
 export const personaDe = (autor, lang = "es") => {
-  if (!autor.slug) return { "@type": "Person", name: autor.nombre };
+  if (!autor.slug) {
+    return ES_RENDIGROUP.test(autor.nombre)
+      ? { "@type": "Organization", name: autor.nombre, url: "https://rendigroup.com" }
+      : { "@type": "Person", name: autor.nombre };
+  }
   if (autor.slug === LA_CASA) return { "@type": "Organization", "@id": `${SITIO}/#medio`, name: "SurEconomics", url: SITIO };
   const url = `${SITIO}${rutaDeAutor(autor)}`;
   const foto = enlaceWeb(autor.foto);

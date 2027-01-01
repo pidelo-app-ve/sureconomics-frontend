@@ -208,7 +208,9 @@ sirve("/articulos?formato=noticias", "/api/pagina?ruta=articulos&lang=es&formato
 sirve("/en/articulos?formato=noticias", "/api/pagina?ruta=articulos&lang=en&formato=noticias");
 sirve("/en/informes?_s=1", "/app.html?_s=1");
 sirve("/en/cuenta/entrar", "/app.html");
-sirve("/en/ultima-hora", "/app.html");
+// Última hora no se indexa: lo dice el servidor, y no solo la página al cargar.
+sirve("/ultima-hora", "/api/pagina?ruta=ultima-hora&lang=es");
+sirve("/articulos?formato=noticias&pagina=2", "/api/pagina?ruta=articulos&lang=es&formato=noticias&pagina=2");
 // La consulta privada: solo con una clave de verdad, y solo en español.
 sirve("/consulta/k7QmZp2xV9aB", "/app.html");
 check("/consulta sin clave no existe", primerSalto("/consulta/x").sirve === "/api/no-encontrada");

@@ -214,6 +214,16 @@ export const fechaLarga = (iso, idioma = "es") => {
   });
 };
 
+/**
+ * Cuándo se tocó una pieza por última vez, para Google: nunca antes de publicarse. Al
+ * publicar, la base anota `updated_at` unas milésimas antes que `published_at`, y una de
+ * cada cuatro piezas salía «modificada» antes de existir.
+ */
+export const modificadaEn = (pieza) => {
+  const [publicada, tocada] = [pieza?.published_at || null, pieza?.updated_at || null];
+  return tocada && !(Date.parse(tocada) < Date.parse(publicada)) ? tocada : publicada;
+};
+
 export const conDeadline = async (url, ms, opciones = {}) => {
   const corta = new AbortController();
   const reloj = setTimeout(() => corta.abort(), ms);

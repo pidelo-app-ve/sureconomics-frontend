@@ -1,5 +1,6 @@
 /**
- * Las páginas fijas en inglés (`api/pagina.js`), con el shell simulado.
+ * Las páginas fijas (`api/pagina.js`), con el shell simulado y la API caída: la `<head>`. Lo
+ * que llevan dentro, con datos, en `secciones.test.mjs`.
  *
  * Sin runtime de pruebas: `node api/pagina.test.mjs`, o `npm run test:og`.
  *
@@ -46,8 +47,10 @@ const respuestaFalsa = () => {
 const carpeta = mkdtempSync(join(tmpdir(), "se-pagina-"));
 writeFileSync(join(carpeta, "app.html"), SHELL);
 process.env.SHELL_ARCHIVO = join(carpeta, "app.html");
+// La API no contesta: cada sección tiene que salir igual, con su `<head>` y sin su lista.
 globalThis.fetch = async (url) => {
-  throw new Error(`no debería ir a la red: ${url}`);
+  if (!String(url).includes("/datos/")) throw new Error(`no debería ir a la red: ${url}`);
+  throw new Error("sin red");
 };
 
 const pedir = async (query) => {
@@ -74,7 +77,11 @@ console.log("una sección en inglés dice que es inglés, y cuál es su versión
   check("la tarjeta propia de informes en inglés", h.includes("<title>Economic Reports &amp; Research — SurEconomics</title>"));
   check("una sola og:image (sin el bloque genérico)", cuenta(h, 'property="og:image"') === 1);
   check("indexable: una sola etiqueta robots, la del shell", cuenta(h, 'name="robots"') === 1 && !h.includes("noindex"));
-  check("guardada en el borde", /s-maxage=3600/.test(res.headers["Cache-Control"]));
+  check("sin su lista (la API no contestó): se guarda poco, y lo dice",
+    res.headers["Cache-Control"] === "public, s-maxage=30" && res.headers["X-Pieza-Meta"] === "pagina-sin-datos", res.headers["Cache-Control"]);
+  const texto = await pedir({ ruta: "consultoria", lang: "en" });
+  check("una de texto: guardada una hora en el borde, con su título dentro",
+    /s-maxage=3600/.test(texto.headers["Cache-Control"]) && texto.body.includes("<h1>Decisions with judgment, structure and signal</h1>"));
   const resEs = await pedir({ ruta: "informes", lang: "es" });
   check("sección fija en español: lang es, canónica limpia, hreflang y título propio",
     resEs.code === 200 &&
@@ -85,10 +92,24 @@ console.log("una sección en inglés dice que es inglés, y cuál es su versión
 }
 {
   // El enlace que circula: solo `formato` cuenta para la canónica.
-  const h = (await pedir({ ruta: "articulos", lang: "en", formato: "noticias", utm_source: "wa", pagina: "2" })).body;
+  const h = (await pedir({ ruta: "articulos", lang: "en", formato: "noticias", utm_source: "wa" })).body;
   check("la canónica lleva formato y nada más",
     canonicaDe(h) === "https://www.sureconomics.com/en/articulos?formato=noticias", canonicaDe(h));
   check("y los hreflang también", h.includes('hreflang="es" href="https://www.sureconomics.com/articulos?formato=noticias"'));
+  // La segunda página de un listado es otra página, con su propia canónica y el mismo título.
+  const dos = (await pedir({ ruta: "articulos", lang: "es", formato: "noticias", utm_source: "wa", pagina: "2" })).body;
+  check("la página 2, su propia canónica",
+    canonicaDe(dos) === "https://www.sureconomics.com/articulos?formato=noticias&amp;pagina=2", canonicaDe(dos));
+  check("con el título de la sección", dos.includes("<title>Noticias de economía y mercados — SurEconomics</title>"));
+  const otra = (await pedir({ ruta: "monedas", lang: "es", pagina: "2" })).body;
+  check("donde no hay páginas, `pagina` no cuenta", canonicaDe(otra) === "https://www.sureconomics.com/monedas", canonicaDe(otra));
+}
+{
+  for (const [lang, titulo] of [["es", "Última hora — SurEconomics"], ["en", "Latest news — SurEconomics"]]) {
+    const h = (await pedir({ ruta: "ultima-hora", lang })).body;
+    check(`última hora (${lang}): con su título y fuera de Google, como la página al cargar`,
+      h.includes(`<title>${titulo}</title>`) && h.includes('content="noindex, follow"') && cuenta(h, 'name="robots"') === 1 && !h.includes("hreflang"));
+  }
 }
 {
   const h = (await pedir({ ruta: "explorar", lang: "en", tema: "Infraestructura" })).body;

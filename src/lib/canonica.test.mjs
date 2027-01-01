@@ -2,7 +2,7 @@
  * La consulta que entra en la canónica, y qué direcciones son un filtro (`noindex`).
  * `npm test`.
  */
-import { consultaCanonica, consultaLimpiaDeNavegacion, esPaginaDeFiltro } from "./canonica.js";
+import { consultaCanonica, consultaLimpiaDeNavegacion, esPaginaDeFiltro, numeroDePagina } from "./canonica.js";
 import { PAGINAS_FIJAS, SECCION_DE, enIngles, urlDe } from "../../api/sitemap.js";
 import { SITIO } from "./seo.js";
 
@@ -22,6 +22,13 @@ check("el formato sí, porque es otra sección", r === "?formato=noticias", r);
 r = consultaCanonica("?v=abc&formato=articulos&utm_source=x");
 check("el formato solo, aunque venga mezclado", r === "?formato=articulos", r);
 check("un formato vacío no entra", consultaCanonica("?formato=") === "");
+r = consultaCanonica("?pagina=3&formato=noticias&utm_source=x", "/en/articulos");
+check("en un listado, la página también", r === "?formato=noticias&pagina=3", r);
+check("en los informes, igual", consultaCanonica("?pagina=2", "/informes") === "?pagina=2");
+check("la primera no lleva número", consultaCanonica("?pagina=1", "/informes") === "");
+check("fuera de los listados, no cuenta", consultaCanonica("?pagina=2", "/audiovisual") === "" && consultaCanonica("?pagina=2") === "");
+check("un número que no es una página es la primera",
+  ["", null, undefined, "0", "-2", "abc", "2x", "1.5", " 2", "9999999"].every((v) => numeroDePagina(v) === 1) && numeroDePagina("12") === 12);
 check("cambio de idioma limpia ?v= y ?_s= pero conserva filtros del lector",
   consultaLimpiaDeNavegacion("?v=tq1r1b&_s=1") === "" &&
   consultaLimpiaDeNavegacion("?ver=podcast&v=tq1r1b") === "?ver=podcast");

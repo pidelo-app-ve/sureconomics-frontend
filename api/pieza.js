@@ -49,6 +49,8 @@ import { idDeYoutube } from "../src/lib/youtube.js";
 import { conEstructura } from "../src/lib/estructuraDePieza.js";
 import { cargoDe, presentacionDe, rutaDeAutor } from "../src/lib/autores.js";
 import { personaDe, retratoEnHtml } from "./equipo.js";
+import { leerRelacionadas, leerSeccion, relacionadasEnHtml, resumenEnHtml } from "./_secciones.js";
+import { ESTILO_PREVIO, rutaDeFormato } from "./portada.js";
 // Lo que comparte con la portada y la 404: el shell, cómo se escapa un texto y cómo
 // se escribe la `<head>`. Se reexporta lo que otros (y las pruebas) importaban de aquí.
 import {
@@ -68,6 +70,7 @@ import {
   escapar,
   esNuestroShell,
   leerShell,
+  modificadaEn,
   fechaLarga,
   inyectar,
   textoLlano,
@@ -332,7 +335,9 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
     ? personas.length > 1 ? personas : personas[0]
     : esRedaccion
       ? { "@type": "Organization", name: "SurEconomics", url: SITIO }
-      : { "@type": "Person", name: autor };
+      : pieza.firma_de_colaborador
+        ? { "@type": "Person", name: autor }
+        : personaDe({ nombre: autor }, idioma);
   const tipoSchema = pieza.format === "informe" ? "Report" : "NewsArticle";
   const ficha = {
     "@context": "https://schema.org",
@@ -347,7 +352,7 @@ export const fichaDeNoticia = (pieza, { url, imagen, idioma = "es" }) => {
     description: descripcionDe(pieza) || undefined,
     image: imagen?.url ? [imagen.url, fotoEnteraParaGoogle(pieza)].filter(Boolean) : undefined,
     datePublished: pieza.published_at || undefined,
-    dateModified: pieza.updated_at || pieza.published_at || undefined,
+    dateModified: modificadaEn(pieza) || undefined,
     inLanguage: idioma,
     isAccessibleForFree: true,
     articleSection: pieza.topics?.[0]?.name || NOMBRE_DE_FORMATO[pieza.format] || undefined,
@@ -434,7 +439,7 @@ const recuadroEnHtml = (autores, idioma) => {
  * Lleva las mismas clases que la página de verdad, así que mientras carga el JavaScript
  * se ve como el artículo y no como texto suelto. React la reemplaza al montar.
  */
-export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
+export const piezaEnHtml = (pieza, { imagen, idioma = "es", relacionadas = [] }) => {
   const en = idioma === "en";
   const kicker = (en ? FORMAT_NAME : NOMBRE_DE_FORMATO)[pieza.format] || "";
   const fecha = pieza.published_at ? fechaLarga(pieza.published_at, idioma) : "";
@@ -463,7 +468,11 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     `<main class="se-blog se-articles se-previa"><section class="se-section"><div class="se-container"><article class="se-piece">`,
     // El formato como las migas de la página, que es donde lo pinta React: sin el
     // rótulo encima del titular, la pieza no salta al hidratarse.
-    kicker ? `<p class="se-piece__crumbs">${escapar(kicker)}</p>` : "",
+    // Con su enlace al listado: es por donde un buscador vuelve de la pieza a su sección.
+    kicker
+      ? `<nav class="se-piece__crumbs"><a href="${en ? "/en" : "/"}">${en ? "Home" : "Inicio"}</a><span aria-hidden="true"> › </span>` +
+        `<a href="${en ? "/en" : ""}${escapar(rutaDeFormato(pieza.format))}">${escapar(kicker)}</a></nav>`
+      : "",
     // La cabecera de la página: titular y entradilla, y la foto al lado (debajo en el
     // teléfono). Sin ella la foto salía a todo el ancho y React la encogía al montar.
     // Sin `<figure>` a propósito: fuera de `.se-publico` lleva esquinas redondas, y la
@@ -479,6 +488,7 @@ export const piezaEnHtml = (pieza, { imagen, idioma = "es" }) => {
     // Las fotos del cuerpo, con una talla en `src` y no la original (`cuerpoConTallas`).
     `<div class="se-piece__body">${conEstructura(cuerpoConTallas(cuerpoSeguro(pieza.content)))}</div>`,
     recuadroEnHtml(pieza.autores, idioma),
+    relacionadasEnHtml(relacionadas, idioma),
     `</article></div></section></main>`,
   ];
   void imagen;
@@ -556,7 +566,7 @@ export default async function handler(req, res) {
     res.setHeader("Content-Type", "text/html; charset=utf-8");
     res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
     res.setHeader("X-Pieza-Meta", "entorno");
-    res.status(200).send(inyectar(shell, ENTORNO));
+    res.status(200).send(inyectar(shell, { ...ENTORNO, ...(await leerSeccion({ ruta: "entorno" })) }));
     return;
   }
 
@@ -618,6 +628,7 @@ export default async function handler(req, res) {
         imagen,
         url,
         publicado: resumen.publicado_en || null,
+        ...(Array.isArray(resumen.secciones) ? { html: resumenEnHtml({ ...resumen, fecha, edicion }), cabecera: ESTILO_PREVIO } : {}),
       })
     );
     return;
@@ -718,6 +729,7 @@ export default async function handler(req, res) {
   const url = pideIngles ? urlEn : urlEs;
   const imagen =
     imagenParaCompartir(pieza.image_asset?.url || pieza.featured_image_url, pieza.imagen_foco) ?? IMAGEN_DE_MARCA;
+  const relacionadas = await leerRelacionadas(pieza);
   const html = inyectar(shell, {
     titulo: leida.title,
     tituloDePestana: tituloParaBuscadores(leida),
@@ -728,7 +740,7 @@ export default async function handler(req, res) {
     seccion: pieza.topics?.[0]?.name || null,
     // El editorial firma como la casa, igual que en la página.
     autor: pieza.format === "editorial" ? "SurEconomics" : String(pieza.byline || "").trim() || "SurEconomics",
-    html: piezaEnHtml(leida, { imagen, idioma }),
+    html: piezaEnHtml(leida, { imagen, idioma, relacionadas }),
     ficha: fichaDeNoticia(leida, { url, imagen, idioma }),
     // La pieza tal cual la da la API: la página elige el idioma al convertirla.
     datos: pieza,

@@ -331,7 +331,7 @@ const pie = (t) =>
   (t.fecha ? ` · <time datetime="${escapar(t.fechaIso)}">${escapar(t.fecha)}</time>` : "") +
   `</p>`;
 
-const articulo = (t, { resumen = false } = {}) =>
+export const articulo = (t, { resumen = false } = {}) =>
   `<article><h3><a href="${escapar(t.ruta)}">${escapar(t.titulo)}</a></h3>` +
   (resumen && t.resumen ? `<p>${escapar(t.resumen)}</p>` : "") +
   `${pie(t)}</article>`;

@@ -1,7 +1,10 @@
 /**
  * La parte de la consulta (`?…`) que cuenta para Google en la canónica y en los
  * `hreflang`: solo lo que cambia de verdad de página. Hoy, `formato`, que el sitemap ya
- * publica como secciones (`/articulos?formato=noticias`).
+ * publica como secciones (`/articulos?formato=noticias`), y `pagina` en los listados
+ * (`RUTAS_CON_PAGINAS`) a partir de la segunda. Google pide que cada página de una serie sea
+ * su propia canónica, no la primera: si no, lo que solo está en la tercera se queda sin
+ * ningún listado que lo enlace.
  *
  * Lo demás es la misma página: el `?v=` que se añade al compartir una pieza (para que X
  * refresque su tarjeta), el `asunto` del formulario de contacto, las etiquetas `utm_*`,
@@ -11,16 +14,28 @@
  */
 const PARAMETROS_CANONICOS = ["formato"];
 
+/** El parámetro de la página en los listados (`usePagedList`). */
+export const PARAMETRO_DE_PAGINA = "pagina";
+
+/** Los listados que tienen páginas de verdad: `?pagina=2` enseña otras piezas. */
+const RUTAS_CON_PAGINAS = new Set(["/articulos", "/informes"]);
+
+/** `"3"` → 3; lo que no sea un número de página (`""`, `"0"`, `"-2"`, `"abc"`, `"2x"`) → 1. */
+export const numeroDePagina = (valor) => (/^[1-9]\d{0,4}$/.test(String(valor ?? "")) ? Number(valor) : 1);
+
 /** Parámetros efímeros que no deben arrastrarse al cambiar de idioma en la interfaz. */
 const PARAMETROS_SIN_ARRASTRE = new Set(["v", "_s"]);
 
-export const consultaCanonica = (search) => {
+/** `pathname`, con o sin `/en`; sin él, `pagina` no cuenta. */
+export const consultaCanonica = (search, pathname = "") => {
   const recibida = new URLSearchParams(search || "");
   const canonica = new URLSearchParams();
   for (const clave of PARAMETROS_CANONICOS) {
     const valor = recibida.get(clave);
     if (valor) canonica.set(clave, valor);
   }
+  const pagina = numeroDePagina(recibida.get(PARAMETRO_DE_PAGINA));
+  if (pagina > 1 && RUTAS_CON_PAGINAS.has(rutaSinIdioma(pathname))) canonica.set(PARAMETRO_DE_PAGINA, String(pagina));
   const texto = canonica.toString();
   return texto ? `?${texto}` : "";
 };

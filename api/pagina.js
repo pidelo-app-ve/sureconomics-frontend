@@ -1,6 +1,6 @@
 /**
- * Las páginas fijas en inglés (`/en/informes`, `/en/articulos?formato=noticias`, …) con su
- * idioma, su canónica y sus `hreflang` ya en el HTML.
+ * Las páginas fijas (`/informes`, `/en/articulos?formato=noticias`, …) con su idioma, su
+ * canónica, sus `hreflang` y su contenido ya en el HTML.
  *
  * Hasta el 25-nov-2026 iban al archivo estático (`app.html`), el mismo para todas: decía
  * `<html lang="es">`, no tenía canónica ni `hreflang`, y la tarjeta era la española. La
@@ -9,14 +9,15 @@
  * `/informes`: un duplicado, no su versión en inglés. El mapa del sitio ya las declaraba
  * así (`api/sitemap.js`, `filaBilingue`); ahora la página dice lo mismo.
  *
- * Sin datos de la API: solo el shell con la `<head>` de la página. El texto lo pinta React
- * como siempre. La salvedad es «Quiénes somos» (`equipoEnHtml`): quién hace el medio, con
- * nombre y enlace a su página, va escrito en el HTML, que es lo que Google mira para saber
- * si fiarse (playbook 2027, lámina 17). Si el shell no se puede leer, al archivo estático (`?_s=1`), como la portada.
+ * Dentro de `#root` va lo que la página enseña al cargar (`_secciones.js`: la lista de un
+ * formato, el resumen del día, la tabla de monedas…) y, en «Quiénes somos», quién hace el
+ * medio, con nombre y enlace a su página (`equipoEnHtml`; playbook 2027, lámina 17). React lo
+ * reemplaza al montar. Si la API no contesta, sale solo la `<head>`; si el shell no se puede
+ * leer, al archivo estático (`?_s=1`), como la portada.
  *
  * Las mismas reglas que la página al cargar (`senalesDeLaPagina`, en `useMetaPagina`):
- * - la canónica lleva solo la consulta que cambia de página (`consultaCanonica`: hoy,
- *   `formato`), sin `utm_*`, `pagina` ni `ver`;
+ * - la canónica lleva solo la consulta que cambia de página (`consultaCanonica`: `formato` y,
+ *   en los listados, `pagina`), sin `utm_*` ni `ver`;
  * - un filtro (`/en/explorar?tema=…`, `esPaginaDeFiltro`) sale con `noindex, follow` y sin
  *   canónica ni `hreflang`.
  *
@@ -42,13 +43,13 @@ import { BLOQUES, cargoDe, lineaDe, personasDelBloque, rutaDeAutor } from "../sr
 import { LEGAL_EN_VIGOR } from "../src/config/legal.js";
 import { consultaCanonica, esPaginaDeFiltro } from "../src/lib/canonica.js";
 import noEncontrada from "./no-encontrada.js";
+import { leerSeccion, llevaDatos } from "./_secciones.js";
 import { TEXTOS } from "./portada.js";
 
 /**
  * Las páginas que pasan por aquí: las públicas e indexables de `src/routes.jsx` (todas las
- * del mapa del sitio, más contacto y cookies). Ni la cuenta, ni la baja del boletín, ni
- * «Última hora», que la página marca `noindex`: con canónica desde el servidor serían dos
- * señales opuestas. `vercel.json` manda aquí estas mismas (la prueba lo vigila).
+ * del mapa del sitio, más contacto y cookies) y «Última hora», que no se indexa. Ni la
+ * cuenta ni la baja del boletín. `vercel.json` manda aquí estas mismas (la prueba lo vigila).
  */
 export const PAGINAS = new Set([
   "anunciate",
@@ -71,7 +72,15 @@ export const PAGINAS = new Set([
   "resumen",
   "suscribirse",
   "terminos",
+  "ultima-hora",
 ]);
+
+/**
+ * Las que nunca se indexan, como dice la página al cargar. «Última hora» son titulares de
+ * otros medios resumidos con IA: hasta enero de 2027 llegaba del archivo estático, que dice
+ * «indexar» y lleva el título de la portada, y la página lo desmentía después.
+ */
+const SIN_INDICE = new Set(["ultima-hora"]);
 
 /** Las legales: mientras sean borrador (`config/legal.js`), fuera de Google, como dice la página. */
 const LEGALES = new Set(["privacidad", "terminos"]);
@@ -170,6 +179,10 @@ export const META_POR_RUTA = {
       titulo: "Términos de uso — SurEconomics",
       descripcion: "Las condiciones para usar SurEconomics: la cuenta, los comentarios, las propuestas, los derechos sobre lo publicado y los límites de la información.",
     },
+    "ultima-hora": {
+      titulo: "Última hora — SurEconomics",
+      descripcion: "Las noticias de América Latina y del mundo, resumidas por SurEconomics con sus fuentes. Se actualiza cada 10 minutos.",
+    },
   },
   en: {
     informes: {
@@ -260,6 +273,10 @@ export const META_POR_RUTA = {
       titulo: "Terms of use — SurEconomics",
       descripcion: "The conditions for using SurEconomics: accounts, comments, proposals, rights over what we publish and the limits of the information.",
     },
+    "ultima-hora": {
+      titulo: "Latest news — SurEconomics",
+      descripcion: "News from Latin America and the world, summarized by SurEconomics with its sources. Updated every 10 minutes.",
+    },
   },
 };
 
@@ -311,41 +328,60 @@ export const fichaDelEquipo = (personas, { url, titulo, idioma }) => ({
 
 /**
  * La página entera a partir del shell. `ruta` sin barras (`informes`); `consulta`, la del
- * lector (`?formato=noticias&utm_source=x`). Separada del `handler` para las pruebas.
+ * lector (`?formato=noticias&utm_source=x`); `seccion`, lo que lleva dentro (`leerSeccion`).
+ * Separada del `handler` para las pruebas.
  */
-export const armarPagina = (shell, { ruta, consulta = "", idioma = "en", personas = null }) => {
-  const canonica = consultaCanonica(consulta);
+export const armarPagina = (shell, { ruta, consulta = "", idioma = "en", personas = null, seccion = null }) => {
+  const canonica = consultaCanonica(consulta, `/${ruta}`);
   const enEspanol = `${SITIO}/${ruta}${canonica}`;
   const enIngles = `${SITIO}/en/${ruta}${canonica}`;
   const filtro = esPaginaDeFiltro(`/${ruta}`, consulta);
-  const borrador = LEGALES.has(ruta) && !LEGAL_EN_VIGOR;
-  const clave = `${ruta}${canonica}`;
+  const fuera = SIN_INDICE.has(ruta) || (LEGALES.has(ruta) && !LEGAL_EN_VIGOR);
+  const noExiste = Boolean(seccion?.noExiste);
+  const url = idioma === "en" ? enIngles : enEspanol;
+  // Las páginas de un listado, con el título de la primera: Google no pide uno distinto.
+  const clave = `${ruta}${consultaCanonica(consulta)}`;
   const propio = META_POR_RUTA[idioma]?.[clave] ?? META_POR_RUTA[idioma]?.[ruta] ?? TEXTOS[idioma];
   return inyectar(shell, {
     titulo: propio.titulo,
     descripcion: propio.descripcion,
     imagen: IMAGEN_DE_MARCA,
-    url: idioma === "en" ? enIngles : enEspanol,
+    url,
     tipo: "website",
     idioma,
     locale: idioma === "en" ? "en_US" : "es_LA",
-    alternativas: filtro || borrador ? null : { es: enEspanol, en: enIngles },
-    noindex: filtro || borrador,
-    sinCanonica: filtro,
+    alternativas: filtro || fuera || noExiste ? null : { es: enEspanol, en: enIngles },
+    noindex: filtro || fuera || noExiste,
+    sinCanonica: filtro || noExiste,
+    ...(seccion?.html ? { html: seccion.html, cabecera: seccion.cabecera, ficha: seccion.ficha?.(url) } : {}),
     ...(personas?.length
       ? {
           html: equipoEnHtml(personas, idioma),
           cabecera: equipoEnScript(personas),
-          ficha: fichaDelEquipo(personas, { url: idioma === "en" ? enIngles : enEspanol, titulo: propio.titulo, idioma }),
+          ficha: fichaDelEquipo(personas, { url, titulo: propio.titulo, idioma }),
         }
       : {}),
   });
 };
 
+/**
+ * Cuánto la guarda el borde. Las de texto solo cambian al desplegar (o con la consulta, que
+ * es parte de la clave): una hora. «Quiénes somos», cuando alguien corrige una ficha. Las que
+ * llevan datos, unos minutos, y hasta una hora sirviendo la anterior mientras se renueva;
+ * el resumen, menos, porque una edición se puede retirar (como en `api/pieza.js`). Y lo que
+ * salió sin sus datos, medio minuto, para que la próxima pruebe otra vez.
+ */
+const cacheDe = ({ ruta, personas, seccion }) => {
+  const falto = ruta === "quienes-somos" ? !personas : llevaDatos(ruta) && !seccion;
+  if (falto) return "public, s-maxage=30";
+  if (seccion?.noExiste) return "public, s-maxage=60";
+  if (ruta === "resumen") return "public, s-maxage=120, stale-while-revalidate=300";
+  if (llevaDatos(ruta)) return "public, s-maxage=300, stale-while-revalidate=3600";
+  return `public, s-maxage=${ruta === "quienes-somos" ? 300 : 3600}, stale-while-revalidate=86400`;
+};
+
 export default async function handler(req, res) {
   const query = req.query ?? {};
-  // Hoy solo llegan las inglesas (`/en/<ruta>`, `lang=en`); las españolas siguen en el
-  // archivo estático. Lo demás funciona igual con `es`, por si un día se mandan aquí.
   const idioma = query.lang === "en" ? "en" : "es";
   const ruta = typeof query.ruta === "string" ? query.ruta : "";
   if (!PAGINAS.has(ruta)) {
@@ -357,7 +393,11 @@ export default async function handler(req, res) {
   const rutaPropia = `${idioma === "en" ? "/en" : ""}/${ruta}`;
 
   const conEquipo = ruta === "quienes-somos";
-  const [{ shell, fuente }, personas] = await Promise.all([leerShell(), conEquipo ? leerEquipo().catch(() => null) : null]);
+  const [{ shell, fuente }, personas, seccion] = await Promise.all([
+    leerShell(),
+    conEquipo ? leerEquipo().catch(() => null) : null,
+    leerSeccion({ ruta, consulta, idioma }),
+  ]);
   res.setHeader("X-Shell", fuente);
   if (!esNuestroShell(shell)) {
     // Sin la aplicación no hay nada que servir con honradez: al archivo estático, que
@@ -369,10 +409,7 @@ export default async function handler(req, res) {
   }
 
   res.setHeader("Content-Type", "text/html; charset=utf-8");
-  // Solo cambia al desplegar (el shell) o con la consulta, que es parte de la clave del borde.
-  // «Quiénes somos» también, cuando alguien corrige una ficha; sin el equipo, casi no se guarda.
-  const segundos = !conEquipo ? 3600 : personas ? 300 : 30;
-  res.setHeader("Cache-Control", `public, s-maxage=${segundos}${segundos > 30 ? ", stale-while-revalidate=86400" : ""}`);
-  res.setHeader("X-Pieza-Meta", "pagina");
-  res.status(200).send(armarPagina(shell, { ruta, consulta, idioma, personas }));
+  res.setHeader("Cache-Control", cacheDe({ ruta, personas, seccion }));
+  res.setHeader("X-Pieza-Meta", seccion?.noExiste ? "pagina-inexistente" : llevaDatos(ruta) && !seccion ? "pagina-sin-datos" : "pagina");
+  res.status(seccion?.noExiste ? 404 : 200).send(armarPagina(shell, { ruta, consulta, idioma, personas, seccion }));
 }

@@ -18,7 +18,7 @@
  * cien veces no le pide cien listados a Render.
  */
 
-import { leerEquipo } from "./_comun.js";
+import { leerEquipo, modificadaEn } from "./_comun.js";
 import { rutaDeAutor } from "../src/lib/autores.js";
 import { RUTA, SUBPAGINAS } from "../src/features/entorno/frases.js";
 
@@ -160,7 +160,7 @@ export const mapaCompleto = (piezas, termometro = null, equipo = []) => {
   for (const p of piezas) {
     const loc = urlDe(p);
     if (!loc) continue;
-    const fecha = p.updated_at || p.published_at;
+    const fecha = modificadaEn(p);
     const lastmod = fecha ? `<lastmod>${xml(new Date(fecha).toISOString())}</lastmod>` : "";
     const alternativas = esInglesRevisado(p) ? alternativasBilingues(loc.slice(SITIO.length)) : "";
     filas.push(`  <url><loc>${xml(loc)}</loc>${lastmod}${alternativas}</url>`);
@@ -184,7 +184,7 @@ export const mapaEnIngles = (piezas) => {
     if (!locEs) continue;
     const ruta = locEs.slice(SITIO.length);
     const locEn = `${SITIO}${enIngles(ruta)}`;
-    const fecha = p.updated_at || p.published_at;
+    const fecha = modificadaEn(p);
     const lastmod = fecha ? `<lastmod>${xml(new Date(fecha).toISOString())}</lastmod>` : "";
     filas.push(`  <url><loc>${xml(locEn)}</loc>${lastmod}${alternativasBilingues(ruta)}</url>`);
   }

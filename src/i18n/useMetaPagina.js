@@ -43,7 +43,7 @@ export const useMetaPagina = ({
   const { lang } = useIdioma();
   const { pathname, search } = useLocation();
   // Solo la consulta que cambia de página (ver `lib/canonica`): sin el `?v=` de compartir.
-  const base = sinPrefijo(pathname) + consultaCanonica(search);
+  const base = sinPrefijo(pathname) + consultaCanonica(search, pathname);
   const filtro = esPaginaDeFiltro(pathname, search);
 
   useEffect(() => {

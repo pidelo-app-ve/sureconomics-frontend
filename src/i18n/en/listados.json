@@ -45,6 +45,10 @@
       "verSeccion": "See the whole section",
       "soloRecientes": "Showing the most recent pieces on the site. To find an older one, type a word from its title in the search box."
     },
+    "archivo": {
+      "pagina": "Page {n} of {total}",
+      "anteriores": "See earlier ones"
+    },
     "alPunto": {
       "meta": {
         "titulo": "Al punto — {marca}",

@@ -73,6 +73,7 @@
   flex: 1 1 340px;
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -246,6 +247,106 @@
   font-weight: 500;
 }
 
+/* El segundo del Round Robin es el último que va a la final. */
+.se-lvbp-tabla tbody tr.se-lvbp-tabla__corte {
+  border-bottom: 2px solid var(--marca-verde);
+}
+
+.se-lvbp-tabla__fuera .se-lvbp-tabla__nombre,
+.se-lvbp-tabla__fuera td {
+  color: var(--color-slate);
+  font-weight: 500;
+}
+
+.se-lvbp-tabla__nota {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--color-slate);
+}
+
+/* La ronda regular ya cerrada, plegada bajo la tabla que manda. */
+.se-lvbp-regular {
+  margin-top: 6px;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.se-lvbp-regular summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.se-lvbp-regular summary::-webkit-details-marker {
+  display: none;
+}
+
+.se-lvbp-regular summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-slate);
+}
+
+.se-lvbp-regular[open] summary::after {
+  content: "−";
+}
+
+.se-lvbp-regular summary:focus-visible {
+  outline: 3px solid var(--marca-rojo);
+  outline-offset: 2px;
+}
+
+/* —— La final —— */
+.se-lvbp-final {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.se-lvbp-final__equipos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+
+.se-lvbp-final__equipo {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.se-lvbp-final__equipo + .se-lvbp-final__equipo {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.se-lvbp-final__nombre {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.se-lvbp-final__ganados {
+  font-family: var(--cifras);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.se-lvbp-final__equipo--fuera {
+  color: var(--color-slate);
+}
 
 /* —— Noticias —— */
 .se-lvbp-pagina__noticias {

@@ -10,7 +10,7 @@
 export const EQUIPOS = {
   CAR: { nombre: "Leones del Caracas", corto: "Caracas", ciudad: "Caracas" },
   MAG: { nombre: "Navegantes del Magallanes", corto: "Magallanes", ciudad: "Valencia" },
-  LAG: { nombre: "Tiburones de La Guaira", corto: "La Guaira", ciudad: "La Guaira" },
+  LAG: { nombre: "Tiburones de La Guaira", corto: "La Guaira", ciudad: "Caracas" },
   ARA: { nombre: "Tigres de Aragua", corto: "Aragua", ciudad: "Maracay" },
   LAR: { nombre: "Cardenales de Lara", corto: "Lara", ciudad: "Barquisimeto" },
   ZUL: { nombre: "Águilas del Zulia", corto: "Zulia", ciudad: "Maracaibo" },
@@ -37,6 +37,10 @@ export const tallasDeEscudo = (sigla) => {
   return `/lvbp/64/${archivo} 2x, /lvbp/${archivo} 4x`;
 };
 export const TALLAS_LOGO_LIGA = `${LOGO_LIGA_PEQUENO} 2x, ${LOGO_LIGA} 4x`;
+
+/** Si la ronda se dice junto a la temporada: la regular no, que es la de siempre. Un
+ *  servidor de antes no la manda. */
+export const conRonda = (ronda) => Boolean(ronda) && ronda !== "regular";
 
 /** "19:00" → "7:00 p.m." (es) o "7:00 PM" (en). Sin hora, nada. */
 export const horaBonita = (hora, lang = "es") => {

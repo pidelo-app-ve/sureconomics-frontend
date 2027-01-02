@@ -155,6 +155,7 @@
   "lvbp": {
     "titulo": "Béisbol venezolano: LVBP",
     "temporada": "Temporada {temporada}",
+    "ronda": { "regular": "Ronda regular", "comodin": "Comodín", "round_robin": "Round Robin", "desempate": "Desempate", "final": "Final" },
     "verTabla": "Tabla y resultados",
     "dia": {
       "ayer": "Ayer",

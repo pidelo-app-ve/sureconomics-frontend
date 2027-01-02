@@ -155,6 +155,7 @@
   "lvbp": {
     "titulo": "Venezuelan baseball: LVBP",
     "temporada": "{temporada} season",
+    "ronda": { "regular": "Regular season", "comodin": "Wild card", "round_robin": "Round Robin", "desempate": "Tiebreaker", "final": "Final" },
     "verTabla": "Standings and results",
     "dia": {
       "ayer": "Yesterday",

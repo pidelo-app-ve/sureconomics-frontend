@@ -160,8 +160,8 @@ export const META_POR_RUTA = {
       descripcion: "Los juegos de SurEconomics: Vuela, guacamaya, un minuto de vuelo sobre Venezuela, y La Clave, la palabra del día. Un reto nuevo cada día, el mismo para todos.",
     },
     "lvbp": {
-      titulo: "LVBP: juegos de hoy, resultados y tabla de posiciones — SurEconomics",
-      descripcion: "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la Liga Venezolana de Béisbol Profesional.",
+      titulo: "LVBP hoy: resultados, tabla y Round Robin — SurEconomics",
+      descripcion: "Los juegos de hoy de la LVBP, los marcadores en vivo y las tablas del béisbol venezolano: la ronda regular, el Round Robin y la final.",
     },
     "pausa": {
       titulo: "Un minuto de pausa: Vuela, guacamaya — SurEconomics",
@@ -254,8 +254,8 @@ export const META_POR_RUTA = {
       descripcion: "The SurEconomics games: Fly, macaw, a one-minute flight over Venezuela, and La Clave, the word of the day. A new challenge every day, the same for everyone.",
     },
     "lvbp": {
-      titulo: "LVBP: today's games, results and standings — SurEconomics",
-      descripcion: "Today's games, live scores and the standings of the Venezuelan Professional Baseball League.",
+      titulo: "LVBP today: results, standings and Round Robin — SurEconomics",
+      descripcion: "Today's LVBP games, live scores and the standings of Venezuelan baseball: the regular season, the Round Robin and the final.",
     },
     "pausa": {
       titulo: "A one-minute break: Fly, macaw — SurEconomics",

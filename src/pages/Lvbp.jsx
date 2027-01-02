@@ -4,14 +4,15 @@ import { Enlace } from "../components/Enlace";
 import { CardMedia } from "../components/home/CardMedia";
 import { MediaDeTarjeta } from "../features/video";
 import { TituloDePieza } from "../ui/TituloDePieza";
-import { Escudo, TarjetaJuego, useLvbp } from "../components/lvbp/MarcadorLvbp";
+import { TarjetaJuego, useLvbp } from "../components/lvbp/MarcadorLvbp";
+import { TablasLvbp } from "../components/lvbp/TablasLvbp";
 import { ESPACIOS, PatrocinioCompacto, useEspacios, useHueco } from "../features/publicidad";
 import { BRAND } from "../config/sitio";
-import { formatearFecha, formatearNumero } from "../i18n/motor";
+import { formatearFecha } from "../i18n/motor";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { useMetaPagina } from "../i18n/useMetaPagina";
 import { IconoWhatsApp, enlaceWhatsApp } from "../juegos/compartir";
-import { LOGO_LIGA, equipo, fechaDelDia } from "../lib/lvbp";
+import { LOGO_LIGA, conRonda, equipo, fechaDelDia } from "../lib/lvbp";
 import { piezasFromApi, rutaDeFormato, rutaDePieza } from "../lib/pieza";
 import { SITIO } from "../lib/seo";
 import { getPieces } from "../services/publicContentService";
@@ -68,14 +69,6 @@ Compartir.propTypes = {
 };
 Compartir.defaultProps = { fecha: null };
 
-/** Juegos detrás como en el béisbol: «—» el líder, «½», «1», «1½»… (nunca «0½»). */
-const juegosDetras = (jd) => {
-  if (!jd) return "—";
-  const enteros = Math.floor(jd);
-  const medio = jd - enteros >= 0.5 ? "½" : "";
-  return `${enteros || ""}${medio}` || "—";
-};
-
 export const Lvbp = () => {
   const { t, lang } = useIdioma();
   const { status, datos } = useLvbp();
@@ -111,7 +104,7 @@ export const Lvbp = () => {
   const fecha = fechaDelDia(datos?.hoy, dia);
   // La tabla se enseña en cuanto haya un juego terminado, aunque no haya juegos en los tres
   // días de la ventana (día libre, parón): sin juegos que mostrar sigue siendo temporada.
-  const hayAlgo = DIAS.some((d) => datos?.dias?.[d]?.length) || (datos?.tabla ?? []).some((f) => f.g + f.p > 0);
+  const hayAlgo = DIAS.some((d) => datos?.dias?.[d]?.length) || [...(datos?.tabla ?? []), ...(datos?.tabla_regular ?? [])].some((f) => f.g + f.p > 0);
   const actualizado = datos?.actualizado ? new Date(datos.actualizado) : null;
 
   return (
@@ -122,7 +115,10 @@ export const Lvbp = () => {
             <img className="se-lvbp-pagina__liga" src={LOGO_LIGA} alt="" width="64" height="64" decoding="async" />
             <div className="se-lvbp-pagina__cabeza-texto">
               <h1 className="se-lvbp-pagina__titulo">{t("lvbp.nombre")}</h1>
-              <p className="se-lvbp-pagina__kicker">{t("lvbp.temporada", { temporada: datos?.temporada ?? "2026-2027" })}</p>
+              <p className="se-lvbp-pagina__kicker">
+                {t("lvbp.temporada", { temporada: datos?.temporada ?? "2026-2027" })}
+                {conRonda(datos?.ronda) ? ` · ${t(`lvbp.ronda.${datos.ronda}`)}` : ""}
+              </p>
               <p className="se-lvbp-pagina__entrada">{t("lvbp.entrada")}</p>
             </div>
             <Patrocinio />
@@ -174,41 +170,7 @@ export const Lvbp = () => {
                 ) : null}
               </section>
 
-              <aside className="se-lvbp-pagina__tabla" aria-labelledby="lvbp-tabla">
-                <h2 id="lvbp-tabla" className="se-lvbp-pagina__h2">{t("lvbp.tabla.titulo")}</h2>
-                <div className="se-lvbp-pagina__tabla-caja">
-                  <table className="se-lvbp-tabla">
-                    <thead>
-                      <tr>
-                        <th scope="col" className="se-lvbp-tabla__equipo">{t("lvbp.tabla.equipo")}</th>
-                        <th scope="col">{t("lvbp.tabla.jj")}</th>
-                        <th scope="col">{t("lvbp.tabla.g")}</th>
-                        <th scope="col">{t("lvbp.tabla.p")}</th>
-                        <th scope="col">{t("lvbp.tabla.pct")}</th>
-                        <th scope="col">{t("lvbp.tabla.jd")}</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {(datos?.tabla ?? []).map((f) => (
-                        <tr key={f.sigla}>
-                          <th scope="row" className="se-lvbp-tabla__equipo">
-                            <span className="se-lvbp-tabla__pos">{f.posicion}</span>
-                            <Escudo sigla={f.sigla} tamano={24} />
-                            <span className="se-lvbp-tabla__nombre" title={f.nombre}>{f.corto}</span>
-                          </th>
-                          <td>{formatearNumero(f.g + f.p)}</td>
-                          <td>{formatearNumero(f.g)}</td>
-                          <td>{formatearNumero(f.p)}</td>
-                          <td>{f.pct_texto}</td>
-                          <td>{juegosDetras(f.jd)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="se-lvbp-pagina__leyenda">{t("lvbp.tabla.leyenda")}</p>
-                <p className="se-lvbp-pagina__leyenda">{t("lvbp.tabla.nota", { marca: BRAND.name })}</p>
-              </aside>
+              <TablasLvbp datos={datos} />
             </div>
           ) : null}
 

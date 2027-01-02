@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Enlace } from "../Enlace";
 import { formatearFecha } from "../../i18n/motor";
 import { useIdioma } from "../../i18n/ProveedorIdioma";
-import { LOGO_LIGA_PEQUENO, TALLAS_LOGO_LIGA, diasParaLaFranja, equipo, escudoDe, fechaDelDia, hayJuegoVivo, horaBonita, tallasDeEscudo } from "../../lib/lvbp";
+import { LOGO_LIGA_PEQUENO, TALLAS_LOGO_LIGA, conRonda, diasParaLaFranja, equipo, escudoDe, fechaDelDia, hayJuegoVivo, horaBonita, tallasDeEscudo } from "../../lib/lvbp";
 import { getLvbp } from "../../services/lvbpService";
 import { trasLaFoto } from "../../lib/trasLaFoto";
 import "./marcadorLvbp.css";
@@ -199,6 +199,7 @@ export const MarcadorLvbp = () => {
         <img className="se-lvbp__liga" src={LOGO_LIGA_PEQUENO} srcSet={TALLAS_LOGO_LIGA} alt="" width="40" height="40" decoding="async" />
         <div className="se-lvbp__cabeza-texto">
           <span className="se-lvbp__nombre">LVBP</span>
+          {conRonda(datos.ronda) ? <span className="se-lvbp__ronda">{t(`lvbp.ronda.${datos.ronda}`)}</span> : null}
           <span className="se-lvbp__temporada">{t("lvbp.temporada", { temporada: datos.temporada })}</span>
         </div>
         <Enlace to="/lvbp" className="se-lvbp__ver">

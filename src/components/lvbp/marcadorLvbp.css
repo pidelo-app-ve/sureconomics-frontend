@@ -44,6 +44,13 @@
   color: var(--marca-verde);
 }
 
+.se-lvbp__ronda {
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--color-ink);
+}
+
 .se-lvbp__temporada {
   font-size: 0.8125rem;
   white-space: nowrap;
@@ -121,10 +128,11 @@
   box-shadow: 0 1px 0 rgba(185, 83, 42, 0.25);
 }
 
-/* En la franja, sin caja propia: separados por filetes. Ancho fijo y se deslizan; en
-   escritorio se reparten (abajo). La tarjeta grande de /lvbp conserva su caja. */
+/* En la franja, sin caja propia: separados por filetes. Cada uno mide lo que pide el
+   nombre del equipo, que no se corta, y se deslizan; en escritorio se reparten (abajo). La tarjeta grande de /lvbp conserva su caja. */
 .se-lvbp__juegos .se-lvbp__juego {
-  width: 158px;
+  width: max-content;
+  min-width: 158px;
   flex: 0 0 auto;
   padding: 6px 16px 8px;
   border: 0;
@@ -222,6 +230,11 @@
   line-height: 1;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+}
+
+/* Sin jugar todavía no hay cifra: el sitio es para el nombre. */
+.se-lvbp__carreras:empty {
+  display: none;
 }
 
 /* La cifra que acaba de cambiar entra desde arriba, como la hora del reloj. */
@@ -341,7 +354,7 @@
   }
 
   .se-lvbp__juegos .se-lvbp__juego {
-    width: 150px;
+    min-width: 150px;
   }
 }
 

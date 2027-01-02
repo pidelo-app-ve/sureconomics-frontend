@@ -2,8 +2,8 @@
   "lvbp": {
     "nombre": "Liga Venezolana de Béisbol Profesional",
     "meta": {
-      "titulo": "LVBP: juegos de hoy, resultados y tabla de posiciones — {marca}",
-      "descripcion": "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la Liga Venezolana de Béisbol Profesional."
+      "titulo": "LVBP hoy: resultados, tabla y Round Robin — {marca}",
+      "descripcion": "Los juegos de hoy de la LVBP, los marcadores en vivo y las tablas del béisbol venezolano: la ronda regular, el Round Robin y la final."
     },
     "entrada": "Los juegos del día, los marcadores en vivo y la tabla de posiciones de la liga, actualizados mientras se juega.",
     "juegos": { "titulo": "Juegos", "sinJuegos": "No hay juegos programados este día." },
@@ -22,6 +22,18 @@
       "jd": "JD",
       "leyenda": "JJ: juegos jugados · G: ganados · P: perdidos · PCT: promedio · JD: juegos detrás del líder.",
       "nota": "Calculada con los juegos terminados que registra {marca}."
+    },
+    "rondas": {
+      "queEs": "Los cinco clasificados empiezan de cero y juegan 16 partidos cada uno. Los dos primeros van a la final.",
+      "extra": "Se juega un partido extra por el segundo puesto. No cuenta en esta tabla.",
+      "regularCerrada": "Cómo terminó la ronda regular",
+      "comoSeClasifica": "Siguieron los cuatro primeros y el ganador del comodín, que juegan el quinto y el sexto.",
+      "eliminado": "Eliminado",
+      "final": {
+        "titulo": "La final",
+        "nota": "Juegos ganados por cada uno. Es campeón el primero que llegue a cuatro.",
+        "campeon": "{equipo}: campeón de la temporada."
+      }
     },
     "actualizado": "Actualizado a las {hora}",
     "noticias": { "titulo": "Noticias de la LVBP", "ver": "Ver más de deportes" },

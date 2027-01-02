@@ -33,6 +33,8 @@ export const PASOS_LVBP = [
     puntos: [
       "Visitante y Local, cada uno con sus carreras: el marcador. Un juego terminado necesita las carreras de los dos; uno por jugar las lleva vacías.",
       "Estado: por jugar, en vivo, final, suspendido, pospuesto o cancelado. Solo los finales cuentan para la tabla de posiciones.",
+      "En qué tabla cuenta: lo decide la fecha. Hasta el 28 de diciembre, en la ronda regular; los del comodín, en ninguna; desde el 2 de enero, en la del Round Robin, que es la que enseña el sitio desde ese día.",
+      "La final: sale sola cuando el primero del Round Robin vuelve a jugar con otro equipo después de sus cuatro partidos. No hay que marcar nada.",
       "Estadio: si se deja vacío, el del equipo local.",
       "Bloqueado: un juego cargado a mano queda bloqueado. Si después el servicio trae ese mismo juego, no lo duplica ni lo cambia.",
     ],

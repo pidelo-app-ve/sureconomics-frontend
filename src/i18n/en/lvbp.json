@@ -2,8 +2,8 @@
   "lvbp": {
     "nombre": "Venezuelan Professional Baseball League",
     "meta": {
-      "titulo": "LVBP: today's games, results and standings — {marca}",
-      "descripcion": "Today's games, live scores and the standings of the Venezuelan Professional Baseball League."
+      "titulo": "LVBP today: results, standings and Round Robin — {marca}",
+      "descripcion": "Today's LVBP games, live scores and the standings of Venezuelan baseball: the regular season, the Round Robin and the final."
     },
     "entrada": "The day's games, live scores and the league standings, updated while the games are on.",
     "juegos": { "titulo": "Games", "sinJuegos": "No games scheduled for this day." },
@@ -22,6 +22,18 @@
       "jd": "GB",
       "leyenda": "GP: games played · W: wins · L: losses · PCT: winning percentage · GB: games behind the leader.",
       "nota": "Computed from the completed games recorded by {marca}."
+    },
+    "rondas": {
+      "queEs": "The five qualified teams start from zero and play 16 games each. The top two go to the final.",
+      "extra": "An extra game is being played for second place. It does not count in these standings.",
+      "regularCerrada": "How the regular season ended",
+      "comoSeClasifica": "The top four went through, plus the winner of the wild card between fifth and sixth.",
+      "eliminado": "Out",
+      "final": {
+        "titulo": "The final",
+        "nota": "Games won by each team. The first to win four is the champion.",
+        "campeon": "{equipo}: season champions."
+      }
     },
     "actualizado": "Updated at {hora}",
     "noticias": { "titulo": "LVBP news", "ver": "More sports" },

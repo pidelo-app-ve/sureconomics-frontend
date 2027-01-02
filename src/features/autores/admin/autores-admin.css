@@ -63,11 +63,36 @@
 
 .aut-sinficha li {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 0.25rem 1rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem 1rem;
   align-items: center;
   padding: 0.5rem 0;
   border-top: 1px solid var(--adm-border);
+}
+
+.aut-sinficha__quien {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.aut-sinficha__parecida {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.aut-sinficha__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.aut-firma__parecida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  margin: 0;
 }
 
 .aut-form__columnas {
@@ -236,10 +261,10 @@
   }
 
   .aut-sinficha li {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .aut-sinficha li > :first-child {
-    grid-column: 1 / -1;
+  .aut-sinficha__acciones {
+    justify-content: flex-start;
   }
 }

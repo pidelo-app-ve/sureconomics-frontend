@@ -6,7 +6,7 @@ import { ObraDeAutor } from "../components/institutional/ObraDeAutor";
 import { useEquipo } from "../features/autores";
 import { useIdioma } from "../i18n/ProveedorIdioma";
 import { useMetaPagina } from "../i18n/useMetaPagina";
-import { metaDeAutor } from "../lib/autores";
+import { esDelEquipo, metaDeAutor } from "../lib/autores";
 import { ErrorState, LoadingState } from "../ui";
 
 /**
@@ -33,8 +33,12 @@ export const Autor = () => {
           <>
             <nav className="se-autor__migas" aria-label={t("paginas.autor.ubicacion")}>
               <Enlace to="/">{t("nav.inicio")}</Enlace>
-              <span aria-hidden="true"> › </span>
-              <Enlace to="/quienes-somos">{t("nav.quienesSomos")}</Enlace>
+              {esDelEquipo(autor) ? (
+                <>
+                  <span aria-hidden="true"> › </span>
+                  <Enlace to="/quienes-somos">{t("nav.quienesSomos")}</Enlace>
+                </>
+              ) : null}
             </nav>
             <FichaDeAutor autor={autor} />
             <ObraDeAutor key={autor.slug} autor={autor} />

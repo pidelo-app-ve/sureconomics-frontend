@@ -1,7 +1,7 @@
 // La lógica de «Equipo y autores» en el panel (`utils.js`).
 import assert from "node:assert/strict";
 import test from "node:test";
-import { FILTROS_VACIOS, conCampo, cuerpoDe, estadoDeBio, filtrar, formularioDe, mover, sumarFirma, vistaDe } from "./utils.js";
+import { FILTROS_VACIOS, conCampo, conFirma, cuerpoDe, estadoDeBio, fichaDesdeFirma, filtrar, formularioDe, mover, sumarFirma, vistaDe } from "./utils.js";
 
 const persona = (id, nombre, extra = {}) => ({ id, nombre, cargo: "", firmas: [], grupos: {}, bio: "", bio_aprobada: false, oculto: false, ...extra });
 const GENTE = [
@@ -38,7 +38,7 @@ test("escribir en la biografía quita la aprobación; en el cargo, no", () => {
 });
 
 test("del formulario al servidor: firmas en lista, sin la dirección de la foto", () => {
-  const cuerpo = cuerpoDe({ ...formularioDe(null, "Eva Sol"), firmas: " E. Sol \n\nEva S.", foto: "https://x/y.jpg", bio_aprobada: true });
+  const cuerpo = cuerpoDe({ ...formularioDe(null), nombre: "Eva Sol", firmas: " E. Sol \n\nEva S.", foto: "https://x/y.jpg", bio_aprobada: true });
   assert.deepEqual(cuerpo.firmas, ["E. Sol", "Eva S."]);
   assert.equal(cuerpo.nombre, "Eva Sol");
   assert.equal(cuerpo.bio_aprobada, false); // no hay biografía que aprobar
@@ -49,6 +49,22 @@ test("la muestra calla la biografía sin aprobar, como el sitio", () => {
   const form = { ...formularioDe(GENTE[1]), linea: "Economista." };
   assert.equal(vistaDe(form).bio, null);
   assert.equal(vistaDe({ ...form, bio_aprobada: true }).bio, "x");
+});
+
+test("una ficha que sale de una firma trae el nombre y la foto, y ningún bloque", () => {
+  const foto = { asset_id: 7, url: "/media/eva.jpg" };
+  const cuerpo = cuerpoDe({ ...formularioDe(null), ...fichaDesdeFirma({ firma: "Eva Sol", foto }) });
+  assert.deepEqual([cuerpo.nombre, cuerpo.foto_asset_id, cuerpo.cargo, cuerpo.grupos, cuerpo.firmas], ["Eva Sol", 7, "Firma invitada", [], []]);
+  assert.equal(formularioDe(null).cargo, ""); // «Añadir persona» sigue en blanco
+  // Dos firmas de la misma persona: el nombre más completo, la foto de la que la tenga.
+  const juntas = fichaDesdeFirma({ firma: "Pedro Álvarez", foto: null }, { firma: "Pedro Elías Álvarez", foto });
+  assert.deepEqual([juntas.nombre, juntas.firmas, juntas.foto_asset_id], ["Pedro Elías Álvarez", "Pedro Álvarez", 7]);
+});
+
+test("sumar una firma a una ficha no toca las que tenía", () => {
+  const form = formularioDe(GENTE[0]);
+  assert.deepEqual(cuerpoDe(conFirma(form, "Oscar D.")).firmas, ["O. Doval", "Oscar D."]);
+  assert.deepEqual(cuerpoDe(conFirma(formularioDe(GENTE[3]), "E. Sol")).firmas, ["E. Sol"]);
 });
 
 test("sumar personas a una firma", () => {

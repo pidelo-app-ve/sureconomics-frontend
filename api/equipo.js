@@ -8,7 +8,7 @@
  * nombre que no existe, o que todavía no tiene biografía ni piezas, es la 404 del sitio. En
  * inglés va con `noindex`: los titulares de la lista están en español.
  */
-import { LA_CASA, cargoDe, datosDeAutor, metaDeAutor, presentacionDe, rotulosDe, rutaDeAutor } from "../src/lib/autores.js";
+import { LA_CASA, cargoDe, datosDeAutor, esDelEquipo, metaDeAutor, presentacionDe, rotulosDe, rutaDeAutor } from "../src/lib/autores.js";
 import { enlaceWeb } from "../src/lib/enlaces.js";
 import { fotoDeObra, fotoDeRetrato, posicionDeFoco } from "../src/lib/fotoDePieza.js";
 import {
@@ -167,7 +167,7 @@ export const fichaDeAutor = (autor, piezas, lang = "es") => {
         "@type": "BreadcrumbList",
         itemListElement: [
           ["SurEconomics", `${SITIO}/`],
-          [TEXTOS[lang].equipo, `${SITIO}/quienes-somos`],
+          ...(esDelEquipo(autor) ? [[TEXTOS[lang].equipo, `${SITIO}/quienes-somos`]] : []),
           [autor.nombre, url],
         ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
       },
@@ -209,7 +209,7 @@ export const autorEnHtml = (autor, piezas, lang = "es") => {
   const datos = datosDeAutor(autor, { lang, textos: t.datos, correo: CORREO });
   return (
     `${MEDIDAS}<main class="se-blog se-autor se-previa"><div class="se-container">` +
-    `<nav class="se-autor__migas"><a href="${prefijo || "/"}">${t.inicio}</a> › <a href="${prefijo}/quienes-somos">${t.equipo}</a></nav>` +
+    `<nav class="se-autor__migas"><a href="${prefijo || "/"}">${t.inicio}</a>${esDelEquipo(autor) ? ` › <a href="${prefijo}/quienes-somos">${t.equipo}</a>` : ""}</nav>` +
     `<header class="se-autor__cabeza">${retratoEnHtml(autor, "se-autor__foto", 208)}<div class="se-autor__quien"><h1 class="se-autor__nombre">${escapar(autor.nombre)}</h1>` +
     (rotulos.length ? `<ul class="se-autor__cargos">${rotulos.map((r) => `<li>${escapar(r)}</li>`).join("")}</ul>` : "") +
     (presentacion ? `<p class="se-autor__bio">${escapar(presentacion)}</p>` : "") +

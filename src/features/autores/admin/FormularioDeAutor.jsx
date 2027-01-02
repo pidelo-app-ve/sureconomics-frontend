@@ -7,7 +7,7 @@ import { recorridoEquipo } from "../../../lib/guias/guiaEquipo";
 import { RecuadroDeAutores } from "../components/RecuadroDeAutores";
 import { FotoDeAutor } from "./FotoDeAutor";
 import { guardarAutor } from "./api";
-import { LARGO_DE_BIO, NOMBRE_DE_BLOQUE, conCampo, cuerpoDe, formularioDe, vistaDe } from "./utils";
+import { LARGO_DE_BIO, NOMBRE_DE_BLOQUE, conCampo, conFirma, cuerpoDe, formularioDe, vistaDe } from "./utils";
 
 const { ancla } = recorridoEquipo;
 
@@ -42,10 +42,13 @@ Casilla.propTypes = { marcada: PropTypes.bool.isRequired, onCambio: PropTypes.fu
 /**
  * La ficha de una persona, para crearla o corregirla. Nada llega al sitio hasta «Guardar»,
  * y la biografía, ni guardada, hasta marcar «Aprobada».
+ *
+ * `deFirma`: lo que trae puesto una ficha nueva (`fichaDesdeFirma`). `sumar`: la firma suelta
+ * que se añade a esta ficha. Las dos cosas están por guardar desde que se abre.
  */
-export const FormularioDeAutor = ({ ficha, nombre, confirm, onGuardada, onCerrar }) => {
-  const inicial = useMemo(() => formularioDe(ficha, nombre), [ficha, nombre]);
-  const [form, setForm] = useState(inicial);
+export const FormularioDeAutor = ({ ficha, deFirma, sumar, confirm, onGuardada, onCerrar }) => {
+  const inicial = useMemo(() => formularioDe(ficha), [ficha]);
+  const [form, setForm] = useState(() => (sumar ? conFirma(inicial, sumar) : { ...inicial, ...deFirma }));
   const [estado, setEstado] = useState({ guardando: false, error: "" });
   const [subiendo, setSubiendo] = useState(false);
   const cambios = JSON.stringify(form) !== JSON.stringify(inicial);
@@ -164,11 +167,12 @@ export const FormularioDeAutor = ({ ficha, nombre, confirm, onGuardada, onCerrar
 };
 
 FormularioDeAutor.propTypes = {
-  /** La ficha que se corrige; sin ella, se crea una con `nombre`. */
+  /** La ficha que se corrige; sin ella, se crea una. */
   ficha: PropTypes.object,
-  nombre: PropTypes.string,
+  deFirma: PropTypes.object,
+  sumar: PropTypes.string,
   confirm: PropTypes.func.isRequired,
   onGuardada: PropTypes.func.isRequired,
   onCerrar: PropTypes.func.isRequired,
 };
-FormularioDeAutor.defaultProps = { ficha: null, nombre: "" };
+FormularioDeAutor.defaultProps = { ficha: null, deFirma: null, sumar: "" };

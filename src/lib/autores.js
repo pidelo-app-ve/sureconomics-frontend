@@ -90,6 +90,9 @@ export const desdeCuando = (autor, lang = "es") => {
   return new Intl.DateTimeFormat(lang === "en" ? "en-US" : "es", opciones).format(fecha);
 };
 
+/** Si sale en «Quiénes somos». La casa también cuenta; quien solo escribe, no. */
+export const esDelEquipo = (autor) => autor.slug === LA_CASA || bloquesDe(autor).length > 0;
+
 /**
  * Los datos de su página, en filas: `[{ rotulo, partes: [{ texto, ruta?, url? }] }]`. Solo las
  * que tienen algo que decir. Los textos los pone quien llama: la página los toma de sus

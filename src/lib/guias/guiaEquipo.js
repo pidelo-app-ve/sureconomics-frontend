@@ -40,7 +40,8 @@ export const PASOS_EQUIPO = [
     titulo: "Firmas sin ficha",
     texto:
       "Quién ha firmado noticias publicadas y todavía no tiene ficha, con cuántas. «Crear ficha» abre una con el " +
-      "nombre puesto. Si es otra forma de escribir a alguien que ya está, añádala en su ficha.",
+      "nombre y la foto puestos: tendrá recuadro y página, y no sale en «Quiénes somos» si no le marca un bloque. " +
+      "Si se parece a alguien, pregunta si es la misma persona y las junta.",
   },
   {
     clave: "quien",

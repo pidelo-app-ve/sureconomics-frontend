@@ -48,6 +48,16 @@ test("lleva foto, nombre, cargo, línea, LinkedIn y sus piezas, con el texto esc
   assert.ok(!autorEnHtml(mala, []).includes("<img src=x"));
 });
 
+test("«Quiénes somos» solo está en las migas de quien sale ahí, y en las de la casa", () => {
+  const invitada = { ...pablo, slug: "eva-sol", nombre: "Eva Sol", cargo: "Firma invitada", grupos: {} };
+  const migas = (autor) => /<nav class="se-autor__migas">(.*?)<\/nav>/.exec(autorEnHtml(autor, []))[1];
+  const enDatos = (autor) => fichaDeAutor(autor, [])["@graph"].find((x) => x["@type"] === "BreadcrumbList").itemListElement.map((x) => x.name);
+  for (const autor of [pablo, casa]) assert.match(migas(autor), /quienes-somos/);
+  assert.equal(migas(invitada), '<a href="/">Inicio</a>');
+  assert.deepEqual(enDatos(pablo), ["SurEconomics", "Quiénes somos", "Pablo Quintero"]);
+  assert.deepEqual(enDatos(invitada), ["SurEconomics", "Eva Sol"]);
+});
+
 test("cada pieza lleva su foto: la primera en grande y con su resumen; las demás, cuando se llega a ellas", () => {
   const con = (slug) => ({ ...PIEZAS[0], slug, excerpt: `Resumen de ${slug}`, image_asset: { url: `/media/${slug}.jpg`, width: 1536, height: 1024 } });
   const html = autorEnHtml({ ...pablo, piezas: 26 }, [con("una"), con("dos")]);

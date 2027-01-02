@@ -10,7 +10,7 @@ import { useAdminConfirm } from "../../../ui/admin/useAdminConfirm";
 import { FormularioDeAutor } from "./FormularioDeAutor";
 import { FiltrosDeAutores, FirmasSinFicha, ListaDeAutores } from "./ListaDeAutores";
 import { getAutores, ordenarBloque } from "./api";
-import { FILTROS_VACIOS, filtrar, mover } from "./utils";
+import { FILTROS_VACIOS, fichaDesdeFirma, filtrar, mover } from "./utils";
 import "./autores-admin.css";
 
 /**
@@ -23,7 +23,8 @@ export const AdminAutores = () => {
   const [datos, setDatos] = useState(null);
   const [error, setError] = useState(null);
   const [filtros, setFiltros] = useState(FILTROS_VACIOS);
-  // La ficha abierta: `{ ficha }` para corregirla, `{ nombre }` para crearla.
+  // La ficha abierta: `{ ficha }` para corregirla, `{ ficha, sumar }` para añadirle una firma,
+  // `{}` para una en blanco y `{ deFirma }` para una que sale de una firma publicada.
   const [abierta, setAbierta] = useState(null);
   const [aviso, setAviso] = useState({ texto: "", mal: false });
   const [ocupado, setOcupado] = useState(false);
@@ -73,12 +74,12 @@ export const AdminAutores = () => {
         titulo={titulo}
         explica={
           abierta
-            ? "Lo que diga aquí sale en sus noticias, en su página y en «Quiénes somos»."
+            ? "Lo que diga aquí sale en sus noticias y en su página. En «Quiénes somos», solo si le marca un bloque."
             : "Quién hace SurEconomics y quién firma. Cada noticia lleva al final el recuadro de su autor, con la ficha de aquí."
         }
         acciones={
           puede && !abierta && datos ? (
-            <button type="button" className="se-btn" onClick={() => abrir({ nombre: "" })} {...recorridoEquipo.ancla("nueva")}>
+            <button type="button" className="se-btn" onClick={() => abrir({})} {...recorridoEquipo.ancla("nueva")}>
               Añadir persona
             </button>
           ) : null
@@ -109,7 +110,13 @@ export const AdminAutores = () => {
           ) : (
             <EmptyState title="Nadie con esos filtros" description="Quite alguno o busque por otro nombre." />
           )}
-          <FirmasSinFicha firmas={datos.sinFicha} puede={puede} onCrear={(nombre) => abrir({ nombre })} />
+          <FirmasSinFicha
+            firmas={datos.sinFicha}
+            puede={puede}
+            onCrear={(fila) => abrir({ deFirma: fichaDesdeFirma(fila) })}
+            onJuntar={(fila) => abrir({ deFirma: fichaDesdeFirma(fila, datos.sinFicha.find((f) => f.firma === fila.parecida.nombre)) })}
+            onSumar={({ firma, parecida }) => abrir({ ficha: datos.autores.find((a) => a.id === parecida.id), sumar: firma })}
+          />
         </>
       ) : null}
       <ConfirmDialog />

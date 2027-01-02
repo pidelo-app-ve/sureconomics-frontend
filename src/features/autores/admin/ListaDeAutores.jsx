@@ -85,28 +85,54 @@ ListaDeAutores.propTypes = {
   onMover: PropTypes.func.isRequired,
 };
 
-/** Quién ha firmado noticias publicadas y todavía no tiene ficha. */
-export const FirmasSinFicha = ({ firmas, puede, onCrear }) => (
+/**
+ * Quién ha firmado noticias publicadas y todavía no tiene ficha. Si se parece a alguien, lo
+ * primero que se ofrece es juntarlas: la decisión es de quien edita.
+ */
+export const FirmasSinFicha = ({ firmas, puede, onCrear, onJuntar, onSumar }) => (
   <section className="se-admin-card" {...ancla("sinFicha")}>
     <h2 className="se-admin-card__title">Firmas sin ficha</h2>
     <p className="se-admin-meta-hint">
       {firmas.length
-        ? "Han firmado noticias publicadas y no tienen recuadro ni página. Si es otra forma de escribir a alguien de la lista, añádala en su ficha."
+        ? "Han firmado noticias publicadas y no tienen recuadro ni página. Con una ficha la tienen, sin salir por eso en «Quiénes somos»."
         : "Todas las firmas publicadas tienen su ficha."}
     </p>
     <ul className="aut-sinficha">
-      {firmas.map(({ firma, piezas: n }) => (
-        <li key={firma}>
-          <span>{firma}</span>
-          <span className="se-admin-meta-hint">{piezas(n)}</span>
+      {firmas.map((f) => (
+        <li key={f.firma}>
+          <div className="aut-sinficha__quien">
+            <span>{f.firma}</span>
+            <span className="se-admin-meta-hint">
+              {piezas(f.piezas)}
+              {f.formas?.length ? ` · también escrita ${f.formas.map((x) => `«${x}»`).join(", ")}` : ""}
+            </span>
+            {f.parecida ? (
+              <span className="aut-sinficha__parecida">
+                ¿Es {f.parecida.nombre}? {f.parecida.id ? "Ya tiene ficha." : "También está en esta lista."}
+              </span>
+            ) : null}
+          </div>
           {puede ? (
-            <button type="button" className="se-btn se-btn--secondary se-btn--small" onClick={() => onCrear(firma)} aria-label={`Crear la ficha de ${firma}`}>
-              Crear ficha
-            </button>
+            <div className="aut-sinficha__acciones">
+              {f.parecida ? (
+                <button type="button" className="se-btn se-btn--small" onClick={() => (f.parecida.id ? onSumar : onJuntar)(f)}>
+                  {f.parecida.id ? "Sí, sumar a su ficha" : "Sí, una ficha para las dos"}
+                </button>
+              ) : null}
+              <button type="button" className="se-btn se-btn--secondary se-btn--small" onClick={() => onCrear(f)} aria-label={`Crear la ficha de ${f.firma}`}>
+                {f.parecida ? "No, crear ficha aparte" : "Crear ficha"}
+              </button>
+            </div>
           ) : null}
         </li>
       ))}
     </ul>
   </section>
 );
-FirmasSinFicha.propTypes = { firmas: PropTypes.array.isRequired, puede: PropTypes.bool.isRequired, onCrear: PropTypes.func.isRequired };
+FirmasSinFicha.propTypes = {
+  firmas: PropTypes.array.isRequired,
+  puede: PropTypes.bool.isRequired,
+  onCrear: PropTypes.func.isRequired,
+  onJuntar: PropTypes.func.isRequired,
+  onSumar: PropTypes.func.isRequired,
+};

@@ -59,9 +59,8 @@ export const mover = (autores, bloque, id, paso) => {
 const CAMPOS_DE_TEXTO = ["nombre", "cargo", "cargo_en", "linea", "linea_en", "bio", "bio_en", "linkedin"];
 
 /** La ficha como la edita el formulario. Sin ficha, una vacía con el nombre dado. */
-export const formularioDe = (a, nombre = "") => ({
+export const formularioDe = (a) => ({
   ...Object.fromEntries(CAMPOS_DE_TEXTO.map((c) => [c, a?.[c] ?? ""])),
-  ...(a ? {} : { nombre }),
   organizacion: a?.organizacion ?? false,
   oculto: a?.oculto ?? false,
   bio_aprobada: a?.bio_aprobada ?? false,
@@ -70,6 +69,27 @@ export const formularioDe = (a, nombre = "") => ({
   firmas: (a?.firmas ?? []).join("\n"),
   grupos: Object.keys(a?.grupos ?? {}),
 });
+
+/**
+ * Lo que trae puesto una ficha nueva que sale de una firma ya publicada: el nombre, la foto con
+ * la que salió y el cargo de quien escribe sin ser del equipo. Todo se puede cambiar antes de
+ * guardar. `otra`: la otra firma sin ficha que es de la misma persona; queda el nombre más completo.
+ */
+export const fichaDesdeFirma = (fila, otra = null) => {
+  const juntas = [fila, otra].filter(Boolean);
+  const [nombre, ...otras] = juntas.map((f) => f.firma).sort((a, b) => b.length - a.length);
+  const foto = juntas.find((f) => f.foto)?.foto;
+  return {
+    nombre,
+    firmas: otras.join("\n"),
+    cargo: "Firma invitada",
+    cargo_en: "Guest contributor",
+    ...(foto ? { foto: foto.url, foto_asset_id: foto.asset_id } : {}),
+  };
+};
+
+/** «Otras formas en que ha firmado», con una más. */
+export const conFirma = (form, firma) => ({ ...form, firmas: [form.firmas.trim(), firma].filter(Boolean).join("\n") });
 
 /** Lo que se manda al guardar. La dirección de la foto es solo para verla. */
 export const cuerpoDe = ({ foto, firmas, ...form }) => {

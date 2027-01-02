@@ -28,7 +28,8 @@ export const CampoDeFirma = ({ valor, onCambio }) => {
   }, []);
 
   const conFicha = firmantes.filter((a) => a.slug).map((a) => a.nombre);
-  const sinFicha = firmantes.filter((a) => !a.slug).map((a) => a.nombre);
+  const sueltas = firmantes.filter((a) => !a.slug);
+  const sinFicha = sueltas.map((a) => a.nombre);
   const puestos = new Set(conFicha);
   const porAnadir = equipo.filter((a) => !puestos.has(a.nombre));
 
@@ -65,9 +66,19 @@ export const CampoDeFirma = ({ valor, onCambio }) => {
       <span className="se-admin-meta-hint" role="status">
         {!valor.trim() ? "Si lo deja vacío, la pieza sale sin nombre arriba y con el recuadro de la Redacción al final. No se usa el nombre de la cuenta." : null}
         {conFicha.length ? `Al final de la noticia sale el recuadro de ${juntar(conFicha)}. ` : null}
-        {sinFicha.length ? `Sin ficha: ${juntar(sinFicha)}. ` : null}
+        {conFicha.length && sinFicha.length ? `Sin ficha: ${juntar(sinFicha)}. ` : null}
         {valor.trim() && !conFicha.length ? "Nadie con esa firma tiene ficha: sale el nombre, sin recuadro. Se crea en «Equipo y autores»." : null}
       </span>
+      {sueltas
+        .filter((a) => a.parecida)
+        .map((a) => (
+          <p key={a.nombre} className="aut-firma__parecida" role="status">
+            ¿«{a.nombre}» es {a.parecida.nombre}? Con ese nombre la pieza sale en su página.
+            <button type="button" className="se-btn se-btn--secondary se-btn--small" onClick={() => onCambio(valor.replace(a.nombre, a.parecida.nombre))}>
+              Firmar como {a.parecida.nombre}
+            </button>
+          </p>
+        ))}
     </div>
   );
 };

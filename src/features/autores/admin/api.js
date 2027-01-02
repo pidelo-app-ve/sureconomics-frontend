@@ -8,7 +8,10 @@ const comoLista = (cuerpo) => {
   return { autores: listaDe(d.autores), sinFicha: listaDe(d.sin_ficha) };
 };
 
-/** `{ autores, sinFicha: [{ firma, piezas }] }`: todas las fichas, también las ocultas. */
+/**
+ * `{ autores, sinFicha }`: todas las fichas, también las ocultas, y las firmas publicadas que no
+ * son de nadie: `{ firma, piezas, formas, foto: { asset_id, url } | null, parecida: { id, nombre } | null }`.
+ */
 export const getAutores = async () => comoLista(await adminRequest("/admin/autores"));
 
 /** Crea la ficha (sin `id`) o cambia los campos que lleve `cuerpo`. Devuelve cómo quedó. */
@@ -21,6 +24,6 @@ export const guardarAutor = async (id, cuerpo) =>
 export const ordenarBloque = async (grupo, ids) =>
   comoLista(await adminRequest("/admin/autores/orden", { method: "PUT", json: { grupo, ids } }));
 
-/** De quién es una firma, tal como saldría en la noticia. */
+/** De quién es una firma, tal como saldría en la noticia, y a quién se parece la que no tiene ficha. */
 export const getFirma = async (texto) =>
   listaDe(unwrapEntity(await adminRequest(`/admin/autores/firma?texto=${encodeURIComponent(texto)}`))?.autores);

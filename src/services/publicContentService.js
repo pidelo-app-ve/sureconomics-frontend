@@ -47,8 +47,7 @@ export const getEquipo = async () => {
  * Las publicaciones de redes curadas por la redaccion:
  * `{ instagram: [...], x: [...], tiktok: [...] }`.
  *
- * Como las fotos del equipo, un fallo devuelve las tres listas vacias en vez de
- * propagarse: el bloque entonces no pinta nada, y la pagina sigue completa.
+ * Un fallo devuelve las tres listas vacias en vez de propagarse: el bloque entonces no pinta nada, y la pagina sigue completa.
  */
 export const getRedes = async () => {
   try {

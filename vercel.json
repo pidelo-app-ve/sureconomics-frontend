@@ -109,10 +109,6 @@
             "destination": "https://sureconomics-backend.onrender.com/termometro/areas/:area"
         },
         {
-            "source": "/datos/equipo/fotos",
-            "destination": "https://sureconomics-backend.onrender.com/equipo/fotos"
-        },
-        {
             "source": "/en/:seccion(noticias|articulos|editorial|entrevistas|informes|podcast)/:slug",
             "has": [
                 {

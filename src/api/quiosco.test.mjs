@@ -23,7 +23,7 @@ console.log("por el quiosco");
 for (const ruta of [
   "/posts", "/posts?page=1&limit=100", "/posts/la-noticia-de-hoy", "/formats", "/topics", "/places", "/cinta",
   "/monedas", "/monedas/VES/historia", "/headlines", "/canal", "/social", "/lvbp/hoy", "/analitica/mas-leidas",
-  "/resumen/ultimo", "/resumen/2026-11-17", "/resumen/2026-11-17/manana", "/juegos/clave/hoy", "/equipo/fotos",
+  "/resumen/ultimo", "/resumen/2026-11-17", "/resumen/2026-11-17/manana", "/juegos/clave/hoy", "/equipo",
 ]) {
   check(ruta, vaPorElQuiosco(ruta));
 }

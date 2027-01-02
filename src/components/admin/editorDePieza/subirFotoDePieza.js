@@ -2,7 +2,7 @@
  * La foto de una pieza (la de portada y las del cuerpo), preparada antes de subirla.
  *
  * El servidor saca solo versiones WebP más pequeñas (160 a 1.400 px) de lo que se sube
- * en JPEG, PNG o WebP (`app/services/imagenes_service.py`), y el sitio le da a cada
+ * en JPEG, PNG o WebP (`app/domains/biblioteca/services/imagenes.py`), y el sitio le da a cada
  * lector la que necesita. De un **SVG** no saca ninguna: cada lector se bajaba el archivo
  * entero. Así que un SVG se convierte aquí, en el navegador, en un WebP de 1.400 px como
  * mucho (la talla más grande que usa el sitio) y calidad 0,82, y de ese el servidor ya

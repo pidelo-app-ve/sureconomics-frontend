@@ -58,7 +58,7 @@ export const imagenAncho = (url, ancho, anchoOriginal = null) => {
  * se puede reescalar -- y un `srcset` nulo simplemente no se pinta.
  */
 /** Los anchos que el backend genera al subir a R2. Tiene que coincidir con
- *  `ANCHOS_DERIVADOS` de `imagenes_service.py`: si aquí se pide un ancho que allí no se
+ *  `ANCHOS_DERIVADOS` de `app/domains/biblioteca/rules.py`: si aquí se pide un ancho que allí no se
  *  genera, el navegador se lleva un 404 y la tarjeta se queda sin foto. */
 const ANCHOS_EN_R2 = [640, 1100, 1400];
 

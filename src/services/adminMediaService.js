@@ -35,7 +35,7 @@ export const listAdminMedia = async (params = {}) => {
 export const createAdminExternalMedia = async (body) =>
   unwrapEntity(await adminRequest("/admin/media/external", { method: "POST", json: body }));
 
-/** Kept in sync with `ALLOWED_IMAGE_KINDS` in the backend's `upload_service.py`. */
+/** Kept in sync with `ALLOWED_IMAGE_KINDS` in the backend's `app/domains/biblioteca/rules.py`. */
 /**
  * El SVG va aquí porque un banner exportado en vectorial se ve nítido a cualquier
  * tamaño. Llega saneado en el servidor -- `svg_seguro` -- y se sirve encerrado en un

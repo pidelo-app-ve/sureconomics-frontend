@@ -95,7 +95,7 @@ export const FormularioDeAutor = ({ ficha, nombre, confirm, onGuardada, onCerrar
               <Texto {...texto("cargo_en")} rotulo="Cargo en inglés" placeholder="Editor-in-Chief" maxLength={160} />
             </div>
             <div className="aut-form__par">
-              <Texto {...texto("linea")} rotulo="Profesión y ciudad" placeholder="Politólogo, Caracas, Venezuela." maxLength={300} nota="Sale mientras no haya biografía aprobada." />
+              <Texto {...texto("linea")} rotulo="Profesión y ciudad" placeholder="Politólogo, Caracas, Venezuela." maxLength={300} nota="Al final de sus noticias sale solo mientras no haya biografía aprobada; en su página, siempre." />
               <Texto {...texto("linea_en")} rotulo="Profesión y ciudad en inglés" maxLength={300} />
             </div>
             <Texto {...texto("linkedin")} rotulo="LinkedIn" type="url" placeholder="https://www.linkedin.com/in/…" maxLength={500} />
@@ -142,6 +142,14 @@ export const FormularioDeAutor = ({ ficha, nombre, confirm, onGuardada, onCerrar
           <div className="se-publico aut-form__muestra" {...{ inert: "" }}>
             <RecuadroDeAutores autores={[vistaDe(form)]} />
           </div>
+          {form.bio.trim() && !form.bio_aprobada ? (
+            <div className="aut-form__sin-aprobar" role="status">
+              <p>La biografía está escrita, pero sin aprobar: por eso aquí sale su profesión y ciudad.</p>
+              <button type="button" className="se-btn se-btn--secondary se-btn--small" onClick={() => poner("bio_aprobada", true)}>
+                Aprobar la biografía
+              </button>
+            </div>
+          ) : null}
         </aside>
       </div>
 

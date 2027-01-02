@@ -109,6 +109,9 @@ const resumenDelCiclo = (c) => {
     [n("fuera_del_tope"), "fuera del tope por ciclo"],
     // Un mismo medio no encabeza más de dos en tres horas: esperan su turno.
     [n("tope_por_medio"), "en espera por el tope por medio"],
+    // Los que no se redactan porque después no podrían salir (1-ene-2027).
+    [n("sin_turno_por_medio"), "sin redactar: su medio ya salió bastante"],
+    [n("sin_turno_por_fuentes"), "sucesos que esperan un segundo medio"],
     [n("caducados"), "caducados"],
   ].filter(([v]) => v > 0).map(([v, t]) => `${v} ${t}`);
   // El juez, si actuó: `{modo, aprobados, rechazados, fallos, sin_saldo}`.

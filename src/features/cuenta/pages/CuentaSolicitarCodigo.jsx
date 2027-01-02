@@ -41,8 +41,10 @@ export const CuentaSolicitarCodigo = () => {
         setErrorMessage(t("comun.antiBots.noPaso"));
       } else if (err?.status === 429) {
         setErrorMessage(t("cuenta.comun.demasiadasSolicitudes"));
+      } else if (err?.status === 422) {
+        setErrorMessage(t("cuenta.registro.reviseDatos"));
       } else {
-        setErrorMessage(err instanceof Error ? err.message : t("cuenta.solicitarCodigo.fallo"));
+        setErrorMessage(t("cuenta.solicitarCodigo.fallo"));
       }
     } finally {
       humano.reiniciar();

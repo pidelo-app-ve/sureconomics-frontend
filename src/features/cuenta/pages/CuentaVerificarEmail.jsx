@@ -48,8 +48,12 @@ export const CuentaVerificarEmail = () => {
     } catch (err) {
       if (err?.status === 429) {
         setErrorMessage(t("cuenta.comun.demasiadasSolicitudes"));
+      } else if (err?.status === 400 || err?.status === 422) {
+        // El mensaje del servidor llega en inglés: no se enseña. Y no dice cuál de los dos
+        // falló, ni si el correo tiene cuenta, así que aquí tampoco.
+        setErrorMessage(t("cuenta.verificar.codigoInvalido"));
       } else {
-        setErrorMessage(err instanceof Error ? err.message : t("cuenta.verificar.codigoInvalido"));
+        setErrorMessage(t("cuenta.verificar.fallo"));
       }
     } finally {
       setIsSubmitting(false);

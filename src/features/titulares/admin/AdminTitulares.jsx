@@ -112,6 +112,9 @@ const resumenDelCiclo = (c) => {
     // Los que no se redactan porque después no podrían salir (1-ene-2027).
     [n("sin_turno_por_medio"), "sin redactar: su medio ya salió bastante"],
     [n("sin_turno_por_fuentes"), "sucesos que esperan un segundo medio"],
+    // Otro titular ya contó lo mismo, y lo que llega de una red social (2-ene-2027).
+    [n("repetidos"), "repetidos: otro titular ya lo contó"],
+    [n("no_son_medios"), "de redes sociales, fuera"],
     [n("caducados"), "caducados"],
   ].filter(([v]) => v > 0).map(([v, t]) => `${v} ${t}`);
   // El juez, si actuó: `{modo, aprobados, rechazados, fallos, sin_saldo}`.
